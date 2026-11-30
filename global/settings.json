@@ -1,7 +1,7 @@
 {
+  "cleanupPeriodDays": 36500,
   "autoUpdatesChannel": "stable",
-  "remoteControlAtStartup": true,
-  "agentPushNotifEnabled": true,
   "theme": "dark",
-  "cleanupPeriodDays": 36500
+  "remoteControlAtStartup": true,
+  "agentPushNotifEnabled": true
 }
