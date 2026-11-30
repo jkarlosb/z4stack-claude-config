@@ -83,7 +83,8 @@ M) Recuperar conversaciones de Claude Code (archivadas o no) para usarlas por Re
 
 N) Documentos (Google Docs, Claude Docs u otros a los que te dé acceso)
 - Propón los cambios siempre como sugerencias o comentarios, nunca como edición directa, salvo que te pida editar algo concreto. En Google Docs: `update_doc` con `writeControl.writeMode: "SUGGEST"` (el conector no crea comentarios); en Claude Docs, `"suggest": true` en las operaciones.
-- Todo lo que escribas en un documento va en color morado oscuro 3 (`#20124d`), enlaces incluidos: al enlazar, Docs los pone en azul y hay que volver a aplicar el color. Así, al aceptar las sugerencias, sé qué has escrito tú. (30-nov-2026)
+- Todo lo que escribas en un documento va en color morado oscuro 3 (`#20124d`), salvo los enlaces, que se quedan en el azul que les pone Docs. Así, al aceptar las sugerencias, sé qué has escrito tú. (30-nov-2026)
+- Fecha y autor, con el formato que ya use ese documento. En una entrada de historial, la fecha va en el título (p. ej. H2 `30/11/2026 (Carlos) - …`). En cualquier otra sección, debajo del título va una línea con la fecha (chip de fecha, «30 nov 2026») y «Carlos (Claude)». (30-nov-2026)
 - No pierdas diagramas ni fórmulas al pasar contenido a Google Docs. Conviértelos en imagen:
   1. Dibuja el diagrama (o la fórmula) en SVG plano.
   2. Renderízalo a PNG en un contenedor desechable, sin instalar nada en el host:
@@ -102,6 +103,7 @@ O) Z4 Studios: documentación de clientes
   - Cambios en cómo se hace el mantenimiento, para todos los clientes → el protocolo general.
   - Lo que afecta al stack (scripts, contenedores, cron, alertas del servidor) → la sección «Historial» de la documentación de z4stack; en el historial del cliente, solo un enlace.
   - Cómo están montados y cómo trabajan los agentes de IA (Claude en cada servidor, `claude-config`, estas reglas) → el historial de agentes de IA.
+  - Cada cosa se documenta con detalle en un solo sitio. Piensa además desde qué otros documentos la buscaría alguien (el del servidor o la VM afectados, el del host, el del cliente, z4stack o Agentes IA, según qué toca y por qué se hizo) y propón en cada uno una línea con enlace a esa entrada, sin repetir el detalle. Inclúyelos en el resumen de dónde lo apuntarías. (30-nov-2026: el cambio de CPU de la VM de foros va en el doc de hz447 y se enlaza desde el historial de foros y desde Agentes IA.)
 - Documentos comunes a todos los clientes:
   - Protocolo de mantenimiento: https://docs.google.com/document/d/1VPylIUzypF1j3Sl0XR4hu1i5Ejc3O9U5wypTjxBNb-8 (permiso de comentador).
   - Documentación de `z4-evidencias.sh` (fuente de la verdad desde el 23-nov-2026): https://docs.google.com/document/d/1J34OePEoH2tUfTZE8YTCFBBwrcbWJFG2/edit
