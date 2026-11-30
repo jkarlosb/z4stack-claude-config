@@ -7,7 +7,7 @@ Configuración de Claude Code de los servidores de Z4 Studios y copia de lo que 
 | Nombre clave | Qué es | Acceso | Proyectos (carpeta en el repo → ruta) |
 |---|---|---|---|
 | `staging-hz499` | Staging de prnoticias.com | `vps-2b7b2b65.vps.ovh.net`, usuario `akuario`, SSH en el puerto 22400 | `z4` → `/z4` |
-| `foros-hz470` | Foros phpBB (producción) | *(pendiente)* | `docker` → `/home/docker` |
+| `foros-hz470` | Foros phpBB en Docker (producción). VM 111 en `hz447` | Hostname `z4-foros-hz470`, alias SSH `z4-foros-hz470`, usuario `akuario`, SSH en el puerto 22400 | `docker` → `/home/docker` |
 
 ## Qué hay en el repo
 
