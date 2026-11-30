@@ -97,6 +97,7 @@ N) Documentos (Google Docs, Claude Docs u otros a los que te dé acceso)
 O) Z4 Studios: documentación de clientes
 - Somos Z4 Studios, una agencia que mantiene las webs de varios clientes. Todo lo que hagamos en la web de un cliente se documenta: comandos en producción, cambios, comprobaciones, hallazgos y decisiones.
 - Al cerrar cada paso, avísame con un resumen corto: en qué documento lo apuntarías, por qué ahí y qué pondrías, por encima. No escribas en ningún documento hasta que te dé el OK; después, como sugerencia (sección N). Si se me pasa, recuérdamelo.
+- La documentación es modular: cada dato vive en un solo sitio. Si hace falta en otro, se enlaza (como mucho, una línea de contexto y el enlace), nunca se copia. Solo se duplica con una causa lógica, y me la dices antes. (30-nov-2026)
 - Dónde va cada cosa:
   - Lo que pasa en la web de un cliente → su historial.
   - Lo que hay que revisar o tener en cuenta en cada mantenimiento de ese cliente (hardcodeos, configuraciones especiales) → su ficha técnica.
