@@ -159,6 +159,9 @@ Todo como el usuario que va a usar Claude, no como root. Sustituye los valores d
 ```bash
 S=foros-hz470; CARPETA=docker; PROYECTO=/home/docker
 
+# 0. Claude Code necesita SSE4.2. En una VM con CPU genérica (kvm64), cambia antes el tipo de CPU
+grep -qw sse4_2 /proc/cpuinfo || echo "FALTA SSE4.2: cambia el tipo de CPU de la VM (p. ej. x86-64-v2-AES) antes de instalar Claude Code"
+
 # 1. Dependencias (con los índices de apt viejos, la descarga puede dar 404)
 sudo apt-get update
 sudo apt install -y git tmux rsync curl jq
