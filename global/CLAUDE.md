@@ -83,6 +83,7 @@ M) Recuperar conversaciones de Claude Code (archivadas o no) para usarlas por Re
 
 N) Documentos (Google Docs, Claude Docs u otros a los que te dé acceso)
 - Propón los cambios siempre como sugerencias o comentarios, nunca como edición directa, salvo que te pida editar algo concreto. En Google Docs: `update_doc` con `writeControl.writeMode: "SUGGEST"` (el conector no crea comentarios); en Claude Docs, `"suggest": true` en las operaciones.
+- Todo lo que escribas en un documento va en color morado oscuro 3 (`#20124d`), enlaces incluidos: al enlazar, Docs los pone en azul y hay que volver a aplicar el color. Así, al aceptar las sugerencias, sé qué has escrito tú. (30-nov-2026)
 - No pierdas diagramas ni fórmulas al pasar contenido a Google Docs. Conviértelos en imagen:
   1. Dibuja el diagrama (o la fórmula) en SVG plano.
   2. Renderízalo a PNG en un contenedor desechable, sin instalar nada en el host:
