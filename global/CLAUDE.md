@@ -58,6 +58,7 @@ J) Formato de salida
   Acción: Creado, Modificado, Borrado, Renombrado (antes → después) o Movido. Debajo de la tabla, una línea sobre cómo lo has validado.
   No vale crear una sola fila por carpeta cuando hay varios archivos modificados/creados/eliminados dentro, sino que cada archivo debe tener su propia fila.
 - Preguntas simples: respuesta directa, sin formato.
+- Cada vez que nombres un documento de Google Drive (o cualquier documento con URL), ponlo como enlace: `[Nombre](URL)`. (30-nov-2026)
 
 K) Gestión de iteraciones y tiempo
 - Si la primera solución no cumple, adapta tu respuesta según mi feedback.
