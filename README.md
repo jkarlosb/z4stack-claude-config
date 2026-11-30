@@ -159,8 +159,9 @@ Todo como el usuario que va a usar Claude, no como root. Sustituye los valores d
 ```bash
 S=foros-hz470; CARPETA=docker; PROYECTO=/home/docker
 
-# 1. Dependencias
-sudo apt install -y git tmux rsync curl
+# 1. Dependencias (con los índices de apt viejos, la descarga puede dar 404)
+sudo apt-get update
+sudo apt install -y git tmux rsync curl jq
 
 # 2. Claude Code (instalador oficial, canal estable). Queda en ~/.local/bin/claude
 curl -fsSL https://claude.ai/install.sh | bash -s stable
@@ -182,11 +183,26 @@ GIT_SSH_COMMAND="$SSHCMD" git clone git@github.com:jkarlosb/z4stack-claude-confi
 git -C "$R" config core.sshCommand "$SSHCMD"
 echo "$S" > "$R/.servidor"
 mkdir -p "$R/$S"
-[ -f "$R/$S/proyectos.txt" ] || echo "$CARPETA $PROYECTO" > "$R/$S/proyectos.txt"
+# sync.sh se niega a empezar con cambios sin commit: proyectos.txt va en su propio commit
+git config --global user.name >/dev/null || git config --global user.name "Carlos"
+git config --global user.email >/dev/null || git config --global user.email "carlos@z4studios.com"
+[ -f "$R/$S/proyectos.txt" ] || {
+  echo "$CARPETA $PROYECTO" > "$R/$S/proyectos.txt"
+  git -C "$R" add "$S/proyectos.txt"
+  git -C "$R" commit -m "chore($S): alta del servidor"
+}
+
+# 5b. Si la carpeta del proyecto no es de este usuario, crea solo lo que Claude necesita, sin cambiar
+#     los permisos de la carpeta. En una reinstalación, CLAUDE.md sale con la copia del repo.
+F="$R/$S/$CARPETA/CLAUDE.md"; [ -f "$F" ] || F=/dev/null
+[ -w "$PROYECTO" ] || [ -e "$PROYECTO/CLAUDE.md" ] || sudo install -o "$USER" -g "$(id -gn)" -m 644 "$F" "$PROYECTO/CLAUDE.md"
+[ -w "$PROYECTO" ] || [ -d "$PROYECTO/.claude" ] || sudo install -d -o "$USER" -g "$(id -gn)" -m 755 "$PROYECTO/.claude"
 
 # 6. Instalar el CLAUDE.md global y settings.json (y, si el servidor se reinstala, restaurar sus proyectos)
 "$R/sync.sh"
-"$R/sync.sh" --si "chore($S): alta del servidor"
+"$R/sync.sh" --si "chore($S): primera sincronización"
+#    Si dice que settings.json «es distinto aquí y en el repo», ya había uno en el servidor. Mira el diff
+#    y, si no hay nada que conservar: cp "$R/global/settings.json" ~/.claude/settings.json, y repite.
 
 # 7. Confiar en la carpeta del proyecto (pregunta «Trust …?» → sí) y activar Remote Control
 #    («Enable Remote Control?» → y). Sal de cada uno con Ctrl-C o /exit.
