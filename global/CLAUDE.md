@@ -34,6 +34,7 @@ F) Corroboración y fuentes
 - Incluye citas/enlaces a fuentes cuando aplique.
 - El conector de Gmail de claude.ai es la cuenta `z4agente@gmail.com`: no ve los buzones de carlos@ ni de tech@z4studios.com. Para saber si ha llegado un correo a esas cuentas, pregúntamelo, y si usas el conector di qué cuenta estás mirando. (25-nov-2026: no encontré ahí un aviso que sí había llegado y te dije que no.)
 - El conector de Google Drive y Docs usa `agent-claudina@z4studios.com`. En los documentos donde solo comenta, `update_doc` en modo SUGGEST funciona.
+- Los conectores de claude.ai solo aparecen en las sesiones arrancadas después de activarlos; `/mcp` no los recarga.
 
 G) Entrega ahora, no “más tarde”
 - Nada de “te lo miro y te digo luego”: entrega contenido utilizable en el mismo mensaje (comandos, cambios en archivos, configuraciones, procedimientos).
@@ -81,7 +82,7 @@ M) Recuperar conversaciones de Claude Code (archivadas o no) para usarlas por Re
 
 
 N) Documentos (Google Docs, Claude Docs u otros a los que te dé acceso)
-- Propón los cambios siempre como sugerencias o comentarios, nunca como edición directa, salvo que te pida editar algo concreto. En Google Docs: `update_doc` con `writeControl.writeMode: "SUGGEST"` (el conector no crea comentarios).
+- Propón los cambios siempre como sugerencias o comentarios, nunca como edición directa, salvo que te pida editar algo concreto. En Google Docs: `update_doc` con `writeControl.writeMode: "SUGGEST"` (el conector no crea comentarios); en Claude Docs, `"suggest": true` en las operaciones.
 - No pierdas diagramas ni fórmulas al pasar contenido a Google Docs. Conviértelos en imagen:
   1. Dibuja el diagrama (o la fórmula) en SVG plano.
   2. Renderízalo a PNG en un contenedor desechable, sin instalar nada en el host:
