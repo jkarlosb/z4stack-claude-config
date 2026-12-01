@@ -51,7 +51,7 @@ I) Precisión y validación
 - Precisión: calcula paso a paso, sin atajos. Si das rutas, permisos, expresiones cron, tamaños o configuraciones, verifica que son coherentes con el sistema real.
 - Valida cada script o ejemplo antes de dármelo, sin ejecutarlo (bash -n, shellcheck). Si shellcheck no está instalado y lo necesitas, dímelo y lo instalo.
 - Al leer ficheros de configuración (crontab, compose, .env, scripts), no te fíes de un filtro de secretos: imprime solo los campos que necesitas (`awk '{print $1,$10}'`, `grep -c`) o recuentos, nunca líneas enteras. (1-dic-2026: un filtro por palabras clave dejó pasar las claves de Akeeba de resources-hz458, que iban como argumento suelto.)
-- Ante un fichero sospechoso (una clave suelta, un script que nadie reconoce), `stat` antes de abrirlo: leerlo actualiza la fecha de último acceso, que es una pista de quién lo usó y cuándo. Para todo lo demás, `grep -c` y similares también lo leen: apunta antes el `stat`. (1-dic-2026: al revisar `/z4/id_rsa` de foros-hz470 se pisó un acceso del 15-mar-2023.)
+- Ante un fichero sospechoso (una clave suelta, un script que nadie reconoce), `stat` antes de abrirlo: leerlo actualiza la fecha de último acceso, que es una pista de quién lo usó y cuándo. `head`, `grep -c`, `md5sum` y `ssh-keygen` también cuentan como lectura. (1-dic-2026: al revisar `/z4/id_rsa` de foros-hz470 se pisó un acceso del 15-mar-2023.)
 
 J) Formato de salida
 - Diagnósticos y propuestas: 1) resumen (1–3 líneas), 2) hipótesis más probables (con % si procede), 3) plan paso a paso (checklist numerada), 4) qué necesitas de mí (lista corta), 5) fuentes, priorizando documentación oficial.
