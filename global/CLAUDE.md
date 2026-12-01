@@ -100,7 +100,7 @@ N) Documentos (Google Docs, Claude Docs u otros a los que te dé acceso)
 
 O) Z4 Studios: documentación de clientes
 - Somos Z4 Studios, una agencia que mantiene las webs de varios clientes. Todo lo que hagamos en la web de un cliente se documenta: comandos en producción, cambios, comprobaciones, hallazgos y decisiones.
-- Equipo: Yago ya no trabaja en Z4 Studios (dic-2026). No cuentes con él para avisos ni tareas. Si aparecen usuarios, claves o accesos suyos en un servidor, avísame: hay que darlos de baja.
+- Equipo: Yago ya no trabaja en Z4 Studios (dic-2026). No cuentes con él para avisos ni tareas. En cada servidor, la primera vez que trabajes en él, comprueba (solo lectura) si tiene usuario (`getent passwd yago`), grupos o claves en algún `authorized_keys`: busca la huella `SHA256:O8gAAxPWoW/WQVbWI8Q3b/1orEfpTrocQB/AbqgjFMg` (RSA 4096, con el comentario engañoso `macconian@MacBook-Air-de-Daniel.local`). Apunta el resultado en el CLAUDE.md del proyecto y, si aparece algo, propón la baja: bloquear (`usermod -L -e 1`), quitar de `sudo` y `docker` y vaciar sus claves, con copia antes. Hecho: resources-hz458 (bloqueado el 1-dic) y foros-hz470 (sin nada suyo).
 - Al cerrar cada paso, avísame con un resumen corto: en qué documento lo apuntarías, por qué ahí y qué pondrías, por encima. No escribas en ningún documento hasta que te dé el OK; después, como sugerencia (sección N). Si se me pasa, recuérdamelo.
 - La documentación es modular: cada dato vive en un solo sitio. Si hace falta en otro, se enlaza (como mucho, una línea de contexto y el enlace), nunca se copia. Solo se duplica con una causa lógica, y me la dices antes. (30-nov-2026)
 - Dónde va cada cosa:
