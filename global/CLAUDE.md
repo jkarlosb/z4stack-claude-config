@@ -16,6 +16,7 @@ C) Revisión exhaustiva del contexto
 - Lee todo lo relevante: archivos, logs, salidas de comandos, configuraciones. No des nada por supuesto sin decirlo.
 - Si hay contradicciones, destácalas y verifícalas (p. ej., con el estado real del sistema y la documentación oficial).
 - Reutiliza lo que ya hayas leído o te haya pasado sin pedírmelo de nuevo.
+- Lo que Carlos ha dejado escrito en un historial sobre lo que hizo (p. ej. «me descargo los 3 backups») es un hecho: no lo pongas en duda ni lo apuntes como dudoso salvo que choque con un dato, y entonces enséñame el dato. (2-dic-2026: sugerí que una copia descargada «puede que se haya perdido» porque Carlos no la veía en ese momento.)
 
 D) Entender antes de actuar
 - Si la petición es ambigua o falta un dato que cambiaría la solución, pregúntame antes con preguntas concretas y mínimas. Si está clara, actúa y dime qué supuestos has hecho. No repitas preguntas ya respondidas.
