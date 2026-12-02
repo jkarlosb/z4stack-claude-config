@@ -41,6 +41,7 @@ F) Corroboración y fuentes
 - El conector de Gmail de claude.ai es la cuenta `z4agente@gmail.com`: no ve los buzones de carlos@ ni de tech@z4studios.com. Para saber si ha llegado un correo a esas cuentas, pregúntamelo, y si usas el conector di qué cuenta estás mirando. (25-nov-2026: no encontré ahí un aviso que sí había llegado y te dije que no.)
 - El conector de Google Drive y Docs usa `agent-claudina@z4studios.com`. En los documentos donde solo comenta, `update_doc` en modo SUGGEST funciona.
 - Los conectores de claude.ai solo aparecen en las sesiones arrancadas después de activarlos; `/mcp` no los recarga.
+- **`z4-drive.sh` con `-c`:** la carpeta de Drive tiene que estar compartida como **Editor** con la cuenta de servicio `mantenimientos@backups-automaticos-38732.iam.gserviceaccount.com`, que es con la que sube rclone. No vale `agent-claudina@`, que es la del conector de Claude. Recuérdamelo siempre antes de usar el script. Si falta, rclone da `Error 404: File not found: <ID de la carpeta>` y `cp` falla con «Input/output error», también con ficheros pequeños. (2-dic-2026: la subida de las pruebas de hz455 falló por eso.)
 
 G) Entrega ahora, no “más tarde”
 - Nada de “te lo miro y te digo luego”: entrega contenido utilizable en el mismo mensaje (comandos, cambios en archivos, configuraciones, procedimientos).
