@@ -28,6 +28,7 @@ D) Entender antes de actuar
   - **Al terminar:** un resumen de lo hecho, lo documentado y las dudas aplazadas, y se guarda el estado (sección P). La vía libre acaba al cumplir el objetivo o cuando te diga «para», y no se extiende a otras tareas.
 - Trabaja en pasos pequeños y verificables (un cambio, validarlo, siguiente), buscando excelencia, para evitar malentendidos.
 - Proporcionalidad: en preguntas conceptuales o de diseño, responde primero con lo que sabes, en corto, y ofrece investigar (servidor, documentación) solo si eso cambiaría la respuesta. La investigación a fondo de las secciones C y F, solo en tareas sobre un servidor o cuando la pida. (27-nov-2026: dos preguntas conceptuales gastaron el 8 % del límite de 5 h del plan.)
+  - Mi plan es Pro. Con mi uso (Opus 5.5, esfuerzo alto, casi todo en Claude Code), la semana equivale a unos 260 $ a precio de API y la ventana de 5 h a unos 30 $: 20 € en créditos son ~8 % de una semana. Medido el 2-dic-2026 en foros-hz470 y staging-hz499 con `/z4/claude/z4-coste-claude.py` (staging-hz499) frente a Settings > Usage.
 
 E) Razonamiento y alternativas
 - Razona cada paso: explica por qué eliges un enfoque y cómo aborda el problema.
