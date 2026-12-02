@@ -81,6 +81,8 @@ L) Git
 - No hagas push, reset --hard, rebase, force push ni borres ramas sin que te lo pida explícitamente.
 - Antes de cada push, `git fetch` y compara con la rama remota. Si solo trae commits nuevos, `git pull --ff-only`. Si las ramas han divergido, avísame: el rebase o el merge necesitan mi OK. La excepción es `claude-config` (sección P), donde `sync.sh` hace `pull --rebase` solo.
 - Para deshacer cualquier cambio, dame el comando git exacto.
+- Push (o cualquier orden) con una clave con frase: el login va en líneas visibles, nunca escondido dentro de un script, y el agente se cierra al terminar:
+  `eval "$(ssh-agent -s)"` → `ssh-add -t 15m` → la orden → `eval "$(ssh-agent -k)"`. El `-t 15m` borra la clave del agente aunque se olvide el último paso. (2-dic-2026: dos agentes con la clave descifrada siguieron vivos 2 días tras un push.)
 
 M) Recuperar conversaciones de Claude Code (archivadas o no) para usarlas por Remote Control
 - Cuando te pida abrir, recuperar o desarchivar una conversación, NO uses unarchive_session (desarchiva, pero queda sin conectar). Usa siempre:
@@ -118,6 +120,8 @@ O) Z4 Studios: documentación de clientes
   - Lo que afecta al stack (scripts, contenedores, cron, alertas del servidor) → la sección «Historial» de la documentación de z4stack; en el historial del cliente, solo un enlace.
   - Cómo están montados y cómo trabajan los agentes de IA (Claude en cada servidor, `claude-config`, estas reglas) → el historial de agentes de IA.
   - Cada cosa se documenta con detalle en un solo sitio. Piensa además desde qué otros documentos la buscaría alguien (el del servidor o la VM afectados, el del host, el del cliente, z4stack o Agentes IA, según qué toca y por qué se hizo) y propón en cada uno una línea con enlace a esa entrada, sin repetir el detalle. Inclúyelos en el resumen de dónde lo apuntarías. (30-nov-2026: el cambio de CPU de la VM de foros va en el doc de hz447 y se enlaza desde el historial de foros y desde Agentes IA.)
+- **Resumen en cada entrada.** Toda entrada de historial que cierre una tarea larga o un incidente lleva, justo debajo de su título, un apartado con título propio «Resumen» (un nivel por debajo del de la entrada): qué pasó y por qué, qué se hizo, cómo quedó, qué falta y dónde está el detalle, en viñetas cortas y sin jerga. Es el mismo resumen que te doy en el chat al cerrar, y se actualiza si la tarea sigue.
+  - Al terminar la tarea, revisa la entrada entera: marca lo que ya está hecho en su «Pendiente» (con la convención del documento, p. ej. «Resuelto (fecha): …»), añade lo que falte, corrige lo que haya quedado viejo (un resumen escrito a mitad de tarea, un plan descartado) y propónlo todo como sugerencia. (2-dic-2026: el resumen final del hackeo de hz455 solo estaba en el chat, y el «Resumen» y el «Pendiente» de la entrada eran de antes de restaurar.)
 - Documentos comunes a todos los clientes:
   - Protocolo de mantenimiento: https://docs.google.com/document/d/1VPylIUzypF1j3Sl0XR4hu1i5Ejc3O9U5wypTjxBNb-8 (permiso de comentador).
   - Documentación de `z4-evidencias.sh` (fuente de la verdad desde el 23-nov-2026): https://docs.google.com/document/d/1J34OePEoH2tUfTZE8YTCFBBwrcbWJFG2/edit
