@@ -89,6 +89,19 @@ while read -r carpeta ruta; do
       rsync -a "$d/memory/" "$mem/"
     fi
   fi
+  # Ficheros .md de la carpeta .claude del proyecto (hechos.md, pendientes.md…): se leen bajo demanda.
+  cl=$ruta/.claude
+  mkdir -p "$d/claude"
+  if compgen -G "$cl/*.md" > /dev/null; then
+    rsync -a --delete --include='*.md' --exclude='*' "$cl/" "$d/claude/"
+  elif [ -n "$(ls -A "$d/claude")" ]; then
+    CAMBIOS_LOCALES=1
+    echo "== Se restauran los .md de $cl"
+    if [ "$SI" = 1 ]; then
+      mkdir -p "$cl"
+      rsync -a "$d/claude/" "$cl/"
+    fi
+  fi
 done < "$S/proyectos.txt"
 
 git add -A global "$S"
