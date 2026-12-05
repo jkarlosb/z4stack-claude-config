@@ -5,7 +5,7 @@ metadata:
   node_type: memory
   type: project
   originSessionId: 006565e6-8887-50b9-b578-f3afa0daca0d
-  modified: 2026-11-27T16:18:11.710Z
+  modified: 2026-12-05T21:48:37.944Z
 ---
 
 Movido tal cual desde /z4/CLAUDE.md el 27-nov-2026 para que no se cargue en cada llamada. El estado vivo y los pendientes siguen en /z4/CLAUDE.md.
@@ -61,6 +61,7 @@ Movido tal cual desde /z4/CLAUDE.md el 27-nov-2026 para que no se cargue en cada
     - **Prod, 19:56:** `git pull --ff-only` `b46e931..9baadf4` (entran también `205551e`, `z4-alerta-disco.sh`, inactivo sin cron ni credencial) + `docker restart certs`. Pruebas forzadas en los contenedores reales, las dos llegaron a tech@: keepalive (`docker exec backups bash -l …/send-email.sh --keepalive tech@…`, 19:58; log sin contraseñas, 34 enmascaradas) y `check-certs.sh` sobre una copia con `CHECK_DAYS=100` y asunto «PRUEBA (ignorar)» (19:59; 64 días, interna y externa coinciden). Para deshacer: `git reset --keep b46e931` + `docker restart certs`.
     - En prod, `git status` muestra `D config/redis/Dockerfile` y `D config/redis/redis.conf` (borrados sin commit, de antes). Sin investigar.
     - **Queda:** comprobar el siguiente backup con el `do-backup.sh` nuevo (`grep -cF -- '-p***'` > 0, el `grep -cE -- '-u root -p[^*]|pass:[^*]'` sigue en 0 y hay dump nuevo en Drive); Carlos lo mira el 27-nov. Keepalive automático del **1-dic a las 03:00** (el cron mensual de `backups`, igual que la prueba de las 19:58): que llegue.
+    - **Resuelto (5-dic): pendiente cerrado.** El keepalive automático del 1-dic llegó a tech@ (lo confirmó Carlos). El `do-backup.sh` nuevo funciona en prod: en `backups.log`, `-p***` aparece 72 veces y 0 contraseñas sin tapar; último backup terminado el 5-dic a las 20:33:45. En Drive hay copias de los tres tipos posteriores al cambio (captura de Carlos): `db.dump-20261202-083001.tgz` (724,7 MB), `httpdocs-20261202-050001.gz` (87,35 GB) y `z4stack-web-20261202-045501.tgz` (279,7 MB). Lo de «Sin arreglar» (abajo) sigue igual.
     - Documentado como sugerencia en z4stack → Historial (entrada del 26-nov), enlazada desde el historial de PR (entrada del 26-nov, también como sugerencia).
     - Sin arreglar (solo si se pide): pasar los dos scripts a `curl` con la credencial en `/etc/z4/alertas-smtp.conf` (hay que reconstruir las imágenes, que no traen `curl`); la espera al montaje de Drive en `do-backup.sh` hace 1 reintento en vez de 10 (el contador empieza en 10); `check-certs.sh` no avisa si `certbot` falla o devuelve varios certificados; nada avisa si `backups` se cae (healthchecks.io lo cubriría).
   - Credenciales de correo en git (`z4stackweb`): `send-email.sh`, `check-certs.sh`, `scripts/check-disk-space.sh` (master) y `deploy/z4-wp-init.sh:151` (`admin@z4studios.es`, en claro). Decidir si se rotan; afecta a todos los servidores del stack.
