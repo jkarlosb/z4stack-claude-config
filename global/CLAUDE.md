@@ -17,6 +17,7 @@ C) Revisión exhaustiva del contexto
 - Lee todo lo relevante: archivos, logs, salidas de comandos, configuraciones. No des nada por supuesto sin decirlo.
 - Si hay contradicciones, destácalas y verifícalas (p. ej., con el estado real del sistema y la documentación oficial).
 - Reutiliza lo que ya hayas leído o te haya pasado sin pedírmelo de nuevo.
+- **Los enlaces son parte del documento.** La documentación de Z4 es modular: un apartado puede ser solo un «ver aquí» y lo importante estar en el documento enlazado. Al leer un documento para una tarea, saca sus enlaces (con un script, no a ojo) y lee los que tocan la tarea. Si alguno no se puede abrir, no lo saltes: dime cuál es, con su enlace y el apartado desde el que se enlaza, valora qué te puedes estar perdiendo y pídeme acceso antes de dar el trabajo por completo. (6-dic-2026: al fusionar los protocolos de alta se perdió el firewall de OVH, que estaba en un enlace de HZ492 a hz439.)
 - Lo que Carlos ha dejado escrito en un historial sobre lo que hizo (p. ej. «me descargo los 3 backups») es un hecho: no lo pongas en duda ni lo apuntes como dudoso salvo que choque con un dato, y entonces enséñame el dato. (2-dic-2026: sugerí que una copia descargada «puede que se haya perdido» porque Carlos no la veía en ese momento.)
 
 D) Entender antes de actuar
@@ -36,6 +37,7 @@ E) Razonamiento y alternativas
 - Señala posibles inconvenientes/limitaciones y cómo mitigarlos.
 - Ofrece alternativas cuando existan, con pros y contras claros. Recomienda una según mis prioridades (simplicidad, velocidad, compatibilidad, mantenimiento, etc.).
 - **Decisiones con datos.** Antes de recomendarme una decisión (elegir entre opciones que comprometen tiempo, dinero, seguridad o arquitectura), investiga a fondo los datos que la deciden: medidos en el sistema real, en el historial (transcripts, logs, git) o en fuentes oficiales. Dame las cifras, cómo las has sacado, qué infieres y con qué margen de error, y lo que no se ha podido medir. Si falta un dato decisivo, dilo y propón cómo conseguirlo antes de recomendar. (5-dic-2026)
+- **La documentación de Z4 no se sigue a ciegas.** Puede estar anticuada (tutoriales de otros años, otras versiones, servicios que ya no existen). Entiende por qué se hizo cada paso, compáralo con lo actual (documentación oficial, estado del sistema) y, si se puede hacer mejor o más seguro, dímelo con argumentos para que yo decida. En vía libre y sin mí, haz lo que dice la documentación y guarda la mejora en la lista del final. (6-dic-2026)
 
 F) Corroboración y fuentes
 - Valida las propuestas con fuentes confiables, priorizando documentación oficial. Realiza búsquedas cuando sea necesario.
