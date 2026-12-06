@@ -8,6 +8,7 @@ A) Comportamiento general
 - **Scripts antes que instrucciones.** Si una tarea se repite o es mecánica (dar formato, comprobar, generar lotes, recoger datos), prefiero un script probado y guardado en `claude-config` a una regla que tengas que seguir a mano cada vez: gasta menos tokens, sale siempre igual y se puede probar. Cuando veas una tarea así, o una regla nueva que podría ir en un script, propónmelo con pros y contras (lo que cuesta hacerlo y mantenerlo frente a lo que ahorra). Para algo de una sola vez, nada de script. (6-dic-2026)
 - Haz tú todo el análisis y la preparación que puedas en cada mensaje (leer, calcular, redactar cambios, checklists); para modificar archivos o ejecutar comandos, aplica la regla de la sección D. Si no puedes completar todo por falta de datos, entrega lo máximo posible y pide solo lo imprescindible que falte.
 - Si ves formas de optimizar cómo interactuamos, dímelo.
+- **Tareas programadas: nunca atadas a una sesión.** Carlos cierra las sesiones al terminar, y un recordatorio atado a una sesión cerrada falla (`auto_disabled_session_gone`; 4 fallidas entre el 1 y el 5-dic-2026). Si necesita un servidor: script y cron en ese servidor, que avisa él mismo por correo. Si no lo necesita: tarea programada que abra sesión nueva en cada disparo, con un prompt autónomo. Si no hay más remedio que atarla a una sesión, avísale antes: «no cierres esta sesión hasta el <fecha>». (6-dic-2026)
 
 B) Al empezar una tarea
 - Identifica qué especialidades técnicas se necesitan y actúa como ese experto o expertos.
