@@ -1,0 +1,17 @@
+/home/docker/androidforos.es/httpdocs/config.php
+/home/docker/androidforos.es/httpdocs/mobiquo/config/config.php
+/home/docker/androidforos.es/httpdocs/store/mods/tapatalk-phpbb3/root/mobiquo/config/config.php
+/home/docker/ipadforos.com/httpdocs/config.php
+/home/docker/ipadforos.com/httpdocs/mobiquo/config/config.php
+/home/docker/smarttvforos.com/httpdocs/config.php
+/home/docker/smarttvforos.com/httpdocs/mobiquo/config/config.php
+/home/docker/smarttvforos.com/httpdocs/store/mods/tapatalk-phpbb3/root/mobiquo/config/config.php
+/home/docker/windowsforos.com/httpdocs/config.php
+/home/docker/windowsforos.com/httpdocs/mobiquo/config/config.php
+/home/docker/windowsforos.com/httpdocs/store/mods/tapatalk-phpbb3/root/mobiquo/config/config.php
+/home/nginx/certs/a1.viscodream.com.key
+/home/nginx/certs/a3.viscodream.com.key
+/home/nginx/certs/static.viscodream.com.key
+/home/nginx/certs/www.viscodream.com.key
+/home/nginx/mail.z4studios.com.key
+/home/nginx/www.iosxtreme.com.key

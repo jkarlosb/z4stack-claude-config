@@ -1,0 +1,13 @@
+/home/nginx/certs/a1.viscodream.com.key
+/home/nginx/certs/a3.viscodream.com.key
+/home/nginx/certs/static.viscodream.com.key
+/home/nginx/certs/www.viscodream.com.key
+/home/nginx/mail.z4studios.com.key
+/home/nginx/www.iosxtreme.com.key
+/z4/chatgpt_telegram_bot/config/config.env
+/z4/droppy/config/.env
+/z4/gogs/config/.env
+/z4/matriculas/config/.env
+/z4/matriculas.bck/config/.env
+/z4/matriculas/source/backend/4431887_identity.pem
+/z4/matriculas.bck/source/backend/4431887_identity.pem
