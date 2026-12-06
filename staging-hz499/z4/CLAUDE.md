@@ -49,4 +49,4 @@ Además existe `z4-drive.sh`, que solo sube a Drive lo que se le indique, reutil
 - **Hechos comprobados** (script, Docker, Drive, correo, MySQL, prod `hz492`): `/z4/.claude/hechos.md`. Léelo antes de proponer o ejecutar nada sobre esos temas.
 - **Pendientes:** `/z4/.claude/pendientes.md`. Léelo al empezar una tarea nueva o cuando Carlos diga «Lee el Estado».
 - Historial del 17 al 26-nov y tabla de cambios 1–20 y A–G: memoria, `historial-estado-z4.md` (solo si la tarea toca esos temas).
-- En curso: servidor dedicado a Claude (pendiente «Seguridad de Claude en varios servidores»).
+- En curso: alta de `agent-hz498`, el servidor dedicado a Claude. Parte A cerrada el 6-dic; sigue la parte C (pendiente «Alta de `agent-hz498`…»).
