@@ -16,6 +16,7 @@ Configuración de Claude Code de los servidores de Z4 Studios y copia de lo que 
 | `global/CLAUDE.md` | `~/.claude/CLAUDE.md` | Instrucciones personales, **comunes a todos los servidores** |
 | `global/settings.json` | `~/.claude/settings.json` | Ajustes de Claude Code, como `cleanupPeriodDays`, comunes a todos |
 | `<servidor>/proyectos.txt` | | Proyectos del servidor: una línea `<carpeta> <ruta>` por proyecto |
+| `<servidor>/scripts/` | Donde diga su cabecera o el pendiente | Scripts instalados en ese servidor fuera de los repos de las webs. Es la copia de referencia; dónde está instalado y cómo quitarlo va en su cabecera o en el pendiente |
 | `<servidor>/<carpeta>/CLAUDE.md` | `<ruta>/CLAUDE.md` | Instrucciones del proyecto. En staging, `/z4/CLAUDE.md` está fuera de git a propósito, para que no lo borre la sincronización de prod a staging |
 | `<servidor>/<carpeta>/memory/` | `~/.claude/projects/<ruta con / → ->/memory/` | Memoria automática del proyecto (`/z4` → `-z4`) |
 | `sync.sh` | | Sincroniza el servidor con el repo (apartado 2) |
