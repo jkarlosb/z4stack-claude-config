@@ -1,26 +1,29 @@
 # CLAUDE.md — agent-hz498 (servidor dedicado a Claude de Z4 Studios)
 
-Un solo cerebro desde el 6-dic-2026: Claude trabaja aquí y entra por SSH con certificados de la CA de Carlos en el resto. Instrucciones globales: `~/.claude/CLAUDE.md`. Cada servidor tiene su carpeta con su CLAUDE.md, `.claude/hechos.md`, `.claude/pendientes.md` y `memory/`; las rutas que nombran son **del servidor remoto**, no de aquí.
+Un solo cerebro desde el 6-dic-2026: Claude trabaja aquí y entra por SSH con certificados de la CA de Carlos en el resto. En staging-hz499 y foros-hz470 ya no hay Claude instalado. Instrucciones globales: `~/.claude/CLAUDE.md`. Cada servidor tiene su carpeta con su CLAUDE.md y `.claude/` (hechos, pendientes y la memoria de antes en `memoria-*.md`); las rutas que nombran son **del servidor remoto**, no de aquí.
 
 ## Servidores y acceso (`~/.ssh/config`)
 Listado oficial de todos los servidores de Z4: [Z4 Servers](https://docs.google.com/spreadsheets/d/1HcJSjMk8ttA0_Su0g0HFMiUR6ueIJkV5aAyrGouEA7g/edit?gid=0#gid=0) (edición directa). Aquí, solo los que usa Claude.
 
-| Servidor | Carpeta | Host SSH | Notas |
+| Servidor | Carpeta | Lectura (agent, sin sudo ni docker) | Administración (akuario) |
 |---|---|---|---|
-| `staging-hz499` | `staging-hz499/` | `staging-hz499` (agent), `staging-hz499-admin` (akuario, root por sudo) | `/z4/web` montado con sshfs en `~/mnt/staging-hz499` como `www-data` |
-| `foros-hz470` | `foros-hz470/` | `foros-hz470-admin` (akuario) | Producción. akuario: sudo con contraseña; root solo por docker con `--pull=never` |
-| `resources-hz458` | (en `foros-hz470/`) | `resources-hz458-admin` (akuario) | Igual que foros |
-| `z4studios-com-hz455` | (en `foros-hz470/`) | `z4studios-com-hz455-admin` (akuario) | Igual que foros |
+| `staging-hz499` | `staging-hz499/` | `staging-hz499`; sftp como `www-data` para sshfs | `staging-hz499-admin`: sudo con contraseña |
+| `foros-hz470` | `foros-hz470/` | `foros-hz470` | `foros-hz470-admin`: root solo por docker, siempre `--pull=never` |
+| `resources-hz458` | (en `foros-hz470/`) | `resources-hz458` | `resources-hz458-admin`, igual que foros |
+| `z4studios-com-hz455` | (en `foros-hz470/`) | `z4studios-com-hz455` | `z4studios-com-hz455-admin`, igual que foros |
 
-- Certificados en `~/.ssh/*-cert.pub` (`ssh-keygen -Lf` para ver caducidad); solo valen desde 54.38.78.60.
+- Certificados en `~/.ssh/*-cert.pub` (`ssh-keygen -Lf` para ver la caducidad); solo valen desde 54.38.78.60. `agent-*`: hasta el 5-ene-2027. `admin-*`: hasta el 9-dic-2026 a las 03:47 UTC (para más, que firme Carlos).
 - **sshfs solo para editar.** Leer y buscar, por `ssh` en el servidor: `grep -r` en `themes` de staging tarda 132 s por sshfs y 0,1 s por ssh (6-dic-2026).
 - Montar staging: `sshfs staging-hz499:/z4/web ~/mnt/staging-hz499 -o 'sftp_server=/usr/bin/sudo -n -u www-data /usr/lib/openssh/sftp-server,reconnect,ServerAliveInterval=15'`; desmontar: `fusermount3 -u ~/mnt/staging-hz499`.
+- Root por docker (foros, resources, hz455): `docker run --rm --pull=never --privileged --pid=host --entrypoint nsenter <imagen local> -t 1 -m -u -i -n -p -- <orden>`. Imágenes: `androidforos-web:latest`, `akeeba-cron-2-cron-akeeba`, `php:8.3-fpm`. Un `find /` en hz455 tarda unos 6 min: lanzarlo con `nohup` en el servidor, no colgado de la conexión.
+
+## Respaldo
+`~/claude-config` (GitHub `jkarlosb/z4stack-claude-config`, deploy key `~/.ssh-deploy/z4stack-claude-config`, la misma que usaba foros-hz470). `.servidor` = `agent-hz498`; proyectos en `agent-hz498/proyectos.txt`. Tras cambiar un CLAUDE.md o un `.claude/*.md`: `~/claude-config/sync.sh` (y `--si "mensaje"`, push autorizado).
 
 ## Nunca
 - Tocar prod `hz492` (`pr-prnoticias-hz492`) sin Carlos presente: portero y llaves de escritura por tarea.
-- Borrar los chats traídos de staging y foros (`~/traspaso/`) antes del 5-ene-2027.
+- Borrar los chats traídos de staging y foros (`~/traspaso/`, y en cada servidor `/root/z4-claude-<servidor>-20261206`) antes del 5-ene-2027.
 - Subir chats a git: van por `scp` (llevan secretos).
 
 ## Estado
-- Alta de agent-hz498, pasos 6-9: progreso y siguiente paso en `.claude/pendientes.md` (aquí).
-- `~/claude-config`: copia de `jkarlosb/z4stack-claude-config` (`19b473a`), `.servidor` = `agent-hz498`. Sin deploy key todavía: `sync.sh` no puede hacer push.
+- Alta de agent-hz498: avance, lo que queda y el plan en `.claude/pendientes.md` (aquí).
