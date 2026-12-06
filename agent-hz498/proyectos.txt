@@ -1,0 +1,4 @@
+# carpeta ruta (proyectos de agent-hz498: una carpeta por servidor en ~/work)
+work /home/agent/work
+staging-hz499 /home/agent/work/staging-hz499
+foros-hz470 /home/agent/work/foros-hz470
