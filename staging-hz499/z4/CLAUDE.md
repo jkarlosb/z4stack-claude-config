@@ -13,6 +13,9 @@ Además existe `z4-drive.sh`, que solo sube a Drive lo que se le indique, reutil
 - Historial: «Historial web PR parte 2», https://docs.google.com/document/d/1uD6BcJF0Yk4E7A6LxIo-hlcr4ufPfq0VwZEr4zHMXuQ (entradas por técnico; lo de Claude va bajo «Carlos»).
 - Ficha técnica: «Ficha y antes de actualizar», https://docs.google.com/document/d/1a3Rqp44obFhFRw1PsjxYMiWDIlBhctUtidgDpwk1Sm4 (los hardcodeos van en Intervención → Harcodeos).
 
+## Edición directa en Docs (OK de Carlos, 6-dic-2026)
+Claude es editor y escribe en modo EDIT (`z4-gdocs-entrada.py --editar`): [Protocolo de alta de servidores](https://docs.google.com/document/d/1D6YHZltvRB799abeK1seFcOSpnzEvn4syi4x-4xlu-0/edit) y [agent-hz498](https://docs.google.com/document/d/1bTOruymQKUkge2nZ1WUw-1mAf6yYc1b2fRK2iVbyKa4/edit). En los demás, sugerencias.
+
 ## Archivos
 | Ruta | Qué es | ¿Se puede tocar? |
 |---|---|---|
