@@ -7,7 +7,8 @@ con las convenciones de Z4 (sección N del CLAUDE.md global):
 - Viñetas de una en una (sangría por defecto de Docs, 36/18 pt).
 - Estilo de párrafo explícito en cada párrafo nuevo y el color DESPUÉS del estilo
   (en modo SUGGEST, cambiar namedStyleType borra el color sugerido).
-- Modo SUGGEST y requiredRevisionId siempre.
+- Modo SUGGEST y requiredRevisionId siempre; con --editar, modo EDIT (solo en documentos donde
+  Claude es editor y Carlos ha dado el OK de edición directa: sección N del CLAUDE.md global).
 
 Markdown admitido (una línea por bloque):
   ## Título        -> HEADING_2   (### -> HEADING_3, #### -> HEADING_4)
@@ -17,7 +18,7 @@ Markdown admitido (una línea por bloque):
   invertidas` se quitan (los documentos de Z4 no usan monoespaciado).
 
 Uso:
-  z4-gdocs-entrada.py ENTRADA.md --doc ID --at INDICE --revision REV [--tab t.0] > args.json
+  z4-gdocs-entrada.py ENTRADA.md --doc ID --at INDICE --revision REV [--tab t.0] [--editar] > args.json
 --at es el índice donde empieza el párrafo delante del cual va la entrada (p. ej. el startIndex
 del H2 más reciente del historial, sacado con docs_index.py outline). La salida es el JSON con
 documentId, requests y writeControl para pasar tal cual a update_doc.
@@ -75,7 +76,7 @@ def bloques(md):
             yield "NORMAL_TEXT", False, linea.strip()
 
 
-def construye(md, doc, at, revision, tab):
+def construye(md, doc, at, revision, tab, editar=False):
     def rng(a, b):
         r = {"startIndex": a, "endIndex": b}
         if tab:
@@ -127,7 +128,7 @@ def construye(md, doc, at, revision, tab):
                 "foregroundColor": {"color": {"rgbColor": AZUL}}},
                 "fields": "link,underline,foregroundColor"}})
     return {"documentId": doc, "requests": req,
-            "writeControl": {"writeMode": "SUGGEST", "requiredRevisionId": revision}}
+            "writeControl": {"writeMode": "EDIT" if editar else "SUGGEST", "requiredRevisionId": revision}}
 
 
 def main():
@@ -137,10 +138,11 @@ def main():
     ap.add_argument("--at", type=int, required=True)
     ap.add_argument("--revision", required=True)
     ap.add_argument("--tab", default="")
+    ap.add_argument("--editar", action="store_true", help="edición directa (modo EDIT) en lugar de sugerencia")
     a = ap.parse_args()
     md = open(a.entrada, encoding="utf-8").read()
     sys.stdout.reconfigure(encoding="utf-8")  # algunos servidores tienen locale ISO-8859-1
-    json.dump(construye(md, a.doc, a.at, a.revision, a.tab), sys.stdout, ensure_ascii=False)
+    json.dump(construye(md, a.doc, a.at, a.revision, a.tab, a.editar), sys.stdout, ensure_ascii=False)
     print()
 
 
