@@ -1,6 +1,6 @@
 # CLAUDE.md — Foros phpBB (foros-hz470, PRODUCCIÓN)
 
-> **Desde el 6-dic-2026 Claude trabaja desde agent-hz498**, no en este servidor. Las rutas son de foros-hz470: leer con `ssh foros-hz470` (usuario agent, sin sudo ni docker); administrar con `foros-hz470-admin` (akuario). resources-hz458 y z4studios-com-hz455, igual (`<servidor>` y `<servidor>-admin`).
+> **Desde el 6-dic-2026 Claude trabaja desde agent-hz498**, no en este servidor. Las rutas son de foros-hz470: leer con `ssh foros-hz470` (usuario agent, sin sudo ni docker); administrar con `foros-hz470-admin` (akuario). resources-hz458 y z4studios-com-hz455 tienen su propia carpeta en agent-hz498 desde el 7-dic-2026; aquí queda lo hecho desde foros que les afecta (certificados del 6-dic en Hechos).
 
 ## Qué es esto
 Servidor **`foros-hz470`** (hostname `z4-foros-hz470`): VM 111 de Proxmox en el host **`hz447`** (Proxmox 7.2). **Producción.** Aloja 8 foros phpBB 3.0.12 en Docker bajo `/home/docker`, detrás de `nginx-proxy`. Más adelante se migrarán a wpForo (WordPress), conservando las URLs por SEO.

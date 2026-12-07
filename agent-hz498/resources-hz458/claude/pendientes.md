@@ -1,0 +1,12 @@
+# Pendientes de resources-hz458
+
+## Drive (venía de foros-hz470, punto 1, el 7-dic-2026)
+Sugerencias del 1-dic en el doc del servidor, pendientes de aceptar (si Carlos ya las aceptó, borrar):
+   - [Servidor resources](https://docs.google.com/document/d/1PMGr0nY_rJB-Y3w-tWJ6EKcvIpvBUi3L3-UUscSLrqg/edit?tab=t.0): título del H2 → «Disco lleno al publicar ipadforos (735 MB de historia subidos por Maka en 2013)»; en «Qué pasó», que el push lo lanzó Claude sin mirar el espacio y el párrafo «Origen» (commits de Maka); en Matrículas, «backend … la API de matrículas». Al aceptar, refrescar el índice.
+   - **Sugerencias del 1-dic (noche), pendientes de aceptar:** [Servidor resources](https://docs.google.com/document/d/1PMGr0nY_rJB-Y3w-tWJ6EKcvIpvBUi3L3-UUscSLrqg/edit?tab=t.0): H2 «01/12/2026 (Carlos) - Disco del 98 % al 76 %…» arriba del historial y dos retoques en «Qué es este servidor» (Cron de Akeeba, Usuarios). [Agentes IA](https://docs.google.com/document/d/1ZICqQ_DnyNSl8lPTvXpEElSV5Y6vWB9pK7h9sBOA6z4): H2 «1 dic 2026 Carlos - Acceso de Claude a un servidor sin Claude…». Refrescar el índice de los dos.
+   - **Sugerencias del 1-dic (22:40), pendientes de aceptar:** [Servidor resources](https://docs.google.com/document/d/1PMGr0nY_rJB-Y3w-tWJ6EKcvIpvBUi3L3-UUscSLrqg/edit?tab=t.0): H2 «01/12/2026 (Carlos) - Bajas en Akeeba, cron-akeeba retirado y usuario de Yago» arriba del historial; en la entrada «Disco del 98 % al 76 %…», quitar de Pendientes lo de psico/llamp y cron-akeeba y «Avisar a Maka» sin Yago; en «Qué es este servidor», Cron de Akeeba y Usuarios. [API y Buscador por matrícula](https://docs.google.com/document/d/1uA997yhD-4eVcfwBaFUjJDp5ERzyYfU51YehHzodqXE/edit?tab=t.0): H2 «1 dic 2026 Carlos - API de matrículas sin base de datos unas 20 horas…». Refrescar el índice de los dos.
+   - **Sugerencias del 1-dic (23:00), pendientes de aceptar:** [Servidor resources](https://docs.google.com/document/d/1PMGr0nY_rJB-Y3w-tWJ6EKcvIpvBUi3L3-UUscSLrqg/edit?tab=t.0): H2 «01/12/2026 (Carlos) - Baja del usuario de Yago» arriba (con la tarea de instalar Claude Code), quitar la baja de Pendientes de la entrada «Bajas en Akeeba…» y retoques en «Usuarios y cron». Refrescar el índice.
+
+## Otros
+- Alerta de disco y de inodos: es la misma tarea que el punto 6 de `../foros-hz470/.claude/pendientes.md` (aparcada).
+- Quitar de `authorized_keys` de akuario la clave `resources_ed25519` restringida a la IP de foros-hz470 (caduca el 31-dic-2026): ya no hace falta, Claude entra desde agent-hz498 con certificado. Decide Carlos.

@@ -1,0 +1,18 @@
+# CLAUDE.md — z4studios-com-hz455 (PRODUCCIÓN, web de Z4 Studios)
+
+> **Tercer servidor más importante de Z4, después del de PR (hz492) y el de IAP** (Carlos, 7-dic-2026). Tratarlo como producción crítica.
+> Claude trabaja desde agent-hz498. Las rutas son de hz455. Leer: `ssh z4studios-com-hz455` (agent, sin sudo ni docker). Administrar: `z4studios-com-hz455-admin` (akuario, certificado `admin-z4studios` que firma Carlos para cada tarea); root solo por el grupo docker, siempre `--pull=never` (imagen `php:8.3-fpm`). Un `find /` tarda unos 6 min: lanzarlo con `nohup` en el servidor.
+
+## Qué es
+Droplet de DigitalOcean `z4studios-com-hz455`, 207.154.227.223, Ubuntu 22.04, SSH 22400. **z4studios.com** (WordPress con z4stack: contenedores `web`, `db`, `server`, `certs`, `cron`). Firewall de DigitalOcean con la etiqueta `clients`: el 22400 está abierto a todos. Datos generales: [Z4 Servers](https://docs.google.com/spreadsheets/d/1HcJSjMk8ttA0_Su0g0HFMiUR6ueIJkV5aAyrGouEA7g/edit?gid=0#gid=0).
+
+## Documentos
+- Ficha e historial: [WEB - Z4 STUDIOS](https://docs.google.com/document/d/1_qWvjwbbAtdW3PzLUEmNSz7Z9YyG-mxzaHgrqzzg5Wo/edit?tab=t.0#heading=h.dn2yhbz619dn).
+
+## Reglas
+- Producción crítica: nada que cambie sin OK de Carlos; pruebas de menor a mayor riesgo y comprobar la web (Cloudflare delante) después de cada cambio.
+- **Hackeado y restaurado el 2-dic-2026.** Las pruebas (`/z4/backups/incidente-20261202/`, root 700, `SHA256SUMS`) no se tocan ni se borran.
+- Su z4stack va en otra rama que el de PR: no copiar cambios de PR sin revisar antes la diferencia.
+
+## Estado
+Pendientes (incluido el incidente del 2-dic) en `.claude/pendientes.md`. Certificados del 6-dic: `../foros-hz470/.claude/hechos.md`.

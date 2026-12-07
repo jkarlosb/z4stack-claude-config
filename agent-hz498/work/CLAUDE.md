@@ -3,14 +3,14 @@
 Un solo cerebro desde el 6-dic-2026: Claude trabaja aquí y entra por SSH con certificados de la CA de Carlos en el resto. En staging-hz499 y foros-hz470 ya no hay Claude instalado. Instrucciones globales: `~/.claude/CLAUDE.md`. Cada servidor tiene su carpeta con su CLAUDE.md y `.claude/` (hechos, pendientes y la memoria de antes en `memoria-*.md`); las rutas que nombran son **del servidor remoto**, no de aquí.
 
 ## Servidores y acceso (`~/.ssh/config`)
-Listado oficial de todos los servidores de Z4: [Z4 Servers](https://docs.google.com/spreadsheets/d/1HcJSjMk8ttA0_Su0g0HFMiUR6ueIJkV5aAyrGouEA7g/edit?gid=0#gid=0) (edición directa). Aquí, solo los que usa Claude.
+Listado oficial de todos los servidores de Z4: [Z4 Servers](https://docs.google.com/spreadsheets/d/1HcJSjMk8ttA0_Su0g0HFMiUR6ueIJkV5aAyrGouEA7g/edit?gid=0#gid=0) (edición directa). Aquí, solo los que usa Claude. **Importancia (Carlos, 7-dic-2026): 1.º PR (hz492), 2.º IAP (servidor actual sin identificar en la hoja), 3.º z4studios-com-hz455.** foros, resources y z4studios-com son producción; solo staging-hz499 es staging.
 
 | Servidor | Carpeta | Lectura (agent, sin sudo ni docker) | Administración (akuario) |
 |---|---|---|---|
 | `staging-hz499` | `staging-hz499/` | `staging-hz499`; sftp como `www-data` para sshfs | `staging-hz499-admin`: sudo con contraseña |
 | `foros-hz470` | `foros-hz470/` | `foros-hz470` | `foros-hz470-admin`: root solo por docker, siempre `--pull=never` |
-| `resources-hz458` | (en `foros-hz470/`) | `resources-hz458` | `resources-hz458-admin`, igual que foros |
-| `z4studios-com-hz455` | (en `foros-hz470/`) | `z4studios-com-hz455` | `z4studios-com-hz455-admin`, igual que foros |
+| `resources-hz458` | `resources-hz458/` | `resources-hz458` | `resources-hz458-admin`, igual que foros |
+| `z4studios-com-hz455` | `z4studios-com-hz455/` | `z4studios-com-hz455` | `z4studios-com-hz455-admin`, igual que foros |
 
 - Certificados en `~/.ssh/*-cert.pub` (`ssh-keygen -Lf` para ver la caducidad); solo valen desde 54.38.78.60. `agent-*`: hasta el 5-ene-2027. `admin-*`: hasta el 9-dic-2026 a las 03:47 UTC (para más, que firme Carlos).
 - **sshfs solo para editar.** Leer y buscar, por `ssh` en el servidor: `grep -r` en `themes` de staging tarda 132 s por sshfs y 0,1 s por ssh (6-dic-2026).
