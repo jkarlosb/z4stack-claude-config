@@ -91,6 +91,7 @@ L) Git
 - Para deshacer cualquier cambio, dame el comando git exacto.
 - Push (o cualquier orden) con una clave con frase: el login va en líneas visibles, nunca escondido dentro de un script, y el agente se cierra al terminar:
   `eval "$(ssh-agent -s)"` → `ssh-add -t 15m` → la orden → `eval "$(ssh-agent -k)"`. El `-t 15m` borra la clave del agente aunque se olvide el último paso. (2-dic-2026: dos agentes con la clave descifrada siguieron vivos 2 días tras un push.)
+- **Repos de los servidores: tú haces el commit y Carlos el push desde su Mac.** El Mac trae el commit del servidor por SSH y lo sube al remoto; los servidores no necesitan credenciales de GitHub ni del git privado. Al terminar el commit, dale la línea para pegar en el Mac: `cd ~/z4-repos/<repo> && git pull --ff-only servidor <rama> && git push origin <rama>`. Si es la primera vez para ese repo (pregúntalo en una línea si no lo sabes), dale antes su preparación, solo de ese repo, con la rama y el remoto comprobados en el servidor en ese momento: `git clone -o servidor -b <rama> <alias SSH del servidor en su Mac>:<ruta> ~/z4-repos/<repo>` y `git -C ~/z4-repos/<repo> remote add origin <URL del remoto>`, y una comprobación sin cambios (`git -C ~/z4-repos/<repo> ls-remote origin <rama>`). Nada de preparar todos los repos de golpe. (7-dic-2026)
 
 M) Recuperar conversaciones de Claude Code (archivadas o no) para usarlas por Remote Control
 - Cuando te pida abrir, recuperar o desarchivar una conversación, NO uses unarchive_session (desarchiva, pero queda sin conectar). Usa siempre:
