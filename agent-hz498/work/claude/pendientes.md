@@ -2,6 +2,18 @@
 
 Plan completo: `staging-hz499/.claude/pendientes.md` → «Alta de `agent-hz498`…» → «6-dic, 03:40» (vía libre de Carlos, pasos 6-9). Aquí, solo el avance.
 
+## Próxima sesión (relevo del 7-dic-2026, noche): por orden, de uno en uno
+1. **Arquitectura de acceso (decidir con Carlos; lo más importante).** Carlos (7-dic): entrar como root por el grupo docker en producción es una chapuza; con un solo cerebro todo se hace bien desde cero, con usuarios propios. Objetivo: Carlos, con su CA, da a Claude sudo en su propio usuario durante el tiempo que él decida (p. ej. 5 min) y nada más. Propuesta presentada en el chat del 7-dic (croquis):
+   - `agent` (ya existe en los 4): solo lectura, sin sudo ni docker; certificado `agent-<srv>` largo.
+   - **`agent-root` (nuevo, uno por servidor; opción A, recomendada):** sudo sin contraseña, pero solo se entra con un certificado `root-<srv>` que firma Carlos para cada tarea (`-V +5m`, `+30m`…; Claude propone la duración). `Match User agent-root`: `AuthorizedKeysFile none`, sin túneles, `ExposeAuthInfo yes` y `ForceCommand` con un script que corta la sesión cuando caduca el certificado (lee `valid before` de `$SSH_USER_AUTH`), para que una sesión abierta no sobreviva al certificado. Trazabilidad: usuario propio y Key ID del certificado en el journal.
+   - Opción B (mismo `agent` con dos principales y sudo según el certificado): no hay forma limpia de que sudo sepa con qué certificado se entró. Opción C (sudoers temporal con temporizador): Carlos tendría que ser root cada vez y, si el temporizador falla, el sudo se queda. Ambas descartadas en la propuesta.
+   - akuario: solo de Carlos; Claude ya no lo usa. Prod hz492: mismo modelo, con Carlos presente; decidir si la lectura en hz492 va con «portero» (`command=` de solo lectura).
+   - Al decidir: actualizar el protocolo de alta (apartado C y servidores existentes), `~/work/CLAUDE.md` y el doc agent-hz498. Los `admin-*` de akuario se borraron de hz498 el 7-dic.
+2. **`z4-rsync` en staging** (`%sudo ALL=(root) NOPASSWD: /usr/bin/rsync`): en ~5 semanas de logs no hay ningún uso real (el único resultado era el propio `zgrep` de Carlos). Carlos no usa `ubuntu` («si alguien lo usa, es un hacker»): ningún acceso por ssh de `ubuntu` en los logs; caducada desde `Jan 02, 1970`. Propuesta: retirarlo con copia (Carlos, `sudo -v` aparte y después los comandos) y revisar si akuario debe seguir en `docker` en staging (encaja con el punto 1).
+3. **Recorte del global:** verlo con Carlos **por el chat**, caso por caso (`propuesta-recorte-global.md`). Idea de Carlos: un **índice de lo que se saca fuera** (cada procedimiento con su disparador), para que no se olvide y ocupe poco.
+4. **Croquis en PNG:** falta `librsvg2-bin` en hz498 (el modo auto bloqueó instalarlo con el sudo temporal, que caduca el 9-dic a las 22:00 UTC). Sin prisa.
+5. **Para otro momento** (Carlos: «paso a paso»): claves de foros a resources (`resources_ed25519`, caduca el 31-dic) y a hz455 (`hz455_ed25519`): se dejan caducar o se quitan más adelante.
+
 ## Alta de agent-hz498: avance (6-dic-2026)
 Hecho (detalle y cómo deshacer: doc agent-hz498 → Historial, entrada del 6-dic):
 - [x] Certificados: `agent-*` de los 4 servidores (hasta el 5-ene-2027) y `admin-*` (hasta el 9-dic, 03:47 UTC). Huellas de host comprobadas; solo ED25519 en `known_hosts`.
@@ -18,16 +30,13 @@ Queda:
 - [x] **Deploy key, token y dispositivos de staging y foros** (Carlos, 7-dic): deploy key `…9xE4` borrada; el token clásico de `/z4/staging` revocado sin sustituto (hz492 no usaba el mismo; los push de staging, desde el Mac de Carlos cuando hagan falta); dispositivos de confianza quitados en claude.ai. Sigue: firmar `admin-*` cuando haga falta root, **con la duración que Carlos decida en cada tarea** (Claude la propone).
 - [ ] El linger de akuario sigue activo en staging y foros (era para `claude-rc`). Se deja: quitarlo no aporta y podría parar procesos de akuario.
 - [x] **`ubuntu` de staging bloqueado** (Carlos, 7-dic): `usermod -L -e 1`, `90-cloud-init-users` en `/root/z4-ubuntu-20261207/`, sin crontab, `authorized_keys` de 2024 («is not a public key file»: vacío o con formato raro). Regla al protocolo de alta (apartado 3): bloquear solo si akuario ya tiene contraseña y entra por la KVM; no borrar (uid huérfano).
-- [ ] **Hallazgo (7-dic): `/etc/sudoers.d/z4-rsync` en staging** da `rsync` como root sin contraseña a ubuntu y a akuario (= root). akuario además está en `docker` en staging. Falta saber quién lo usa (¿sincronización desde prod o desde el Mac?). La lectura como root la bloqueó el modo auto: Carlos ejecuta los comandos que le pasé el 7-dic.
+- [ ] `z4-rsync` de staging: ver «Próxima sesión», punto 2.
 - [ ] Sin hacer: prueba desde otra IP (el 22400 de staging no responde por IPv6). Mejora posible: caché de sshfs o `max_conns`.
 - [x] Aviso para renovar los `agent-*` (caducan el 5-ene-2027): tarea programada `trig_013FnS6qe9rXixkt3weXhyJZ`, 28-dic 10:23 Madrid, sesión nueva y push (sin conectores: no le hacen falta).
 - [x] Carpetas viejas de `claude-config` borradas (7-dic, `bf79367`), comprobado línea a línea; `staging-hz499/scripts/` se queda.
 - [x] resources-hz458 y z4studios-com-hz455 con carpeta propia (7-dic). Importancia: PR > IAP > z4studios-com.
-- [ ] **Servidor de IAP:** el 2.º más importante, y en la hoja solo está `iap-internationalacademicprograms-hz409` («ya no se usa»). Preguntar a Carlos cuál es. La hoja ya no es editable para el conector.
-- [ ] Recortar el CLAUDE.md global: propuesta en `.claude/propuesta-recorte-global.md`, para verla con Carlos caso por caso.
-- [ ] Revisión de las reglas de los CLAUDE.md de cada servidor (7-dic, propuesta en el chat): reglas de Docker de foros a `~/work/CLAUDE.md`, rutas viejas, etc. Espera OK.
-- [ ] Croquis en PNG: SVG en `claude-config/agent-hz498/croquis/`; falta `librsvg2-bin` (Carlos) y subirlo a Agentes IA.
-- [ ] Quitar las claves de foros a resources (`resources_ed25519`, caduca el 31-dic) y a hz455 (`hz455_ed25519`, `from=` foros): ya no hacen falta. Decide Carlos.
+- [x] **IAP = `iap-internationalacademicprograms-hz503`** (Dinahosting, 2025). El 6-dic Claude lo dejó fuera de Z4 Servers por un filtro propio («hostings compartidos fuera») sin enseñar la lista. Corregido el 7-dic: 69 filas añadidas (todo «Config SSH» y las webs de «Listado webs» sin entrada), IP de hz447/hz401/hz403. Regla nueva en el global (C): no excluir nada al fusionar fuentes. La hoja sí es editable con el conector de Sheets.
+- [x] Revisión de reglas de los CLAUDE.md (7-dic): aprobadas y aplicadas las 2-6 (producción y varias sesiones al índice; versiones fijas y permisos al global; rutas viejas). La 1 (root por docker) no: va contra la arquitectura (punto 1 de arriba).
 - [ ] Respaldo del historial de `claude-config` frente a un force push desde un hz498 comprometido (pendiente de decidir, ver plan abajo).
 - [x] Sudo temporal revisado (7-dic): solo `true`, `sshd -T`, shellcheck y la propia revisión; en la auditoría del kernel nada más. Para revisarlo Carlos: `claude-config/agent-hz498/scripts/z4-ordenes-claude.py` (acciones de Claude por fecha) y `ausearch` (en su `--help`). Instalar `librsvg2-bin` con él lo bloqueó el modo auto.
 

@@ -3,7 +3,7 @@
 Un solo cerebro desde el 6-dic-2026: Claude trabaja aquí y entra por SSH con certificados de la CA de Carlos en el resto. En staging-hz499 y foros-hz470 ya no hay Claude instalado. Instrucciones globales: `~/.claude/CLAUDE.md`. Cada servidor tiene su carpeta con su CLAUDE.md y `.claude/` (hechos, pendientes y la memoria de antes en `memoria-*.md`); las rutas que nombran son **del servidor remoto**, no de aquí.
 
 ## Servidores y acceso (`~/.ssh/config`)
-Listado oficial de todos los servidores de Z4: [Z4 Servers](https://docs.google.com/spreadsheets/d/1HcJSjMk8ttA0_Su0g0HFMiUR6ueIJkV5aAyrGouEA7g/edit?gid=0#gid=0) (edición directa). Aquí, solo los que usa Claude. **Importancia (Carlos, 7-dic-2026): 1.º PR (hz492), 2.º IAP (servidor actual sin identificar en la hoja), 3.º z4studios-com-hz455.** foros, resources y z4studios-com son producción; solo staging-hz499 es staging.
+Listado oficial de todos los servidores de Z4: [Z4 Servers](https://docs.google.com/spreadsheets/d/1HcJSjMk8ttA0_Su0g0HFMiUR6ueIJkV5aAyrGouEA7g/edit?gid=0#gid=0) (edición directa). Aquí, solo los que usa Claude. **Importancia (Carlos, 7-dic-2026): 1.º PR (hz492), 2.º IAP (`iap-internationalacademicprograms-hz503`, Dinahosting; sin acceso de Claude), 3.º z4studios-com-hz455.** foros, resources y z4studios-com son producción; solo staging-hz499 es staging.
 
 | Servidor | Carpeta | Lectura (agent, sin sudo ni docker) | Administración (akuario) |
 |---|---|---|---|
@@ -19,7 +19,13 @@ Listado oficial de todos los servidores de Z4: [Z4 Servers](https://docs.google.
 
 ## Edición directa en Docs (sección N del global)
 - [Protocolo de alta de servidores](https://docs.google.com/document/d/1D6YHZltvRB799abeK1seFcOSpnzEvn4syi4x-4xlu-0/edit): edición directa (`z4-gdocs-entrada.py --editar`), OK de Carlos del 6-dic; sigue siendo editable en la unidad compartida (comprobado el 7-dic).
-- [agent-hz498](https://docs.google.com/document/d/1bTOruymQKUkge2nZ1WUw-1mAf6yYc1b2fRK2iVbyKa4/edit) y la hoja [Z4 Servers](https://docs.google.com/spreadsheets/d/1HcJSjMk8ttA0_Su0g0HFMiUR6ueIJkV5aAyrGouEA7g/edit?gid=0#gid=0): desde el 7-dic, en la unidad compartida, el conector ya no es editor (`canEdit: false`). El doc, con sugerencias; la hoja no admite sugerencias: los cambios se le pasan a Carlos.
+- [agent-hz498](https://docs.google.com/document/d/1bTOruymQKUkge2nZ1WUw-1mAf6yYc1b2fRK2iVbyKa4/edit): desde el 7-dic, en la unidad compartida, `update_doc` en modo EDIT da «Permission denied»: sugerencias.
+- [Z4 Servers](https://docs.google.com/spreadsheets/d/1HcJSjMk8ttA0_Su0g0HFMiUR6ueIJkV5aAyrGouEA7g/edit?gid=0#gid=0): **Claude es editor; se edita con el conector de Sheets** (Carlos, 7-dic). El `canEdit: false` de Drive solo dice lo que puede hacer la herramienta de Drive, no Sheets ni Docs.
+
+## Reglas para todos los servidores
+- **Producción** (foros, resources, z4studios-com y hz492): nada que cambie sin OK de Carlos. Nada de reinicios ni `apt autoremove` como arreglo; `apt`, `ufw`, cron, permisos y cualquier cambio en `/etc`, con OK.
+- **Acceso:** el plan de lectura y de sudo por certificado está en `.claude/pendientes.md` («Arquitectura de acceso»), por decidir con Carlos. Hasta entonces, nada de root por el grupo docker en producción (Carlos, 7-dic: «chapuza»).
+- **Varias sesiones a la vez en hz498:** commit solo de lo tuyo, fichero a fichero. Si `sync.sh` se niega por cambios sin commit de otra sesión, no los toques: espera o avisa.
 
 ## Respaldo
 `~/claude-config` (GitHub `jkarlosb/z4stack-claude-config`, deploy key `~/.ssh-deploy/z4stack-claude-config`, la misma que usaba foros-hz470). `.servidor` = `agent-hz498`; proyectos en `agent-hz498/proyectos.txt`. Tras cambiar un CLAUDE.md o un `.claude/*.md`: `~/claude-config/sync.sh` (y `--si "mensaje"`, push autorizado).
