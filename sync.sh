@@ -128,4 +128,11 @@ if ! git diff --cached --quiet; then
   git commit -q -m "$MENSAJE"
 fi
 git push -q || { git pull -q --rebase && git push -q; }
-echo "Hecho: $(git log -1 --format='%h %s')"
+# Comprueba que el remoto tiene de verdad lo mismo que el repo local.
+git fetch -q
+if [ "$(git rev-parse HEAD)" != "$(git rev-parse '@{u}')" ] || [ -n "$(git status --porcelain)" ]; then
+  echo "ERROR: el push no ha quedado confirmado (local y remoto distintos o cambios sin commit):" >&2
+  git status -sb >&2
+  exit 1
+fi
+echo "Hecho y subido: $(git log -1 --format='%h %s')"
