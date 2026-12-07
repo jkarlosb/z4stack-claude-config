@@ -17,6 +17,10 @@ Listado oficial de todos los servidores de Z4: [Z4 Servers](https://docs.google.
 - Montar staging: `sshfs staging-hz499:/z4/web ~/mnt/staging-hz499 -o 'sftp_server=/usr/bin/sudo -n -u www-data /usr/lib/openssh/sftp-server,reconnect,ServerAliveInterval=15'`; desmontar: `fusermount3 -u ~/mnt/staging-hz499`.
 - Root por docker (foros, resources, hz455): `docker run --rm --pull=never --privileged --pid=host --entrypoint nsenter <imagen local> -t 1 -m -u -i -n -p -- <orden>`. Imágenes: `androidforos-web:latest`, `akeeba-cron-2-cron-akeeba`, `php:8.3-fpm`. Un `find /` en hz455 tarda unos 6 min: lanzarlo con `nohup` en el servidor, no colgado de la conexión.
 
+## Edición directa en Docs (sección N del global)
+- [Protocolo de alta de servidores](https://docs.google.com/document/d/1D6YHZltvRB799abeK1seFcOSpnzEvn4syi4x-4xlu-0/edit): edición directa (`z4-gdocs-entrada.py --editar`), OK de Carlos del 6-dic; sigue siendo editable en la unidad compartida (comprobado el 7-dic).
+- [agent-hz498](https://docs.google.com/document/d/1bTOruymQKUkge2nZ1WUw-1mAf6yYc1b2fRK2iVbyKa4/edit) y la hoja [Z4 Servers](https://docs.google.com/spreadsheets/d/1HcJSjMk8ttA0_Su0g0HFMiUR6ueIJkV5aAyrGouEA7g/edit?gid=0#gid=0): desde el 7-dic, en la unidad compartida, el conector ya no es editor (`canEdit: false`). El doc, con sugerencias; la hoja no admite sugerencias: los cambios se le pasan a Carlos.
+
 ## Respaldo
 `~/claude-config` (GitHub `jkarlosb/z4stack-claude-config`, deploy key `~/.ssh-deploy/z4stack-claude-config`, la misma que usaba foros-hz470). `.servidor` = `agent-hz498`; proyectos en `agent-hz498/proyectos.txt`. Tras cambiar un CLAUDE.md o un `.claude/*.md`: `~/claude-config/sync.sh` (y `--si "mensaje"`, push autorizado).
 

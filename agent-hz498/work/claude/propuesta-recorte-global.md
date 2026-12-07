@@ -1,0 +1,42 @@
+# Propuesta: recortar el CLAUDE.md global (7-dic-2026, para verla con Carlos sección a sección)
+
+## Por qué
+- El global se manda entero en cada mensaje. Hoy ocupa 34.771 bytes, unos 13.400 tokens por llamada. Con la medida del 5-dic (10 KB ≈ 2 $/semana a precio de API) son unos 7 $/semana, solo por este fichero.
+- Además del dinero, cuanto más largo es, más se diluyen las reglas importantes entre procedimientos que solo hacen falta de vez en cuando.
+- Idea: en el global se quedan las **reglas** (qué hacer y por qué, en una o dos líneas). Los **procedimientos** (cómo se hace algo paso a paso: comandos, JSON, rutas) pasan a ficheros en `claude-config/global/procedimientos/`, que Claude lee solo cuando va a hacer esa tarea. En el global queda una línea-disparador: «Antes de X, lee Y».
+- Riesgo: que Claude no lea el procedimiento y lo haga mal. Mitigación: el disparador nombra la situación concreta («antes de escribir en un Google Doc…») y lo mecánico ya está en scripts (`z4-gdocs-entrada.py`), que no dependen de que Claude se acuerde.
+- Objetivo: bajar a unos 18-20 KB (−45 %, unos 6.000 tokens menos por llamada, unos 3 $/semana). Sin quitar ninguna regla: solo se mueve texto.
+
+## Medida por sección (bytes, % del total)
+| Sección | Bytes | % | Propuesta | Queda aprox. |
+|---|---|---|---|---|
+| A Comportamiento | 2.550 + regla nueva | 7 % | Se queda; la regla de tareas programadas se acorta | 2.300 |
+| B, G, K | 780 | 2 % | Se quedan | 780 |
+| C Contexto | 1.300 | 4 % | Se queda; los ejemplos con fecha, a una línea | 1.000 |
+| D Entender antes de actuar | 3.400 | 10 % | Se queda la vía libre entera; las cifras del plan Pro/Max salen a un fichero | 2.700 |
+| E Razonamiento | 1.300 | 4 % | Se queda | 1.300 |
+| F Fuentes y conectores | 1.450 | 4 % | Detalles de cuentas de conectores y `z4-drive.sh` → `procedimientos/conectores.md` | 500 |
+| H Seguridad | 1.600 | 5 % | Se queda | 1.600 |
+| I Precisión | 1.050 | 3 % | Se queda | 1.050 |
+| J Formato | 1.570 | 5 % | Se queda | 1.570 |
+| L Git | 2.260 + push desde el Mac | 7 % | Se queda lo de la regla; la receta del `ssh-agent` → procedimiento | 1.700 |
+| M Recuperar conversaciones | 780 | 2 % | Entero → `procedimientos/remote-control.md` (solo se usa al recuperar un chat) | 100 |
+| N Documentos | 5.800 | 17 % | Reglas (sugerir, morado, fecha y autor, edición directa por OK) se quedan; chip de fecha, imágenes en 4 pasos y lectura barata → `procedimientos/google-docs.md` | 1.800 |
+| O Documentación de clientes | 5.000 | 15 % | «Dónde va cada cosa», «un solo sitio» y «Resumen al final» se quedan; la comprobación de Yago/macconian → protocolo de alta (va con cada servidor nuevo) | 3.200 |
+| P Servidores y estado | 5.800 | 17 % | Criterios de dónde guardar, relevo y `sync.sh` se quedan; la explicación de cuándo compactar se acorta | 3.500 |
+
+## Caso por caso (para verlo despacio)
+1. **M (recuperar chats con tmux):** es un procedimiento de 5 líneas que solo se usa cuando pides recuperar un chat. Sale entero; en el global queda: «Para recuperar o desarchivar una conversación, lee `procedimientos/remote-control.md`». Riesgo bajo: lo pides tú, con esas palabras.
+2. **N (Google Docs):** es lo más grande. Se queda lo que decide *qué* se escribe y *cómo se ve* (sugerencia o edición directa, morado, fecha y autor, resumen al final). Sale lo que dice *cómo se hace con la API* (JSON del chip de fecha, pasos para insertar imágenes, `read_doc` frente a `read_file_content`), que además ya lo hace en gran parte `z4-gdocs-entrada.py`. Riesgo medio: si Claude escribe en un Doc sin leer el procedimiento puede fallar el formato. Mitigación: «Antes de escribir en un Doc, lee `procedimientos/google-docs.md`» y el script.
+3. **O (clientes):** la comprobación de Yago y la huella de su llave es una tarea de alta de servidor, no una regla de conducta: va al protocolo de alta (donde ya está lo de bloquear `ubuntu`). La lista de documentos comunes (protocolo, z4stack, Agentes IA…) se queda: se usa a menudo.
+4. **P (estado):** los cuatro criterios de dónde guardar y el relevo sin preguntas se quedan. Las cifras de coste del CLAUDE.md y la explicación larga de cuándo compactar se resumen en dos líneas con enlace a la entrada de Agentes IA del 5-dic.
+5. **D (cifras del plan):** las cifras de Pro/Max (260 $/semana, 30 $ por ventana de 5 h…) son datos, no reglas: cambian con el plan. Van a un fichero; en el global queda «si no sabes qué plan tengo, pregúntamelo; las cifras, en …».
+6. **F (conectores):** «Gmail es `z4agente@`, Drive es `agent-claudina@`» se queda en una línea cada uno; la explicación de `z4-drive.sh` y la cuenta de servicio va a `procedimientos/conectores.md`, con el disparador «antes de usar `z4-drive.sh -c`».
+7. **L (git):** se queda todo lo que es regla (commits pequeños, nunca `git add .`, push solo con OK, push desde el Mac). La receta de `ssh-agent -t 15m` sale a procedimiento con disparador «push con una clave con frase».
+
+## Cómo se haría
+1. Carlos aprueba (o cambia) cada caso de la lista.
+2. Se crean los ficheros de `procedimientos/` con el texto movido **tal cual**, sin reescribirlo.
+3. Se edita el global con Edit (nunca copiando un borrador encima) y se enseña el diff.
+4. `sync.sh` (lo comparten todos los servidores: hoy solo hay Claude en agent-hz498).
+5. Medir otra vez el tamaño y, en una semana, comparar el gasto con `z4-coste-claude.py`.
