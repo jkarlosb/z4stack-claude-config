@@ -55,7 +55,17 @@ cuerpo=$(
   echo
   echo "model1 = VPS-1, model2 = VPS-2; .LZ = Local Zone."
   echo "Pedido: https://www.ovhcloud.com/es-es/vps/"
-  echo "Para dejar de vigilar: borrar la línea de z4-vigila-vps-ovh.sh del crontab de root ($(hostname))."
+  echo
+  echo "Se comprueba cada hora, a las :17. Si se agotan y vuelven, avisa otra vez."
+  echo
+  echo "Verlo tú por CLI (solo lectura, no envía nada), en staging-hz499 ($(hostname)):"
+  echo "  /usr/local/sbin/z4-vigila-vps-ovh.sh --prueba"
+  echo "Detalle por centro de datos, desde cualquier equipo con curl y jq:"
+  cat <<'CLI'
+  for p in vps-2027-model1 vps-2027-model2 vps-2027-model1.LZ vps-2027-model2.LZ; do curl -s "https://eu.api.ovh.com/v1/vps/order/rule/datacenter?ovhSubsidiary=ES&planCode=$p" | jq -r --arg p "$p" '.datacenters[] | select(.code|startswith("eu-")) | "\($p) \(.code) linux=\(.linuxStatus)"'; done
+CLI
+  echo
+  echo "Para dejar de vigilar: borrar /etc/cron.d/z4-vigila-vps-ovh en staging-hz499 ($(hostname))."
 )
 
 if {
