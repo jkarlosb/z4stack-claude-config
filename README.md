@@ -4,13 +4,13 @@ Configuración de Claude Code de los servidores de Z4 Studios y copia de lo que 
 
 ## Servidores
 
-Listado oficial de todos los servidores de Z4: [Z4 Servers](https://docs.google.com/spreadsheets/d/1HcJSjMk8ttA0_Su0g0HFMiUR6ueIJkV5aAyrGouEA7g/edit?gid=0#gid=0). Desde el 6-dic-2026 Claude solo está instalado en `agent-hz498` (un solo cerebro); las carpetas `staging-hz499/` y `foros-hz470/` del repo son la última copia de cuando tenían Claude.
+Listado oficial de todos los servidores de Z4: [Z4 Servers](https://docs.google.com/spreadsheets/d/1HcJSjMk8ttA0_Su0g0HFMiUR6ueIJkV5aAyrGouEA7g/edit?gid=0#gid=0). Desde el 6-dic-2026 Claude solo está instalado en `agent-hz498` (un solo cerebro); el CLAUDE.md y los pendientes de cada servidor están en `agent-hz498/<servidor>/`. Las copias de cuando staging y foros tenían Claude se borraron el 7-dic-2026 (siguen en el historial de git, commit `bf79367`); `staging-hz499/scripts/` se queda porque son scripts instalados en ese servidor.
 
 | Nombre clave | Qué es | Acceso | Proyectos (carpeta en el repo → ruta) |
 |---|---|---|---|
-| `agent-hz498` | Servidor dedicado a Claude (entra por SSH con certificados en los demás) | `vps-0d79ec17.vps.ovh.net` (54.38.78.60), usuario `agent`, SSH en el puerto 22498 | `work` → `/home/agent/work`, `staging-hz499` → `/home/agent/work/staging-hz499`, `foros-hz470` → `/home/agent/work/foros-hz470` |
-| `staging-hz499` | Staging de prnoticias.com | `vps-2b7b2b65.vps.ovh.net`, usuario `akuario`, SSH en el puerto 22400 | `z4` → `/z4` (sin Claude desde el 6-dic-2026) |
-| `foros-hz470` | Foros phpBB en Docker (producción). VM 111 en `hz447` | Hostname `z4-foros-hz470`, alias SSH `z4-foros-hz470`, usuario `akuario`, SSH en el puerto 22400 | `docker` → `/home/docker` (sin Claude desde el 6-dic-2026) |
+| `agent-hz498` | Servidor dedicado a Claude (entra por SSH con certificados en los demás) | `vps-0d79ec17.vps.ovh.net` (54.38.78.60), usuario `agent`, SSH en el puerto 22498 | `work` → `/home/agent/work`, `staging-hz499` → `/home/agent/work/staging-hz499`, `foros-hz470` → `/home/agent/work/foros-hz470`, `resources-hz458` → `/home/agent/work/resources-hz458`, `z4studios-com-hz455` → `/home/agent/work/z4studios-com-hz455` |
+| `staging-hz499` | Staging de prnoticias.com | `vps-2b7b2b65.vps.ovh.net`, usuario `akuario`, SSH en el puerto 22400 | Sin Claude desde el 6-dic-2026 |
+| `foros-hz470` | Foros phpBB en Docker (producción). VM 111 en `hz447` | Hostname `z4-foros-hz470`, alias SSH `z4-foros-hz470`, usuario `akuario`, SSH en el puerto 22400 | Sin Claude desde el 6-dic-2026 |
 
 ## Qué hay en el repo
 
