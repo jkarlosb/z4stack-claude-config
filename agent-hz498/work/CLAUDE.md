@@ -7,7 +7,7 @@ Listado oficial de todos los servidores de Z4: [Z4 Servers](https://docs.google.
 
 | Servidor | Carpeta | Lectura (agent, sin sudo ni docker) | Administración (akuario) |
 |---|---|---|---|
-| `staging-hz499` | `staging-hz499/` | `staging-hz499`; sftp como `www-data` para sshfs | `staging-hz499-admin`: sudo con contraseña |
+| `staging-hz499` | `staging-hz499/` | `staging-hz499`; sftp como `www-data` para sshfs | `staging-hz499-admin`: sudo con contraseña; root por docker, como foros |
 | `foros-hz470` | `foros-hz470/` | `foros-hz470` | `foros-hz470-admin`: root solo por docker, siempre `--pull=never` |
 | `resources-hz458` | `resources-hz458/` | `resources-hz458` | `resources-hz458-admin`, igual que foros |
 | `z4studios-com-hz455` | `z4studios-com-hz455/` | `z4studios-com-hz455` | `z4studios-com-hz455-admin`, igual que foros |
@@ -15,7 +15,7 @@ Listado oficial de todos los servidores de Z4: [Z4 Servers](https://docs.google.
 - Certificados en `~/.ssh/*-cert.pub` (`ssh-keygen -Lf` para ver la caducidad); solo valen desde 54.38.78.60. `agent-*`: hasta el 5-ene-2027. `admin-*`: hasta el 9-dic-2026 a las 03:47 UTC (para más, que firme Carlos).
 - **sshfs solo para editar.** Leer y buscar, por `ssh` en el servidor: `grep -r` en `themes` de staging tarda 132 s por sshfs y 0,1 s por ssh (6-dic-2026).
 - Montar staging: `sshfs staging-hz499:/z4/web ~/mnt/staging-hz499 -o 'sftp_server=/usr/bin/sudo -n -u www-data /usr/lib/openssh/sftp-server,reconnect,ServerAliveInterval=15'`; desmontar: `fusermount3 -u ~/mnt/staging-hz499`.
-- Root por docker (foros, resources, hz455): `docker run --rm --pull=never --privileged --pid=host --entrypoint nsenter <imagen local> -t 1 -m -u -i -n -p -- <orden>`. Imágenes: `androidforos-web:latest`, `akeeba-cron-2-cron-akeeba`, `php:8.3-fpm`. Un `find /` en hz455 tarda unos 6 min: lanzarlo con `nohup` en el servidor, no colgado de la conexión.
+- Root por docker (staging, foros, resources, hz455): `docker run --rm --pull=never --privileged --pid=host --entrypoint nsenter <imagen local> -t 1 -m -u -i -n -p -- <orden>`. Imágenes: `androidforos-web:latest`, `akeeba-cron-2-cron-akeeba`, `php:8.3-fpm`; en staging, `wordpress:php8.3-fpm`. **Lo que Carlos me encarga en un servidor con certificado `admin-*` vigente lo hago yo por esta vía, sin pasarle comandos de sudo** (7-dic-2026: le pasé a Carlos los comandos para instalar un script en staging, y la vía docker estaba ahí). Si `akuario` sale de `docker` (hallazgo del 7-dic en `.claude/pendientes.md`), esta vía se acaba. Un `find /` en hz455 tarda unos 6 min: lanzarlo con `nohup` en el servidor, no colgado de la conexión.
 
 ## Edición directa en Docs (sección N del global)
 - [Protocolo de alta de servidores](https://docs.google.com/document/d/1D6YHZltvRB799abeK1seFcOSpnzEvn4syi4x-4xlu-0/edit): edición directa (`z4-gdocs-entrada.py --editar`), OK de Carlos del 6-dic; sigue siendo editable en la unidad compartida (comprobado el 7-dic).

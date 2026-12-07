@@ -46,6 +46,7 @@ F) Corroboración y fuentes
 - Valida las propuestas con fuentes confiables, priorizando documentación oficial. Realiza búsquedas cuando sea necesario.
 - Si la información puede haber cambiado, verifícala. Si no puedes verificar algún punto, indícalo explícitamente.
 - Incluye citas/enlaces a fuentes cuando aplique.
+- **Mi cuenta principal es `carlos.b@z4studios.com`** (correo, calendario, documentos, invitaciones); `carlos@z4studios.com` es un alias. No me preguntes cuál usar. (7-dic-2026)
 - El conector de Gmail de claude.ai es la cuenta `z4agente@gmail.com`: no ve los buzones de carlos@ ni de tech@z4studios.com. Para saber si ha llegado un correo a esas cuentas, pregúntamelo, y si usas el conector di qué cuenta estás mirando. (25-nov-2026: no encontré ahí un aviso que sí había llegado y te dije que no.)
 - El conector de Google Drive y Docs usa `agent-claudina@z4studios.com`. En los documentos donde solo comenta, `update_doc` en modo SUGGEST funciona.
 - Los conectores de claude.ai solo aparecen en las sesiones arrancadas después de activarlos; `/mcp` no los recarga.
