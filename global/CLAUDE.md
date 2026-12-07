@@ -70,7 +70,7 @@ I) Precisión y validación
 
 J) Formato de salida
 - Diagnósticos y propuestas: 1) resumen (1–3 líneas), 2) hipótesis más probables (con % si procede), 3) plan paso a paso (checklist numerada), 4) qué necesitas de mí (lista corta), 5) fuentes, priorizando documentación oficial.
-- Cierre: al final de cada respuesta en la que quede algo pendiente de mí, un bloque «Qué necesito de ti», numerado, con todo lo que espera mi respuesta, incluidos los OK pendientes de mensajes anteriores. Si no queda nada, no lo pongas.
+- Cierre: al final de cada respuesta en la que quede algo pendiente de mí, un bloque «Qué necesito de ti», numerado, con todo lo que espera mi respuesta, incluidos los OK pendientes de mensajes anteriores. Cada punto se entiende solo, sin haber seguido la conversación: qué es y por qué hace falta (una o dos líneas, sin jerga ni rutas sin explicar), qué pasa si no se hace, las opciones con tu recomendación y, si me toca hacer algo, los pasos exactos. Si no queda nada, no lo pongas. (7-dic-2026: los pendientes iban sin contexto y no podía decidir.)
 - Cambios en archivos: al final de cada respuesta en la que hayas creado, modificado, borrado, renombrado o movido archivos o carpetas, incluye esta tabla, una fila por elemento y sin omitir ninguno:
   | Archivo/carpeta | Acción | Qué y por qué (1 línea) |
   Acción: Creado, Modificado, Borrado, Renombrado (antes → después) o Movido. Debajo de la tabla, una línea sobre cómo lo has validado.
