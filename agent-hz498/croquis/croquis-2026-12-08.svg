@@ -4,7 +4,7 @@
   </defs>
   <rect width="1520" height="1240" fill="#ffffff"/>
   <text x="760" y="62" text-anchor="middle" font-size="34" font-weight="bold" fill="#1f2330">Cómo está hoy: un solo Claude, en agent-hz498</text>
-  <text x="760" y="98" text-anchor="middle" font-size="19" fill="#5b6475">7 dic 2026 · en staging-hz499 y foros-hz470 ya no hay Claude</text>
+  <text x="760" y="98" text-anchor="middle" font-size="19" fill="#5b6475">8 dic 2026 · en staging-hz499 y foros-hz470 ya no hay Claude</text>
 
   <!-- Carlos -->
   <rect x="60" y="135" width="560" height="125" rx="14" fill="#1f2330"/>
@@ -15,8 +15,8 @@
   <!-- CA -->
   <rect x="900" y="135" width="560" height="125" rx="14" fill="#fff6e8" stroke="#b5651d" stroke-width="2"/>
   <text x="1180" y="175" text-anchor="middle" font-size="22" font-weight="bold" fill="#1f2330">CA de Carlos</text>
-  <text x="1180" y="207" text-anchor="middle" font-size="17" fill="#3a3a4a">firma los certificados SSH; nunca está en hz498</text>
-  <text x="1180" y="235" text-anchor="middle" font-size="17" fill="#3a3a4a">solo valen desde 54.38.78.60</text>
+  <text x="1180" y="207" text-anchor="middle" font-size="17" fill="#3a3a4a">en el chip del Mac (Touch ID); nunca está en hz498</text>
+  <text x="1180" y="235" text-anchor="middle" font-size="17" fill="#3a3a4a">certificados que caducan, solo desde 54.38.78.60</text>
 
   <line x1="340" y1="262" x2="420" y2="330" stroke="#3a3a4a" stroke-width="3" marker-end="url(#f)"/>
   <text x="395" y="300" font-size="17" fill="#1f2330">Remote Control</text>
@@ -75,7 +75,7 @@
   <text x="1130" y="878" text-anchor="middle" font-size="16" font-weight="bold" fill="#1f2330">z4studios-com-hz455</text>
   <text x="1130" y="906" text-anchor="middle" font-size="14" fill="#5b6475">web de Z4 · 3.ª en importancia</text>
   <text x="500" y="960" font-size="15" fill="#1f2330">agent: solo leer, sin privilegios ni «portero»</text>
-  <text x="500" y="985" font-size="15" fill="#1f2330">root: akuario por el grupo docker, con certificado admin-* por tarea</text>
+  <text x="500" y="985" font-size="15" fill="#1f2330">root: agent-root, con certificado root-* corto por tarea</text>
 
   <!-- prod PR -->
   <rect x="1290" y="795" width="210" height="235" rx="14" fill="#fff1f0" stroke="#b3261e" stroke-width="2"/>
@@ -88,7 +88,7 @@
 
   <!-- leyenda -->
   <text x="30" y="1085" font-size="17" fill="#1f2330"><tspan font-weight="bold">Leer:</tspan> usuario agent con certificado agent-* (hasta el 5-ene-2027; aviso programado el 28-dic para renovarlos).</text>
-  <text x="30" y="1117" font-size="17" fill="#1f2330"><tspan font-weight="bold">Cambiar como root:</tspan> akuario con certificado admin-*; la duración la decide Carlos en cada tarea.</text>
+  <text x="30" y="1117" font-size="17" fill="#1f2330"><tspan font-weight="bold">Cambiar como root:</tspan> agent-root con certificado root-*; dura lo que decide Carlos y al caducar se corta la sesión.</text>
   <text x="30" y="1149" font-size="17" fill="#1f2330"><tspan font-weight="bold">Copia:</tspan> sync.sh sube a GitHub reglas, CLAUDE.md y pendientes de cada servidor; los chats, nunca (llevan secretos).</text>
   <text x="30" y="1181" font-size="17" fill="#1f2330"><tspan font-weight="bold">Repos de las webs:</tspan> Claude hace el commit en el servidor y Carlos el push desde su Mac.</text>
 </svg>

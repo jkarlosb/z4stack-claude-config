@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1520" height="1200" viewBox="0 0 1520 1200" font-family="DejaVu Sans, sans-serif">
+<defs><marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3a3a4a"/></marker></defs>
+<rect width="1520" height="1200" fill="#ffffff"/>
+<text x="760" y="60" font-size="34" fill="#1f2330" font-weight="bold" text-anchor="middle">Cómo entra Claude en los servidores</text>
+<text x="760" y="96" font-size="18" fill="#5b6475" text-anchor="middle">8 dic 2026 · la recepción (la CA de Carlos) hace tarjetas que caducan; cada servidor solo se fía de ella</text>
+<rect x="60" y="130" width="620" height="175" rx="14" fill="#fff6e8" stroke="#b5651d" stroke-width="2"/>
+<text x="370" y="168" font-size="22" fill="#1f2330" font-weight="bold" text-anchor="middle">Recepción principal: el Mac de Carlos</text>
+<text x="370" y="200" font-size="17" fill="#1f2330" text-anchor="middle">La CA vive en el chip del Mac (Secure Enclave) y no se puede</text>
+<text x="370" y="223.46" font-size="17" fill="#1f2330" text-anchor="middle">sacar de él.</text>
+<text x="370" y="246.92000000000002" font-size="17" fill="#1f2330" text-anchor="middle">Firma con Touch ID y la tapa abierta (z4-firma).</text>
+<rect x="840" y="130" width="620" height="175" rx="14" fill="#ffffff" stroke="#b5651d" stroke-width="2" stroke-dasharray="10 7"/>
+<text x="1150" y="168" font-size="22" fill="#1f2330" font-weight="bold" text-anchor="middle">Recepción de reserva: la YubiKey (16-dic)</text>
+<text x="1150" y="200" font-size="17" fill="#1f2330" text-anchor="middle">Para urgencias desde cualquier Windows o Linux, y si se pierde o</text>
+<text x="1150" y="223.46" font-size="17" fill="#1f2330" text-anchor="middle">se rompe el Mac.</text>
+<text x="1150" y="246.92000000000002" font-size="17" fill="#1f2330" text-anchor="middle">PIN y tocar la llave en cada firma.</text>
+<text x="1150" y="276.38" font-size="15" fill="#5b6475" text-anchor="middle">Hasta entonces, la reserva es la CA antigua (un fichero en el Mac).</text>
+<line x1="330" y1="440" x2="330" y2="310" stroke="#3a3a4a" stroke-width="3" marker-end="url(#f)"/>
+<line x1="430" y1="310" x2="430" y2="440" stroke="#3a3a4a" stroke-width="3" marker-end="url(#f)"/>
+<text x="460" y="382" font-size="17" fill="#1f2330" text-anchor="start">①  Claude pide la tarjeta: servidor, tipo (leer o root) y duración</text>
+<text x="460" y="410" font-size="17" fill="#1f2330" text-anchor="start">②  Carlos la firma y le pega el certificado (es público)</text>
+<line x1="1150" y1="310" x2="1150" y2="440" stroke="#3a3a4a" stroke-width="3" stroke-dasharray="9 6" marker-end="url(#f)"/>
+<text x="1170" y="400" font-size="16" fill="#5b6475" text-anchor="start">o con la YubiKey</text>
+<rect x="220" y="445" width="1080" height="140" rx="14" fill="#1f2330"/>
+<text x="760" y="487" font-size="23" fill="#ffffff" font-weight="bold" text-anchor="middle">agent-hz498: el servidor de Claude (Londres, 54.38.78.60)</text>
+<text x="760" y="521" font-size="17" fill="#d0d4de" text-anchor="middle">Guarda sus llaves y las tarjetas que le firma Carlos. Nunca tiene ninguna CA.</text>
+<text x="760" y="551" font-size="17" fill="#d0d4de" text-anchor="middle">Las tarjetas solo valen si se usan desde aquí (su IP va escrita dentro).</text>
+<line x1="760" y1="590" x2="760" y2="690" stroke="#3a3a4a" stroke-width="3" marker-end="url(#f)"/>
+<text x="785" y="632" font-size="17" fill="#1f2330" text-anchor="start">③  Entra por SSH. Cada servidor comprueba quién firmó la tarjeta,</text>
+<text x="785" y="658" font-size="17" fill="#1f2330" text-anchor="start">para qué habitación es, si ha caducado y desde qué IP llega.</text>
+<text x="60" y="712" font-size="18" fill="#1f2330" font-weight="bold" text-anchor="start">Habitaciones: servidores propios con la recepción dada de alta (hoy, 4)</text>
+<rect x="60" y="730" width="320" height="150" rx="14" fill="#eaf6ee" stroke="#2e7d4f" stroke-width="2"/>
+<text x="220" y="768" font-size="20" fill="#1f2330" font-weight="bold" text-anchor="middle">staging-hz499</text>
+<text x="220" y="798" font-size="16" fill="#5b6475" text-anchor="middle">staging de prnoticias.com</text>
+<text x="220" y="834" font-size="16" fill="#1f2330" text-anchor="middle">agent: solo leer</text>
+<text x="220" y="860" font-size="16" fill="#1f2330" text-anchor="middle">agent-root: root, tarjeta corta</text>
+<rect x="420" y="730" width="320" height="150" rx="14" fill="#fbecec" stroke="#a33a3a" stroke-width="2"/>
+<text x="580" y="768" font-size="20" fill="#1f2330" font-weight="bold" text-anchor="middle">foros-hz470</text>
+<text x="580" y="798" font-size="16" fill="#5b6475" text-anchor="middle">producción · 8 foros</text>
+<text x="580" y="834" font-size="16" fill="#1f2330" text-anchor="middle">agent: solo leer</text>
+<text x="580" y="860" font-size="16" fill="#1f2330" text-anchor="middle">agent-root: root, tarjeta corta</text>
+<rect x="780" y="730" width="320" height="150" rx="14" fill="#fbecec" stroke="#a33a3a" stroke-width="2"/>
+<text x="940" y="768" font-size="20" fill="#1f2330" font-weight="bold" text-anchor="middle">resources-hz458</text>
+<text x="940" y="798" font-size="16" fill="#5b6475" text-anchor="middle">producción · git y matrículas</text>
+<text x="940" y="834" font-size="16" fill="#1f2330" text-anchor="middle">agent: solo leer</text>
+<text x="940" y="860" font-size="16" fill="#1f2330" text-anchor="middle">agent-root: root, tarjeta corta</text>
+<rect x="1140" y="730" width="320" height="150" rx="14" fill="#fbecec" stroke="#a33a3a" stroke-width="2"/>
+<text x="1300" y="768" font-size="20" fill="#1f2330" font-weight="bold" text-anchor="middle">z4studios-com-hz455</text>
+<text x="1300" y="798" font-size="16" fill="#5b6475" text-anchor="middle">producción · web de Z4</text>
+<text x="1300" y="834" font-size="16" fill="#1f2330" text-anchor="middle">agent: solo leer</text>
+<text x="1300" y="860" font-size="16" fill="#1f2330" text-anchor="middle">agent-root: root, tarjeta corta</text>
+<rect x="60" y="915" width="680" height="140" rx="14" fill="#f2f3f6" stroke="#9aa1b0" stroke-width="2"/>
+<text x="400" y="952" font-size="19" fill="#1f2330" font-weight="bold" text-anchor="middle">Hostings compartidos (Siteground, Dinahosting…)</text>
+<text x="400" y="984" font-size="16" fill="#1f2330" text-anchor="middle">Sin root no se puede instalar la recepción: una llave normal por hosting,</text>
+<text x="400" y="1006.08" font-size="16" fill="#1f2330" text-anchor="middle">que Carlos pega en el panel. Alta cuando haya una tarea.</text>
+<rect x="780" y="915" width="680" height="140" rx="14" fill="#f2f3f6" stroke="#9aa1b0" stroke-width="2"/>
+<text x="1120" y="952" font-size="19" fill="#1f2330" font-weight="bold" text-anchor="middle">pr-prnoticias-hz492 (producción de PR)</text>
+<text x="1120" y="984" font-size="16" fill="#1f2330" text-anchor="middle">Claude no tiene acceso. Se hará con el mismo modelo y con Carlos presente.</text>
+<rect x="60" y="1085" width="1400" height="85" rx="10" fill="#eef2fb" stroke="#c5cfe6" stroke-width="2"/>
+<text x="90" y="1120" font-size="17" fill="#1f2330" font-weight="bold" text-anchor="start">Dos tipos de tarjeta:</text>
+<text x="300" y="1120" font-size="17" fill="#1f2330" text-anchor="start">agent-*  para leer, larga (hoy, hasta el 5-ene-2027).</text>
+<text x="300" y="1150" font-size="17" fill="#1f2330" text-anchor="start">root-*  para cambiar, de minutos u horas, una por tarea. Al caducar, el servidor corta la sesión entera.</text>
+</svg>

@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1520" height="917" viewBox="0 0 1520 917" font-family="DejaVu Sans, sans-serif">
+<defs><marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3a3a4a"/></marker></defs>
+<rect width="1520" height="917" fill="#ffffff"/>
+<text x="760" y="60" font-size="34" fill="#1f2330" font-weight="bold" text-anchor="middle">Si se pierde o roban una llave</text>
+<text x="760" y="96" font-size="18" fill="#5b6475" text-anchor="middle">8 dic 2026 · regla de oro: los servidores confían siempre en al menos dos recepciones (z4-ca.sh nunca quita la última)</text>
+<rect x="60" y="125" width="330" height="50" rx="8" fill="#1f2330"/>
+<text x="80" y="158" font-size="19" fill="#ffffff" font-weight="bold" text-anchor="start">Qué se pierde</text>
+<rect x="410" y="125" width="470" height="50" rx="8" fill="#1f2330"/>
+<text x="430" y="158" font-size="19" fill="#ffffff" font-weight="bold" text-anchor="start">Qué riesgo hay</text>
+<rect x="900" y="125" width="560" height="50" rx="8" fill="#1f2330"/>
+<text x="920" y="158" font-size="19" fill="#ffffff" font-weight="bold" text-anchor="start">Qué se hace</text>
+<rect x="60" y="190" width="330" height="150" rx="10" fill="#fff6e8" stroke="#b5651d" stroke-width="2"/>
+<text x="80" y="230" font-size="20" fill="#1f2330" font-weight="bold" text-anchor="start">El Mac de Carlos</text>
+<text x="80" y="260" font-size="16" fill="#5b6475" text-anchor="start">perdido, robado o roto</text>
+<rect x="410" y="190" width="470" height="150" rx="10" fill="#ffffff" stroke="#d0d4de" stroke-width="2"/>
+<text x="430" y="226" font-size="16" fill="#1f2330" text-anchor="start">Bajo. La CA no se puede sacar del chip y sin la</text>
+<text x="430" y="248.07999999999998" font-size="16" fill="#1f2330" text-anchor="start">huella de Carlos no firma. Se pierde la recepción</text>
+<text x="430" y="270.15999999999997" font-size="16" fill="#1f2330" text-anchor="start">del día a día.</text>
+<rect x="900" y="190" width="560" height="150" rx="10" fill="#ffffff" stroke="#d0d4de" stroke-width="2"/>
+<text x="920" y="226" font-size="16" fill="#1f2330" text-anchor="start">1. Carlos firma con la reserva (YubiKey; hasta el 16-dic, la</text>
+<text x="920" y="248.07999999999998" font-size="16" fill="#1f2330" text-anchor="start">CA antigua) una tarjeta root corta.</text>
+<text x="920" y="274.15999999999997" font-size="16" fill="#1f2330" text-anchor="start">2. Claude quita la CA del Mac de todos los servidores</text>
+<text x="920" y="296.23999999999995" font-size="16" fill="#1f2330" text-anchor="start">(z4-ca.sh baja).</text>
+<text x="920" y="322.31999999999994" font-size="16" fill="#1f2330" text-anchor="start">3. Con el Mac nuevo: CA nueva y z4-ca.sh alta.</text>
+<rect x="60" y="358" width="330" height="130" rx="10" fill="#fff6e8" stroke="#b5651d" stroke-width="2"/>
+<text x="80" y="398" font-size="20" fill="#1f2330" font-weight="bold" text-anchor="start">La YubiKey</text>
+<text x="80" y="428" font-size="16" fill="#5b6475" text-anchor="start">perdida o robada</text>
+<rect x="410" y="358" width="470" height="130" rx="10" fill="#ffffff" stroke="#d0d4de" stroke-width="2"/>
+<text x="430" y="394" font-size="16" fill="#1f2330" text-anchor="start">Bajo. Hace falta el PIN y tocarla; tras varios PIN</text>
+<text x="430" y="416.08" font-size="16" fill="#1f2330" text-anchor="start">fallidos se bloquea.</text>
+<rect x="900" y="358" width="560" height="130" rx="10" fill="#ffffff" stroke="#d0d4de" stroke-width="2"/>
+<text x="920" y="394" font-size="16" fill="#1f2330" text-anchor="start">1. Carlos firma con el Mac una tarjeta root corta.</text>
+<text x="920" y="420.08" font-size="16" fill="#1f2330" text-anchor="start">2. Claude quita la CA de la YubiKey (z4-ca.sh baja).</text>
+<text x="920" y="446.15999999999997" font-size="16" fill="#1f2330" text-anchor="start">3. Se compra otra y se da de alta.</text>
+<rect x="60" y="506" width="330" height="180" rx="10" fill="#fbecec" stroke="#a33a3a" stroke-width="2"/>
+<text x="80" y="546" font-size="20" fill="#1f2330" font-weight="bold" text-anchor="start">agent-hz498</text>
+<text x="80" y="576" font-size="16" fill="#5b6475" text-anchor="start">alguien entra en el servidor de</text>
+<text x="80" y="598.08" font-size="16" fill="#5b6475" text-anchor="start">Claude</text>
+<rect x="410" y="506" width="470" height="180" rx="10" fill="#ffffff" stroke="#d0d4de" stroke-width="2"/>
+<text x="430" y="542" font-size="16" fill="#1f2330" text-anchor="start">Medio. Tiene las llaves de Claude y las tarjetas</text>
+<text x="430" y="564.08" font-size="16" fill="#1f2330" text-anchor="start">vigentes: las de leer duran semanas; las de root,</text>
+<text x="430" y="586.1600000000001" font-size="16" fill="#1f2330" text-anchor="start">minutos. Solo valen desde su IP. No tiene ninguna</text>
+<text x="430" y="608.2400000000001" font-size="16" fill="#1f2330" text-anchor="start">CA.</text>
+<rect x="900" y="506" width="560" height="180" rx="10" fill="#ffffff" stroke="#d0d4de" stroke-width="2"/>
+<text x="920" y="542" font-size="16" fill="#1f2330" text-anchor="start">1. Carlos, en cada servidor: sudo rm</text>
+<text x="920" y="564.08" font-size="16" fill="#1f2330" text-anchor="start">/etc/ssh/principales/agent /etc/ssh/principales/agent-root.</text>
+<text x="920" y="586.1600000000001" font-size="16" fill="#1f2330" text-anchor="start">Corta al momento.</text>
+<text x="920" y="612.2400000000001" font-size="16" fill="#1f2330" text-anchor="start">2. Borrar en cada panel las llaves de los hostings</text>
+<text x="920" y="634.3200000000002" font-size="16" fill="#1f2330" text-anchor="start">compartidos.</text>
+<text x="920" y="660.4000000000002" font-size="16" fill="#1f2330" text-anchor="start">3. Reinstalar hz498 con llaves nuevas. Las CA no se tocan.</text>
+<rect x="60" y="704" width="330" height="95" rx="10" fill="#f2f3f6" stroke="#9aa1b0" stroke-width="2"/>
+<text x="80" y="744" font-size="20" fill="#1f2330" font-weight="bold" text-anchor="start">Llave de un hosting</text>
+<text x="80" y="774" font-size="16" fill="#5b6475" text-anchor="start">compartido (sin CA)</text>
+<rect x="410" y="704" width="470" height="95" rx="10" fill="#ffffff" stroke="#d0d4de" stroke-width="2"/>
+<text x="430" y="740" font-size="16" fill="#1f2330" text-anchor="start">Alto en ese hosting: la llave no caduca (por</text>
+<text x="430" y="762.08" font-size="16" fill="#1f2330" text-anchor="start">confirmar en cada proveedor).</text>
+<rect x="900" y="704" width="560" height="95" rx="10" fill="#ffffff" stroke="#d0d4de" stroke-width="2"/>
+<text x="920" y="740" font-size="16" fill="#1f2330" text-anchor="start">Borrarla en el panel del hosting y generar otra.</text>
+<rect x="60" y="821" width="1400" height="70" rx="10" fill="#eef2fb" stroke="#c5cfe6" stroke-width="2"/>
+<text x="90" y="864" font-size="17" fill="#1f2330" text-anchor="start">Urgencia sin el Mac: con la YubiKey en cualquier Windows o Linux (ssh-keygen -K la saca de la llave). Por probar el 16-dic.</text>
+</svg>
