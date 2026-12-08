@@ -2,7 +2,7 @@
 # Z4 (8-dic-2026): alta de agent-root, el root de Claude desde agent-hz498 (opción A de la
 # arquitectura de acceso). Solo se entra con un certificado root-<srv> que firma Carlos para
 # cada tarea (-V +30m…); z4-root-sesion rechaza órdenes nuevas con el certificado caducado
-# y corta las que siguen en marcha cuando caduca. sudo sin contraseña: la llave es el certificado.
+# y, al caducar, systemd cierra la sesión entera (sudo incluido). sudo sin contraseña: la llave es el certificado.
 # Uso (como root): z4-alta-agent-root.sh <principal>   p. ej. root-staging
 # Cortar al momento: rm /etc/ssh/principales/agent-root
 # Deshacer entero: cp -p 90-z4-ca.conf.bck-<fecha> 90-z4-ca.conf && systemctl reload ssh;
@@ -29,8 +29,11 @@ if [ -e "$PR" ] || [ -e "$S" ] || [ -e "$W" ]; then echo "ya existe $PR, $S o $W
 cat > "$W" <<'EOF'
 #!/bin/bash
 # Z4 (8-dic-2026): ForceCommand de agent-root. Solo deja pasar órdenes mientras el
-# certificado con el que se ha entrado esté vigente, y las corta cuando caduca.
-# Necesita ExposeAuthInfo yes. Instalado por z4-alta-agent-root.sh.
+# certificado con el que se ha entrado esté vigente, y corta la sesión cuando caduca.
+# El corte lo hace root: un temporizador de systemd (uno por sesión de logind) que ejecuta
+# loginctl terminate-session y mata todo el cgroup de la sesión, también lo lanzado con sudo
+# o nohup. Solo sobrevive lo lanzado a propósito con systemd-run. Si no se puede armar el
+# corte, no deja pasar la orden. Necesita ExposeAuthInfo yes. Lo instala z4-alta-agent-root.sh.
 set -u
 fin=$(awk '$1=="publickey"{print $2, $3; exit}' "${SSH_USER_AUTH:-/nonexistent}" 2>/dev/null |
   TZ=UTC ssh-keygen -Lf /dev/stdin 2>/dev/null | awk '/Valid:/{print $NF}')
@@ -44,8 +47,18 @@ fi
 if [ -z "${SSH_ORIGINAL_COMMAND:-}" ]; then
   echo "z4: agent-root no abre shell interactiva; pasa la orden" >&2; exit 1
 fi
-logger -t z4-root "caduca ${fin} UTC, quedan ${quedan}s; orden: ${SSH_ORIGINAL_COMMAND}"
-exec timeout -k 10 "$quedan" /bin/bash -c "$SSH_ORIGINAL_COMMAND"
+if [ -z "${XDG_SESSION_ID:-}" ]; then
+  echo "z4: sin sesión de logind, no se puede garantizar el corte; fuera" >&2; exit 1
+fi
+t="z4-root-corte-${XDG_SESSION_ID}"
+if ! systemctl is-active --quiet "${t}.timer"; then
+  sudo -n systemd-run --quiet --unit="$t" --on-active="${quedan}s" \
+    /usr/bin/loginctl terminate-session "$XDG_SESSION_ID" 2>/dev/null ||
+  systemctl is-active --quiet "${t}.timer" ||
+  { echo "z4: no se ha podido armar el corte; fuera" >&2; exit 1; }
+fi
+logger -t z4-root "caduca ${fin} UTC, quedan ${quedan}s, sesión ${XDG_SESSION_ID}; orden: ${SSH_ORIGINAL_COMMAND}"
+exec /bin/bash -c "$SSH_ORIGINAL_COMMAND"
 EOF
 chown root:root "$W"; chmod 755 "$W"
 bash -n "$W"
