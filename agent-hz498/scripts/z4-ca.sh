@@ -8,18 +8,14 @@
 #   z4-ca.sh baja <SHA256:huella> [servidor...]  quita la CA; nunca la última (te quedarías fuera)
 #
 # Sin servidores, actúa en todos. Prod hz492 no está: no se toca sin Carlos.
-# alta y baja necesitan root: staging pide la contraseña de sudo de akuario; el resto
-# entra por docker. Hacen falta los certificados admin-* vigentes (ssh-keygen -Lf).
+# alta y baja necesitan root: entran como agent-root (<servidor>-root en ~/.ssh/config, sudo -n)
+# con el certificado root-<srv> vigente que firma Carlos por tarea (ssh-keygen -Lf).
+# (8-dic-2026: antes entraba como akuario con los admin-*, ya retirados.)
 # Cada cambio deja una copia con fecha junto al fichero. Deshacer en un servidor:
 #   cp -p /etc/ssh/z4-ca-usuarios.pub.bck-<fecha> /etc/ssh/z4-ca-usuarios.pub
 set -euo pipefail
 
 SERVIDORES=(staging-hz499 foros-hz470 resources-hz458 z4studios-com-hz455)
-declare -A IMAGEN=(
-  [foros-hz470]=androidforos-web:latest
-  [resources-hz458]=akeeba-cron-2-cron-akeeba
-  [z4studios-com-hz455]=php:8.3-fpm
-)
 
 # Lo que se ejecuta como root en cada servidor. $1 = alta|baja, $2 = clave en base64 | huella.
 # Z4_CA_FICHERO solo existe para probar el script en local con un fichero de prueba.
@@ -74,12 +70,8 @@ como_root() {
   local s=$1 acc=$2 dato=$3 b64 orden
   b64=$(printf '%s' "$REMOTO" | base64 -w0)
   orden="echo $b64 | base64 -d | bash -s -- $acc $dato"
-  if [ "$s" = staging-hz499 ]; then
-    ssh -t staging-hz499-admin "sudo bash -c '$orden'"
-  else
-    # shellcheck disable=SC2029  # la orden se monta aquí a propósito
-    ssh "$s-admin" "docker run --rm --pull=never --privileged --pid=host --entrypoint nsenter ${IMAGEN[$s]} -t 1 -m -u -i -n -p -- bash -c '$orden'"
-  fi
+  # shellcheck disable=SC2029  # la orden se monta aquí a propósito
+  ssh -o BatchMode=yes "$s-root" "sudo -n bash -c '$orden'"
 }
 
 [ $# -ge 1 ] || uso
@@ -111,7 +103,7 @@ esac
 
 if [ $# -gt 0 ]; then DESTINOS=("$@"); else DESTINOS=("${SERVIDORES[@]}"); fi
 for s in "${DESTINOS[@]}"; do
-  [[ -v "IMAGEN[$s]" || $s = staging-hz499 ]] || { echo "ERROR: servidor desconocido: $s" >&2; exit 1; }
+  [[ " ${SERVIDORES[*]} " == *" $s "* ]] || { echo "ERROR: servidor desconocido: $s" >&2; exit 1; }
 done
 
 FALLOS=()
