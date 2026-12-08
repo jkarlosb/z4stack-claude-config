@@ -51,5 +51,8 @@
       "mcp__claude_ai_Google_Sheets__update_spreadsheet",
       "mcp__claude_ai_Google_Sheets__update_values"
     ]
+  },
+  "enabledPlugins": {
+    "telegram@claude-plugins-official": true
   }
 }
