@@ -1,6 +1,7 @@
 #!/bin/bash
 # z4-vigila-vps-ovh.sh: envía un correo a tech@ cuando OVH tenga VPS-1 o VPS-2
-# (gama 2027) con Linux en algún centro de datos de Europa. Se ejecuta como root desde cron.
+# (gama 2027) con Linux en algún centro de datos de Europa que no esté en Reino Unido ni Irlanda.
+# Se ejecuta como root desde cron.
 #
 # Uso: z4-vigila-vps-ovh.sh [--prueba]   (--prueba solo imprime, no envía)
 # Consulta la API pública de OVH (sin autenticar). Credenciales SMTP en
@@ -13,6 +14,9 @@ CONF=/etc/z4/alertas-smtp.conf
 ESTADO=/var/lib/z4-vigila-vps-ovh
 API=https://eu.api.ovh.com/v1/vps/order/rule/datacenter
 PLANES="vps-2027-model1 vps-2027-model2 vps-2027-model1.LZ vps-2027-model2.LZ"
+# Centros de datos que no interesan (Carlos, 8-dic-2026): Erith, Londres (eu-west-eri),
+# y Dublín, Irlanda (eu-west-lz-dln). Separados por espacios.
+EXCLUIDOS="eu-west-eri eu-west-lz-dln"
 
 libres=""
 for plan in $PLANES; do
@@ -20,14 +24,15 @@ for plan in $PLANES; do
     echo "$(date '+%F %T') ERROR: la API de OVH no responde ($plan)" >&2
     exit 1
   fi
-  libres+=$(jq -r --arg p "$plan" '.datacenters[]
+  libres+=$(jq -r --arg p "$plan" --arg x "$EXCLUIDOS" '.datacenters[]
     | select((.code | startswith("eu-")) and .linuxStatus == "available")
+    | select(.code as $c | ($x | split(" ") | index($c)) == null)
     | "\($p) \(.code)"' <<<"$json")$'\n' || exit 1
 done
 libres=$(sort <<<"$libres" | sed '/^$/d')
 
 if [[ ${1:-} == --prueba ]]; then
-  echo "Libres con Linux en Europa: ${libres:-ninguno}"
+  echo "Libres con Linux en Europa (sin UK ni Irlanda: $EXCLUIDOS): ${libres:-ninguno}"
   exit 0
 fi
 
@@ -47,13 +52,13 @@ fi
 # shellcheck source=/dev/null
 source "$CONF"
 
-asunto="OVH: hay VPS 2027 libres con Linux en Europa"
+asunto="OVH: hay VPS 2027 libres con Linux en Europa (sin UK ni Irlanda)"
 cuerpo=$(
   echo "Plan y centro de datos con Linux disponible (API de OVH, $(date '+%F %H:%M %Z')):"
   echo
   echo "$libres"
   echo
-  echo "model1 = VPS-1, model2 = VPS-2; .LZ = Local Zone."
+  echo "model1 = VPS-1, model2 = VPS-2; .LZ = Local Zone. Sin Reino Unido ni Irlanda ($EXCLUIDOS)."
   echo "Pedido: https://www.ovhcloud.com/es-es/vps/"
   echo
   echo "Se comprueba cada hora, a las :17. Si se agotan y vuelven, avisa otra vez."
