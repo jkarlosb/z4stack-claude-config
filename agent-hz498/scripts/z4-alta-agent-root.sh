@@ -30,7 +30,8 @@ cat > "$W" <<'EOF'
 #!/bin/bash
 # Z4 (8-dic-2026): ForceCommand de agent-root. Solo deja pasar órdenes mientras el
 # certificado con el que se ha entrado esté vigente, y corta la sesión cuando caduca.
-# El corte lo hace root: un temporizador de systemd (uno por sesión de logind) que ejecuta
+# El corte lo hace root: un temporizador de systemd por hora real (OnCalendar, no OnActiveSec:
+# en hz455 el reloj monotónico se atrasó 1 h 38 min), uno por sesión de logind, que ejecuta
 # loginctl terminate-session y mata todo el cgroup de la sesión, también lo lanzado con sudo
 # o nohup. Solo sobrevive lo lanzado a propósito con systemd-run. Si no se puede armar el
 # corte, no deja pasar la orden. Necesita ExposeAuthInfo yes. Lo instala z4-alta-agent-root.sh.
@@ -52,7 +53,8 @@ if [ -z "${XDG_SESSION_ID:-}" ]; then
 fi
 t="z4-root-corte-${XDG_SESSION_ID}"
 if ! systemctl is-active --quiet "${t}.timer"; then
-  sudo -n systemd-run --quiet --unit="$t" --on-active="${quedan}s" \
+  sudo -n systemd-run --quiet --unit="$t" --on-calendar="${fin/T/ } UTC" \
+    --timer-property=AccuracySec=1s \
     /usr/bin/loginctl terminate-session "$XDG_SESSION_ID" 2>/dev/null ||
   systemctl is-active --quiet "${t}.timer" ||
   { echo "z4: no se ha podido armar el corte; fuera" >&2; exit 1; }
