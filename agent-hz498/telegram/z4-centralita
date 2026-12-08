@@ -1,0 +1,12 @@
+#!/bin/bash
+# z4-centralita — arranca (o dice si ya está) la centralita de Telegram. Ejecutar como telegram_agent:
+#   sudo -u telegram_agent -i /usr/local/bin/z4-centralita
+# Queda en tmux (socket «tg», sesión «centralita») y con Remote Control, para seguirla desde la app.
+set -euo pipefail
+[ "$(id -un)" = telegram_agent ] || { echo "z4-centralita: solo como telegram_agent" >&2; exit 1; }
+if tmux -L tg has-session -t =centralita 2>/dev/null; then echo "Ya está en marcha: tmux -L tg attach -t centralita"; exit 0; fi
+# El lanzador va primero en el PATH: el plugin llama a «bun» y así arranca la puerta como tg_puerta.
+export PATH=/usr/local/lib/z4-telegram/bin:/home/telegram_agent/.local/bin:/usr/bin:/bin
+tmux -L tg new-session -d -s centralita -c /home/telegram_agent/trabajo \
+  "claude --channels plugin:telegram@claude-plugins-official --remote-control centralita"
+echo "Arrancada: tmux -L tg attach -t centralita"

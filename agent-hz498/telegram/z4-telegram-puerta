@@ -1,0 +1,12 @@
+#!/bin/bash
+# z4-telegram-puerta — arranca el servidor del plugin oficial de Telegram como tg_puerta.
+# El token y la lista de acceso (grupos y personas) están en /var/lib/z4-telegram, de root y legibles solo por tg_puerta:
+# telegram_agent (la centralita) no puede leerlos ni cambiarlos. Modo static: la lista se lee al arrancar y nunca se escribe.
+set -euo pipefail
+[ "$(id -un)" = tg_puerta ] || { echo "z4-telegram-puerta: solo como tg_puerta" >&2; exit 1; }
+export HOME=/var/lib/z4-telegram TELEGRAM_STATE_DIR=/var/lib/z4-telegram TELEGRAM_ACCESS_MODE=static PATH=/usr/bin:/bin
+# El plugin solo lee su .env si puede hacerle chmod (y es de root, a propósito): el token va por el entorno.
+TELEGRAM_BOT_TOKEN=$(awk -F= '/^TELEGRAM_BOT_TOKEN=/{print $2; exit}' /var/lib/z4-telegram/.env)
+export TELEGRAM_BOT_TOKEN
+cd /opt/z4-telegram/plugin
+exec /opt/z4-telegram/bun server.ts

@@ -1,0 +1,5 @@
+#!/bin/bash
+# Se instala como /usr/local/lib/z4-telegram/bin/bun, primero en el PATH de la centralita.
+# El plugin oficial arranca su servidor con «bun run … start»; aquí se cambia por la puerta, que corre como otro usuario.
+# La seguridad no depende de este fichero: sin él, telegram_agent sigue sin token y sin poder tocar la lista de acceso.
+exec sudo -n -u tg_puerta /usr/local/bin/z4-telegram-puerta

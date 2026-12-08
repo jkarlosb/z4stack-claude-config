@@ -1,0 +1,27 @@
+#!/bin/bash
+# z4-telegram-enviar — una sesión de agent-hz498 contesta en el grupo de Telegram que pidió la tarea.
+# Uso (desde agent): sudo -u tg_puerta /usr/local/bin/z4-telegram-enviar <tarea> <fichero de texto en /srv/z4-bandeja>
+# El grupo y el mensaje al que responde salen de la cabecera de /srv/z4-bandeja/<tarea>.md, y el grupo tiene que estar
+# en la lista de acceso de la puerta: no se puede escribir a ningún otro chat. Máximo 4000 caracteres, texto plano.
+set -euo pipefail
+ESTADO=/var/lib/z4-telegram; BANDEJA=/srv/z4-bandeja
+[ "$(id -un)" = tg_puerta ] || { echo "z4-telegram-enviar: solo como tg_puerta (sudo -u tg_puerta …)" >&2; exit 1; }
+tarea=${1:-}; texto=${2:-}
+[[ $tarea =~ ^[0-9]{8}-[0-9]{4}-[a-z0-9-]{1,50}$ ]] || { echo "Tarea no válida: $tarea" >&2; exit 2; }
+f="$BANDEJA/$tarea.md"; [ -f "$f" ] && [ ! -L "$f" ] || { echo "No existe $f" >&2; exit 2; }
+real=$(realpath -e -- "$texto" 2>/dev/null) || { echo "No existe el fichero de texto: $texto" >&2; exit 2; }
+[[ $real == "$BANDEJA"/* ]] || { echo "El texto tiene que estar en $BANDEJA" >&2; exit 2; }
+n=$(wc -m < "$real"); [ "$n" -le 4000 ] || { echo "Texto de $n caracteres; máximo 4000: resúmelo" >&2; exit 2; }
+chat=$(awk -F': *' '/^chat_id:/{print $2; exit}' "$f")
+msg=$(awk -F': *' '/^message_id:/{print $2; exit}' "$f")
+[[ $chat =~ ^-[0-9]+$ ]] || { echo "chat_id de grupo no válido en $f: $chat" >&2; exit 2; }
+jq -e --arg c "$chat" '.groups | has($c)' "$ESTADO/access.json" >/dev/null || { echo "El grupo $chat no está en la lista de acceso" >&2; exit 3; }
+[[ $msg =~ ^[0-9]+$ ]] || msg=""
+token=$(awk -F= '/^TELEGRAM_BOT_TOKEN=/{print $2; exit}' "$ESTADO/.env")
+[ -n "$token" ] || { echo "Sin token" >&2; exit 3; }
+args=(--form-string "chat_id=$chat" -F "text=<$real")
+[ -n "$msg" ] && args+=(--form-string "reply_parameters={\"message_id\":$msg,\"allow_sending_without_reply\":true}")
+# La URL lleva el token: va por -K (stdin) para que no se vea en la lista de procesos.
+respuesta=$(printf 'url = "https://api.telegram.org/bot%s/sendMessage"\n' "$token" | curl -sS --max-time 20 -K - "${args[@]}")
+if printf '%s' "$respuesta" | jq -e .ok >/dev/null; then echo "Enviado al grupo $chat"; else
+  echo "Telegram ha respondido con error: $(printf '%s' "$respuesta" | jq -r '.description // "sin detalle"')" >&2; exit 4; fi

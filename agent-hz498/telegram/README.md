@@ -1,0 +1,34 @@
+# Bot de Telegram de Z4 (@claudina_agent) en agent-hz498
+
+El equipo (Aida, Nuria y Carlos) encarga tareas a Claude por Telegram. Fuente de la verdad: esta carpeta. Se instala con `sudo ./instalar.sh` (idempotente).
+
+## Piezas
+| Pieza | Usuario | Qué hace |
+|---|---|---|
+| Centralita (`z4-centralita`, tmux `-L tg`, sesión `centralita`) | `telegram_agent` | Claude Code con Channels (plugin oficial `telegram@claude-plugins-official`). Responde dudas y reparte tareas. Sin token, sin certificados y sin SSH. |
+| Puerta (`z4-telegram-puerta`) | `tg_puerta` | El servidor del plugin oficial (commit fijo en `/opt/z4-telegram`, de root), en modo `static`. Tiene el token y la lista de acceso; **solo deja entrar y salir mensajes de los grupos y personas de `access.json`**. |
+| Lanzador (`bun-lanzador` → `/usr/local/lib/z4-telegram/bin/bun`) | — | El plugin arranca su servidor con `bun`; el lanzador lo cambia por la puerta vía sudo. La seguridad no depende de él. |
+| `z4-tarea` | `agent` | La centralita abre una sesión de agent-hz498 por tarea (`tg-<tarea>`, tmux `claude-rc` y Remote Control) o le avisa de mensajes nuevos. Máximo 3 a la vez. |
+| `z4-telegram-enviar` | `tg_puerta` | Una sesión de tarea contesta en el grupo de esa tarea (sale de la cabecera del fichero y tiene que estar en `access.json`). |
+| Bandeja `/srv/z4-bandeja` | grupo `z4bandeja` | Un fichero por tarea; reglas de las sesiones en `~/work/.claude/telegram.md`. |
+
+## Por qué es imposible que hable con otros (no depende de Claude)
+- El token está en `/var/lib/z4-telegram/.env` (root:tg_puerta 640) y su copia de origen en `/etc/z4` (root 600). `telegram_agent` no puede leerlos, ni `agent` sin sudo general.
+- `access.json` es de root, solo lo lee `tg_puerta`, y el plugin en modo `static` no lo escribe nunca. La carpeta tiene sticky: `tg_puerta` no puede borrar ni sustituir esos ficheros.
+- El código de la puerta es de root (`/opt/z4-telegram`), con suma SHA-256 comprobada al instalar.
+- La regla de sudo solo permite lanzar la puerta sin argumentos.
+- Además, en Telegram: el bot no admite que lo añadan a grupos nuevos (BotFather, `/setjoingroups` → Disable), y en cada grupo solo Carlos puede añadir miembros.
+
+## Lista de acceso (`access.json`)
+- `allowFrom`: solo Carlos (mensajes privados al bot y aprobación de permisos).
+- `groups`: un grupo por persona. `allowFrom` del grupo = esa persona + Carlos; hay que mencionar al bot.
+- Cambiarla: editar aquí, commit y `sudo ./instalar.sh`, y reiniciar la centralita.
+
+## Arrancar, parar y ver
+- Arrancar: `sudo -u telegram_agent -i /usr/local/bin/z4-centralita`
+- Ver: `sudo -u telegram_agent tmux -L tg attach -t centralita` (o Remote Control: «centralita»).
+- Parar: `sudo -u telegram_agent tmux -L tg kill-session -t centralita`.
+- Tareas abiertas: `sudo -u agent /usr/local/bin/z4-tarea lista`.
+
+## Deshacer todo
+`tmux` parado y después, como root: `rm -f /etc/sudoers.d/z4-telegram /usr/local/bin/{z4-telegram-puerta,z4-tarea,z4-telegram-enviar,z4-centralita}; rm -r /usr/local/lib/z4-telegram /opt/z4-telegram /var/lib/z4-telegram; userdel -r telegram_agent; userdel tg_puerta; groupdel z4bandeja` (la bandeja `/srv/z4-bandeja` y `/etc/z4`, con copia antes).

@@ -1,0 +1,44 @@
+#!/bin/bash
+# z4-tarea — abre o avisa una sesión de agent-hz498 para una tarea que llega por Telegram.
+# La llama telegram_agent (la centralita) con: sudo -u agent /usr/local/bin/z4-tarea <orden> [tarea]
+#   nueva <tarea>    abre la sesión tg-<tarea> (tmux claude-rc + Remote Control) en /home/agent/work
+#   mensaje <tarea>  avisa a la sesión abierta de que hay mensajes nuevos en su fichero
+#   lista            sesiones de tareas abiertas
+# <tarea> = AAAAMMDD-HHMM-<texto>, con su fichero en /srv/z4-bandeja/<tarea>.md
+set -euo pipefail
+BANDEJA=/srv/z4-bandeja
+MAX=3                      # sesiones de tareas a la vez (RAM: ~300 MB cada una, 3,8 GB en total)
+SOCK=claude-rc
+export HOME=/home/agent PATH=/home/agent/.local/bin:/usr/local/bin:/usr/bin:/bin
+
+[ "$(id -un)" = agent ] || { echo "z4-tarea: hay que ejecutarlo como agent" >&2; exit 1; }
+orden=${1:-}; tarea=${2:-}
+
+valida() {
+  [[ $tarea =~ ^[0-9]{8}-[0-9]{4}-[a-z0-9-]{1,50}$ ]] || { echo "z4-tarea: nombre de tarea no válido: $tarea" >&2; exit 2; }
+  f="$BANDEJA/$tarea.md"
+  [ -f "$f" ] && [ ! -L "$f" ] || { echo "z4-tarea: no existe $f" >&2; exit 2; }
+}
+abiertas() { tmux -L "$SOCK" ls -F '#S' 2>/dev/null | grep -c '^tg-' || true; }
+
+case $orden in
+  nueva)
+    valida
+    if tmux -L "$SOCK" has-session -t "=tg-$tarea" 2>/dev/null; then echo "Ya estaba abierta: tg-$tarea"; exit 0; fi
+    n=$(abiertas)
+    [ "$n" -lt "$MAX" ] || { echo "z4-tarea: ya hay $n tareas abiertas (máximo $MAX); que Carlos cierre alguna" >&2; exit 3; }
+    encargo="Tarea del equipo que llega por Telegram. Lee /home/agent/work/.claude/telegram.md y después $f, y sigue sus instrucciones."
+    tmux -L "$SOCK" new-session -d -s "tg-$tarea" -c /home/agent/work \
+      "claude --permission-mode default --remote-control $(printf %q "tg-$tarea") $(printf %q "$encargo")"
+    echo "Abierta: tg-$tarea"
+    ;;
+  mensaje)
+    valida
+    tmux -L "$SOCK" has-session -t "=tg-$tarea" 2>/dev/null || { echo "z4-tarea: tg-$tarea no está abierta; usa nueva" >&2; exit 4; }
+    tmux -L "$SOCK" send-keys -t "=tg-$tarea" -l "Hay mensajes nuevos en $f (apartado «Mensajes»): léelos y sigue."
+    tmux -L "$SOCK" send-keys -t "=tg-$tarea" Enter
+    echo "Avisada: tg-$tarea"
+    ;;
+  lista) tmux -L "$SOCK" ls -F '#S #{session_created_string}' 2>/dev/null | grep '^tg-' || echo "Ninguna" ;;
+  *) echo "Uso: z4-tarea nueva|mensaje <tarea> | lista" >&2; exit 1 ;;
+esac

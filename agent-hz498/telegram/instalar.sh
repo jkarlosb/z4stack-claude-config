@@ -1,0 +1,78 @@
+#!/bin/bash
+# Instala o actualiza el bot de Telegram de Z4 en agent-hz498 desde este repo (idempotente).
+# Uso: sudo ./instalar.sh     Deshacer: ver README.md
+set -euo pipefail
+cd "$(dirname "$0")"
+[ "$(id -u)" = 0 ] || { echo "Ejecutar como root" >&2; exit 1; }
+PLUGIN_COMMIT=c089d18a459b7dbe7f9bef0b72051eff412c5f80   # claude-plugins-official, telegram 0.0.7
+SERVER_SHA=d902d7195a527b579b889cfdbf251fc24fd224a68e319ac6b7c3b691515c3458
+LOCK_SHA=39eac7ce248c09f338abcb6f682137ae4bf0dce19672b1c9be2fb7eb16bfcbe2
+BUN_VERSION=1.4.5
+BUN_ZIP_SHA=94559b3b528995a49452f9f2404cec74f2efd7d06e0a000a8cd214b02c3666eb
+
+echo "== Usuarios y grupos"
+getent group z4bandeja >/dev/null || groupadd z4bandeja
+id telegram_agent >/dev/null 2>&1 || useradd -m -s /bin/bash -c 'Bot de Telegram de Z4 (centralita)' telegram_agent
+passwd -l telegram_agent >/dev/null
+id tg_puerta >/dev/null 2>&1 || useradd -r -M -d /var/lib/z4-telegram -s /usr/sbin/nologin -c 'Puerta de Telegram (token y lista de acceso)' tg_puerta
+for u in agent telegram_agent tg_puerta; do usermod -aG z4bandeja "$u"; done
+
+echo "== Carpetas"
+install -d -m 2770 -o root -g z4bandeja /srv/z4-bandeja
+install -d -m 750 -o root -g root /etc/z4
+# Estado de la puerta: root:tg_puerta con sticky (tg_puerta escribe bot.pid y fotos, pero no puede borrar ni cambiar
+# el token ni la lista); los demás solo pueden atravesarla para leer las fotos de inbox.
+install -d -m 1771 -o root -g tg_puerta /var/lib/z4-telegram
+install -d -m 750 -o tg_puerta -g telegram_agent /var/lib/z4-telegram/inbox
+
+echo "== Token y lista de acceso"
+[ -s /etc/z4/telegram-bot.env ] || { echo "Falta /etc/z4/telegram-bot.env (TELEGRAM_BOT_TOKEN=…)" >&2; exit 1; }
+chown root:root /etc/z4/telegram-bot.env; chmod 600 /etc/z4/telegram-bot.env
+install -m 640 -o root -g tg_puerta /etc/z4/telegram-bot.env /var/lib/z4-telegram/.env
+jq -e '.dmPolicy and (.allowFrom|type=="array") and (.groups|type=="object")' access.json >/dev/null
+install -m 640 -o root -g tg_puerta access.json /var/lib/z4-telegram/access.json
+
+echo "== Bun $BUN_VERSION (fijo, con suma comprobada)"
+if [ "$(/opt/z4-telegram/bun --version 2>/dev/null)" != "$BUN_VERSION" ]; then
+  t=$(mktemp -d)
+  curl -fsSL -o "$t/bun.zip" "https://github.com/oven-sh/bun/releases/download/bun-v$BUN_VERSION/bun-linux-x64.zip"
+  echo "$BUN_ZIP_SHA  $t/bun.zip" | sha256sum -c --quiet -
+  python3 -I -m zipfile -e "$t/bun.zip" "$t/x"
+  install -d -m 755 /opt/z4-telegram
+  install -m 755 "$t/x/bun-linux-x64/bun" /opt/z4-telegram/bun
+  rm -rf "$t"
+fi
+
+echo "== Plugin de Telegram, commit fijo"
+dest=/opt/z4-telegram/plugin-$PLUGIN_COMMIT
+if [ ! -f "$dest/server.ts" ]; then
+  t=$(mktemp -d)
+  git -C "$t" init -q
+  git -C "$t" fetch -q --depth 1 https://github.com/anthropics/claude-plugins-official "$PLUGIN_COMMIT"
+  git -C "$t" checkout -q FETCH_HEAD -- external_plugins/telegram
+  echo "$SERVER_SHA  $t/external_plugins/telegram/server.ts" | sha256sum -c --quiet -
+  echo "$LOCK_SHA  $t/external_plugins/telegram/bun.lock" | sha256sum -c --quiet -
+  (cd "$t/external_plugins/telegram" && BUN_INSTALL_CACHE_DIR="$t/cache" /opt/z4-telegram/bun install --frozen-lockfile --production --ignore-scripts --no-summary)
+  rm -rf "$dest"; cp -a "$t/external_plugins/telegram" "$dest"; rm -rf "$t"
+  chown -R root:root "$dest"; chmod -R go-w "$dest"
+fi
+ln -sfn "$dest" /opt/z4-telegram/plugin
+
+echo "== Scripts"
+install -m 755 -o root -g root z4-telegram-puerta z4-tarea z4-telegram-enviar z4-centralita /usr/local/bin/
+install -d -m 755 /usr/local/lib/z4-telegram/bin
+install -m 755 -o root -g root bun-lanzador /usr/local/lib/z4-telegram/bin/bun
+
+echo "== Centralita (telegram_agent)"
+install -d -m 750 -o telegram_agent -g telegram_agent /home/telegram_agent/trabajo
+install -d -m 700 -o telegram_agent -g telegram_agent /home/telegram_agent/.claude
+install -m 644 -o telegram_agent -g telegram_agent centralita/CLAUDE.md /home/telegram_agent/trabajo/CLAUDE.md
+install -m 600 -o telegram_agent -g telegram_agent centralita/settings.json /home/telegram_agent/.claude/settings.json
+rm -rf /home/telegram_agent/.bun
+sed -i '/\.bun\/bin/d' /home/telegram_agent/.profile
+
+echo "== sudo"
+visudo -cf sudoers >/dev/null
+install -m 440 -o root -g root sudoers /etc/sudoers.d/z4-telegram
+
+echo "Hecho. Arrancar: sudo -u telegram_agent -i /usr/local/bin/z4-centralita"

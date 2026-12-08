@@ -1,0 +1,34 @@
+{
+  "env": {
+    "DISABLE_AUTOUPDATER": "1"
+  },
+  "permissions": {
+    "defaultMode": "default",
+    "allow": [
+      "Read(~/trabajo/**)",
+      "Edit(~/trabajo/**)",
+      "Write(~/trabajo/**)",
+      "Read(//srv/z4-bandeja/**)",
+      "Write(//srv/z4-bandeja/**)",
+      "Glob",
+      "Grep",
+      "WebFetch",
+      "WebSearch",
+      "Bash(sudo -u agent /usr/local/bin/z4-tarea *)",
+      "mcp__plugin_telegram_telegram",
+      "Edit(//srv/z4-bandeja/**)",
+      "Read(//var/lib/z4-telegram/inbox/**)"
+    ],
+    "deny": [
+      "Read(~/.claude/.credentials.json)",
+      "Read(~/.claude/channels/**)",
+      "Read(~/.ssh/**)",
+      "mcp__claude_ai_Gmail",
+      "mcp__claude_ai_Google_Calendar",
+      "mcp__claude_ai_Google_Drive",
+      "mcp__claude_ai_Google_Docs",
+      "mcp__claude_ai_Google_Sheets",
+      "mcp__claude_ai_Claude_Docs"
+    ]
+  }
+}
