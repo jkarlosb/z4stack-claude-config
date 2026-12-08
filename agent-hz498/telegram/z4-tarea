@@ -29,7 +29,7 @@ case $orden in
     [ "$n" -lt "$MAX" ] || { echo "z4-tarea: ya hay $n tareas abiertas (máximo $MAX); que Carlos cierre alguna" >&2; exit 3; }
     encargo="Tarea del equipo que llega por Telegram. Lee /home/agent/work/.claude/telegram.md y después $f, y sigue sus instrucciones."
     tmux -L "$SOCK" new-session -d -s "tg-$tarea" -c /home/agent/work \
-      "claude --permission-mode default --remote-control $(printf %q "tg-$tarea") $(printf %q "$encargo")"
+      "claude --permission-mode default --settings /usr/local/lib/z4-telegram/tarea-settings.json --remote-control $(printf %q "tg-$tarea") $(printf %q "$encargo")"
     echo "Abierta: tg-$tarea"
     ;;
   mensaje)

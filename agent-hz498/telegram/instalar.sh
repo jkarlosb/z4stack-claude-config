@@ -62,6 +62,7 @@ echo "== Scripts"
 install -m 755 -o root -g root z4-telegram-puerta z4-tarea z4-telegram-enviar z4-centralita /usr/local/bin/
 install -d -m 755 /usr/local/lib/z4-telegram/bin
 install -m 755 -o root -g root bun-lanzador /usr/local/lib/z4-telegram/bin/bun
+install -m 644 -o root -g root tarea-settings.json /usr/local/lib/z4-telegram/tarea-settings.json
 
 echo "== Centralita (telegram_agent)"
 install -d -m 750 -o telegram_agent -g telegram_agent /home/telegram_agent/trabajo

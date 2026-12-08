@@ -1,0 +1,31 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(//home/agent/work/**)",
+      "Glob",
+      "Grep",
+      "WebSearch",
+      "Read(//srv/z4-bandeja/**)",
+      "Write(//srv/z4-bandeja/**)",
+      "Edit(//srv/z4-bandeja/**)",
+      "Bash(ssh foros-hz470 *)",
+      "Bash(ssh resources-hz458 *)",
+      "Bash(ssh z4studios-com-hz455 *)",
+      "Bash(sudo -u tg_puerta /usr/local/bin/z4-telegram-enviar *)",
+      "mcp__claude_ai_Google_Drive__search_files",
+      "mcp__claude_ai_Google_Drive__read_file_content",
+      "mcp__claude_ai_Google_Drive__get_file_metadata",
+      "mcp__claude_ai_Google_Drive__list_recent_files",
+      "mcp__claude_ai_Google_Drive__list_shared_drives",
+      "mcp__claude_ai_Google_Drive__get_shared_drive_metadata",
+      "mcp__claude_ai_Google_Drive__list_file_revisions",
+      "mcp__claude_ai_Google_Docs__read_doc",
+      "mcp__claude_ai_Google_Sheets__get_spreadsheet",
+      "mcp__claude_ai_Google_Sheets__get_values"
+    ],
+    "deny": [
+      "Read(//home/agent/.ssh/**)",
+      "Read(//home/agent/.claude/.credentials.json)"
+    ]
+  }
+}
