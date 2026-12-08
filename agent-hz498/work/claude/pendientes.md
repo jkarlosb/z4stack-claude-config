@@ -9,6 +9,7 @@ Plan completo: `staging-hz499/.claude/pendientes.md` → «Alta de `agent-hz498`
    - `Match User agent` de los 4: añadir `DisableForwarding yes` (hoy no corta los sockets Unix; sin riesgo real, porque `agent` no llega a ningún socket que importe).
    - Prod hz492: mismo modelo, con Carlos presente; decidir el «portero» de lectura.
    - Con `-tt`, `agent-root` no ejecuta la orden (el servidor no da terminal). No hace falta, pero hay que saberlo.
+   - Cada conexión deja un temporizador `z4-root-corte-<sesión>` hasta la caducidad del certificado; cuando salta sobre una sesión ya cerrada no hace nada. Si un día molestan (muchas conexiones), limpiarlos al cerrar la sesión.
 2. **`z4-rsync` en staging** (`%sudo ALL=(root) NOPASSWD: /usr/bin/rsync`): en ~5 semanas de logs no hay ningún uso real (el único resultado era el propio `zgrep` de Carlos). Carlos no usa `ubuntu` («si alguien lo usa, es un hacker»): ningún acceso por ssh de `ubuntu` en los logs; caducada desde `Jan 02, 1970`. Propuesta: retirarlo con copia (Carlos, `sudo -v` aparte y después los comandos) y revisar si akuario debe seguir en `docker` en staging (encaja con el punto 1).
 3. **Recorte del global:** verlo con Carlos **por el chat**, caso por caso (`propuesta-recorte-global.md`). Idea de Carlos: un **índice de lo que se saca fuera** (cada procedimiento con su disparador), para que no se olvide y ocupe poco.
 4. **Croquis en PNG:** falta `librsvg2-bin` en hz498 (el modo auto bloqueó instalarlo con el sudo temporal, que caduca el 9-dic a las 22:00 UTC). Sin prisa.
