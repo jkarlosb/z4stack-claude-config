@@ -1,7 +1,18 @@
 {
   "dmPolicy": "allowlist",
-  "allowFrom": [],
-  "groups": {},
+  "allowFrom": [
+    "217885049"
+  ],
+  "groups": {
+    "-5587167552": {
+      "requireMention": true,
+      "allowFrom": [
+        "217885049",
+        "1682996204",
+        "248740802"
+      ]
+    }
+  },
   "pending": {},
   "ackReaction": "👀"
 }
