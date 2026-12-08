@@ -17,7 +17,6 @@
       "mcp__plugin_telegram_telegram",
       "Edit(//srv/z4-bandeja/**)",
       "Read(//var/lib/z4-telegram/inbox/**)",
-      "Read(//home/agent/work/**)",
       "mcp__claude_ai_Google_Drive__search_files",
       "mcp__claude_ai_Google_Drive__read_file_content",
       "mcp__claude_ai_Google_Drive__get_file_metadata",
