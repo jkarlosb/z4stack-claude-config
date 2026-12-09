@@ -1,6 +1,20 @@
 --- a/server.ts
 +++ b/server.ts
-@@ -998,6 +998,43 @@
+@@ -985,6 +985,13 @@
+           ...(attachment.mime ? { attachment_mime: attachment.mime } : {}),
+           ...(attachment.name ? { attachment_name: attachment.name } : {}),
+         } : {}),
++        // Z4 (parche, 9-dic-2026): a qué mensaje responde, si era del bot y su comienzo. Así la centralita sabe
++        // de qué tarea se habla cuando alguien responde a un mensaje de una tarea (llevan «🛠 Claudina · tarea …»).
++        ...(ctx.message?.reply_to_message ? {
++          reply_to_message_id: String(ctx.message.reply_to_message.message_id),
++          reply_to_from_bot: String(ctx.message.reply_to_message.from?.id === ctx.me.id),
++          reply_to_text: safeName((ctx.message.reply_to_message.text ?? ctx.message.reply_to_message.caption ?? '').slice(0, 200)),
++        } : {}),
+       },
+     },
+   }).catch(err => {
+@@ -998,6 +1005,43 @@
    process.stderr.write(`telegram channel: handler error (polling continues): ${err.error}\n`)
  })
  

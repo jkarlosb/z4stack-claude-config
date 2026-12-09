@@ -45,10 +45,11 @@ if [ "$(/opt/z4-telegram/bun --version 2>/dev/null)" != "$BUN_VERSION" ]; then
   rm -rf "$t"
 fi
 
-echo "== Plugin de Telegram, commit fijo y parche z4-avisos"
-# z4-avisos.patch: avisa (journald y privado a Carlos) si meten o sacan al bot de un chat o un grupo pasa a supergrupo.
+echo "== Plugin de Telegram, commit fijo y parche z4-plugin"
+# z4-plugin.patch: avisa (journald y privado a Carlos) si meten o sacan al bot de un chat o un grupo pasa a supergrupo,
+# y pasa a la centralita a qué mensaje se responde (para saber de qué tarea se habla).
 # Se aplica después de comprobar la suma del original; la carpeta lleva la suma del parche, así que cambiarlo reinstala.
-dest=/opt/z4-telegram/plugin-$PLUGIN_COMMIT-z4-$(sha256sum z4-avisos.patch | cut -c1-12)
+dest=/opt/z4-telegram/plugin-$PLUGIN_COMMIT-z4-$(sha256sum z4-plugin.patch | cut -c1-12)
 if [ ! -f "$dest/server.ts" ]; then
   t=$(mktemp -d)
   git -C "$t" init -q
@@ -56,7 +57,7 @@ if [ ! -f "$dest/server.ts" ]; then
   git -C "$t" checkout -q FETCH_HEAD -- external_plugins/telegram
   echo "$SERVER_SHA  $t/external_plugins/telegram/server.ts" | sha256sum -c --quiet -
   echo "$LOCK_SHA  $t/external_plugins/telegram/bun.lock" | sha256sum -c --quiet -
-  patch -s -p1 --forward --no-backup-if-mismatch -d "$t/external_plugins/telegram" < z4-avisos.patch
+  patch -s -p1 --forward --no-backup-if-mismatch -d "$t/external_plugins/telegram" < z4-plugin.patch
   (cd "$t/external_plugins/telegram" && BUN_INSTALL_CACHE_DIR="$t/cache" /opt/z4-telegram/bun install --frozen-lockfile --production --ignore-scripts --no-summary)
   rm -rf "$dest"; cp -a "$t/external_plugins/telegram" "$dest"; rm -rf "$t"
   chown -R root:root "$dest"; chmod -R go-w "$dest"

@@ -1,7 +1,7 @@
 #!/usr/bin/python3 -I
 # z4-tg-registro-mcp — se pone entre Claude Code (la centralita) y el servidor del plugin de Telegram, reenvía cada
 # línea MCP sin tocarla y apunta en journald (etiqueta z4-tg-puerta) lo que importa: mensajes que entran de Telegram,
-# respuestas que salen, permisos y la salida de errores del servidor (con los avisos del parche z4-avisos).
+# respuestas que salen, permisos y la salida de errores del servidor (con los avisos del parche z4-plugin).
 # Corre como tg_puerta (lo lanza z4-telegram-puerta). Si el registro falla, el reenvío sigue: un fallo al apuntar
 # nunca corta el bot.
 # Ver: journalctl SYSLOG_IDENTIFIER=z4-tg-puerta _UID=$(id -u tg_puerta)
@@ -53,7 +53,8 @@ def de_puerta(m):
         meta = p.get("meta") or {}
         adjunto = {k: v for k, v in meta.items() if k.startswith("attachment_") or k == "image_path"}
         apunta("entra", chat=meta.get("chat_id"), msg=meta.get("message_id"), user=meta.get("user"),
-               user_id=meta.get("user_id"), ts=meta.get("ts"), texto=p.get("content"), adjunto=adjunto or None)
+               user_id=meta.get("user_id"), ts=meta.get("ts"), texto=p.get("content"), adjunto=adjunto or None,
+               responde_a=meta.get("reply_to_message_id"), responde_a_bot=meta.get("reply_to_from_bot"))
     elif met == "notifications/claude/channel/permission":
         apunta("permiso_respuesta", id=p.get("request_id"), decision=p.get("behavior"))
     elif "id" in m and m.get("id") in llamadas:
@@ -89,7 +90,7 @@ def entrada(hijo):
 
 def errores(hijo):
     """stderr del servidor → journald (antes no quedaba en ningún sitio) y, tal cual, a nuestro stderr.
-    Las líneas «z4-aviso {json}» (parche z4-avisos: altas y bajas del bot en chats, paso a supergrupo) van como
+    Las líneas «z4-aviso {json}» (parche z4-plugin: altas y bajas del bot en chats, paso a supergrupo) van como
     ev=aviso con sus campos; el resto, como ev=stderr."""
     for linea in iter(hijo.stderr.readline, b""):
         try:
