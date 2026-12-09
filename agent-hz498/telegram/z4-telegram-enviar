@@ -3,6 +3,8 @@
 # Uso (desde agent): sudo -u tg_puerta /usr/local/bin/z4-telegram-enviar <tarea> <fichero de texto en /srv/z4-bandeja>
 # El grupo y el mensaje al que responde salen de la cabecera de /srv/z4-bandeja/<tarea>.md, y el grupo tiene que estar
 # en la lista de acceso de la puerta: no se puede escribir a ningún otro chat. Máximo 4000 caracteres, texto plano.
+# Si la cabecera lleva thread_id (el tema de la tarea, Carlos 9-dic-2026), el mensaje va a ese tema y no responde
+# al mensaje original, que pudo escribirse en «General» o en otro tema.
 # Cada mensaje sale con la cabecera «🛠 Claudina · tarea <tema>» (Carlos, 9-dic-2026): en el grupo se ve qué tarea
 # habla, y la centralita lo reconoce cuando alguien responde a ese mensaje.
 set -euo pipefail
@@ -16,20 +18,24 @@ real=$(realpath -e -- "$texto" 2>/dev/null) || { echo "No existe el fichero de t
 n=$(wc -m < "$real"); [ "$n" -le 4000 ] || { echo "Texto de $n caracteres; máximo 4000: resúmelo" >&2; exit 2; }
 chat=$(awk -F': *' '/^chat_id:/{print $2; exit}' "$f")
 msg=$(awk -F': *' '/^message_id:/{print $2; exit}' "$f")
+tema=$(awk -F': *' '/^thread_id:/{print $2; exit}' "$f")
 [[ $chat =~ ^-[0-9]+$ ]] || { echo "chat_id de grupo no válido en $f: $chat" >&2; exit 2; }
 jq -e --arg c "$chat" '.groups | has($c)' "$ESTADO/access.json" >/dev/null || { echo "El grupo $chat no está en la lista de acceso" >&2; exit 3; }
 [[ $msg =~ ^[0-9]+$ ]] || msg=""
+[[ $tema =~ ^[0-9]+$ ]] || tema=""
+[ -n "$tema" ] && msg=""
 token=$(awk -F= '/^TELEGRAM_BOT_TOKEN=/{print $2; exit}' "$ESTADO/.env")
 [ -n "$token" ] || { echo "Sin token" >&2; exit 3; }
 cuerpo="🛠 Claudina · tarea ${tarea#????????-????-}"$'\n\n'"$(cat -- "$real")"
 args=(--form-string "chat_id=$chat" --form-string "text=$cuerpo")
+[ -n "$tema" ] && args+=(--form-string "message_thread_id=$tema")
 [ -n "$msg" ] && args+=(--form-string "reply_parameters={\"message_id\":$msg,\"allow_sending_without_reply\":true}")
 # La URL lleva el token: va por -K (stdin) para que no se vea en la lista de procesos.
 respuesta=$(printf 'url = "https://api.telegram.org/bot%s/sendMessage"\n' "$token" | curl -sS --max-time 20 -K - "${args[@]}")
 ok=$(printf '%s' "$respuesta" | jq -r '.ok // false')
 # Registro (journald, etiqueta z4-tg-enviar): qué tarea, a qué chat, si salió y el texto enviado.
-jq -cn --arg tarea "$tarea" --arg chat "$chat" --arg ok "$ok" --arg id "$(printf '%s' "$respuesta" | jq -r '.result.message_id // empty')" \
-  --arg texto "$cuerpo" '{ev: "sale", tarea: $tarea, chat: $chat, ok: ($ok == "true"), msg: $id, texto: $texto}' \
+jq -cn --arg tarea "$tarea" --arg chat "$chat" --arg tema "$tema" --arg ok "$ok" --arg id "$(printf '%s' "$respuesta" | jq -r '.result.message_id // empty')" \
+  --arg texto "$cuerpo" '{ev: "sale", tarea: $tarea, chat: $chat, tema: $tema, ok: ($ok == "true"), msg: $id, texto: $texto}' \
   | logger -t z4-tg-enviar || true
 if [ "$ok" = true ]; then echo "Enviado al grupo $chat"; else
   echo "Telegram ha respondido con error: $(printf '%s' "$respuesta" | jq -r '.description // "sin detalle"')" >&2; exit 4; fi

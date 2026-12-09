@@ -37,7 +37,95 @@
      for (const chat_id of access.allowFrom) {
        void bot.api.sendMessage(chat_id, text, { reply_markup: keyboard }).catch(e => {
          process.stderr.write(`permission_request send to ${chat_id} failed: ${e}\n`)
-@@ -753,7 +767,7 @@
+@@ -466,6 +480,10 @@
+             type: 'string',
+             description: 'Message ID to thread under. Use message_id from the inbound <channel> block.',
+           },
++          thread_id: {
++            type: 'string',
++            description: 'Z4: tema (forum topic) donde escribir. Usa el thread_id de <channel> o el de la cabecera de la tarea. Sin él, va a «General».',
++          },
+           files: {
+             type: 'array',
+             items: { type: 'string' },
+@@ -522,6 +540,25 @@
+         required: ['chat_id', 'message_id', 'text'],
+       },
+     },
++    // Z4 (parche z4-temas, 9-dic-2026): un tema por tarea, para que no se mezclen en el grupo.
++    {
++      name: 'crear_tema',
++      description: 'Z4: crea un tema (forum topic) en el grupo para una tarea y devuelve su thread_id. Nombre: 1-128 caracteres.',
++      inputSchema: {
++        type: 'object',
++        properties: { chat_id: { type: 'string' }, nombre: { type: 'string' } },
++        required: ['chat_id', 'nombre'],
++      },
++    },
++    {
++      name: 'cerrar_tema',
++      description: 'Z4: cierra el tema de una tarea terminada (se puede seguir leyendo; no se borra).',
++      inputSchema: {
++        type: 'object',
++        properties: { chat_id: { type: 'string' }, thread_id: { type: 'string' } },
++        required: ['chat_id', 'thread_id'],
++      },
++    },
+   ],
+ }))
+ 
+@@ -533,6 +570,7 @@
+         const chat_id = args.chat_id as string
+         const text = args.text as string
+         const reply_to = args.reply_to != null ? Number(args.reply_to) : undefined
++        const tema = args.thread_id != null && args.thread_id !== '' ? { message_thread_id: Number(args.thread_id) } : {}
+         const files = (args.files as string[] | undefined) ?? []
+         const format = (args.format as string | undefined) ?? 'text'
+         const parseMode = format === 'markdownv2' ? 'MarkdownV2' as const : undefined
+@@ -561,6 +599,7 @@
+               replyMode !== 'off' &&
+               (replyMode === 'all' || i === 0)
+             const sent = await bot.api.sendMessage(chat_id, chunks[i], {
++              ...tema,
+               ...(shouldReplyTo ? { reply_parameters: { message_id: reply_to } } : {}),
+               ...(parseMode ? { parse_mode: parseMode } : {}),
+             })
+@@ -578,9 +617,10 @@
+         for (const f of files) {
+           const ext = extname(f).toLowerCase()
+           const input = new InputFile(f)
+-          const opts = reply_to != null && replyMode !== 'off'
+-            ? { reply_parameters: { message_id: reply_to } }
+-            : undefined
++          const opts = {
++            ...tema,
++            ...(reply_to != null && replyMode !== 'off' ? { reply_parameters: { message_id: reply_to } } : {}),
++          }
+           if (PHOTO_EXTS.has(ext)) {
+             const sent = await bot.api.sendPhoto(chat_id, input, opts)
+             sentIds.push(sent.message_id)
+@@ -634,6 +674,20 @@
+         const id = typeof edited === 'object' ? edited.message_id : args.message_id
+         return { content: [{ type: 'text', text: `edited (id: ${id})` }] }
+       }
++      case 'crear_tema': {
++        assertAllowedChat(args.chat_id as string)
++        const nombre = String(args.nombre ?? '').trim().slice(0, 128)
++        if (!nombre) throw new Error('crear_tema: falta el nombre')
++        const t = await bot.api.createForumTopic(args.chat_id as string, nombre)
++        process.stderr.write(`z4-tema ${JSON.stringify({ ev: 'tema_creado', chat: String(args.chat_id), thread_id: t.message_thread_id, nombre })}\n`)
++        return { content: [{ type: 'text', text: `tema creado (thread_id: ${t.message_thread_id})` }] }
++      }
++      case 'cerrar_tema': {
++        assertAllowedChat(args.chat_id as string)
++        await bot.api.closeForumTopic(args.chat_id as string, Number(args.thread_id))
++        process.stderr.write(`z4-tema ${JSON.stringify({ ev: 'tema_cerrado', chat: String(args.chat_id), thread_id: Number(args.thread_id) })}\n`)
++        return { content: [{ type: 'text', text: `tema cerrado (thread_id: ${args.thread_id})` }] }
++      }
+       default:
+         return {
+           content: [{ type: 'text', text: `unknown tool: ${req.params.name}` }],
+@@ -753,7 +807,7 @@
    if (behavior === 'more') {
      const details = pendingPermissions.get(request_id)
      if (!details) {
@@ -46,7 +134,7 @@
        return
      }
      const { tool_name, description, input_preview } = details
-@@ -764,13 +778,12 @@
+@@ -764,13 +818,12 @@
        prettyInput = input_preview
      }
      const expanded =
@@ -65,7 +153,7 @@
      await ctx.editMessageText(expanded, { reply_markup: keyboard }).catch(() => {})
      await ctx.answerCallbackQuery().catch(() => {})
      return
-@@ -781,7 +794,7 @@
+@@ -781,7 +834,7 @@
      params: { request_id, behavior },
    })
    pendingPermissions.delete(request_id)
@@ -74,13 +162,21 @@
    await ctx.answerCallbackQuery({ text: label }).catch(() => {})
    // Replace buttons with the outcome so the same request can't be answered
    // twice and the chat history shows what was chosen.
-@@ -985,6 +998,13 @@
+@@ -985,6 +1038,21 @@
            ...(attachment.mime ? { attachment_mime: attachment.mime } : {}),
            ...(attachment.name ? { attachment_name: attachment.name } : {}),
          } : {}),
 +        // Z4 (parche, 9-dic-2026): a qué mensaje responde, si era del bot y su comienzo. Así la centralita sabe
 +        // de qué tarea se habla cuando alguien responde a un mensaje de una tarea (llevan «🛠 Claudina · tarea …»).
-+        ...(ctx.message?.reply_to_message ? {
++        // Z4 (parche z4-temas, 9-dic-2026): tema del mensaje. En «General» no hay tema (no lleva thread_id).
++        ...(ctx.message?.is_topic_message && ctx.message.message_thread_id != null ? {
++          thread_id: String(ctx.message.message_thread_id),
++        } : {}),
++        // Si «responde» al mensaje que creó el tema, no es una respuesta de verdad: solo se pasa el nombre del tema.
++        ...(ctx.message?.reply_to_message?.forum_topic_created ? {
++          tema_nombre: safeName(ctx.message.reply_to_message.forum_topic_created.name),
++        } : {}),
++        ...(ctx.message?.reply_to_message && !ctx.message.reply_to_message.forum_topic_created ? {
 +          reply_to_message_id: String(ctx.message.reply_to_message.message_id),
 +          reply_to_from_bot: String(ctx.message.reply_to_message.from?.id === ctx.me.id),
 +          reply_to_text: safeName((ctx.message.reply_to_message.text ?? ctx.message.reply_to_message.caption ?? '').slice(0, 200)),
@@ -88,7 +184,7 @@
        },
      },
    }).catch(err => {
-@@ -998,6 +1018,43 @@
+@@ -998,6 +1066,43 @@
    process.stderr.write(`telegram channel: handler error (polling continues): ${err.error}\n`)
  })
  
