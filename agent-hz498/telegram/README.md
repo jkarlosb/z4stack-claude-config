@@ -30,6 +30,7 @@ El equipo (Aida, Nuria y Carlos) encarga tareas a Claude por Telegram. Fuente de
 - Ver: `sudo -u telegram_agent tmux -L tg attach -t centralita` (o Remote Control: «centralita»).
 - Parar: `sudo -u telegram_agent tmux -L tg kill-session -t centralita`.
 - Tareas abiertas: `sudo -u agent /usr/local/bin/z4-tarea lista`.
+- **Grupos de `agent`:** las sesiones `tg-*` heredan los grupos del tmux `claude-rc`, que arranca con el gestor de servicios de usuario de `agent`. Tras añadir `agent` a un grupo (como `z4bandeja`), hay que reiniciarlo: `sudo systemctl restart user@1002` (corta todas las sesiones de `agent`; con linger, `claude-rc` vuelve solo). Comprobar en una sesión nueva con `id`. Hasta entonces, `sg z4bandeja -c '…'`. (9-dic-2026)
 
 ## Deshacer todo
 `tmux` parado y después, como root: `rm -f /etc/sudoers.d/z4-telegram /usr/local/bin/{z4-telegram-puerta,z4-tarea,z4-telegram-enviar,z4-centralita,z4-transcribir}; rm -r /usr/local/lib/z4-telegram /opt/z4-telegram /var/lib/z4-telegram /usr/local/share/z4-whisper; apt purge whisper.cpp opus-tools; userdel -r telegram_agent; userdel tg_puerta; groupdel z4bandeja` (la bandeja `/srv/z4-bandeja` y `/etc/z4`, con copia antes).
