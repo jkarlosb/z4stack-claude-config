@@ -104,7 +104,7 @@
            if (PHOTO_EXTS.has(ext)) {
              const sent = await bot.api.sendPhoto(chat_id, input, opts)
              sentIds.push(sent.message_id)
-@@ -634,6 +674,20 @@
+@@ -634,6 +674,36 @@
          const id = typeof edited === 'object' ? edited.message_id : args.message_id
          return { content: [{ type: 'text', text: `edited (id: ${id})` }] }
        }
@@ -113,19 +113,35 @@
 +        const nombre = String(args.nombre ?? '').trim().slice(0, 128)
 +        if (!nombre) throw new Error('crear_tema: falta el nombre')
 +        const t = await bot.api.createForumTopic(args.chat_id as string, nombre)
++        z4GuardaTema(String(args.chat_id), t.message_thread_id, nombre)
 +        process.stderr.write(`z4-tema ${JSON.stringify({ ev: 'tema_creado', chat: String(args.chat_id), thread_id: t.message_thread_id, nombre })}\n`)
 +        return { content: [{ type: 'text', text: `tema creado (thread_id: ${t.message_thread_id})` }] }
 +      }
 +      case 'cerrar_tema': {
 +        assertAllowedChat(args.chat_id as string)
-+        await bot.api.closeForumTopic(args.chat_id as string, Number(args.thread_id))
-+        process.stderr.write(`z4-tema ${JSON.stringify({ ev: 'tema_cerrado', chat: String(args.chat_id), thread_id: Number(args.thread_id) })}\n`)
-+        return { content: [{ type: 'text', text: `tema cerrado (thread_id: ${args.thread_id})` }] }
++        const chat = String(args.chat_id), hilo = Number(args.thread_id)
++        // Antes de cerrarlo, ⛔ delante del nombre (Carlos, 9-dic-2026): en la lista se ve qué tareas están terminadas.
++        // Los iconos de tema permitidos no incluyen ⛔ ni 🚫; el nombre sí admite cualquier emoji.
++        const nombre = z4Temas()[`${chat}:${hilo}`]
++        let marca: string
++        if (!nombre) marca = 'no tengo guardado su nombre: no he podido ponerle ⛔'
++        else if (nombre.startsWith('⛔')) marca = 'ya tenía ⛔'
++        else {
++          const nuevo = `⛔ ${nombre}`.slice(0, 128)
++          try {
++            await bot.api.editForumTopic(chat, hilo, { name: nuevo })
++            z4GuardaTema(chat, hilo, nuevo)
++            marca = `renombrado a «${nuevo}»`
++          } catch (e) { marca = `no he podido ponerle ⛔: ${e}` }
++        }
++        await bot.api.closeForumTopic(chat, hilo)
++        process.stderr.write(`z4-tema ${JSON.stringify({ ev: 'tema_cerrado', chat, thread_id: hilo, marca })}\n`)
++        return { content: [{ type: 'text', text: `tema cerrado (thread_id: ${hilo}); ${marca}` }] }
 +      }
        default:
          return {
            content: [{ type: 'text', text: `unknown tool: ${req.params.name}` }],
-@@ -753,7 +807,7 @@
+@@ -753,7 +823,7 @@
    if (behavior === 'more') {
      const details = pendingPermissions.get(request_id)
      if (!details) {
@@ -134,7 +150,7 @@
        return
      }
      const { tool_name, description, input_preview } = details
-@@ -764,13 +818,12 @@
+@@ -764,13 +834,12 @@
        prettyInput = input_preview
      }
      const expanded =
@@ -153,7 +169,7 @@
      await ctx.editMessageText(expanded, { reply_markup: keyboard }).catch(() => {})
      await ctx.answerCallbackQuery().catch(() => {})
      return
-@@ -781,7 +834,7 @@
+@@ -781,7 +850,7 @@
      params: { request_id, behavior },
    })
    pendingPermissions.delete(request_id)
@@ -162,7 +178,18 @@
    await ctx.answerCallbackQuery({ text: label }).catch(() => {})
    // Replace buttons with the outcome so the same request can't be answered
    // twice and the chat history shows what was chosen.
-@@ -985,6 +1038,21 @@
+@@ -965,6 +1034,10 @@
+ 
+   const imagePath = downloadImage ? await downloadImage() : undefined
+ 
++  // Z4 (parche z4-temas): si el mensaje trae el nombre del tema, se guarda (temas anteriores a la instalación).
++  const z4Creado = ctx.message?.reply_to_message?.forum_topic_created
++  if (z4Creado && ctx.message?.message_thread_id != null) z4GuardaTema(chat_id, ctx.message.message_thread_id, z4Creado.name)
++
+   // image_path goes in meta only — an in-content "[image attached — read: PATH]"
+   // annotation is forgeable by any allowlisted sender typing that string.
+   mcp.notification({
+@@ -985,6 +1058,21 @@
            ...(attachment.mime ? { attachment_mime: attachment.mime } : {}),
            ...(attachment.name ? { attachment_name: attachment.name } : {}),
          } : {}),
@@ -184,7 +211,7 @@
        },
      },
    }).catch(err => {
-@@ -998,6 +1066,43 @@
+@@ -998,6 +1086,66 @@
    process.stderr.write(`telegram channel: handler error (polling continues): ${err.error}\n`)
  })
  
@@ -199,6 +226,29 @@
 +    })
 +  }
 +}
++
++// Z4 (parche z4-temas, 9-dic-2026): la Bot API no deja leer el nombre de un tema, y hace falta para ponerle ⛔ al
++// cerrarlo. Se guarda al crearlo (crear_tema o a mano) o al renombrarlo, en z4-temas.json («chat:tema» → nombre).
++const Z4_TEMAS = join(STATE_DIR, 'z4-temas.json')
++function z4Temas(): Record<string, string> {
++  try { return JSON.parse(readFileSync(Z4_TEMAS, 'utf8')) } catch { return {} }
++}
++function z4GuardaTema(chat: string, hilo: number, nombre: string): void {
++  try {
++    const t = z4Temas()
++    if (t[`${chat}:${hilo}`] === nombre) return
++    t[`${chat}:${hilo}`] = nombre
++    writeFileSync(Z4_TEMAS + '.tmp', JSON.stringify(t, null, 1), { mode: 0o600 })
++    renameSync(Z4_TEMAS + '.tmp', Z4_TEMAS)
++  } catch (e) { process.stderr.write(`z4-tema: no se pudo guardar el nombre: ${e}\n`) }
++}
++
++bot.on(['message:forum_topic_created', 'message:forum_topic_edited'], ctx => {
++  const chat = String(ctx.chat.id)
++  if (!loadAccess().groups[chat]) return
++  const nombre = ctx.message.forum_topic_created?.name ?? ctx.message.forum_topic_edited?.name
++  if (ctx.message.message_thread_id != null && nombre) z4GuardaTema(chat, ctx.message.message_thread_id, nombre)
++})
 +
 +bot.on('my_chat_member', ctx => {
 +  const u = ctx.myChatMember
