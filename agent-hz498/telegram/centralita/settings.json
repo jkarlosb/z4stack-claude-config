@@ -31,6 +31,7 @@
       "mcp__claude_ai_Google_Sheets__get_values"
     ],
     "deny": [
+      "Read(//home/agent/**)",
       "Read(~/.claude/.credentials.json)",
       "Read(~/.claude/channels/**)",
       "Read(~/.ssh/**)",
