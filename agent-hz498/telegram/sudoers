@@ -2,5 +2,7 @@
 # La centralita arranca la puerta (sin argumentos) y abre o avisa sesiones de agent para cada tarea.
 telegram_agent ALL=(tg_puerta) NOPASSWD: /usr/local/bin/z4-telegram-puerta ""
 telegram_agent ALL=(agent) NOPASSWD: /usr/local/bin/z4-tarea
+# Consulta la lista de pendientes y apunta al final (no puede borrar ni editar).
+telegram_agent ALL=(agent) NOPASSWD: /usr/local/bin/z4-pendientes
 # Las sesiones de tarea contestan en el grupo que pidió la tarea.
 agent ALL=(tg_puerta) NOPASSWD: /usr/local/bin/z4-telegram-enviar

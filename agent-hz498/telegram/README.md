@@ -8,7 +8,8 @@ El equipo (Aida, Nuria y Carlos) encarga tareas a Claude por Telegram. Fuente de
 | Centralita (`z4-centralita`, tmux `-L tg`, sesión `centralita`) | `telegram_agent` | Claude Code con Channels (plugin oficial `telegram@claude-plugins-official`). Responde dudas y reparte tareas. Sin token, sin certificados y sin SSH. |
 | Puerta (`z4-telegram-puerta`) | `tg_puerta` | El servidor del plugin oficial (commit fijo en `/opt/z4-telegram`, de root), en modo `static`. Tiene el token y la lista de acceso; **solo deja entrar y salir mensajes de los grupos y personas de `access.json`**. |
 | Lanzador (`bun-lanzador` → `/usr/local/lib/z4-telegram/bin/bun`) | — | El plugin arranca su servidor con `bun`; el lanzador lo cambia por la puerta vía sudo. La seguridad no depende de él. |
-| `z4-tarea` | `agent` | La centralita abre una sesión de agent-hz498 por tarea (`tg-<tarea>`, tmux `claude-rc` y Remote Control) o le avisa de mensajes nuevos. Máximo 3 a la vez. |
+| `z4-tarea` | `agent` | La centralita abre una sesión de agent-hz498 por tarea (`tg-<tarea>`, tmux `claude-rc` y Remote Control), le pasa los mensajes nuevos (con su texto literal) o la cierra si lo pide Carlos. Máximo 3 a la vez. |
+| `z4-pendientes` | `agent` | La centralita busca en la lista de pendientes de agent-hz498 y apunta al final («Desde Telegram»), sin ver el resto de `~/work` ni poder borrar. Una sola lista. |
 | `z4-telegram-enviar` | `tg_puerta` | Una sesión de tarea contesta en el grupo de esa tarea (sale de la cabecera del fichero y tiene que estar en `access.json`). |
 | `z4-transcribir` | `telegram_agent` | Pasa a texto los audios de voz en local (whisper.cpp de Ubuntu + modelo `small` en `/usr/local/share/z4-whisper`, con suma fija): el audio no sale del servidor. ~1,4 × la duración del audio y ~750 MiB de RAM; una a la vez (medido el 8-dic-2026). |
 | Bandeja `/srv/z4-bandeja` | grupo `z4bandeja` | Un fichero por tarea; reglas de las sesiones en `~/work/.claude/telegram.md`. |

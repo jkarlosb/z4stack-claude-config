@@ -1,0 +1,42 @@
+#!/bin/bash
+# z4-pendientes — la centralita consulta la lista de pendientes de agent-hz498 y apunta cosas nuevas,
+# sin ver el resto de ~/work ni poder borrar o editar nada (Carlos, 9-dic-2026: una sola lista).
+# La llama telegram_agent con: sudo -u agent /usr/local/bin/z4-pendientes <orden> [texto]
+#   ver               títulos de los apartados y de los puntos en negrita
+#   buscar <texto>    líneas que contienen el texto (sin distinguir mayúsculas), recortadas
+#   apuntar <texto>   añade al final, en «Desde Telegram», una línea con fecha; Claude la ordena después
+set -euo pipefail
+PEND=/home/agent/work/.claude/pendientes.md
+SECCION="## Desde Telegram (lo apunta la centralita; lo ordena Claude)"
+[ "$(id -un)" = agent ] || { echo "z4-pendientes: hay que ejecutarlo como agent" >&2; exit 1; }
+[ -f "$PEND" ] && [ ! -L "$PEND" ] || { echo "z4-pendientes: no encuentro $PEND" >&2; exit 1; }
+orden=${1:-}; shift || true
+texto=$(printf '%s' "$*" | tr '\n\t' '  ' | tr -d '\000-\037\177' | sed 's/  */ /g; s/^ //; s/ $//')
+
+case $orden in
+  ver)
+    grep -n -E '^#{1,4} |^ *- \*\*[^*]{3,80}\*\*' "$PEND" | sed -E 's/^([0-9]+:[^*]*\*\*[^*]*\*\*).*/\1/' | cut -c1-160
+    ;;
+  buscar)
+    [ "${#texto}" -ge 3 ] && [ "${#texto}" -le 100 ] || { echo "z4-pendientes: el texto a buscar tiene que tener entre 3 y 100 caracteres" >&2; exit 2; }
+    n=$(grep -c -i -F -- "$texto" "$PEND" || true)
+    echo "Coincidencias: $n (como mucho 15, cada una recortada a 700 caracteres alrededor del texto)"
+    grep -n -i -F -- "$texto" "$PEND" | head -15 | python3 -I -c '
+import sys
+t=sys.argv[1].lower()
+for l in sys.stdin:
+    l=l.rstrip("\n"); i=l.lower().find(t)
+    a=max(0,i-350); print(("…" if a else "")+l[a:a+700]+("…" if a+700<len(l) else ""))
+' "$texto"
+    ;;
+  apuntar)
+    [ "${#texto}" -ge 5 ] && [ "${#texto}" -le 500 ] || { echo "z4-pendientes: el texto tiene que tener entre 5 y 500 caracteres" >&2; exit 2; }
+    exec 9>>"$PEND"
+    flock 9
+    ultima=$(grep -E '^## ' "$PEND" | tail -1 || true)
+    [ "$ultima" = "$SECCION" ] || printf '\n%s\n' "$SECCION" >&9
+    printf -- '- %s %s\n' "$(TZ=Europe/Madrid date '+%Y-%m-%d %H:%M')" "$texto" >&9
+    echo "Apuntado en pendientes: $texto"
+    ;;
+  *) echo "Uso: z4-pendientes ver | buscar <texto> | apuntar <texto>" >&2; exit 1 ;;
+esac

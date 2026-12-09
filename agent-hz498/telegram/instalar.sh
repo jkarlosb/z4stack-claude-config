@@ -73,7 +73,7 @@ if ! echo "$WHISPER_SHA  $m" | sha256sum -c --quiet - 2>/dev/null; then
 fi
 
 echo "== Scripts"
-install -m 755 -o root -g root z4-telegram-puerta z4-tarea z4-telegram-enviar z4-centralita z4-transcribir /usr/local/bin/
+install -m 755 -o root -g root z4-telegram-puerta z4-tarea z4-telegram-enviar z4-centralita z4-transcribir z4-pendientes /usr/local/bin/
 install -d -m 755 /usr/local/lib/z4-telegram/bin
 install -m 755 -o root -g root bun-lanzador /usr/local/lib/z4-telegram/bin/bun
 install -m 644 -o root -g root tarea-settings.json /usr/local/lib/z4-telegram/tarea-settings.json
