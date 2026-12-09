@@ -55,5 +55,6 @@
   },
   "enabledPlugins": {
     "telegram@claude-plugins-official": true
-  }
+  },
+  "promptSuggestionEnabled": false
 }
