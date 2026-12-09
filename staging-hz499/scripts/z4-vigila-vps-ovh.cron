@@ -1,0 +1,2 @@
+# Aviso a tech@ cuando OVH tenga VPS-1/VPS-2 2027 con Linux en Europa. Quitar al contratarlo (pendientes.md de /z4).
+17 * * * * root /usr/local/sbin/z4-vigila-vps-ovh.sh >> /var/log/z4-vigila-vps-ovh.log 2>&1
