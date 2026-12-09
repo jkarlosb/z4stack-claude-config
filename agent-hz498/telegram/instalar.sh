@@ -25,7 +25,7 @@ install -d -m 750 -o root -g root /etc/z4
 # Estado de la puerta: root:tg_puerta con sticky (tg_puerta escribe bot.pid y fotos, pero no puede borrar ni cambiar
 # el token ni la lista); los demás solo pueden atravesarla para leer las fotos de inbox.
 install -d -m 1771 -o root -g tg_puerta /var/lib/z4-telegram
-install -d -m 750 -o tg_puerta -g telegram_agent /var/lib/z4-telegram/inbox
+install -d -m 750 -o tg_puerta -g z4bandeja /var/lib/z4-telegram/inbox
 
 echo "== Token y lista de acceso"
 [ -s /etc/z4/telegram-bot.env ] || { echo "Falta /etc/z4/telegram-bot.env (TELEGRAM_BOT_TOKEN=…)" >&2; exit 1; }
