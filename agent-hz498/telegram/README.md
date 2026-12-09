@@ -27,6 +27,7 @@ El equipo (Aida, Nuria y Carlos) encarga tareas a Claude por Telegram. Fuente de
 - `allowFrom`: solo Carlos (mensajes privados al bot y aprobación de permisos).
 - `groups`: un solo grupo (Aida, Nuria, Carlos y el bot); `allowFrom` = los tres. `requireMention: false` (9-dic-2026): le llegan todos los mensajes del grupo y la centralita decide si son para ella (regla en su CLAUDE.md). Sin reacción 👀 (`ackReaction` vacío), para no marcar las charlas entre vosotros.
 - Cambiarla: editar aquí, commit y `sudo ./instalar.sh`, y reiniciar la centralita.
+- **Webs que la centralita abre sin pedir permiso:** `centralita/webs-z4.txt` (Z4 y clientes, con subdominios; `instalar.sh` las añade a su `settings.json`). Las demás piden permiso a Carlos por privado. Sugerencias de mensaje desactivadas (`promptSuggestionEnabled: false`): confundían y nadie escribe ahí. (9-dic-2026)
 
 ## Arrancar, parar y ver
 - Arrancar: `sudo -u telegram_agent -i /usr/local/bin/z4-centralita`

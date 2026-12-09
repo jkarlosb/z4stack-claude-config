@@ -94,7 +94,13 @@ echo "== Centralita (telegram_agent)"
 install -d -m 750 -o telegram_agent -g telegram_agent /home/telegram_agent/trabajo
 install -d -m 700 -o telegram_agent -g telegram_agent /home/telegram_agent/.claude
 install -m 644 -o telegram_agent -g telegram_agent centralita/CLAUDE.md /home/telegram_agent/trabajo/CLAUDE.md
-install -m 600 -o telegram_agent -g telegram_agent centralita/settings.json /home/telegram_agent/.claude/settings.json
+# Las webs de Z4 y de los clientes (centralita/webs-z4.txt) se abren sin pedir permiso: cada dominio y sus subdominios.
+t=$(mktemp)
+grep -v '^[[:space:]]*#' centralita/webs-z4.txt | awk 'NF{print $1}' \
+  | jq -R . | jq -s --slurpfile s centralita/settings.json \
+      '. as $d | $s[0] | .permissions.allow += [$d[] | "WebFetch(domain:\(.))", "WebFetch(domain:*.\(.))"]' > "$t"
+install -m 600 -o telegram_agent -g telegram_agent "$t" /home/telegram_agent/.claude/settings.json
+rm -f "$t"
 rm -rf /home/telegram_agent/.bun
 sed -i '/\.bun\/bin/d' /home/telegram_agent/.profile
 

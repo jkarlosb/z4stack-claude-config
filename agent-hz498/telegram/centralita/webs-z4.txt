@@ -1,0 +1,42 @@
+# Webs de Z4 y de sus clientes: la centralita las abre (WebFetch) sin pedir permiso; las demás, con botón a Carlos.
+# Un dominio por línea; cubre también sus subdominios (www., staging.…). Lo instala instalar.sh en settings.json.
+# Fuente: Z4 Servers, columna «Webs o uso» (9-dic-2026). Al dar de alta un cliente, añadirlo aquí y sudo ./instalar.sh.
+z4studios.com
+z4st.com
+myz4.com
+prnoticias.com
+iosxtreme.com
+smarttvnoticias.com
+internationalacademicprograms.es
+balletflamencoespanol.com
+clubagencias.com
+alavelayachting.com
+yesosrubio.com
+ankalog.es
+issapsicologia.com
+engineerproyectosenergeticos.com
+psicologosenaccion.org
+lslolos.com
+xpotitravel.com
+tuviajeacostarica.com
+elpatiodemarisol.com
+elpatiodemarisol.es          # por confirmar: el nombre clave dice .es y la columna .com
+casaherrera.es
+piantao.es
+desguacescaceres.eu
+simocaravaning.es
+simocaravaning.com           # por confirmar: hz463 dice .com y hz484 .es
+xthefirst.com
+xpramerican.com
+sellink.es
+beaglepharma.com
+artesaniaarabal.es
+almastudios.es
+somoslievre.com
+enlloyaviation.com
+mariamorenozapatos.es
+calcaolowcost.es
+noblesyasociados.es
+reformadohogar.com
+holaducha.es
+noroestesalud.com
