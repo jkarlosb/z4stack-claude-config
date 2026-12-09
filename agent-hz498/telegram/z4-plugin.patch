@@ -1,6 +1,80 @@
 --- a/server.ts
 +++ b/server.ts
-@@ -985,6 +985,13 @@
+@@ -420,6 +420,20 @@
+ // Stores full permission details for "See more" expansion keyed by request_id.
+ const pendingPermissions = new Map<string, { tool_name: string; description: string; input_preview: string }>()
+ 
++// Z4 (parche z4-permisos, 9-dic-2026): el aviso solo decía «🔐 Permission: <herramienta>» y el contexto quedaba
++// tras «See more». Ahora lleva desde el principio el resumen (la `description` que escribe la centralita, en
++// español por su CLAUDE.md) y lo que se va a ejecutar en corto, para comprobar que el resumen no miente.
++function z4TextoPermiso(tool: string, descripcion: string, entrada: string): string {
++  let e: Record<string, unknown> = {}
++  try { e = JSON.parse(entrada) } catch {}
++  const s = (k: string) => (typeof e[k] === 'string' ? (e[k] as string) : '')
++  let detalle = s('command') || (s('url') ? s('url') + (s('prompt') ? `\nBusca: ${s('prompt')}` : '') : '') ||
++    s('file_path') || s('path') || entrada
++  if (detalle.length > 300) detalle = detalle.slice(0, 300) + '…'
++  const resumen = descripcion.trim() || '(sin resumen)'
++  return `🔐 Claudina pide permiso (${tool})\n\n${resumen}\n\n${detalle}`
++}
++
+ // Receive permission_request from CC → format → send to all allowlisted DMs.
+ // Groups are intentionally excluded — the security thread resolution was
+ // "single-user mode for official plugins." Anyone in access.allowFrom
+@@ -438,11 +452,11 @@
+     const { request_id, tool_name, description, input_preview } = params
+     pendingPermissions.set(request_id, { tool_name, description, input_preview })
+     const access = loadAccess()
+-    const text = `🔐 Permission: ${tool_name}`
++    const text = z4TextoPermiso(tool_name, description, input_preview)
+     const keyboard = new InlineKeyboard()
+-      .text('See more', `perm:more:${request_id}`)
+-      .text('✅ Allow', `perm:allow:${request_id}`)
+-      .text('❌ Deny', `perm:deny:${request_id}`)
++      .text('Ver más', `perm:more:${request_id}`)
++      .text('✅ Permitir', `perm:allow:${request_id}`)
++      .text('❌ Denegar', `perm:deny:${request_id}`)
+     for (const chat_id of access.allowFrom) {
+       void bot.api.sendMessage(chat_id, text, { reply_markup: keyboard }).catch(e => {
+         process.stderr.write(`permission_request send to ${chat_id} failed: ${e}\n`)
+@@ -753,7 +767,7 @@
+   if (behavior === 'more') {
+     const details = pendingPermissions.get(request_id)
+     if (!details) {
+-      await ctx.answerCallbackQuery({ text: 'Details no longer available.' }).catch(() => {})
++      await ctx.answerCallbackQuery({ text: 'Ya no están los detalles.' }).catch(() => {})
+       return
+     }
+     const { tool_name, description, input_preview } = details
+@@ -764,13 +778,12 @@
+       prettyInput = input_preview
+     }
+     const expanded =
+-      `🔐 Permission: ${tool_name}\n\n` +
+-      `tool_name: ${tool_name}\n` +
+-      `description: ${description}\n` +
+-      `input_preview:\n${prettyInput}`
++      `🔐 Claudina pide permiso (${tool_name})\n\n` +
++      `Resumen: ${description}\n\n` +
++      `Entrada completa:\n${prettyInput}`
+     const keyboard = new InlineKeyboard()
+-      .text('✅ Allow', `perm:allow:${request_id}`)
+-      .text('❌ Deny', `perm:deny:${request_id}`)
++      .text('✅ Permitir', `perm:allow:${request_id}`)
++      .text('❌ Denegar', `perm:deny:${request_id}`)
+     await ctx.editMessageText(expanded, { reply_markup: keyboard }).catch(() => {})
+     await ctx.answerCallbackQuery().catch(() => {})
+     return
+@@ -781,7 +794,7 @@
+     params: { request_id, behavior },
+   })
+   pendingPermissions.delete(request_id)
+-  const label = behavior === 'allow' ? '✅ Allowed' : '❌ Denied'
++  const label = behavior === 'allow' ? '✅ Permitido' : '❌ Denegado'
+   await ctx.answerCallbackQuery({ text: label }).catch(() => {})
+   // Replace buttons with the outcome so the same request can't be answered
+   // twice and the chat history shows what was chosen.
+@@ -985,6 +998,13 @@
            ...(attachment.mime ? { attachment_mime: attachment.mime } : {}),
            ...(attachment.name ? { attachment_name: attachment.name } : {}),
          } : {}),
@@ -14,7 +88,7 @@
        },
      },
    }).catch(err => {
-@@ -998,6 +1005,43 @@
+@@ -998,6 +1018,43 @@
    process.stderr.write(`telegram channel: handler error (polling continues): ${err.error}\n`)
  })
  
