@@ -7,7 +7,12 @@
 Droplet de DigitalOcean `z4studios-com-hz455`, 207.154.227.223, Ubuntu 22.04, SSH 22400. **z4studios.com** (WordPress con z4stack: contenedores `web`, `db`, `server`, `certs`, `cron`). Firewall de DigitalOcean con la etiqueta `clients`: el 22400 está abierto a todos. Datos generales: [Z4 Servers](https://docs.google.com/spreadsheets/d/1HcJSjMk8ttA0_Su0g0HFMiUR6ueIJkV5aAyrGouEA7g/edit?gid=0#gid=0).
 
 ## Documentos
-- Ficha e historial: [WEB - Z4 STUDIOS](https://docs.google.com/document/d/1_qWvjwbbAtdW3PzLUEmNSz7Z9YyG-mxzaHgrqzzg5Wo/edit?tab=t.0#heading=h.dn2yhbz619dn).
+- Ficha e historial: [WEB - Z4 STUDIOS](https://docs.google.com/document/d/1_qWvjwbbAtdW3PzLUEmNSz7Z9YyG-mxzaHgrqzzg5Wo/edit?tab=t.0#heading=h.dn2yhbz619dn). Antes de tocar nada: su apartado [«¡Antes de actualizar o gestionar!»](https://docs.google.com/document/d/1_qWvjwbbAtdW3PzLUEmNSz7Z9YyG-mxzaHgrqzzg5Wo/edit?tab=t.0#heading=h.yzwk3sqcqbwc). Al final, «Protocolo crear una landing de servicio» (Nuria y Aida).
+- [Sysadmin (server, host) - Z4 STUDIOS](https://docs.google.com/document/d/1Vqnx6rYYz3pYUHXPTNcvDStk4iK35OlV-d-QlMhRgbg/edit?tab=t.0): servidor, WP Rocket con Rocket-Nginx, cron, despliegue.
+- [SEO - Z4 STUDIOS](https://docs.google.com/document/d/1DFmt9r76ukNJ1jCvoKtMxl_ANtZjVLtmwZVFjEPt1Lg/edit?tab=t.0): protocolo SEO, plan de contenidos con KW por servicio (20-ene-2026), Semrush, datos estructurados.
+- [Protocolo y ejemplos reales para crear una Landing de Servicio (v2.2)](https://docs.google.com/document/d/1EcoZfSNP58NEGaaw0iOWtcEk3gCLUYGITYYZ1zmldbE/edit?tab=t.0): estructura, opciones a generar y ejemplos reales de cada landing.
+- [Documentación interna - Proyecto Z4](https://docs.google.com/document/d/1A-Np1akjACPA6vIFTJoDBzDkJKTp4F9HvIZf0EvIqy8/edit?tab=t.0#heading=h.po5p5eclsbhm): empresa, servicios, landings, Kit Digital/Consulting, planes y tarifas.
+- Cómo están hechas las landings (comprobado el 9-dic-2026): `.claude/hechos.md`.
 
 ## Reglas
 - Producción crítica: nada que cambie sin OK de Carlos; pruebas de menor a mayor riesgo y comprobar la web (Cloudflare delante) después de cada cambio.
