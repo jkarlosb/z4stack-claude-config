@@ -1,6 +1,6 @@
 # CLAUDE.md — Script de evidencias de mantenimiento Z4 (servidor de STAGING)
 
-> **Desde el 6-dic-2026 Claude trabaja desde agent-hz498**, no en este servidor. Las rutas son de staging-hz499: leer y buscar con `ssh staging-hz499` (usuario agent); editar `/z4/web` por sshfs en `~/mnt/staging-hz499` (como www-data). Root: `staging-hz499-admin` (akuario, sudo con contraseña; root por docker con `wordpress:php8.3-fpm`, ver `/home/agent/work/CLAUDE.md`). La memoria de antes está en `.claude/memoria-*.md`.
+> **Desde el 6-dic-2026 Claude trabaja desde agent-hz498**, no en este servidor. Las rutas son de staging-hz499: leer y buscar con `ssh staging-hz499` (usuario agent); editar `/z4/web` por sshfs en `~/mnt/staging-hz499` (como www-data). Root: `staging-hz499-root` (`agent-root` con certificado corto que firma Carlos; `ssh staging-hz499-root 'sudo -n …'`). Root por docker (`wordpress:php8.3-fpm`), solo como excepción puntual con OK de Carlos. Detalle en `/home/agent/work/CLAUDE.md`. La memoria de antes está en `.claude/memoria-*.md`.
 
 ## Qué es esto
 Este archivo vive en `/z4/CLAUDE.md`, fuera de `/z4/web`, para que no lo borre la sincronización de prod a staging. Todas las rutas son absolutas. `testweb/` significa `/z4/web/maintenance/testweb/`.
