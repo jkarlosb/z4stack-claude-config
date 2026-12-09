@@ -1,8 +1,9 @@
 #!/usr/bin/python3 -I
 # z4-tg-registro-mcp — se pone entre Claude Code (la centralita) y el servidor del plugin de Telegram, reenvía cada
 # línea MCP sin tocarla y apunta en journald (etiqueta z4-tg-puerta) lo que importa: mensajes que entran de Telegram,
-# respuestas que salen y permisos. Corre como tg_puerta (lo lanza z4-telegram-puerta). Si el registro falla, el
-# reenvío sigue: un fallo al apuntar nunca corta el bot.
+# respuestas que salen, permisos y la salida de errores del servidor (con los avisos del parche z4-avisos).
+# Corre como tg_puerta (lo lanza z4-telegram-puerta). Si el registro falla, el reenvío sigue: un fallo al apuntar
+# nunca corta el bot.
 # Ver: journalctl SYSLOG_IDENTIFIER=z4-tg-puerta _UID=$(id -u tg_puerta)
 import json, signal, subprocess, sys, syslog, threading
 
@@ -86,12 +87,34 @@ def entrada(hijo):
         pass
 
 
+def errores(hijo):
+    """stderr del servidor → journald (antes no quedaba en ningún sitio) y, tal cual, a nuestro stderr.
+    Las líneas «z4-aviso {json}» (parche z4-avisos: altas y bajas del bot en chats, paso a supergrupo) van como
+    ev=aviso con sus campos; el resto, como ev=stderr."""
+    for linea in iter(hijo.stderr.readline, b""):
+        try:
+            sys.stderr.buffer.write(linea)
+            sys.stderr.flush()
+        except Exception:
+            pass
+        texto = linea.decode("utf-8", "replace").rstrip("\n")
+        if texto.startswith("z4-aviso {"):
+            try:
+                datos = json.loads(texto[len("z4-aviso "):])
+                apunta("aviso", que=datos.pop("ev", None), **datos)
+                continue
+            except Exception:
+                pass
+        apunta("stderr", texto=texto)
+
+
 def main():
-    hijo = subprocess.Popen(HIJO, stdin=subprocess.PIPE, stdout=subprocess.PIPE)
+    hijo = subprocess.Popen(HIJO, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
     for s in (signal.SIGTERM, signal.SIGINT, signal.SIGHUP):
         signal.signal(s, lambda n, f: hijo.send_signal(n))
     apunta("arranca", pid=str(hijo.pid))
     threading.Thread(target=entrada, args=(hijo,), daemon=True).start()
+    threading.Thread(target=errores, args=(hijo,), daemon=True).start()
     reenvia(hijo.stdout, sys.stdout.buffer, de_puerta)  # hasta que el servidor termina
     codigo = hijo.wait()
     apunta("para", codigo=str(codigo))

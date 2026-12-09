@@ -1,0 +1,46 @@
+--- a/server.ts
++++ b/server.ts
+@@ -998,6 +998,43 @@
+   process.stderr.write(`telegram channel: handler error (polling continues): ${err.error}\n`)
+ })
+ 
++// Z4 (parche z4-avisos, 9-dic-2026): el plugin descartaba en silencio que metan o saquen al bot de un chat y que
++// un grupo pase a supergrupo (cambia de ID y el bot se queda sordo). Se apunta en stderr (z4-tg-registro-mcp lo
++// pasa a journald) y se avisa por privado a los de allowFrom (Carlos).
++function z4Aviso(texto: string, datos: Record<string, unknown>): void {
++  process.stderr.write(`z4-aviso ${JSON.stringify(datos)}\n`)
++  for (const id of loadAccess().allowFrom) {
++    void bot.api.sendMessage(id, texto).catch(err => {
++      process.stderr.write(`z4-aviso: no se pudo avisar a ${id}: ${err}\n`)
++    })
++  }
++}
++
++bot.on('my_chat_member', ctx => {
++  const u = ctx.myChatMember
++  const c = u.chat
++  if (c.type === 'private') return
++  const titulo = 'title' in c ? c.title : ''
++  const enLista = Boolean(loadAccess().groups[String(c.id)])
++  z4Aviso(
++    `Aviso de la puerta del bot: en «${titulo}» (${c.type}, ${c.id}), ${u.from.first_name} (${u.from.id}) ` +
++      `ha cambiado al bot de «${u.old_chat_member.status}» a «${u.new_chat_member.status}». ` +
++      (enLista ? 'Es un chat de la lista de acceso.' : 'NO está en la lista de acceso: el bot no lee ni escribe ahí.'),
++    { ev: 'miembro', chat: String(c.id), tipo: c.type, titulo, de: String(u.from.id),
++      antes: u.old_chat_member.status, ahora: u.new_chat_member.status, en_lista: enLista },
++  )
++})
++
++bot.on('message:migrate_to_chat_id', ctx => {
++  const nuevo = String(ctx.message.migrate_to_chat_id)
++  const titulo = 'title' in ctx.chat ? ctx.chat.title : ''
++  z4Aviso(
++    `Aviso de la puerta del bot: el grupo «${titulo}» (${ctx.chat.id}) ha pasado a supergrupo con el ID ${nuevo}. ` +
++      'Hasta cambiar access.json y volver a meter el bot, no le llega nada (README del bot).',
++    { ev: 'supergrupo', chat: String(ctx.chat.id), nuevo, titulo },
++  )
++})
++
+ // Retry polling with backoff on any error. Previously only 409 was retried —
+ // a single ETIMEDOUT/ECONNRESET/DNS failure rejected bot.start(), the catch
+ // returned, and polling stopped permanently while the process stayed alive
