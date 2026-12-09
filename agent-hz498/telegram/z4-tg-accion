@@ -1,0 +1,21 @@
+#!/bin/bash
+# z4-tg-accion — hook PostToolUse y PostToolUseFailure del bot de Telegram: apunta en journald (etiqueta z4-tg-acciones)
+# cada herramienta que usa una sesión tg-* o la centralita: qué, sobre qué (orden, fichero, URL…) y si falló.
+# Va en la política gestionada (/etc/claude-code/managed-settings.d/z4-telegram-registro.json), porque en hz498 solo
+# valen esos hooks (allowManagedHooksOnly). Salta en todas las sesiones, pero solo apunta las que llevan Z4_TAREA
+# (la ponen z4-tarea y z4-centralita). No guarda lo que devuelve la herramienta (puede llevar secretos).
+# Nunca bloquea: sale siempre con 0. Ver: sudo z4-tg-registro [AAAA-MM-DD]
+[ -n "${Z4_TAREA:-}" ] || exit 0
+jq -c --arg tarea "$Z4_TAREA" '
+  def corta: if type == "string" then . else tojson end | if length > 2000 then .[:2000] + "…" else . end;
+  (.tool_input // {}) as $i
+  | {tarea: $tarea, sesion: .session_id, ev: .hook_event_name, tool: .tool_name,
+     que: (if   .tool_name == "Bash"                         then $i.command
+           elif (.tool_name | test("^(Read|Write|Edit)$"))    then $i.file_path
+           elif .tool_name == "WebFetch"                     then $i.url
+           elif .tool_name == "WebSearch"                    then $i.query
+           elif (.tool_name | test("^(Glob|Grep)$"))          then ($i | {pattern, path} | del(.[] | nulls))
+           else $i end | corta),
+     error: (.error // null)}
+  | del(.. | nulls)' 2>/dev/null | logger -t z4-tg-acciones 2>/dev/null
+exit 0

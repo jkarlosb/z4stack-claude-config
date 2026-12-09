@@ -1,0 +1,6 @@
+{
+  "hooks": {
+    "PostToolUse": [{"hooks": [{"type": "command", "command": "/usr/local/bin/z4-tg-accion", "timeout": 10}]}],
+    "PostToolUseFailure": [{"hooks": [{"type": "command", "command": "/usr/local/bin/z4-tg-accion", "timeout": 10}]}]
+  }
+}

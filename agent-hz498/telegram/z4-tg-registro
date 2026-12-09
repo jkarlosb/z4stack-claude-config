@@ -1,0 +1,16 @@
+#!/bin/bash
+# z4-tg-registro — vuelca el registro del bot de Telegram de un día (hora de Madrid) desde journald, que es la fuente
+# de la verdad: lo apuntan la puerta y z4-telegram-enviar (como tg_puerta), las sesiones tg-* (como agent) y la
+# centralita (como telegram_agent). Filtra
+# por usuario, así que una línea con la etiqueta pero escrita por otro usuario no sale. Solo lee; root vía sudo.
+# Uso: sudo /usr/local/bin/z4-tg-registro [AAAA-MM-DD]   (por defecto, ayer). Al final, el SHA-256 de lo volcado.
+set -euo pipefail
+export TZ=Europe/Madrid
+dia=${1:-$(date -d yesterday +%F)}
+if ! [[ $dia =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]] || ! date -d "$dia" >/dev/null 2>&1; then echo "Fecha no válida: $dia" >&2; exit 2; fi
+p=$(id -u tg_puerta); a=$(id -u agent); c=$(id -u telegram_agent)
+salida=$(journalctl -q --no-pager -o short-iso-precise --since "$dia 00:00:00" --until "$(date -d "$dia +1 day" +%F) 00:00:00" \
+  SYSLOG_IDENTIFIER=z4-tg-puerta _UID="$p" + SYSLOG_IDENTIFIER=z4-tg-enviar _UID="$p" + SYSLOG_IDENTIFIER=z4-tg-acciones _UID="$a" + SYSLOG_IDENTIFIER=z4-tg-acciones _UID="$c")
+[ -n "$salida" ] && salida+=$'\n'
+printf '%s' "$salida"
+printf '# %s · %s líneas · sha256 %s (de las líneas de arriba)\n' "$dia" "$(printf '%s' "$salida" | grep -c . || true)" "$(printf '%s' "$salida" | sha256sum | cut -d' ' -f1)"

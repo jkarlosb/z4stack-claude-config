@@ -6,3 +6,5 @@ telegram_agent ALL=(agent) NOPASSWD: /usr/local/bin/z4-tarea
 telegram_agent ALL=(agent) NOPASSWD: /usr/local/bin/z4-pendientes
 # Las sesiones de tarea contestan en el grupo que pidió la tarea.
 agent ALL=(tg_puerta) NOPASSWD: /usr/local/bin/z4-telegram-enviar
+# Registro del bot: agent vuelca de journald las líneas del bot de un día (solo lectura) para la copia legible en Docs.
+agent ALL=(root) NOPASSWD: /usr/local/bin/z4-tg-registro "", /usr/local/bin/z4-tg-registro [0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]

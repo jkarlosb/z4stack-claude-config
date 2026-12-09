@@ -73,10 +73,16 @@ if ! echo "$WHISPER_SHA  $m" | sha256sum -c --quiet - 2>/dev/null; then
 fi
 
 echo "== Scripts"
-install -m 755 -o root -g root z4-telegram-puerta z4-tarea z4-telegram-enviar z4-centralita z4-transcribir z4-pendientes /usr/local/bin/
+install -m 755 -o root -g root z4-telegram-puerta z4-tarea z4-telegram-enviar z4-centralita z4-transcribir z4-pendientes z4-tg-accion z4-tg-registro /usr/local/bin/
 install -d -m 755 /usr/local/lib/z4-telegram/bin
 install -m 755 -o root -g root bun-lanzador /usr/local/lib/z4-telegram/bin/bun
+install -m 755 -o root -g root z4-tg-registro-mcp /usr/local/lib/z4-telegram/z4-tg-registro-mcp
 install -m 644 -o root -g root tarea-settings.json /usr/local/lib/z4-telegram/tarea-settings.json
+
+echo "== Registro: hook de acciones en la política gestionada de Claude Code (en hz498 solo valen esos hooks)"
+install -d -m 755 -o root -g root /etc/claude-code/managed-settings.d
+jq -e . managed-registro.json >/dev/null
+install -m 644 -o root -g root managed-registro.json /etc/claude-code/managed-settings.d/z4-telegram-registro.json
 
 echo "== Centralita (telegram_agent)"
 install -d -m 750 -o telegram_agent -g telegram_agent /home/telegram_agent/trabajo

@@ -9,4 +9,5 @@ export HOME=/var/lib/z4-telegram TELEGRAM_STATE_DIR=/var/lib/z4-telegram TELEGRA
 TELEGRAM_BOT_TOKEN=$(awk -F= '/^TELEGRAM_BOT_TOKEN=/{print $2; exit}' /var/lib/z4-telegram/.env)
 export TELEGRAM_BOT_TOKEN
 cd /opt/z4-telegram/plugin
-exec /opt/z4-telegram/bun server.ts
+# Entre Claude y el servidor va z4-tg-registro-mcp, que apunta en journald lo que entra y sale (etiqueta z4-tg-puerta).
+exec /usr/local/lib/z4-telegram/z4-tg-registro-mcp

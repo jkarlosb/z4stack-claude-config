@@ -1,0 +1,102 @@
+#!/usr/bin/python3 -I
+# z4-tg-registro-mcp — se pone entre Claude Code (la centralita) y el servidor del plugin de Telegram, reenvía cada
+# línea MCP sin tocarla y apunta en journald (etiqueta z4-tg-puerta) lo que importa: mensajes que entran de Telegram,
+# respuestas que salen y permisos. Corre como tg_puerta (lo lanza z4-telegram-puerta). Si el registro falla, el
+# reenvío sigue: un fallo al apuntar nunca corta el bot.
+# Ver: journalctl SYSLOG_IDENTIFIER=z4-tg-puerta _UID=$(id -u tg_puerta)
+import json, signal, subprocess, sys, syslog, threading
+
+HIJO = ["/opt/z4-telegram/bun", "server.ts"]   # en /opt/z4-telegram/plugin (lo fija z4-telegram-puerta)
+MAX = 4000                                      # caracteres de texto por entrada como máximo
+SALIDA = {"reply", "react", "edit_message", "download_attachment"}
+
+syslog.openlog("z4-tg-puerta", 0, syslog.LOG_USER)
+llamadas = {}   # id de JSON-RPC → herramienta, para apuntar si la llamada salió bien
+
+
+def corta(v):
+    if isinstance(v, (bool, int, float)):
+        return v
+    s = v if isinstance(v, str) else json.dumps(v, ensure_ascii=False)
+    return s if len(s) <= MAX else s[:MAX] + f"…[+{len(s) - MAX}]"
+
+
+def apunta(ev, **campos):
+    try:
+        linea = json.dumps({"ev": ev, **{k: corta(v) for k, v in campos.items() if v is not None}}, ensure_ascii=False)
+        syslog.syslog(syslog.LOG_INFO, linea)
+    except Exception:
+        pass
+
+
+def de_claude(m):
+    """Claude → puerta: llamadas a herramientas de Telegram y peticiones de permiso."""
+    met = m.get("method")
+    p = m.get("params") or {}
+    if met == "tools/call":
+        nombre, a = p.get("name"), p.get("arguments") or {}
+        if nombre in SALIDA:
+            llamadas[m.get("id")] = nombre
+            apunta("sale", tool=nombre, chat=a.get("chat_id"), msg=a.get("message_id") or a.get("reply_to"),
+                   texto=a.get("text") or a.get("emoji") or a.get("file_id"), files=a.get("files"))
+    elif met == "notifications/claude/channel/permission_request":
+        apunta("permiso_pedido", id=p.get("request_id"), tool=p.get("tool_name"),
+               descripcion=p.get("description"), entrada=p.get("input_preview"))
+
+
+def de_puerta(m):
+    """Puerta → Claude: mensajes que entran, respuestas de permiso y resultado de las herramientas."""
+    met = m.get("method")
+    p = m.get("params") or {}
+    if met == "notifications/claude/channel":
+        meta = p.get("meta") or {}
+        adjunto = {k: v for k, v in meta.items() if k.startswith("attachment_") or k == "image_path"}
+        apunta("entra", chat=meta.get("chat_id"), msg=meta.get("message_id"), user=meta.get("user"),
+               user_id=meta.get("user_id"), ts=meta.get("ts"), texto=p.get("content"), adjunto=adjunto or None)
+    elif met == "notifications/claude/channel/permission":
+        apunta("permiso_respuesta", id=p.get("request_id"), decision=p.get("behavior"))
+    elif "id" in m and m.get("id") in llamadas:
+        tool = llamadas.pop(m["id"])
+        r = m.get("result") or {}
+        texto = " ".join(c.get("text", "") for c in r.get("content", []) if isinstance(c, dict))
+        apunta("resultado", tool=tool, error=bool(m.get("error") or r.get("isError")),
+               texto=texto or (m.get("error") or {}).get("message"))
+
+
+def reenvia(origen, destino, mira):
+    for linea in iter(origen.readline, b""):
+        try:
+            destino.write(linea)
+            destino.flush()
+        except (BrokenPipeError, ValueError):
+            break
+        try:
+            m = json.loads(linea)
+            if isinstance(m, dict):
+                mira(m)
+        except Exception:
+            pass
+
+
+def entrada(hijo):
+    reenvia(sys.stdin.buffer, hijo.stdin, de_claude)   # termina cuando Claude cierra la conexión
+    try:
+        hijo.stdin.close()                             # y así el servidor se apaga solo
+    except Exception:
+        pass
+
+
+def main():
+    hijo = subprocess.Popen(HIJO, stdin=subprocess.PIPE, stdout=subprocess.PIPE)
+    for s in (signal.SIGTERM, signal.SIGINT, signal.SIGHUP):
+        signal.signal(s, lambda n, f: hijo.send_signal(n))
+    apunta("arranca", pid=str(hijo.pid))
+    threading.Thread(target=entrada, args=(hijo,), daemon=True).start()
+    reenvia(hijo.stdout, sys.stdout.buffer, de_puerta)  # hasta que el servidor termina
+    codigo = hijo.wait()
+    apunta("para", codigo=str(codigo))
+    sys.exit(codigo)
+
+
+if __name__ == "__main__":
+    main()

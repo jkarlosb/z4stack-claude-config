@@ -23,5 +23,10 @@ args=(--form-string "chat_id=$chat" -F "text=<$real")
 [ -n "$msg" ] && args+=(--form-string "reply_parameters={\"message_id\":$msg,\"allow_sending_without_reply\":true}")
 # La URL lleva el token: va por -K (stdin) para que no se vea en la lista de procesos.
 respuesta=$(printf 'url = "https://api.telegram.org/bot%s/sendMessage"\n' "$token" | curl -sS --max-time 20 -K - "${args[@]}")
-if printf '%s' "$respuesta" | jq -e .ok >/dev/null; then echo "Enviado al grupo $chat"; else
+ok=$(printf '%s' "$respuesta" | jq -r '.ok // false')
+# Registro (journald, etiqueta z4-tg-enviar): qué tarea, a qué chat, si salió y el texto enviado.
+jq -cn --arg tarea "$tarea" --arg chat "$chat" --arg ok "$ok" --arg id "$(printf '%s' "$respuesta" | jq -r '.result.message_id // empty')" \
+  --rawfile texto "$real" '{ev: "sale", tarea: $tarea, chat: $chat, ok: ($ok == "true"), msg: $id, texto: $texto}' \
+  | logger -t z4-tg-enviar || true
+if [ "$ok" = true ]; then echo "Enviado al grupo $chat"; else
   echo "Telegram ha respondido con error: $(printf '%s' "$respuesta" | jq -r '.description // "sin detalle"')" >&2; exit 4; fi
