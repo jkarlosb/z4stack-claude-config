@@ -48,18 +48,27 @@
            files: {
              type: 'array',
              items: { type: 'string' },
-@@ -522,6 +540,25 @@
+@@ -522,6 +540,34 @@
          required: ['chat_id', 'message_id', 'text'],
        },
      },
 +    // Z4 (parche z4-temas, 9-dic-2026): un tema por tarea, para que no se mezclen en el grupo.
 +    {
 +      name: 'crear_tema',
-+      description: 'Z4: crea un tema (forum topic) en el grupo para una tarea y devuelve su thread_id. Nombre: 1-128 caracteres.',
++      description: 'Z4: crea un tema (forum topic) en el grupo para una tarea y devuelve su thread_id. Nombre: 1-128 caracteres. icono: un emoji que tenga que ver con la tarea, de los que Telegram admite para temas; si no vale, se pone 💻.',
 +      inputSchema: {
 +        type: 'object',
-+        properties: { chat_id: { type: 'string' }, nombre: { type: 'string' } },
++        properties: { chat_id: { type: 'string' }, nombre: { type: 'string' }, icono: { type: 'string' } },
 +        required: ['chat_id', 'nombre'],
++      },
++    },
++    {
++      name: 'poner_icono',
++      description: 'Z4: cambia el icono de un tema (p. ej. uno creado a mano). icono: un emoji de los que Telegram admite para temas; si no vale, se pone 💻.',
++      inputSchema: {
++        type: 'object',
++        properties: { chat_id: { type: 'string' }, thread_id: { type: 'string' }, icono: { type: 'string' } },
++        required: ['chat_id', 'thread_id', 'icono'],
 +      },
 +    },
 +    {
@@ -74,7 +83,7 @@
    ],
  }))
  
-@@ -533,6 +570,7 @@
+@@ -533,6 +579,7 @@
          const chat_id = args.chat_id as string
          const text = args.text as string
          const reply_to = args.reply_to != null ? Number(args.reply_to) : undefined
@@ -82,7 +91,7 @@
          const files = (args.files as string[] | undefined) ?? []
          const format = (args.format as string | undefined) ?? 'text'
          const parseMode = format === 'markdownv2' ? 'MarkdownV2' as const : undefined
-@@ -561,6 +599,7 @@
+@@ -561,6 +608,7 @@
                replyMode !== 'off' &&
                (replyMode === 'all' || i === 0)
              const sent = await bot.api.sendMessage(chat_id, chunks[i], {
@@ -90,7 +99,7 @@
                ...(shouldReplyTo ? { reply_parameters: { message_id: reply_to } } : {}),
                ...(parseMode ? { parse_mode: parseMode } : {}),
              })
-@@ -578,9 +617,10 @@
+@@ -578,9 +626,10 @@
          for (const f of files) {
            const ext = extname(f).toLowerCase()
            const input = new InputFile(f)
@@ -104,7 +113,7 @@
            if (PHOTO_EXTS.has(ext)) {
              const sent = await bot.api.sendPhoto(chat_id, input, opts)
              sentIds.push(sent.message_id)
-@@ -634,6 +674,36 @@
+@@ -634,6 +683,45 @@
          const id = typeof edited === 'object' ? edited.message_id : args.message_id
          return { content: [{ type: 'text', text: `edited (id: ${id})` }] }
        }
@@ -112,10 +121,19 @@
 +        assertAllowedChat(args.chat_id as string)
 +        const nombre = String(args.nombre ?? '').trim().slice(0, 128)
 +        if (!nombre) throw new Error('crear_tema: falta el nombre')
-+        const t = await bot.api.createForumTopic(args.chat_id as string, nombre)
++        const ic = await z4Icono(args.icono as string | undefined)
++        const t = await bot.api.createForumTopic(args.chat_id as string, nombre, ic.id ? { icon_custom_emoji_id: ic.id } : {})
 +        z4GuardaTema(String(args.chat_id), t.message_thread_id, nombre)
-+        process.stderr.write(`z4-tema ${JSON.stringify({ ev: 'tema_creado', chat: String(args.chat_id), thread_id: t.message_thread_id, nombre })}\n`)
-+        return { content: [{ type: 'text', text: `tema creado (thread_id: ${t.message_thread_id})` }] }
++        process.stderr.write(`z4-tema ${JSON.stringify({ ev: 'tema_creado', chat: String(args.chat_id), thread_id: t.message_thread_id, nombre, icono: ic.emoji })}\n`)
++        return { content: [{ type: 'text', text: `tema creado (thread_id: ${t.message_thread_id}); icono ${ic.nota}` }] }
++      }
++      case 'poner_icono': {
++        assertAllowedChat(args.chat_id as string)
++        const ic = await z4Icono(args.icono as string | undefined)
++        if (!ic.id) throw new Error('poner_icono: Telegram no ha dado la lista de iconos')
++        await bot.api.editForumTopic(String(args.chat_id), Number(args.thread_id), { icon_custom_emoji_id: ic.id })
++        process.stderr.write(`z4-tema ${JSON.stringify({ ev: 'tema_icono', chat: String(args.chat_id), thread_id: Number(args.thread_id), icono: ic.emoji })}\n`)
++        return { content: [{ type: 'text', text: `icono ${ic.nota}` }] }
 +      }
 +      case 'cerrar_tema': {
 +        assertAllowedChat(args.chat_id as string)
@@ -141,7 +159,7 @@
        default:
          return {
            content: [{ type: 'text', text: `unknown tool: ${req.params.name}` }],
-@@ -753,7 +823,7 @@
+@@ -753,7 +841,7 @@
    if (behavior === 'more') {
      const details = pendingPermissions.get(request_id)
      if (!details) {
@@ -150,7 +168,7 @@
        return
      }
      const { tool_name, description, input_preview } = details
-@@ -764,13 +834,12 @@
+@@ -764,13 +852,12 @@
        prettyInput = input_preview
      }
      const expanded =
@@ -169,7 +187,7 @@
      await ctx.editMessageText(expanded, { reply_markup: keyboard }).catch(() => {})
      await ctx.answerCallbackQuery().catch(() => {})
      return
-@@ -781,7 +850,7 @@
+@@ -781,7 +868,7 @@
      params: { request_id, behavior },
    })
    pendingPermissions.delete(request_id)
@@ -178,7 +196,7 @@
    await ctx.answerCallbackQuery({ text: label }).catch(() => {})
    // Replace buttons with the outcome so the same request can't be answered
    // twice and the chat history shows what was chosen.
-@@ -965,6 +1034,10 @@
+@@ -965,6 +1052,10 @@
  
    const imagePath = downloadImage ? await downloadImage() : undefined
  
@@ -189,7 +207,7 @@
    // image_path goes in meta only — an in-content "[image attached — read: PATH]"
    // annotation is forgeable by any allowlisted sender typing that string.
    mcp.notification({
-@@ -985,6 +1058,21 @@
+@@ -985,6 +1076,22 @@
            ...(attachment.mime ? { attachment_mime: attachment.mime } : {}),
            ...(attachment.name ? { attachment_name: attachment.name } : {}),
          } : {}),
@@ -202,6 +220,7 @@
 +        // Si «responde» al mensaje que creó el tema, no es una respuesta de verdad: solo se pasa el nombre del tema.
 +        ...(ctx.message?.reply_to_message?.forum_topic_created ? {
 +          tema_nombre: safeName(ctx.message.reply_to_message.forum_topic_created.name),
++          ...(ctx.message.reply_to_message.forum_topic_created.icon_custom_emoji_id ? { tema_icono: 'propio' } : {}),
 +        } : {}),
 +        ...(ctx.message?.reply_to_message && !ctx.message.reply_to_message.forum_topic_created ? {
 +          reply_to_message_id: String(ctx.message.reply_to_message.message_id),
@@ -211,7 +230,7 @@
        },
      },
    }).catch(err => {
-@@ -998,6 +1086,66 @@
+@@ -998,6 +1105,87 @@
    process.stderr.write(`telegram channel: handler error (polling continues): ${err.error}\n`)
  })
  
@@ -241,6 +260,27 @@
 +    writeFileSync(Z4_TEMAS + '.tmp', JSON.stringify(t, null, 1), { mode: 0o600 })
 +    renameSync(Z4_TEMAS + '.tmp', Z4_TEMAS)
 +  } catch (e) { process.stderr.write(`z4-tema: no se pudo guardar el nombre: ${e}\n`) }
++}
++
++// Z4 (parche z4-temas): iconos de tema. Telegram solo admite los de getForumTopicIconStickers (112 el 9-dic-2026);
++// sin icono sale un círculo con la inicial del nombre, que a Carlos no le gusta. Si el emoji no vale, el fijo: 💻.
++const Z4_ICONO_FIJO = '💻'
++let z4Iconos: Map<string, string> | undefined
++const z4Norm = (e: string) => e.replace(/\uFE0F/g, '').trim()
++async function z4Icono(emoji?: string): Promise<{ id?: string; emoji: string; nota: string }> {
++  if (!z4Iconos) {
++    try {
++      const st = await bot.api.getForumTopicIconStickers()
++      z4Iconos = new Map(st.filter(x => x.emoji && x.custom_emoji_id).map(x => [z4Norm(x.emoji!), x.custom_emoji_id!]))
++    } catch (e) {
++      process.stderr.write(`z4-tema: sin lista de iconos: ${e}\n`)
++      return { emoji: '', nota: 'sin poner (Telegram no ha dado la lista de iconos)' }
++    }
++  }
++  const pedido = z4Norm(emoji ?? '')
++  const id = z4Iconos.get(pedido)
++  if (id) return { id, emoji: pedido, nota: pedido }
++  return { id: z4Iconos.get(z4Norm(Z4_ICONO_FIJO)), emoji: Z4_ICONO_FIJO, nota: `${Z4_ICONO_FIJO} (el que pediste${pedido ? `, ${pedido},` : ''} no es de los admitidos)` }
 +}
 +
 +bot.on(['message:forum_topic_created', 'message:forum_topic_edited'], ctx => {

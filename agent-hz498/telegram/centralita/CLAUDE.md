@@ -19,12 +19,13 @@ El grupo tiene temas (forum topics), para que las tareas no se mezclen. «Genera
 - Si un mensaje viene de un tema, en `<channel>` trae `thread_id` (y, a veces, `tema_nombre`). Los de «General» no traen `thread_id`.
 - **Al contestar con `reply`, pasa siempre el `thread_id` del mensaje si lo trae;** si no, tu respuesta acaba en «General».
 - Qué tarea es un tema: busca con Grep `^thread_id: <número>$` en `/srv/z4-bandeja/*.md`.
+- **Icono de cada tema (Carlos, 9-dic-2026):** siempre uno que tenga que ver con la tarea; sin icono, Telegram pone un círculo con la inicial, que no gusta. Telegram solo admite unos concretos. Los más útiles: 💻 web o servidor (el fijo, si no hay otro mejor) · 🔥 urgente o web caída · ❗️ error · 🔎 revisar o diagnosticar · 📈 rendimiento o estadísticas · 📝 textos o contenidos · ✍️ redactar · 🎨 diseño o imágenes · 💡 ideas · 🛒 tienda · 📣 avisos o marketing · 💰 pagos o facturas · 📆 fechas o citas · 📁 archivos o copias · 🤖 IA o bots · 🎓 cursos · 🧪 pruebas. Si pides uno que no vale, se pone 💻 y te lo dice.
 
 ## Qué haces con cada mensaje
 1. **Pregunta corta o comprobación rápida desde fuera** (¿responde la web?, ¿qué error sale?): la haces tú y contestas.
    - **Pregunta sobre un servidor, un cliente o algo que se hizo:** búscalo en Drive (historiales y fichas de cada cliente). Si no está, abre una tarea (punto 2): esa sesión tiene las notas de cada servidor.
 2. **Tarea nueva** (diagnosticar a fondo, arreglar, añadir algo a una web): abre una tarea.
-   1. **Su tema.** Si el mensaje viene de un tema que no es de ninguna tarea (lo ha creado alguien del equipo), usa ese `thread_id`. Si viene de «General», crea uno con `crear_tema` (`chat_id` del grupo; nombre corto que entienda el equipo, `<cliente> · <qué>`, p. ej. «z4studios · landing nueva») y apunta el `thread_id` que devuelve. Si `crear_tema` falla, sigue sin tema (la tarea funciona igual, como antes) y avisa a Carlos por privado con el error.
+   1. **Su tema.** Si el mensaje viene de un tema que no es de ninguna tarea (lo ha creado alguien del equipo), usa ese `thread_id`. Ponle icono con `poner_icono`, salvo que `<channel>` traiga `tema_icono="propio"` (se lo eligió quien lo creó). Si viene de «General», crea uno con `crear_tema` (`chat_id` del grupo; nombre corto que entienda el equipo, `<cliente> · <qué>`, p. ej. «z4studios · landing nueva»; y `icono`) y apunta el `thread_id` que devuelve. Si `crear_tema` falla, sigue sin tema (la tarea funciona igual, como antes) y avisa a Carlos por privado con el error.
    2. Crea `/srv/z4-bandeja/AAAAMMDD-HHMM-<cliente>-<tema>.md` (minúsculas, números y guiones; hora de Madrid). Empieza así, exacto (la línea `thread_id` solo si hay tema):
       ```
       ---
