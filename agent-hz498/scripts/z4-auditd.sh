@@ -17,7 +17,7 @@ C=/root/z4-auditd-$(date +%Y%m%d-%H%M%S)
 if command -v auditctl >/dev/null && auditctl -s 2>/dev/null | grep -qx 'enabled 2'; then
   echo "auditd ya está con -e 2: los cambios de reglas solo entran al reiniciar; no toco nada"; exit 11
 fi
-for p in auditd audispd-plugins; do
+for p in auditd audispd-plugins libauparse0; do
   c=$(apt-cache policy "$p" | awk '/Candidate:/{print $2}')
   apt-cache madison "$p" | awk '{print $3}' | grep -qx "$V" || { echo "$p $V no está en apt (candidato: $c)"; exit 12; }
 done
@@ -25,9 +25,10 @@ done
 mkdir -m 700 "$C"
 dpkg-query -W -f='${Package} ${Version}\n' auditd audispd-plugins libauparse0 > "$C/paquetes-antes.txt" 2>&1 || true
 
-# 1) Paquetes, versión fija; sin recomendados
+# 1) Paquetes, versión fija; sin recomendados. libauparse0 también fijo: si no, apt coge la de
+#    jammy-updates, que exige actualizar libaudit1 (la usan sudo, sshd y systemd) y falla.
 DEBIAN_FRONTEND=noninteractive apt-get install -y -q --no-install-recommends \
-  "auditd=$V" "audispd-plugins=$V"
+  "auditd=$V" "audispd-plugins=$V" "libauparse0=$V"
 cp -p "$CF" "$R" "$C"/
 
 # 2) Rotación: 50 MB x 5 = 250 MB como mucho
