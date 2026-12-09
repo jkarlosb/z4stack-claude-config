@@ -39,3 +39,4 @@ Listado oficial de todos los servidores de Z4: [Z4 Servers](https://docs.google.
 ## Estado
 - Alta de agent-hz498: avance, lo que queda y el plan en `.claude/pendientes.md` (aquí).
 - CA en hardware (8-dic): la CA del Mac (Secure Enclave) ya vale en los 4 servidores y Carlos firma con `z4-firma`; la YubiKey llega el 16-dic. Documentado el 8-dic en Agentes IA («Cómo entra Claude en los servidores»). **Siguiente: la YubiKey (16-dic)** (pendientes → «Acceso de Claude a todos los servidores y documentación»).
+- Bot de Telegram (9-dic): en rodaje, con centralita (`telegram_agent`) y tareas `tg-*` de agent. Siguiente: pendientes → bloque «Telegram», «Relevo del 9-dic» (el registro necesita sudo antes del 9-dic a las 23:00 CET).
