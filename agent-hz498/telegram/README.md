@@ -29,6 +29,13 @@ El equipo (Aida, Nuria y Carlos) encarga tareas a Claude por Telegram. Fuente de
 - Cambiarla: editar aquí, commit y `sudo ./instalar.sh`, y reiniciar la centralita.
 - **Webs que la centralita abre sin pedir permiso:** `centralita/webs-z4.txt` (Z4 y clientes, con subdominios; `instalar.sh` las añade a su `settings.json`). Las demás piden permiso a Carlos por privado. Sugerencias de mensaje desactivadas (`promptSuggestionEnabled: false`): confundían y nadie escribe ahí. (9-dic-2026)
 
+## Si el bot deja de leer el grupo o hay que volver a meterlo
+- **Ajustes que cambian el ID del grupo:** en un grupo normal, activar el historial visible para los nuevos (y otros ajustes de supergrupo) lo convierte en supergrupo con otro ID (`-100…`). Como el bot no puede unirse a grupos, se queda fuera y la puerta no recibe nada, sin dejar rastro. Pasó el 9-dic-2026 a las 17:00 (`-5587167552` → `-1005910514077`). Un supergrupo ya no vuelve a cambiar de ID.
+- **Ver el ID real:** `getChatMemberCount` con el ID antiguo devuelve `migrate_to_chat_id`; `getChat` puede dar datos viejos en caché (9-dic-2026). Las consultas, como `tg_puerta` y con el token por `-K` (no en la línea de órdenes).
+- **Arreglo:** ID nuevo en `access.json` y en `centralita/CLAUDE.md`, commit, `sudo ./instalar.sh`, reiniciar la centralita y cambiar `chat_id` en la cabecera de las tareas abiertas de `/srv/z4-bandeja`. Volver a meter el bot (Carlos): BotFather `/setjoingroups` → Enable, añadirlo al grupo, `/setjoingroups` → Disable.
+- **Siempre que se vuelva a meter el bot (Carlos, 9-dic-2026), comprobar que nadie lo ha metido en otro grupo:** `getMe` con `can_join_groups: false` y el bot `member` del grupo con `getChatMember`. Telegram no da al bot la lista de sus grupos: lo que asegura que no hable en otro es la puerta (solo los chats de `access.json`).
+- **Lo que se dijo mientras estaba fuera no le llega:** pasárselo a la centralita (Carlos o la sesión de agent, por tmux) para que conteste con coherencia.
+
 ## Arrancar, parar y ver
 - Arrancar: `sudo -u telegram_agent -i /usr/local/bin/z4-centralita`
 - Ver: `sudo -u telegram_agent tmux -L tg attach -t centralita` (o Remote Control: «centralita»).
