@@ -7,6 +7,8 @@
 # Siempre -O clear y source-address de agent-hz498 (54.38.78.60); permit-pty solo en agent-*.
 # Deja <llave>-cert.pub junto a la llave, lo comprueba, lo enseña y lo copia al portapapeles.
 # Es para el Mac de Carlos (bash 3.2 de macOS). Copia en claude-config/agent-hz498/scripts/mac/.
+# En el Mac vive en ~/.ssh/z4-ca-mac/z4-firma.sh (alias z4-firma). Para actualizarla, desde el clon de
+# claude-config: git pull --ff-only && cp agent-hz498/scripts/mac/z4-firma.sh ~/.ssh/z4-ca-mac/
 set -euo pipefail
 CA=${Z4_CA:-$HOME/.ssh/z4-ca-mac/id_ecdsa_sk_rk}   # Z4_CA solo para pruebas
 IP=54.38.78.60/32
