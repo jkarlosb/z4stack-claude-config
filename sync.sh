@@ -6,6 +6,9 @@
 # la versión de la última sincronización, guardada en .git/z4-base/.
 # <servidor>/ solo lo escribe este servidor: se copia de aquí al repo, salvo si falta
 # aquí (servidor reinstalado), que se restaura desde el repo.
+# Solo toca lo que respalda (global/ y <servidor>/<proyecto>/{CLAUDE.md,memory,claude}):
+# el código a medias de otras sesiones (p. ej. <servidor>/telegram/) ni lo bloquea ni se mezcla.
+# Cada sesión hace commit de su código; el push sube todos los commits.
 set -euo pipefail
 
 SI=0
@@ -25,12 +28,23 @@ BASE=.git/z4-base
 TMP=$(mktemp -d)
 trap 'rm -rf "$TMP"' EXIT
 
-if [ -n "$(git status --porcelain)" ]; then
-  echo "El repo tiene cambios sin commit; revísalos antes:" >&2
-  git status --short >&2
+# Rutas que respalda este script; nada fuera de ellas se añade, se deshace ni se comprueba.
+P=(global/CLAUDE.md global/settings.json)
+while read -r carpeta _; do
+  case "$carpeta" in ''|'#'*) continue ;; esac
+  P+=("$S/$carpeta/CLAUDE.md" "$S/$carpeta/memory" "$S/$carpeta/claude")
+done < "$S/proyectos.txt"
+if [ -n "$(git status --porcelain -- "${P[@]}")" ]; then
+  echo "Hay cambios sin commit en lo que respalda sync.sh (no debería); revísalos antes:" >&2
+  git status --short -- "${P[@]}" >&2
   exit 1
 fi
-git pull -q --rebase
+otros=$(git status --porcelain)
+if [ -n "$otros" ]; then
+  echo "== Cambios sin commit de otras sesiones (no se tocan ni se suben):"
+  printf '%s\n' "$otros"
+fi
+git pull -q --rebase --autostash
 
 CAMBIOS_LOCALES=0
 # Deja en $1 (archivo del servidor) el contenido de $2. En modo prueba solo enseña el diff.
@@ -104,7 +118,7 @@ while read -r carpeta ruta; do
   fi
 done < "$S/proyectos.txt"
 
-git add -A global "$S"
+git add -A -- "${P[@]}"
 if git diff --cached --quiet; then
   echo "== Repo: sin cambios"
 else
@@ -114,25 +128,28 @@ else
 fi
 
 if [ "$SI" = 0 ]; then
-  git reset -q
-  git checkout -q -- .
-  git clean -fdq -- global "$S"
+  git reset -q -- "${P[@]}"
+  mapfile -t enhead < <(git ls-tree -r --name-only HEAD -- "${P[@]}")
+  [ "${#enhead[@]}" = 0 ] || git checkout -q HEAD -- "${enhead[@]}"
+  git clean -fdq -- "${P[@]}"
   [ "$CAMBIOS_LOCALES" = 0 ] && echo "== Servidor: sin cambios"
   echo "Modo prueba: no se ha tocado nada. Para aplicarlo: $0 --si [\"mensaje\"]"
   exit 0
 fi
 
-mkdir -p "$BASE"
-cp global/CLAUDE.md global/settings.json "$BASE/"
 if ! git diff --cached --quiet; then
   git commit -q -m "$MENSAJE"
 fi
-git push -q || { git pull -q --rebase && git push -q; }
+git push -q || { git pull -q --rebase --autostash && git push -q; }
 # Comprueba que el remoto tiene de verdad lo mismo que el repo local.
 git fetch -q
-if [ "$(git rev-parse HEAD)" != "$(git rev-parse '@{u}')" ] || [ -n "$(git status --porcelain)" ]; then
-  echo "ERROR: el push no ha quedado confirmado (local y remoto distintos o cambios sin commit):" >&2
+if [ "$(git rev-parse HEAD)" != "$(git rev-parse '@{u}')" ] || [ -n "$(git status --porcelain -- "${P[@]}")" ]; then
+  echo "ERROR: el push no ha quedado confirmado (local y remoto distintos o cambios sin commit en lo respaldado):" >&2
   git status -sb >&2
   exit 1
 fi
+# La base de la fusión se guarda solo con el push confirmado: si se guardara antes y el commit
+# o el push fallaran, la siguiente ejecución daría por borrado lo que no llegó a subirse.
+mkdir -p "$BASE"
+cp global/CLAUDE.md global/settings.json "$BASE/"
 echo "Hecho y subido: $(git log -1 --format='%h %s')"
