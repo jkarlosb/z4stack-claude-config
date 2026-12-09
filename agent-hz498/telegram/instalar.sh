@@ -9,6 +9,8 @@ SERVER_SHA=d902d7195a527b579b889cfdbf251fc24fd224a68e319ac6b7c3b691515c3458
 LOCK_SHA=39eac7ce248c09f338abcb6f682137ae4bf0dce19672b1c9be2fb7eb16bfcbe2
 BUN_VERSION=1.4.5
 BUN_ZIP_SHA=94559b3b528995a49452f9f2404cec74f2efd7d06e0a000a8cd214b02c3666eb
+WHISPER_COMMIT=5359861c739e955e79d9a303bcbc70fb988958b1   # huggingface.co/ggerganov/whisper.cpp (modelos)
+WHISPER_SHA=1be3a9b2063867b937e64e2ec7483364a79917e157fa98c5d94b5c1fffea987b   # ggml-small.bin
 
 echo "== Usuarios y grupos"
 getent group z4bandeja >/dev/null || groupadd z4bandeja
@@ -58,8 +60,20 @@ if [ ! -f "$dest/server.ts" ]; then
 fi
 ln -sfn "$dest" /opt/z4-telegram/plugin
 
+echo "== Transcripción de audios: whisper.cpp local (Ubuntu) + modelo small (fijo, con suma comprobada)"
+DEBIAN_FRONTEND=noninteractive apt-get install -y -q --no-install-recommends whisper.cpp opus-tools >/dev/null
+m=/usr/local/share/z4-whisper/ggml-small.bin
+if ! echo "$WHISPER_SHA  $m" | sha256sum -c --quiet - 2>/dev/null; then
+  t=$(mktemp -d)
+  curl -fsSL -o "$t/m.bin" "https://huggingface.co/ggerganov/whisper.cpp/resolve/$WHISPER_COMMIT/ggml-small.bin"
+  echo "$WHISPER_SHA  $t/m.bin" | sha256sum -c --quiet -
+  install -d -m 755 /usr/local/share/z4-whisper
+  install -m 644 -o root -g root "$t/m.bin" "$m"
+  rm -rf "$t"
+fi
+
 echo "== Scripts"
-install -m 755 -o root -g root z4-telegram-puerta z4-tarea z4-telegram-enviar z4-centralita /usr/local/bin/
+install -m 755 -o root -g root z4-telegram-puerta z4-tarea z4-telegram-enviar z4-centralita z4-transcribir /usr/local/bin/
 install -d -m 755 /usr/local/lib/z4-telegram/bin
 install -m 755 -o root -g root bun-lanzador /usr/local/lib/z4-telegram/bin/bun
 install -m 644 -o root -g root tarea-settings.json /usr/local/lib/z4-telegram/tarea-settings.json

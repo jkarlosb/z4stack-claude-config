@@ -10,6 +10,7 @@ El equipo (Aida, Nuria y Carlos) encarga tareas a Claude por Telegram. Fuente de
 | Lanzador (`bun-lanzador` → `/usr/local/lib/z4-telegram/bin/bun`) | — | El plugin arranca su servidor con `bun`; el lanzador lo cambia por la puerta vía sudo. La seguridad no depende de él. |
 | `z4-tarea` | `agent` | La centralita abre una sesión de agent-hz498 por tarea (`tg-<tarea>`, tmux `claude-rc` y Remote Control) o le avisa de mensajes nuevos. Máximo 3 a la vez. |
 | `z4-telegram-enviar` | `tg_puerta` | Una sesión de tarea contesta en el grupo de esa tarea (sale de la cabecera del fichero y tiene que estar en `access.json`). |
+| `z4-transcribir` | `telegram_agent` | Pasa a texto los audios de voz en local (whisper.cpp de Ubuntu + modelo `small` en `/usr/local/share/z4-whisper`, con suma fija): el audio no sale del servidor. ~1,4 × la duración del audio y ~750 MiB de RAM; una a la vez (medido el 8-dic-2026). |
 | Bandeja `/srv/z4-bandeja` | grupo `z4bandeja` | Un fichero por tarea; reglas de las sesiones en `~/work/.claude/telegram.md`. |
 
 ## Por qué es imposible que hable con otros (no depende de Claude)
@@ -31,4 +32,4 @@ El equipo (Aida, Nuria y Carlos) encarga tareas a Claude por Telegram. Fuente de
 - Tareas abiertas: `sudo -u agent /usr/local/bin/z4-tarea lista`.
 
 ## Deshacer todo
-`tmux` parado y después, como root: `rm -f /etc/sudoers.d/z4-telegram /usr/local/bin/{z4-telegram-puerta,z4-tarea,z4-telegram-enviar,z4-centralita}; rm -r /usr/local/lib/z4-telegram /opt/z4-telegram /var/lib/z4-telegram; userdel -r telegram_agent; userdel tg_puerta; groupdel z4bandeja` (la bandeja `/srv/z4-bandeja` y `/etc/z4`, con copia antes).
+`tmux` parado y después, como root: `rm -f /etc/sudoers.d/z4-telegram /usr/local/bin/{z4-telegram-puerta,z4-tarea,z4-telegram-enviar,z4-centralita,z4-transcribir}; rm -r /usr/local/lib/z4-telegram /opt/z4-telegram /var/lib/z4-telegram /usr/local/share/z4-whisper; apt purge whisper.cpp opus-tools; userdel -r telegram_agent; userdel tg_puerta; groupdel z4bandeja` (la bandeja `/srv/z4-bandeja` y `/etc/z4`, con copia antes).

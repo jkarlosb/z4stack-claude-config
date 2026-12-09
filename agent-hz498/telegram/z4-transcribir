@@ -1,0 +1,19 @@
+#!/bin/bash
+# z4-transcribir — pasa a texto un audio de voz de Telegram (ogg/opus), en local: el audio no sale de agent-hz498.
+# La usa la centralita (telegram_agent) tras download_attachment: z4-transcribir /var/lib/z4-telegram/inbox/<audio>
+# Salida: el texto por stdout. Modelo whisper.cpp «small» (instalar.sh): ~1,4 × la duración del audio y ~750 MiB de RAM
+# (medido el 8-dic-2026 en agent-hz498 con 4 hilos).
+set -euo pipefail
+MODELO=/usr/local/share/z4-whisper/ggml-small.bin
+f=${1:?Uso: z4-transcribir <audio.ogg>}
+[ -f "$f" ] && [ ! -L "$f" ] || { echo "z4-transcribir: no existe $f" >&2; exit 2; }
+
+# Una transcripción a la vez: dos juntas no caben en la RAM libre.
+exec 9<"$0"
+flock 9
+
+t=$(mktemp -d)
+trap 'rm -rf "$t"' EXIT
+opusdec --quiet --rate 16000 "$f" "$t/audio.wav" 2>/dev/null \
+  || { echo "z4-transcribir: no es un audio ogg/opus válido: $f" >&2; exit 3; }
+timeout 900 nice -n 10 whisper-cli -m "$MODELO" -f "$t/audio.wav" -l es -t "$(nproc)" -nt -np 2>/dev/null
