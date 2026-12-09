@@ -2,6 +2,10 @@
 # Sincroniza la configuración de Claude Code de este servidor con el repo claude-config.
 #   sync.sh                   enseña qué cambiaría (solo hace git pull en el repo)
 #   sync.sh --si ["mensaje"]  aplica los cambios, hace commit y push
+#   --acepto-borrados         (con --si) deja que la fusión quite líneas del global de este servidor
+# Barreras (Carlos, 9-dic-2026; una prueba quitó una regla del global): nunca borra líneas del
+# global sin --acepto-borrados, copia cada fichero antes de escribirlo (~/.claude/z4-sync-copias,
+# las 20 últimas) y, con el HOME real, solo se ejecuta desde ~/claude-config.
 # global/ es común a todos los servidores: se fusiona a 3 bandas (git merge-file) con
 # la versión de la última sincronización, guardada en .git/z4-base/.
 # <servidor>/ solo lo escribe este servidor: se copia de aquí al repo, salvo si falta
@@ -13,14 +17,27 @@ set -euo pipefail
 
 SI=0
 MENSAJE=""
-case "${1:-}" in
-  "") ;;
-  --si) SI=1; MENSAJE=${2:-} ;;
-  *) echo "Uso: $0 [--si [\"mensaje del commit\"]]" >&2; exit 2 ;;
-esac
+BORRADOS=0
+while [ $# -gt 0 ]; do
+  case "$1" in
+    --si) SI=1; if [ $# -gt 1 ] && [[ $2 != --* ]]; then MENSAJE=$2; shift; fi ;;
+    --acepto-borrados) BORRADOS=1 ;;
+    *) echo "Uso: $0 [--si [\"mensaje del commit\"]] [--acepto-borrados]" >&2; exit 2 ;;
+  esac
+  shift
+done
 
 R=$(cd "$(dirname "$0")" && pwd)
+# Barrera 3: con el HOME real, solo desde el repo de verdad (una copia de prueba escribiría
+# en el ~/.claude real). Para probar el script, con HOME falso.
+HOME_REAL=$(getent passwd "$(id -un)" | cut -d: -f6)
+if [ "$(cd "$HOME" && pwd -P)" = "$(cd "$HOME_REAL" && pwd -P)" ] && \
+   [ "$(cd "$R" && pwd -P)" != "$(cd "$HOME_REAL/claude-config" 2>/dev/null && pwd -P)" ]; then
+  echo "sync.sh: con el HOME real solo se ejecuta desde $HOME_REAL/claude-config (este es $R). Para probarlo, con HOME falso." >&2
+  exit 1
+fi
 cd "$R"
+COPIAS=~/.claude/z4-sync-copias
 S=$(cat .servidor 2>/dev/null) || { echo "Falta $R/.servidor (nombre clave del servidor)" >&2; exit 1; }
 [ -f "$S/proyectos.txt" ] || { echo "Falta $R/$S/proyectos.txt" >&2; exit 1; }
 MENSAJE=${MENSAJE:-"chore($S): actualiza configuración de Claude Code"}
@@ -55,6 +72,13 @@ a_local() {
   diff -uN "$1" "$2" || true
   if [ "$SI" = 1 ]; then
     mkdir -p "$(dirname "$1")"
+    # Barrera 2: copia con fecha antes de escribir; se guardan las 20 últimas de cada fichero.
+    if [ -f "$1" ]; then
+      local n; n=$(basename "$1")
+      mkdir -p "$COPIAS"
+      cp -p "$1" "$COPIAS/$n.$(date +%Y%m%d-%H%M%S)"
+      find "$COPIAS" -maxdepth 1 -name "$n.*" -printf '%f\n' | sort -r | tail -n +21 | sed "s|^|$COPIAS/|" | xargs -r rm -f
+    fi
     cp "$2" "$1"
   fi
 }
@@ -78,6 +102,16 @@ for f in CLAUDE.md settings.json; do
     diff -u "$r" "$l" >&2 || true
     echo "Decide qué versión vale y copia una encima de la otra antes de seguir." >&2
     exit 1
+  fi
+  # Barrera 1: la fusión nunca quita (ni cambia) líneas del global de este servidor sin permiso expreso.
+  if [ -f "$l" ] && ! cmp -s "$l" "$m"; then
+    quita=$(diff "$l" "$m" | grep -c '^<' || true)
+    if [ "$quita" -gt 0 ] && [ "$BORRADOS" = 0 ]; then
+      echo "ALTO: la fusión quitaría o cambiaría $quita línea(s) de $l. Líneas que se perderían:" >&2
+      diff "$l" "$m" | grep '^<' >&2 || true
+      echo "No se ha tocado nada. Si es a propósito: $0 --si [\"mensaje\"] --acepto-borrados" >&2
+      exit 1
+    fi
   fi
   a_local "$l" "$m"
   cp "$m" "$r"
