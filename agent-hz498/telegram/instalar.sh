@@ -72,6 +72,12 @@ if ! echo "$WHISPER_SHA  $m" | sha256sum -c --quiet - 2>/dev/null; then
   rm -rf "$t"
 fi
 
+echo "== Adjuntos recibidos (audios, fotos, documentos): se borran a los 3 días (systemd-tmpfiles-clean.timer, a diario)"
+# El plugin no borra nunca la carpeta inbox. El original sigue en Telegram; el texto de los audios queda en la
+# conversación de la centralita y, si es tarea, en la bandeja.
+echo 'e /var/lib/z4-telegram/inbox - - - 3d' > /etc/tmpfiles.d/z4-telegram.conf
+chmod 644 /etc/tmpfiles.d/z4-telegram.conf
+
 echo "== Scripts"
 install -m 755 -o root -g root z4-telegram-puerta z4-tarea z4-telegram-enviar z4-centralita z4-transcribir z4-pendientes z4-tg-accion z4-tg-registro /usr/local/bin/
 install -d -m 755 /usr/local/lib/z4-telegram/bin
