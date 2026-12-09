@@ -24,7 +24,7 @@ El equipo (Aida, Nuria y Carlos) encarga tareas a Claude por Telegram. Fuente de
 
 ## Lista de acceso (`access.json`)
 - `allowFrom`: solo Carlos (mensajes privados al bot y aprobación de permisos).
-- Cambiarla: editar aquí, commit y `sudo ./instalar.sh`, y reiniciar la centralita.
+- `groups`: un solo grupo (Aida, Nuria, Carlos y el bot); `allowFrom` = los tres. `requireMention: false` (9-dic-2026): le llegan todos los mensajes del grupo y la centralita decide si son para ella (regla en su CLAUDE.md). Sin reacción 👀 (`ackReaction` vacío), para no marcar las charlas entre vosotros.
 - Cambiarla: editar aquí, commit y `sudo ./instalar.sh`, y reiniciar la centralita.
 
 ## Arrancar, parar y ver

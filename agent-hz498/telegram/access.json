@@ -5,7 +5,7 @@
   ],
   "groups": {
     "-5587167552": {
-      "requireMention": true,
+      "requireMention": false,
       "allowFrom": [
         "217885049",
         "1682996204",
@@ -14,5 +14,5 @@
     }
   },
   "pending": {},
-  "ackReaction": "👀"
+  "ackReaction": ""
 }
