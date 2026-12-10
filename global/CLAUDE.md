@@ -151,7 +151,8 @@ O) Z4 Studios: documentación de clientes
 - **Clientes y webs VIP (Carlos, 10-dic-2026).** Si cae una web VIP es una urgencia muy grave (puede hundir Z4); el resto es urgente, pero menos.
   - **Clientes VIP:** Borja, de IAP; Pedro Aparicio, de E-Contenidos SL (PR y varias webs más: [EC parte 1](https://docs.google.com/document/d/1xqxar3G_7XuGCvobxpn5U7JBUu7KJaZaT4PVoxu3uDk/edit)); Lucas, hijo de Pedro, de E-Contenidos Salud (Corner Salud).
   - **Webs VIP:** PR (prnoticias.com), IAP, Corner Salud y z4studios.com. La nuestra no es de cliente, pero si cae es grave: justo por debajo de las de clientes.
-  - **Que una web sea de un cliente VIP no la hace VIP** (p. ej. Grupo PR Noticias o NoroesteSalud no lo son).
+  - **Que una web sea de un cliente VIP no la hace VIP** (p. ej. Grupo PR Noticias o NoroesteSalud no lo son), salvo lo que pidan Pedro o Lucas (siguiente punto).
+  - **Pedro y Lucas, por encima de todos, también de Borja.** Si escriben ellos, Z4 les da prioridad como mínimo, sea de la web que sea, aunque no sea VIP; si lo piden urgente o lo consideran importante, es urgente. Solo por ser ellos.
   - **Personas:** todo el que escribe desde @prnoticias.com o @cornersalud.com es importante, sobre todo Giselle, Juli, Laura, Nico y Carleth. Es el mismo equipo para PR y Corner Salud, por eso se entremezclan.
   - Se aplica en agent-hz498: vigía de caídas (`~/.config/z4-site24x7/vip.txt`, nombres exactos de monitor) y vigía de soporte@ (`~/.config/z4-soporte/clientes.txt`).
 - **Licencias y créditos de imágenes: no son prioridad.** Elige fotos de origen legal (bancos de pago o gratuitos, Wikimedia…) y pon el crédito si la licencia lo pide, pero no le dediques análisis ni propuestas aparte (dónde se ve el crédito, recortes, alternativas). Si alguien reclama, ya se verá. (Carlos, 10-dic-2026: el crédito de la foto de Drucker queda recortado en la landing de Agentes IA, y le vale.)
