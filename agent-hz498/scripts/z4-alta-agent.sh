@@ -2,11 +2,11 @@
 # Z4 (6-dic-2026): alta del usuario agent (Claude desde agent-hz498), igual que en staging-hz499.
 # Uso (como root): z4-alta-agent.sh <principal>   p. ej. agent-foros
 # Deshacer: rm /etc/ssh/principales/agent (corta al momento); entero: restaurar
-# 90-z4-ca.conf.bck-20261206, systemctl reload ssh y userdel -r agent.
+# $F.bck-<fecha> (90-z4-ca.conf o sshd_config), systemctl reload ssh y userdel -r agent.
 set -euo pipefail
 P=${1:?falta el principal}
-F=/etc/ssh/sshd_config.d/90-z4-ca.conf
-B=$F.bck-20261206
+F=${Z4_SSHD_CONF:-/etc/ssh/sshd_config.d/90-z4-ca.conf}   # sin Include (OpenSSH < 8.2): /etc/ssh/sshd_config
+B=$F.bck-$(date +%Y%m%d-%H%M%S)
 
 if getent passwd agent >/dev/null; then echo "agent ya existe"; exit 10; fi
 if getent passwd 2002 >/dev/null || getent group 2002 >/dev/null; then echo "uid o gid 2002 ocupado"; exit 11; fi
@@ -33,7 +33,7 @@ EOF
 
 if ! sshd -t; then
   cp -p "$B" "$F"
-  echo "sshd -t falla: 90-z4-ca.conf restaurado, ssh sin recargar"
+  echo "sshd -t falla: $F restaurado, ssh sin recargar"
   exit 13
 fi
 echo "-- agent:";   sshd -T -C user=agent,host=x,addr=54.38.78.60   | grep -E '^(authorizedkeysfile|allowtcpforwarding|allowagentforwarding|x11forwarding|permittunnel) '

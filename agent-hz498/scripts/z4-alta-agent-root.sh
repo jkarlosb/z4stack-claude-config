@@ -5,14 +5,14 @@
 # y, al caducar, systemd cierra la sesión entera (sudo incluido). sudo sin contraseña: la llave es el certificado.
 # Uso (como root): z4-alta-agent-root.sh <principal>   p. ej. root-staging
 # Cortar al momento: rm /etc/ssh/principales/agent-root
-# Deshacer entero: cp -p 90-z4-ca.conf.bck-<fecha> 90-z4-ca.conf && systemctl reload ssh;
+# Deshacer entero: cp -p <F>.bck-<fecha> <F> (90-z4-ca.conf o sshd_config) && systemctl reload ssh;
 #   rm /etc/ssh/principales/agent-root /etc/sudoers.d/z4-agent-root /usr/local/sbin/z4-root-sesion;
 #   userdel -r agent-root
 set -euo pipefail
 P=${1:?falta el principal}
 U=agent-root
 N=2003
-F=/etc/ssh/sshd_config.d/90-z4-ca.conf
+F=${Z4_SSHD_CONF:-/etc/ssh/sshd_config.d/90-z4-ca.conf}   # sin Include (OpenSSH < 8.2): /etc/ssh/sshd_config
 B=$F.bck-$(date +%Y%m%d-%H%M%S)
 S=/etc/sudoers.d/z4-agent-root
 W=/usr/local/sbin/z4-root-sesion
@@ -97,7 +97,7 @@ Match User $U
 EOF
 if ! sshd -t; then
   cp -p "$B" "$F"
-  echo "sshd -t falla: 90-z4-ca.conf restaurado, ssh sin recargar (usuario, sudoers y wrapper quedan; ver Deshacer)"
+  echo "sshd -t falla: $F restaurado, ssh sin recargar (usuario, sudoers y wrapper quedan; ver Deshacer)"
   exit 13
 fi
 echo "-- $U:";      sshd -T -C user=$U,host=x,addr=54.38.78.60     | grep -E '^(authorizedkeysfile|disableforwarding|allowtcpforwarding|allowstreamlocalforwarding|permittunnel|permittty|exposeauthinfo|forcecommand) '
