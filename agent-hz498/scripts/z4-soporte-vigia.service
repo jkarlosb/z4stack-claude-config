@@ -1,0 +1,8 @@
+# Una pasada del vigía de soporte@ (correo urgente -> Telegram). Ver la cabecera de z4-soporte-vigia.
+[Unit]
+Description=Z4: vigía de soporte@ (una pasada)
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/bin/z4-soporte-vigia
+TimeoutStartSec=15min

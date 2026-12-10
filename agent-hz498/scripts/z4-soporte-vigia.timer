@@ -1,0 +1,10 @@
+# Lanza el vigía de soporte@ cada 2 minutos (segundo 40, para no coincidir con el vigía de webs, que va en el 20).
+[Unit]
+Description=Z4: vigía de soporte@, cada 2 minutos
+
+[Timer]
+OnCalendar=*:0/2:40
+AccuracySec=5s
+
+[Install]
+WantedBy=timers.target
