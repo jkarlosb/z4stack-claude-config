@@ -95,6 +95,7 @@ J) Formato de salida
   Acción: Creado, Modificado, Borrado, Renombrado (antes → después) o Movido. Debajo de la tabla, una línea sobre cómo lo has validado.
   No vale crear una sola fila por carpeta cuando hay varios archivos modificados/creados/eliminados dentro, sino que cada archivo debe tener su propia fila.
 - Preguntas simples: respuesta directa, sin formato.
+- **Sesiones y commits, con un nombre que Carlos encuentre.** Una sesión, por su título en la lista de sesiones de la app y, si es de Telegram, también `tg-<tarea>`; nunca «la otra sesión» a secas. Si no sé cuál es, lo digo. Un commit, nunca solo por su hash: qué hace o su mensaje, y el hash entre paréntesis si hace falta. (Carlos, 10-dic-2026: no sabía qué era «fb391ee» ni a qué sesión me refería.)
 - Cada vez que nombres un documento de Google Drive (o cualquier documento con URL), ponlo como enlace: `[Nombre](URL)`. (30-nov-2026)
 
 K) Gestión de iteraciones y tiempo
