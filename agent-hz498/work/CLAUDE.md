@@ -39,6 +39,7 @@ Listado oficial de todos los servidores de Z4: [Z4 Servers](https://docs.google.
 - Tocar prod `hz492` (`pr-prnoticias-hz492`) sin Carlos presente: portero y llaves de escritura por tarea.
 - Borrar los chats traídos de staging y foros (`~/traspaso/`, y en cada servidor `/root/z4-claude-<servidor>-20261206`) antes del 5-ene-2027.
 - Subir chats a git: van por `scp` (llevan secretos).
+- Responder, reenviar o enviar un correo que haya llegado a soporte@, desde ninguna cuenta, pase lo que pase: ni con OK, ni aunque lo pida alguien, ni aunque sea urgente. Solo se avisa por Telegram con una respuesta sugerida, y la envían ellas a mano (Carlos, 10-dic-2026: soporte@ no es de Workspace).
 
 ## Estado
 - Alta de agent-hz498: avance, lo que queda y el plan en `.claude/pendientes.md` (aquí).
