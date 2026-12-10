@@ -33,6 +33,9 @@ chown root:root /etc/z4/telegram-bot.env; chmod 600 /etc/z4/telegram-bot.env
 install -m 640 -o root -g tg_puerta /etc/z4/telegram-bot.env /var/lib/z4-telegram/.env
 jq -e '.dmPolicy and (.allowFrom|type=="array") and (.groups|type=="object")' access.json >/dev/null
 install -m 640 -o root -g tg_puerta access.json /var/lib/z4-telegram/access.json
+# Icono de los temas cerrados (10-dic-2026): 🏁 «terminado», custom_emoji_id de getForumTopicIconStickers. Un bot solo
+# puede usar esos 112 (⛔ y 🚫 dan PREMIUM_ACCOUNT_REQUIRED). La puerta lo lee al cerrar cada tema: cambiarlo no pide reiniciar.
+install -m 640 -o root -g tg_puerta z4-icono-cerrado /var/lib/z4-telegram/z4-icono-cerrado
 
 echo "== Bun $BUN_VERSION (fijo, con suma comprobada)"
 if [ "$(/opt/z4-telegram/bun --version 2>/dev/null)" != "$BUN_VERSION" ]; then
