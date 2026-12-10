@@ -1,0 +1,10 @@
+# Lanza el vigía de webs caídas cada minuto (segundo 20, para no coincidir con los cron de en punto).
+[Unit]
+Description=Z4: vigía de webs caídas, cada minuto
+
+[Timer]
+OnCalendar=*:*:20
+AccuracySec=5s
+
+[Install]
+WantedBy=timers.target

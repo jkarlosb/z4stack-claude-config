@@ -1,0 +1,8 @@
+# Una pasada del vigía de webs caídas (Site24x7 -> Telegram). Ver la cabecera de z4-site24x7-vigia.
+[Unit]
+Description=Z4: vigía de webs caídas (una pasada)
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/bin/z4-site24x7-vigia
+TimeoutStartSec=120

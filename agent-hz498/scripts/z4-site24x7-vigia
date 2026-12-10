@@ -24,6 +24,13 @@
 #   vip.txt          opcional: una expresión regular por línea; si casa con el nombre del monitor, es cliente VIP
 # Estado (~/.local/state/z4-site24x7): vigia.json (contadores), token.json (access token, 600), vigia.lock
 # Registro: journald, etiqueta z4-vigia (journalctl -t z4-vigia).
+#
+# Instalado en agent-hz498 (usuario agent, sin sudo); la copia de referencia es la de claude-config:
+#   install -m 755 z4-site24x7-vigia ~/.local/bin/
+#   install -m 644 z4-site24x7-vigia.service z4-site24x7-vigia.timer ~/.config/systemd/user/
+#   systemctl --user daemon-reload && systemctl --user enable --now z4-site24x7-vigia.timer
+# Pararlo: systemctl --user disable --now z4-site24x7-vigia.timer (Site24x7 avisará de que falta el latido).
+# Quitarlo: lo anterior, borrar esos tres ficheros y, en Site24x7, el monitor heartbeat.
 # Fuente: https://www.site24x7.com/help/api/#retrieve-current-status y #status-constants (leídas el 10-dic-2026).
 set -euo pipefail
 export PATH=/usr/local/bin:/usr/bin:/bin LC_ALL=C.UTF-8
@@ -109,6 +116,12 @@ despues=$(jq -n --argjson antes "$antes" --argjson r "$respuesta" '
       elif $m.status == 1 then (if .[$id] then .[$id].n = 0 else . end)
       else . end)')
 # Caídas nuevas: llegan al umbral y no se había avisado. Recuperadas: se avisó y vuelven a estar en UP (n = 0).
+# Los que ya no vienen en la respuesta (borrados o suspendidos en Site24x7) salen del estado, sin aviso.
+idos=$(jq -r --argjson r "$respuesta" '([$r.data.monitors[].monitor_id | tostring]) as $hay | [keys[] | select(IN($hay[]) | not)] | join(" ")' <<<"$despues")
+if [ -n "$idos" ]; then
+  apunta "ya no están en Site24x7 (borrados o suspendidos), los olvido: $idos"
+  despues=$(jq --arg idos "$idos" '($idos | split(" ")) as $i | with_entries(select(.key | IN($i[]) | not))' <<<"$despues")
+fi
 caidas=$(jq -c --argjson u "$UMBRAL" '[to_entries[] | select(.value.n >= $u and (.value.avisado | not)) | .key]' <<<"$despues")
 vueltas=$(jq -c '[to_entries[] | select(.value.n == 0 and .value.avisado) | .key]' <<<"$despues")
 
@@ -133,6 +146,13 @@ ficha() {   # ficha <tarea> <texto de «Qué pide»>
 # Tarea de caída ya abierta (sesión tmux tg-…-caida-…), si la hay.
 abierta() { { tmux -L claude-rc ls -F '#S' 2>/dev/null || true; } | sed -n 's/^tg-\([0-9]\{8\}-[0-9]\{4\}-caida-.*\)$/\1/p' | head -n 1; }
 
+# Abre la sesión tg-*. Bajo systemd va en un scope propio: si el servidor de tmux naciera dentro del servicio del vigía,
+# systemd lo mataría al acabar la pasada, y con él la sesión recién abierta.
+nueva_tarea() {
+  if [ -n "${INVOCATION_ID:-}" ]; then systemd-run --user --scope --quiet --collect /usr/local/bin/z4-tarea nueva "$1"
+  else /usr/local/bin/z4-tarea nueva "$1"; fi
+}
+
 for id in $(jq -r '.[]' <<<"$caidas"); do
   nombre=$(una_linea "$(jq -r --arg i "$id" '.[$i].nombre' <<<"$despues")" 80)
   motivo=$(una_linea "$(jq -r --arg i "$id" '.[$i].motivo' <<<"$despues")" 300)
@@ -155,7 +175,7 @@ Motivo que da Site24x7: ${motivo:-no lo indica}"
     if [ -n "$ya" ]; then
       printf -- '- %s vigía: también ha caído «%s» (monitor %s). Motivo: %s\n' "$(date '+%F %H:%M')" "$nombre" "$id" "${motivo:-no lo indica}" >> "$BANDEJA/$ya.md"
       /usr/local/bin/z4-tarea mensaje "$ya" >/dev/null 2>&1 || apunta "ERROR: no he podido avisar a tg-$ya"
-    elif ! salida=$(/usr/local/bin/z4-tarea nueva "$tarea" 2>&1); then
+    elif ! salida=$(nueva_tarea "$tarea" 2>&1); then
       apunta "ERROR: z4-tarea nueva $tarea: $salida"
       printf '%s\nNo he podido abrir el diagnóstico automático de «%s»: %s\nHay que mirarlo a mano.\n' "$MENCIONES" "$nombre" "$(una_linea "$salida" 300)" > "$BANDEJA/$tarea-respuesta-2.md"
       envia "$tarea" "$BANDEJA/$tarea-respuesta-2.md" || true
