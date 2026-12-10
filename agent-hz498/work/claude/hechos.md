@@ -1,0 +1,5 @@
+# Hechos comprobados de agent-hz498
+
+## Herramientas web (10-dic-2026)
+- **Navegador:** Playwright 1.65.2 en `~/.local/share/z4-navegador/` (entorno de Python, lo montó la sesión de Zoho) y Chromium sin ventana en `~/.cache/ms-playwright`; librerías del sistema instaladas por Carlos. Capturas de escritorio y móvil: `~/claude-config/agent-hz498/scripts/z4-captura.py URL [carpeta]`.
+- **PageSpeed Insights:** clave en `~/.config/z4/pagespeed-api-key` (600, la escribió Carlos; proyecto de Google Cloud «Claudina-SEO»). Restringida a la API de PageSpeed y a las IPv4 de agent-hz498 (54.38.78.60) y agent-hz511: **usar `curl -4`**, porque por IPv6 (2001:41d0:801:2000::90c) Google responde 403 «Permission denied on the service». Llamada: `curl -4 -s "https://www.googleapis.com/pagespeedonline/v5/runPagespeed?url=<URL codificada>&strategy=mobile|desktop&category=performance&category=accessibility&category=seo&category=best-practices&key=$(cat ~/.config/z4/pagespeed-api-key)"`. Sin clave, la cuota anónima suele estar agotada.

@@ -47,3 +47,4 @@ Listado oficial de todos los servidores de Z4: [Z4 Servers](https://docs.google.
 - Bot de Telegram (9-dic): en rodaje, con centralita (`telegram_agent`) y tareas `tg-*` de agent; registro en journald (`sudo z4-tg-registro`) y contesta sin mención. Siguiente: pendientes → bloque «Telegram», «Siguiente (Telegram)» (pruebas 3 y 4, dominios, Doc diario y Drive).
 - Correo de clientes (10-dic): plan con OK de Carlos, sin montar. Siguiente: pendientes → «Correo de clientes y prioridades con Claude».
 - **Escribir al equipo por Telegram desde una sesión ya abierta** (sesión dueña; montado y probado el 10-dic): las respuestas vuelven a esa sesión. Cómo: `.claude/telegram.md`, último apartado.
+- Hechos comprobados de agent-hz498 (navegador con Playwright, PageSpeed con `curl -4`): `.claude/hechos.md`.
