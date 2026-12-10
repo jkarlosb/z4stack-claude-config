@@ -4,3 +4,4 @@ staging-hz499 /home/agent/work/staging-hz499
 foros-hz470 /home/agent/work/foros-hz470
 resources-hz458 /home/agent/work/resources-hz458
 z4studios-com-hz455 /home/agent/work/z4studios-com-hz455
+pr-diazaparicio-hz441 /home/agent/work/pr-diazaparicio-hz441
