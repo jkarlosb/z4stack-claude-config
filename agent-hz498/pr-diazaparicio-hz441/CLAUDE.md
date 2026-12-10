@@ -6,7 +6,7 @@
 Droplet de DigitalOcean, 178.128.207.70, Ubuntu 18.04 (sin soporte), SSH 22400. **diazaparicio.com**, Joomla 3.10.12 (PHP 7.2.30) con el z4stack antiguo (`/z4/web/config/docker-compose.yml`: `server`, `web`, `db` mysql 5.6, `certs`, `nginx-gen`, `ocache`, `backups`). Prioridad muy baja (Carlos, 10-dic-2026); la web no cambia desde 2022.
 
 ## Documentos
-- Historial: [Documentación interna - Diaz Aparicio](https://docs.google.com/document/d/1msoybwTr41Dq2By6eLlzzbV945Ds_llzB5O2em35Zb4/edit); entrada del incidente del 10-dic: [aquí](https://docs.google.com/document/d/1msoybwTr41Dq2By6eLlzzbV945Ds_llzB5O2em35Zb4/edit?tab=t.0#heading=h.eqlqnv6romwf).
+- Historial: [Documentación interna - Diaz Aparicio](https://docs.google.com/document/d/1msoybwTr41Dq2By6eLlzzbV945Ds_llzB5O2em35Zb4/edit); entrada del incidente del 10-dic: [aquí](https://docs.google.com/document/d/1msoybwTr41Dq2By6eLlzzbV945Ds_llzB5O2em35Zb4/edit?tab=t.0#heading=h.eqlqnv6romwf); disco y admins, 11-dic: [aquí](https://docs.google.com/document/d/1msoybwTr41Dq2By6eLlzzbV945Ds_llzB5O2em35Zb4/edit?tab=t.0#heading=h.ng48xd4mqa6b).
 
 ## Reglas
 - **Hackeado (jun-dic 2026) y restaurado el 10-dic desde la copia de Akeeba del 2-jun-2026** (la última limpia; desde la del 2-jul, infectadas). Si vuelve a pasar: comparar con esa copia por CRC (`/z4/web/maintenance/backups/`).
