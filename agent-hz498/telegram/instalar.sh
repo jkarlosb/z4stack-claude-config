@@ -1,9 +1,22 @@
 #!/bin/bash
 # Instala o actualiza el bot de Telegram de Z4 en agent-hz498 desde este repo (idempotente).
-# Uso: sudo ./instalar.sh     Deshacer: ver README.md
+# Uso: sudo ./instalar.sh [--pisar-centralita]     Deshacer: ver README.md
 set -euo pipefail
 cd "$(dirname "$0")"
 [ "$(id -u)" = 0 ] || { echo "Ejecutar como root" >&2; exit 1; }
+
+# La centralita puede cambiar su propio CLAUDE.md (reglas que le dan en el chat). Si lo ha hecho desde la última
+# instalación, se para antes de tocar nada: primero esos cambios al repo (centralita/CLAUDE.md), luego se instala.
+# Referencia: la copia de la última instalación; si aún no la hay, el fichero del repo.
+CENTRALITA_MD=/home/telegram_agent/trabajo/CLAUDE.md
+CENTRALITA_REF=/usr/local/lib/z4-telegram/centralita-CLAUDE.md.instalado
+[ -f "$CENTRALITA_REF" ] && ref=$CENTRALITA_REF || ref=centralita/CLAUDE.md
+if [ -f "$CENTRALITA_MD" ] && ! cmp -s "$ref" "$CENTRALITA_MD" && [ "${1:-}" != "--pisar-centralita" ]; then
+  echo "!! La centralita ha cambiado su CLAUDE.md desde la última instalación (cambios suyos, marcados con >):" >&2
+  diff "$ref" "$CENTRALITA_MD" >&2 || true
+  echo "Pásalos a centralita/CLAUDE.md, commit y vuelve a instalar. Si sobran: sudo ./instalar.sh --pisar-centralita" >&2
+  exit 1
+fi
 PLUGIN_COMMIT=c089d18a459b7dbe7f9bef0b72051eff412c5f80   # claude-plugins-official, telegram 0.0.7
 SERVER_SHA=d902d7195a527b579b889cfdbf251fc24fd224a68e319ac6b7c3b691515c3458
 LOCK_SHA=39eac7ce248c09f338abcb6f682137ae4bf0dce19672b1c9be2fb7eb16bfcbe2
@@ -103,7 +116,8 @@ install -m 644 -o root -g root managed-registro.json /etc/claude-code/managed-se
 echo "== Centralita (telegram_agent)"
 install -d -m 750 -o telegram_agent -g telegram_agent /home/telegram_agent/trabajo
 install -d -m 700 -o telegram_agent -g telegram_agent /home/telegram_agent/.claude
-install -m 644 -o telegram_agent -g telegram_agent centralita/CLAUDE.md /home/telegram_agent/trabajo/CLAUDE.md
+install -m 644 -o telegram_agent -g telegram_agent centralita/CLAUDE.md "$CENTRALITA_MD"
+install -D -m 644 -o root -g root centralita/CLAUDE.md "$CENTRALITA_REF"
 # Las webs de Z4 y de los clientes (centralita/webs-z4.txt) se abren sin pedir permiso: cada dominio y sus subdominios.
 t=$(mktemp)
 grep -v '^[[:space:]]*#' centralita/webs-z4.txt | awk 'NF{print $1}' \
