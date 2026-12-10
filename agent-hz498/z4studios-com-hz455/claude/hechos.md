@@ -10,3 +10,4 @@
 - Carlos (9-dic-2026): Claudina crea las landings clonando por script (opción A); apuntado como nota en el protocolo de WEB - Z4 STUDIOS.
 - `wp db export` / `wp db query` fallan por TLS (certificado autofirmado de MySQL): `wp db export - --skip-ssl-verify-server-cert`. `wp db query` no admite ese arreglo; leer por `wp eval-file` (PHP).
 - `agent-root` + `sudo -n sh -c` es dash: `set -o pipefail` falla; usar `bash -c`.
+- **Años de experiencia en los textos** (Carlos, 10-dic-2026): lo correcto es «más de 16 años» (año actual − 2010). El JS del tema (`js/z4studios-script.js`, línea 4) pone `new Date().getFullYear() - 2010` en todo elemento con clase `years-experience`: en textos nuevos, `más de <span class="years-experience">16</span> años` (se actualiza solo cada año). Si hay prisa, «más de 15 años» también vale. La landing de Agentes IA (13354) dice «más de 15 años» en el bloque imagen+texto y en la FAQ de pymes; Emergencias, igual.
