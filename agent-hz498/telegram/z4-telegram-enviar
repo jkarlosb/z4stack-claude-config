@@ -1,6 +1,8 @@
 #!/bin/bash
 # z4-telegram-enviar — una sesión de agent-hz498 contesta en el grupo de Telegram que pidió la tarea.
-# Uso (desde agent): sudo -u tg_puerta /usr/local/bin/z4-telegram-enviar <tarea> <fichero de texto en /srv/z4-bandeja>
+# Uso (desde agent): sudo -u tg_puerta /usr/local/bin/z4-telegram-enviar [--aviso] <tarea> <fichero de texto en /srv/z4-bandeja>
+# --aviso: envía al grupo de avisos de la tarea (aviso_chat_id: en la cabecera; p. ej. «URGENCIAS - Z4 STUDIOS» para las
+# webs caídas, Carlos 10-dic-2026), sin tema ni respuesta a otro mensaje. El diagnóstico sigue en el grupo de la tarea.
 # El grupo y el mensaje al que responde salen de la cabecera de /srv/z4-bandeja/<tarea>.md, y el grupo tiene que estar
 # en la lista de acceso de la puerta: no se puede escribir a ningún otro chat. Máximo 4000 caracteres, texto plano.
 # Si la cabecera lleva thread_id (el tema de la tarea, Carlos 9-dic-2026), el mensaje va a ese tema y no responde
@@ -10,6 +12,7 @@
 set -euo pipefail
 ESTADO=/var/lib/z4-telegram; BANDEJA=/srv/z4-bandeja
 [ "$(id -un)" = tg_puerta ] || { echo "z4-telegram-enviar: solo como tg_puerta (sudo -u tg_puerta …)" >&2; exit 1; }
+aviso=0; [ "${1:-}" = --aviso ] && { aviso=1; shift; }
 tarea=${1:-}; texto=${2:-}
 [[ $tarea =~ ^[0-9]{8}-[0-9]{4}-[a-z0-9-]{1,50}$ ]] || { echo "Tarea no válida: $tarea" >&2; exit 2; }
 f="$BANDEJA/$tarea.md"; [ -f "$f" ] && [ ! -L "$f" ] || { echo "No existe $f" >&2; exit 2; }
@@ -19,6 +22,7 @@ n=$(wc -m < "$real"); [ "$n" -le 4000 ] || { echo "Texto de $n caracteres; máxi
 chat=$(awk -F': *' '/^chat_id:/{print $2; exit}' "$f")
 msg=$(awk -F': *' '/^message_id:/{print $2; exit}' "$f")
 tema=$(awk -F': *' '/^thread_id:/{print $2; exit}' "$f")
+if [ "$aviso" = 1 ]; then chat=$(awk -F': *' '/^aviso_chat_id:/{print $2; exit}' "$f"); msg=""; tema=""; fi
 [[ $chat =~ ^-[0-9]+$ ]] || { echo "chat_id de grupo no válido en $f: $chat" >&2; exit 2; }
 jq -e --arg c "$chat" '.groups | has($c)' "$ESTADO/access.json" >/dev/null || { echo "El grupo $chat no está en la lista de acceso" >&2; exit 3; }
 [[ $msg =~ ^[0-9]+$ ]] || msg=""

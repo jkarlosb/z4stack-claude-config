@@ -22,6 +22,9 @@
 # Configuración (~/.config/z4-site24x7, todo 600, fuera de git):
 #   zoho-oauth.json  client_id, client_secret, refresh_token, accounts, api (lo escribe el alta)
 #   vigia.conf       opcional, líneas CLAVE=valor: TEMA (thread_id del tema de Telegram; vacío = «General»),
+#                    GRUPO_AVISO (chat_id del grupo al que van los avisos de caída y vuelta, p. ej. «URGENCIAS - Z4 STUDIOS»;
+#                    tiene que estar en access.json. Vacío = el grupo del equipo. Si el envío allí falla, va al del equipo.
+#                    La tarea de diagnóstico sigue en el grupo del equipo. Carlos, 10-dic-2026),
 #                    LATIDO (URL de ping del monitor heartbeat), UMBRAL y UMBRAL_VIP (pasadas seguidas; por defecto 2)
 #   vip.txt          opcional: una expresión regular por línea; si casa con el nombre del monitor, es cliente VIP
 # Estado (~/.local/state/z4-site24x7): vigia.json (contadores), token.json (access token, 600), vigia.lock
@@ -42,7 +45,7 @@ ESTADO=${Z4_VIGIA_ESTADO:-/home/agent/.local/state/z4-site24x7}
 BANDEJA=/srv/z4-bandeja
 GRUPO=-1005910514077                           # grupo del equipo (el mismo que en z4-tarea)
 MENCIONES='@aydoka7 @ndiaz @carlosbernardez'   # siempre a los tres (Carlos, 10-dic-2026)
-UMBRAL=2; UMBRAL_VIP=2; TEMA=''; LATIDO=''
+UMBRAL=2; UMBRAL_VIP=2; TEMA=''; LATIDO=''; GRUPO_AVISO=''
 IGNORA='["SSL_CERT","DOMAINEXPIRY","HEARTBEAT"]' # tipos de monitor que no son una web caída (JSON); HEARTBEAT es su propio latido
 SIMULA=''; SECO=0
 
@@ -62,6 +65,7 @@ if [ -f "$CONF/vigia.conf" ]; then
   while IFS='=' read -r clave valor; do
     case $clave in
       TEMA) [[ $valor =~ ^[0-9]*$ ]] && TEMA=$valor ;;
+      GRUPO_AVISO) [[ $valor =~ ^(-[0-9]+)?$ ]] && GRUPO_AVISO=$valor ;;
       UMBRAL) [[ $valor =~ ^[1-9]$ ]] && UMBRAL=$valor ;;
       UMBRAL_VIP) [[ $valor =~ ^[1-9]$ ]] && UMBRAL_VIP=$valor ;;
       LATIDO) [[ $valor =~ ^https://[A-Za-z0-9./_?=\&-]+$ ]] && LATIDO=$valor ;;
@@ -144,12 +148,17 @@ limpio() { iconv -f UTF-8 -t ASCII//TRANSLIT <<<"$1" 2>/dev/null | tr '[:upper:]
 una_linea() { printf '%s' "$1" | tr '\n\t' '  ' | tr -d '\000-\037\177' | sed 's/  */ /g; s/^ //; s/ $//' | cut -c1-"${2:-200}"; }
 
 envia() {   # envia <tarea> <fichero de texto en la bandeja>
-  if [ "$SECO" = 1 ]; then echo "[telegram] tarea $1:"; sed 's/^/    /' "$2"; return 0; fi
+  if [ "$SECO" = 1 ]; then echo "[telegram] tarea $1 (grupo ${GRUPO_AVISO:-$GRUPO}):"; sed 's/^/    /' "$2"; return 0; fi
+  if [ -n "$GRUPO_AVISO" ] && [ "$GRUPO_AVISO" != "$GRUPO" ]; then
+    sudo -n -u tg_puerta /usr/local/bin/z4-telegram-enviar --aviso "$1" "$2" >/dev/null && return 0
+    apunta "ERROR: no he podido enviar al grupo de avisos ($GRUPO_AVISO) lo de la tarea $1; va al grupo del equipo"
+  fi
   sudo -n -u tg_puerta /usr/local/bin/z4-telegram-enviar "$1" "$2" >/dev/null
 }
 ficha() {   # ficha <tarea> <texto de «Qué pide»>
   local f=$BANDEJA/$1.md
   { printf -- '---\nchat_id: %s\n' "$GRUPO"
+    [ -n "$GRUPO_AVISO" ] && printf 'aviso_chat_id: %s\n' "$GRUPO_AVISO"
     [ -n "$TEMA" ] && printf 'thread_id: %s\n' "$TEMA"
     printf 'pide: vigía de Site24x7 (automático, z4-site24x7-vigia)\n---\n\n## Qué pide\n%s\n\n## Qué he visto ya\n\n## Mensajes\n' "$2"; } > "$f"
   chmod 664 "$f"
