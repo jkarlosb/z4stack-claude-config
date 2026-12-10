@@ -4,12 +4,14 @@
 #
 # Qué hace en cada pasada:
 #   1. Pide a la API de Site24x7 el estado de todos los monitores (GET /api/current_status, ámbito Site24x7.Reports.Read).
-#   2. Un monitor en DOWN (status 0) en UMBRAL pasadas seguidas -> aviso al grupo con mención a los tres, desde aquí.
+#   2. Un monitor en DOWN (status 0) en UMBRAL pasadas seguidas (UMBRAL_VIP si es cliente VIP) -> aviso al grupo con
+#      mención a los tres, desde aquí. No cuentan los monitores de certificado ni de dominio (IGNORA): no son caídas.
 #   3. Después abre una tarea tg-* (z4-tarea nueva) para el diagnóstico. Si ya hay una tarea de caída abierta, no abre
 #      otra: apunta el monitor nuevo en sus «Mensajes» y la avisa (si cae un servidor, sus webs caen de una en una).
 #   4. Cuando un monitor avisado vuelve a UP (status 1), aviso de recuperación.
 #   5. Si la pasada ha ido bien y hay URL de latido, hace ping: si el vigía se para, Site24x7 avisa por correo.
 # Un fallo de la API (red, token, respuesta rara) no cuenta como caída: se registra y no se hace ping.
+# La primera pasada (sin vigia.json) no avisa de lo que ya estaba caído: lo apunta como sembrado y calla hasta que vuelva.
 #
 # Uso:
 #   z4-site24x7-vigia                       pasada real
@@ -20,7 +22,7 @@
 # Configuración (~/.config/z4-site24x7, todo 600, fuera de git):
 #   zoho-oauth.json  client_id, client_secret, refresh_token, accounts, api (lo escribe el alta)
 #   vigia.conf       opcional, líneas CLAVE=valor: TEMA (thread_id del tema de Telegram; vacío = «General»),
-#                    LATIDO (URL de ping del monitor heartbeat), UMBRAL (por defecto 2)
+#                    LATIDO (URL de ping del monitor heartbeat), UMBRAL y UMBRAL_VIP (pasadas seguidas; por defecto 2)
 #   vip.txt          opcional: una expresión regular por línea; si casa con el nombre del monitor, es cliente VIP
 # Estado (~/.local/state/z4-site24x7): vigia.json (contadores), token.json (access token, 600), vigia.lock
 # Registro: journald, etiqueta z4-vigia (journalctl -t z4-vigia).
@@ -40,7 +42,8 @@ ESTADO=${Z4_VIGIA_ESTADO:-/home/agent/.local/state/z4-site24x7}
 BANDEJA=/srv/z4-bandeja
 GRUPO=-1005910514077                           # grupo del equipo (el mismo que en z4-tarea)
 MENCIONES='@aydoka7 @ndiaz @carlosbernardez'   # siempre a los tres (Carlos, 10-dic-2026)
-UMBRAL=2; TEMA=''; LATIDO=''
+UMBRAL=2; UMBRAL_VIP=2; TEMA=''; LATIDO=''
+IGNORA='["SSL_CERT","DOMAINEXPIRY"]'             # tipos de monitor que no son una web caída (JSON)
 SIMULA=''; SECO=0
 
 while [ $# -gt 0 ]; do
@@ -54,12 +57,13 @@ done
 apunta() { if [ "$SECO" = 1 ]; then echo "[registro] $*"; else logger -t z4-vigia -- "$*" || true; fi; }
 falla() { apunta "ERROR: $*"; echo "z4-site24x7-vigia: $*" >&2; exit 1; }
 
-# vigia.conf: solo las tres claves conocidas, con valores de forma comprobada (no se hace source).
+# vigia.conf: solo las claves conocidas, con valores de forma comprobada (no se hace source).
 if [ -f "$CONF/vigia.conf" ]; then
   while IFS='=' read -r clave valor; do
     case $clave in
       TEMA) [[ $valor =~ ^[0-9]*$ ]] && TEMA=$valor ;;
       UMBRAL) [[ $valor =~ ^[1-9]$ ]] && UMBRAL=$valor ;;
+      UMBRAL_VIP) [[ $valor =~ ^[1-9]$ ]] && UMBRAL_VIP=$valor ;;
       LATIDO) [[ $valor =~ ^https://[A-Za-z0-9./_?=\&-]+$ ]] && LATIDO=$valor ;;
     esac
   done < "$CONF/vigia.conf"
@@ -105,11 +109,12 @@ jq -e '.code == 0 and (.data.monitors | type == "array")' >/dev/null 2>&1 <<<"$r
 
 # --- 2. Contadores ---------------------------------------------------------------------------------------------------
 # vigia.json: { "<monitor_id>": { "n": pasadas seguidas en DOWN, "avisado": true|false, "nombre": "…", "tarea": "…" } }
-[ -f "$ESTADO/vigia.json" ] || echo '{}' > "$ESTADO/vigia.json"
+siembra=0
+[ -f "$ESTADO/vigia.json" ] || { siembra=1; echo '{}' > "$ESTADO/vigia.json"; }
 antes=$(cat "$ESTADO/vigia.json")
 # Solo cuentan DOWN (0) y UP (1). Lo demás (trouble, mantenimiento, suspendido…) deja el contador como estaba.
-despues=$(jq -n --argjson antes "$antes" --argjson r "$respuesta" '
-  reduce $r.data.monitors[] as $m ($antes;
+despues=$(jq -n --argjson antes "$antes" --argjson r "$respuesta" --argjson ignora "$IGNORA" '
+  reduce ($r.data.monitors[] | select(.monitor_type as $t | $ignora | index($t) | not)) as $m ($antes;
     ($m.monitor_id | tostring) as $id
     | if $m.status == 0 then .[$id] = ((.[$id] // {n: 0, avisado: false}) | .n += 1
           | .nombre = ($m.name // $id) | .motivo = ($m.down_reason // "") | .tipo = ($m.monitor_type // ""))
@@ -122,7 +127,13 @@ if [ -n "$idos" ]; then
   apunta "ya no están en Site24x7 (borrados o suspendidos), los olvido: $idos"
   despues=$(jq --arg idos "$idos" '($idos | split(" ")) as $i | with_entries(select(.key | IN($i[]) | not))' <<<"$despues")
 fi
-caidas=$(jq -c --argjson u "$UMBRAL" '[to_entries[] | select(.value.n >= $u and (.value.avisado | not)) | .key]' <<<"$despues")
+if [ "$siembra" = 1 ]; then
+  despues=$(jq 'map_values(.avisado = true | .sembrado = true)' <<<"$despues")
+  apunta "primera pasada: ya estaban caídos y no aviso de ellos: $(jq -r '[.[].nombre] | join("; ")' <<<"$despues")"
+fi
+# Candidatas: no avisadas que llegan al menor de los dos umbrales (el de cada una se mira abajo, al saber si es VIP).
+minimo=$(( UMBRAL < UMBRAL_VIP ? UMBRAL : UMBRAL_VIP ))
+caidas=$(jq -c --argjson u "$minimo" '[to_entries[] | select(.value.n >= $u and (.value.avisado | not)) | .key]' <<<"$despues")
 vueltas=$(jq -c '[to_entries[] | select(.value.n == 0 and .value.avisado) | .key]' <<<"$despues")
 
 # --- 3. Avisos -------------------------------------------------------------------------------------------------------
@@ -157,10 +168,12 @@ for id in $(jq -r '.[]' <<<"$caidas"); do
   nombre=$(una_linea "$(jq -r --arg i "$id" '.[$i].nombre' <<<"$despues")" 80)
   motivo=$(una_linea "$(jq -r --arg i "$id" '.[$i].motivo' <<<"$despues")" 300)
   corto=$(limpio "$nombre" 30); tarea="$(date +%Y%m%d-%H%M)-caida-${corto:-$id}"
-  if es_vip "$nombre"; then grave='🚨🚨 URGENCIA MUY GRAVE (cliente VIP) 🚨🚨'; else grave='🚨 Web caída'; fi
+  if es_vip "$nombre"; then grave='🚨🚨 URGENCIA MUY GRAVE (cliente VIP) 🚨🚨'; umbral=$UMBRAL_VIP; else grave='🚨 Web caída'; umbral=$UMBRAL; fi
+  veces=$(jq -r --arg i "$id" '.[$i].n' <<<"$despues")
+  [ "$veces" -ge "$umbral" ] || continue
   texto="$MENCIONES
 $grave: $nombre
-Site24x7 la da por caída en $UMBRAL consultas seguidas (hora de Madrid: $(date '+%H:%M')).
+Site24x7 la da por caída en $veces consultas seguidas, una por minuto (hora de Madrid: $(date '+%H:%M')).
 Motivo que da Site24x7: ${motivo:-no lo indica}"
   if [ "$SECO" = 1 ]; then
     f_txt=$(mktemp); printf '%s\n' "$texto" > "$f_txt"; envia "$tarea" "$f_txt"; rm -f "$f_txt"
@@ -187,7 +200,11 @@ done
 
 for id in $(jq -r '.[]' <<<"$vueltas"); do
   nombre=$(una_linea "$(jq -r --arg i "$id" '.[$i].nombre' <<<"$despues")" 80)
-  tarea=$(jq -r --arg i "$id" '.[$i].tarea' <<<"$despues")
+  tarea=$(jq -r --arg i "$id" '.[$i].tarea // ""' <<<"$despues")
+  if [ -z "$tarea" ]; then   # sembrado en la primera pasada: no hubo aviso de caída, tampoco de vuelta
+    apunta "ha vuelto (estaba caído al arrancar el vigía, sin aviso): $nombre ($id)"
+    despues=$(jq --arg i "$id" 'del(.[$i])' <<<"$despues"); continue
+  fi
   texto="$MENCIONES
 ✅ Ha vuelto: $nombre
 Site24x7 la da otra vez por buena (hora de Madrid: $(date '+%H:%M'))."
