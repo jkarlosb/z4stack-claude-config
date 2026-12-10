@@ -53,11 +53,14 @@ if [ -z "${XDG_SESSION_ID:-}" ]; then
 fi
 t="z4-root-corte-${XDG_SESSION_ID}"
 if ! systemctl is-active --quiet "${t}.timer"; then
-  sudo -n systemd-run --quiet --unit="$t" --on-calendar="${fin/T/ } UTC" \
-    --timer-property=AccuracySec=1s \
-    /usr/bin/loginctl terminate-session "$XDG_SESSION_ID" 2>/dev/null ||
-  systemctl is-active --quiet "${t}.timer" ||
-  { echo "z4: no se ha podido armar el corte; fuera" >&2; exit 1; }
+  # Sin --quiet (10-dic-2026: hz441, systemd 237) y con el error a la vista y en el journal.
+  if ! err=$(sudo -n systemd-run --unit="$t" --on-calendar="${fin/T/ } UTC" \
+      --timer-property=AccuracySec=1s \
+      /usr/bin/loginctl terminate-session "$XDG_SESSION_ID" 2>&1 >/dev/null) &&
+     ! systemctl is-active --quiet "${t}.timer"; then
+    logger -t z4-root "no se ha podido armar el corte (sesión ${XDG_SESSION_ID}): ${err}"
+    echo "z4: no se ha podido armar el corte; fuera: ${err}" >&2; exit 1
+  fi
 fi
 logger -t z4-root "caduca ${fin} UTC, quedan ${quedan}s, sesión ${XDG_SESSION_ID}; orden: ${SSH_ORIGINAL_COMMAND}"
 exec /bin/bash -c "$SSH_ORIGINAL_COMMAND"
