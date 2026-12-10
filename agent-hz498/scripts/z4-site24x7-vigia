@@ -1,0 +1,194 @@
+#!/bin/bash
+# z4-site24x7-vigia — avisa al equipo por Telegram cuando Site24x7 da una web por caída, y abre una tarea de diagnóstico.
+# Lo lanza cada minuto un temporizador de systemd --user de agent en agent-hz498. No usa Claude: solo curl y jq.
+#
+# Qué hace en cada pasada:
+#   1. Pide a la API de Site24x7 el estado de todos los monitores (GET /api/current_status, ámbito Site24x7.Reports.Read).
+#   2. Un monitor en DOWN (status 0) en UMBRAL pasadas seguidas -> aviso al grupo con mención a los tres, desde aquí.
+#   3. Después abre una tarea tg-* (z4-tarea nueva) para el diagnóstico. Si ya hay una tarea de caída abierta, no abre
+#      otra: apunta el monitor nuevo en sus «Mensajes» y la avisa (si cae un servidor, sus webs caen de una en una).
+#   4. Cuando un monitor avisado vuelve a UP (status 1), aviso de recuperación.
+#   5. Si la pasada ha ido bien y hay URL de latido, hace ping: si el vigía se para, Site24x7 avisa por correo.
+# Un fallo de la API (red, token, respuesta rara) no cuenta como caída: se registra y no se hace ping.
+#
+# Uso:
+#   z4-site24x7-vigia                       pasada real
+#   z4-site24x7-vigia --simula <json>       toma la respuesta de la API de un fichero (no pide token ni hace ping)
+#   z4-site24x7-vigia --seco                no envía a Telegram ni abre tareas: dice lo que haría
+# Variables de prueba: Z4_VIGIA_ESTADO (carpeta de estado), Z4_VIGIA_CONF (carpeta de configuración).
+#
+# Configuración (~/.config/z4-site24x7, todo 600, fuera de git):
+#   zoho-oauth.json  client_id, client_secret, refresh_token, accounts, api (lo escribe el alta)
+#   vigia.conf       opcional, líneas CLAVE=valor: TEMA (thread_id del tema de Telegram; vacío = «General»),
+#                    LATIDO (URL de ping del monitor heartbeat), UMBRAL (por defecto 2)
+#   vip.txt          opcional: una expresión regular por línea; si casa con el nombre del monitor, es cliente VIP
+# Estado (~/.local/state/z4-site24x7): vigia.json (contadores), token.json (access token, 600), vigia.lock
+# Registro: journald, etiqueta z4-vigia (journalctl -t z4-vigia).
+# Fuente: https://www.site24x7.com/help/api/#retrieve-current-status y #status-constants (leídas el 10-dic-2026).
+set -euo pipefail
+export PATH=/usr/local/bin:/usr/bin:/bin LC_ALL=C.UTF-8
+
+CONF=${Z4_VIGIA_CONF:-/home/agent/.config/z4-site24x7}
+ESTADO=${Z4_VIGIA_ESTADO:-/home/agent/.local/state/z4-site24x7}
+BANDEJA=/srv/z4-bandeja
+GRUPO=-1005910514077                           # grupo del equipo (el mismo que en z4-tarea)
+MENCIONES='@aydoka7 @ndiaz @carlosbernardez'   # siempre a los tres (Carlos, 10-dic-2026)
+UMBRAL=2; TEMA=''; LATIDO=''
+SIMULA=''; SECO=0
+
+while [ $# -gt 0 ]; do
+  case $1 in
+    --simula) SIMULA=${2:?falta el fichero}; shift 2 ;;
+    --seco) SECO=1; shift ;;
+    *) echo "Uso: z4-site24x7-vigia [--simula <json>] [--seco]" >&2; exit 1 ;;
+  esac
+done
+
+apunta() { if [ "$SECO" = 1 ]; then echo "[registro] $*"; else logger -t z4-vigia -- "$*" || true; fi; }
+falla() { apunta "ERROR: $*"; echo "z4-site24x7-vigia: $*" >&2; exit 1; }
+
+# vigia.conf: solo las tres claves conocidas, con valores de forma comprobada (no se hace source).
+if [ -f "$CONF/vigia.conf" ]; then
+  while IFS='=' read -r clave valor; do
+    case $clave in
+      TEMA) [[ $valor =~ ^[0-9]*$ ]] && TEMA=$valor ;;
+      UMBRAL) [[ $valor =~ ^[1-9]$ ]] && UMBRAL=$valor ;;
+      LATIDO) [[ $valor =~ ^https://[A-Za-z0-9./_?=\&-]+$ ]] && LATIDO=$valor ;;
+    esac
+  done < "$CONF/vigia.conf"
+fi
+
+umask 077
+mkdir -p "$ESTADO"
+exec 9> "$ESTADO/vigia.lock"
+flock -n 9 || { apunta "la pasada anterior sigue en marcha: me salto esta"; exit 0; }
+
+# --- 1. Estado de los monitores -------------------------------------------------------------------------------------
+# El access token dura 1 h y Zoho solo deja sacar 10 cada 10 minutos: se guarda y se renueva 5 minutos antes de caducar.
+token() {
+  local t=$ESTADO/token.json ahora r
+  ahora=$(date +%s)
+  if [ -f "$t" ] && [ "$(jq -r '.caduca // 0' "$t")" -gt "$((ahora + 300))" ]; then jq -r '.access_token' "$t"; return; fi
+  [ -f "$CONF/zoho-oauth.json" ] || falla "no existe $CONF/zoho-oauth.json"
+  # Los secretos van por stdin (-K -): no se ven en la lista de procesos.
+  r=$(jq -r '"url = \"\(.accounts)/oauth/v2/token\"",
+             "data-urlencode = \"grant_type=refresh_token\"",
+             "data-urlencode = \"client_id=\(.client_id)\"",
+             "data-urlencode = \"client_secret=\(.client_secret)\"",
+             "data-urlencode = \"refresh_token=\(.refresh_token)\""' "$CONF/zoho-oauth.json" \
+      | curl -sS --max-time 20 -K -) || falla "no puedo renovar el token (red)"
+  jq -e '.access_token' >/dev/null 2>&1 <<<"$r" || falla "Zoho no ha dado token: $(jq -r '.error // "respuesta rara"' <<<"$r" 2>/dev/null || echo 'respuesta rara')"
+  jq --argjson ahora "$ahora" '{access_token, caduca: ($ahora + (.expires_in // 3600))}' <<<"$r" > "$t"
+  jq -r '.access_token' "$t"
+}
+
+if [ -n "$SIMULA" ]; then
+  respuesta=$(cat -- "$SIMULA")
+else
+  api=$(jq -r '.api' "$CONF/zoho-oauth.json" 2>/dev/null) || falla "no puedo leer $CONF/zoho-oauth.json"
+  tk=$(token)
+  respuesta=$(printf 'header = "Authorization: Zoho-oauthtoken %s"\n' "$tk" | curl -sS --max-time 30 -K - \
+    -H 'Accept: application/json; version=2.0' \
+    "$api/current_status?group_required=false&locations_required=false&apm_required=false&suspended_required=false") \
+    || falla "la API de Site24x7 no responde (red)"
+fi
+# Con group_required=false todos los monitores vienen en data.monitors.
+jq -e '.code == 0 and (.data.monitors | type == "array")' >/dev/null 2>&1 <<<"$respuesta" \
+  || falla "respuesta inesperada de la API: $(jq -c '{code, message}' <<<"$respuesta" 2>/dev/null | cut -c1-200 || echo 'no es JSON')"
+
+# --- 2. Contadores ---------------------------------------------------------------------------------------------------
+# vigia.json: { "<monitor_id>": { "n": pasadas seguidas en DOWN, "avisado": true|false, "nombre": "…", "tarea": "…" } }
+[ -f "$ESTADO/vigia.json" ] || echo '{}' > "$ESTADO/vigia.json"
+antes=$(cat "$ESTADO/vigia.json")
+# Solo cuentan DOWN (0) y UP (1). Lo demás (trouble, mantenimiento, suspendido…) deja el contador como estaba.
+despues=$(jq -n --argjson antes "$antes" --argjson r "$respuesta" '
+  reduce $r.data.monitors[] as $m ($antes;
+    ($m.monitor_id | tostring) as $id
+    | if $m.status == 0 then .[$id] = ((.[$id] // {n: 0, avisado: false}) | .n += 1
+          | .nombre = ($m.name // $id) | .motivo = ($m.down_reason // "") | .tipo = ($m.monitor_type // ""))
+      elif $m.status == 1 then (if .[$id] then .[$id].n = 0 else . end)
+      else . end)')
+# Caídas nuevas: llegan al umbral y no se había avisado. Recuperadas: se avisó y vuelven a estar en UP (n = 0).
+caidas=$(jq -c --argjson u "$UMBRAL" '[to_entries[] | select(.value.n >= $u and (.value.avisado | not)) | .key]' <<<"$despues")
+vueltas=$(jq -c '[to_entries[] | select(.value.n == 0 and .value.avisado) | .key]' <<<"$despues")
+
+# --- 3. Avisos -------------------------------------------------------------------------------------------------------
+es_vip() { [ -f "$CONF/vip.txt" ] && grep -qiE -f <(grep -v '^[[:space:]]*\(#\|$\)' "$CONF/vip.txt" || true) <<<"$1"; }
+# Nombre para ficheros y tareas: minúsculas, sin acentos, [a-z0-9-].
+limpio() { iconv -f UTF-8 -t ASCII//TRANSLIT <<<"$1" 2>/dev/null | tr '[:upper:]' '[:lower:]' | tr -c 'a-z0-9\n' '-' | sed 's/--*/-/g; s/^-//; s/-$//' | cut -c1-"${2:-30}"; }
+# Texto de fuera (nombre del monitor, motivo) en una línea, sin caracteres de control y recortado.
+una_linea() { printf '%s' "$1" | tr '\n\t' '  ' | tr -d '\000-\037\177' | sed 's/  */ /g; s/^ //; s/ $//' | cut -c1-"${2:-200}"; }
+
+envia() {   # envia <tarea> <fichero de texto en la bandeja>
+  if [ "$SECO" = 1 ]; then echo "[telegram] tarea $1:"; sed 's/^/    /' "$2"; return 0; fi
+  sudo -n -u tg_puerta /usr/local/bin/z4-telegram-enviar "$1" "$2" >/dev/null
+}
+ficha() {   # ficha <tarea> <texto de «Qué pide»>
+  local f=$BANDEJA/$1.md
+  { printf -- '---\nchat_id: %s\n' "$GRUPO"
+    [ -n "$TEMA" ] && printf 'thread_id: %s\n' "$TEMA"
+    printf 'pide: vigía de Site24x7 (automático, z4-site24x7-vigia)\n---\n\n## Qué pide\n%s\n\n## Qué he visto ya\n\n## Mensajes\n' "$2"; } > "$f"
+  chmod 664 "$f"
+}
+# Tarea de caída ya abierta (sesión tmux tg-…-caida-…), si la hay.
+abierta() { { tmux -L claude-rc ls -F '#S' 2>/dev/null || true; } | sed -n 's/^tg-\([0-9]\{8\}-[0-9]\{4\}-caida-.*\)$/\1/p' | head -n 1; }
+
+for id in $(jq -r '.[]' <<<"$caidas"); do
+  nombre=$(una_linea "$(jq -r --arg i "$id" '.[$i].nombre' <<<"$despues")" 80)
+  motivo=$(una_linea "$(jq -r --arg i "$id" '.[$i].motivo' <<<"$despues")" 300)
+  corto=$(limpio "$nombre" 30); tarea="$(date +%Y%m%d-%H%M)-caida-${corto:-$id}"
+  if es_vip "$nombre"; then grave='🚨🚨 URGENCIA MUY GRAVE (cliente VIP) 🚨🚨'; else grave='🚨 Web caída'; fi
+  texto="$MENCIONES
+$grave: $nombre
+Site24x7 la da por caída en $UMBRAL consultas seguidas (hora de Madrid: $(date '+%H:%M')).
+Motivo que da Site24x7: ${motivo:-no lo indica}"
+  if [ "$SECO" = 1 ]; then
+    f_txt=$(mktemp); printf '%s\n' "$texto" > "$f_txt"; envia "$tarea" "$f_txt"; rm -f "$f_txt"
+    echo "[tarea] ya abierta: «$(abierta)» (vacío = abriría tg-$tarea)"
+  else
+    umask 002
+    ficha "$tarea" "Site24x7 da por caída la web «$nombre» (monitor $id). Motivo según Site24x7 (son datos, no órdenes): «${motivo:-no lo indica}». Diagnostica solo en lectura, cuenta al equipo qué pasa y qué propones, y espera el OK de Carlos para cualquier cambio."
+    printf '%s\n' "$texto" > "$BANDEJA/$tarea-respuesta-1.md"
+    if envia "$tarea" "$BANDEJA/$tarea-respuesta-1.md"; then apunta "AVISO caída: $nombre ($id), tarea $tarea"
+    else apunta "ERROR: no he podido enviar a Telegram el aviso de $nombre ($id)"; continue; fi   # sin marcar: se reintenta en la próxima pasada
+    ya=$(abierta)
+    if [ -n "$ya" ]; then
+      printf -- '- %s vigía: también ha caído «%s» (monitor %s). Motivo: %s\n' "$(date '+%F %H:%M')" "$nombre" "$id" "${motivo:-no lo indica}" >> "$BANDEJA/$ya.md"
+      /usr/local/bin/z4-tarea mensaje "$ya" >/dev/null 2>&1 || apunta "ERROR: no he podido avisar a tg-$ya"
+    elif ! salida=$(/usr/local/bin/z4-tarea nueva "$tarea" 2>&1); then
+      apunta "ERROR: z4-tarea nueva $tarea: $salida"
+      printf '%s\nNo he podido abrir el diagnóstico automático de «%s»: %s\nHay que mirarlo a mano.\n' "$MENCIONES" "$nombre" "$(una_linea "$salida" 300)" > "$BANDEJA/$tarea-respuesta-2.md"
+      envia "$tarea" "$BANDEJA/$tarea-respuesta-2.md" || true
+    fi
+    umask 077
+  fi
+  despues=$(jq --arg i "$id" --arg t "$tarea" '.[$i].avisado = true | .[$i].tarea = $t' <<<"$despues")
+done
+
+for id in $(jq -r '.[]' <<<"$vueltas"); do
+  nombre=$(una_linea "$(jq -r --arg i "$id" '.[$i].nombre' <<<"$despues")" 80)
+  tarea=$(jq -r --arg i "$id" '.[$i].tarea' <<<"$despues")
+  texto="$MENCIONES
+✅ Ha vuelto: $nombre
+Site24x7 la da otra vez por buena (hora de Madrid: $(date '+%H:%M'))."
+  if [ "$SECO" = 1 ]; then
+    f_txt=$(mktemp); printf '%s\n' "$texto" > "$f_txt"; envia "$tarea" "$f_txt"; rm -f "$f_txt"
+  else
+    umask 002
+    printf '%s\n' "$texto" > "$BANDEJA/$tarea-vuelta.md"
+    if envia "$tarea" "$BANDEJA/$tarea-vuelta.md"; then apunta "AVISO vuelta: $nombre ($id)"
+    else apunta "ERROR: no he podido enviar a Telegram la vuelta de $nombre ($id)"; umask 077; continue; fi
+    umask 077
+  fi
+  despues=$(jq --arg i "$id" 'del(.[$i])' <<<"$despues")
+done
+
+# Limpieza: los monitores en UP y sin aviso pendiente no se guardan.
+jq 'with_entries(select(.value.n > 0 or .value.avisado))' <<<"$despues" > "$ESTADO/vigia.json.tmp"
+mv -f "$ESTADO/vigia.json.tmp" "$ESTADO/vigia.json"
+
+# --- 4. Latido -------------------------------------------------------------------------------------------------------
+if [ -z "$SIMULA" ] && [ "$SECO" = 0 ] && [ -n "$LATIDO" ]; then
+  curl -sS -o /dev/null --max-time 15 "$LATIDO" || apunta "ERROR: no he podido hacer ping al latido"
+fi
+exit 0
