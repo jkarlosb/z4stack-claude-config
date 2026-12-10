@@ -43,7 +43,7 @@ BANDEJA=/srv/z4-bandeja
 GRUPO=-1005910514077                           # grupo del equipo (el mismo que en z4-tarea)
 MENCIONES='@aydoka7 @ndiaz @carlosbernardez'   # siempre a los tres (Carlos, 10-dic-2026)
 UMBRAL=2; UMBRAL_VIP=2; TEMA=''; LATIDO=''
-IGNORA='["SSL_CERT","DOMAINEXPIRY"]'             # tipos de monitor que no son una web caída (JSON)
+IGNORA='["SSL_CERT","DOMAINEXPIRY","HEARTBEAT"]' # tipos de monitor que no son una web caída (JSON); HEARTBEAT es su propio latido
 SIMULA=''; SECO=0
 
 while [ $# -gt 0 ]; do
