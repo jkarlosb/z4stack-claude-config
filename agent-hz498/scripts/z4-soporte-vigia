@@ -34,7 +34,9 @@
 #   cliente.json   el JSON del cliente OAuth «App de escritorio» que descarga Carlos de Google Cloud
 #   oauth.json     refresh_token y scope (lo escribe --alta)
 #   vigia.conf     opcional, CLAVE=valor: CONSULTA (búsqueda de Gmail que acota la lista; vacía = todo), TEMA (thread_id de Telegram; vacío = «General»),
-#                  MODELO (por defecto sonnet), INTENTOS (por defecto 3), LATIDO (URL de ping, opcional)
+#                  MODELO (por defecto sonnet), INTENTOS (por defecto 3), LATIDO (URL de ping, opcional),
+#                  MENCIONES (por defecto los tres; p. ej. solo @carlosbernardez para una prueba)
+# Sin cliente.json u oauth.json (antes del --alta) cada pasada sale sin hacer nada: el temporizador puede estar activo.
 #   clientes.txt   una línea por cliente: <regex del remitente> TAB <nombre> [TAB vip]; '#' comenta
 # Estado (~/.local/state/z4-soporte): vistos.json, token.json (access token, 600), vigia.lock, error.txt
 # Registro: journald, etiqueta z4-soporte (journalctl -t z4-soporte).
@@ -60,10 +62,9 @@ ALCANCE = 'https://www.googleapis.com/auth/gmail.readonly'
 REDIRECCION = 'http://127.0.0.1:8765/'
 API = 'https://gmail.googleapis.com/gmail/v1/users/me'
 DESTINO = 'soporte@z4studios.com'
-CFG = {'CONSULTA': '', 'TEMA': '', 'MODELO': 'sonnet',
-       'INTENTOS': '3', 'LATIDO': ''}
+CFG = {'CONSULTA': '', 'TEMA': '', 'MODELO': 'sonnet', 'INTENTOS': '3', 'LATIDO': '', 'MENCIONES': MENCIONES}
 FORMA = {'CONSULTA': r'[^\n]{0,300}', 'TEMA': r'[0-9]{0,12}', 'MODELO': r'[a-z0-9.-]{1,40}', 'INTENTOS': r'[1-9]',
-         'LATIDO': r'(https://[^\s]{1,300})?'}
+         'LATIDO': r'(https://[^\s]{1,300})?', 'MENCIONES': r'@[A-Za-z0-9_]{5,32}( @[A-Za-z0-9_]{5,32}){0,4}'}
 
 SECO = '--seco' in sys.argv
 
@@ -253,8 +254,8 @@ def tarea_viva(tarea):
     return r.returncode == 0
 
 def avisa(c, cliente, vip, clas, hilo_tarea):
-    try: hora = email.utils.parsedate_to_datetime(c['fecha']).astimezone().strftime('%d/%m %H:%M')
-    except (TypeError, ValueError): hora = datetime.datetime.now().strftime('%d/%m %H:%M')
+    # Hora de llegada según Gmail (internalDate), no la cabecera Date, que la pone el remitente (tarea correo-pr, 10-dic).
+    hora = datetime.datetime.fromtimestamp(c.get('recibido') or time.time()).strftime('%d/%m %H:%M')
     if vip: cab = f'🚨🚨 URGENCIA MUY GRAVE (cliente VIP: {cliente}) · correo a soporte@'
     else: cab = f'🚨 Urgencia · correo a soporte@ ({f"cliente: {cliente}" if cliente else "remitente no identificado"})'
     if clas is None:
@@ -264,7 +265,7 @@ def avisa(c, cliente, vip, clas, hilo_tarea):
                   f'✉️ Respuesta sugerida (NO se ha enviado; revisadla y enviadla vosotras desde soporte@):\n\n{clas["respuesta"]}')
     pie = ('\n\nEs del mismo hilo que esta tarea: se lo paso a la sesión del diagnóstico.' if hilo_tarea
            else '\n\nAhora abro el diagnóstico (solo lectura) y os cuento aquí.')
-    return (f'{MENCIONES}\n{cab}\nDe: {c["de_nombre"]} <{c["de"]}> · llegó a las {hora}\nAsunto: {c["asunto"]}\n\n'
+    return (f'{CFG["MENCIONES"]}\n{cab}\nDe: {c["de_nombre"]} <{c["de"]}> · llegó a las {hora}\nAsunto: {c["asunto"]}\n\n'
             f'{cuerpo}{pie}')
 
 def procesa(mid, hilo, c, vistos):
@@ -314,7 +315,7 @@ def procesa(mid, hilo, c, vistos):
         r = nueva_tarea(tarea)
         if r.returncode != 0:
             apunta(f'ERROR: z4-tarea nueva {tarea}: {una_linea(r.stderr or r.stdout, 300)}')
-            envia(tarea, f'{MENCIONES}\nNo he podido abrir el diagnóstico automático de este correo: '
+            envia(tarea, f'{CFG["MENCIONES"]}\nNo he podido abrir el diagnóstico automático de este correo: '
                   f'{una_linea(r.stderr or r.stdout, 300)}\nHay que mirarlo a mano.', 'aviso-error')
     os.umask(0o077)
 
@@ -343,6 +344,9 @@ def main():
         c = lee_correo(open(f, 'rb').read()); vistos = {}
         procesa('simula-' + hashlib.sha1(f.encode()).hexdigest()[:8], 'simula', c, vistos)
         return
+    if not all(os.path.exists(os.path.join(CONF, f)) for f in ('cliente.json', 'oauth.json')):
+        if SECO: print('[registro] sin alta todavía (falta cliente.json u oauth.json): no leo nada')
+        return                                   # sin alta: callado, para poder dejar el temporizador activo antes
     try:
         tk = token()
         q = urllib.parse.urlencode({'q': (f'({CFG["CONSULTA"]}) ' if CFG['CONSULTA'] else '') + 'newer_than:2d',
@@ -362,7 +366,8 @@ def main():
     for m in nuevos:
         try:
             crudo = pide(f'{API}/messages/{m["id"]}?format=raw', token=tk)
-            c = lee_correo(base64.urlsafe_b64decode(crudo['raw']))
+            c = lee_correo(base64.urlsafe_b64decode(crudo['raw'] + '=' * (-len(crudo['raw']) % 4)))
+            c['recibido'] = int(crudo.get('internalDate', 0)) / 1000
         except Exception as e:
             apunta(f'ERROR: no he podido leer {m["id"]}: {una_linea(str(e), 300)}'); continue
         if not c['soporte']:
