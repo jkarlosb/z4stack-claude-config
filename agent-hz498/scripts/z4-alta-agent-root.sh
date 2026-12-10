@@ -54,9 +54,11 @@ fi
 t="z4-root-corte-${XDG_SESSION_ID}"
 if ! systemctl is-active --quiet "${t}.timer"; then
   # Sin --quiet (10-dic-2026: hz441, systemd 237) y con el error a la vista y en el journal.
+  # loginctl: /usr/bin en Ubuntu reciente, /bin en 18.04 (hz441).
+  lc=$(command -v loginctl) || { echo "z4: no encuentro loginctl; fuera" >&2; exit 1; }
   if ! err=$(sudo -n systemd-run --unit="$t" --on-calendar="${fin/T/ } UTC" \
       --timer-property=AccuracySec=1s \
-      /usr/bin/loginctl terminate-session "$XDG_SESSION_ID" 2>&1 >/dev/null) &&
+      "$lc" terminate-session "$XDG_SESSION_ID" 2>&1 >/dev/null) &&
      ! systemctl is-active --quiet "${t}.timer"; then
     logger -t z4-root "no se ha podido armar el corte (sesión ${XDG_SESSION_ID}): ${err}"
     echo "z4: no se ha podido armar el corte; fuera: ${err}" >&2; exit 1
