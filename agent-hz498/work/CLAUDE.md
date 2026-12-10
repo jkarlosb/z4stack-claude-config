@@ -48,7 +48,7 @@ Listado oficial de todos los servidores de Z4: [Z4 Servers](https://docs.google.
 - Bot de Telegram (9-dic): en rodaje, con centralita (`telegram_agent`) y tareas `tg-*` de agent; registro en journald (`sudo z4-tg-registro`) y contesta sin mención. Reabrir tareas y compactación: instalado y documentado el 10-dic (falta la primera reapertura real). Siguiente: pendientes → bloque «Telegram», «Siguiente (Telegram)» (pruebas 3 y 4, dominios, Doc diario y Drive).
 - Correo de clientes (10-dic): plan con OK de Carlos, sin montar. Siguiente: pendientes → «Correo de clientes y prioridades con Claude».
 - Vigía de webs caídas (10-dic): `z4-site24x7-vigia` funcionando cada minuto (Site24x7 → aviso en Telegram y tarea `tg-*-caida-*`). Siguiente: pendientes → «Vigía de webs caídas con Site24x7» (5 puntos que esperan a Carlos).
-- Vigía de soporte@ (10-dic): `z4-soporte-vigia` funcionando cada 2 min (copia de soporte@ en z4agente@ → si es urgente, aviso con respuesta sugerida y tarea `tg-*-correo-*`; nunca responde). Queda: pendientes → «Correo de clientes…» → «Vigía de soporte@».
+- Vigía de soporte@ (10-dic): `z4-soporte-vigia` funcionando cada 2 min (copia de soporte@ en z4agente@ → si es urgente, aviso en «URGENCIAS - Z4 STUDIOS» con respuesta sugerida y tarea `tg-*-correo-*` en el grupo del equipo; nunca responde; latido en Site24x7). Queda: pendientes → «Correo de clientes…» → «Vigía de soporte@».
 - **Escribir al equipo por Telegram desde una sesión ya abierta** (sesión dueña; montado y probado el 10-dic): las respuestas vuelven a esa sesión. Cómo: `.claude/telegram.md`, último apartado.
 - Hechos comprobados de agent-hz498 (navegador con Playwright, PageSpeed con `curl -4`): `.claude/hechos.md`.
 
