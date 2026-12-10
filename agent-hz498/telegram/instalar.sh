@@ -51,7 +51,8 @@ fi
 echo "== Plugin de Telegram, commit fijo y parche z4-plugin"
 # z4-plugin.patch: avisa (journald y privado a Carlos) si meten o sacan al bot de un chat o un grupo pasa a supergrupo,
 # y pasa a la centralita a qué mensaje se responde (para saber de qué tarea se habla).
-# Temas (9-dic-2026): pasa el tema de cada mensaje (thread_id), añade thread_id a reply y las herramientas crear_tema y cerrar_tema (⛔ delante del nombre al cerrar).
+# Temas (9-dic-2026): pasa el tema de cada mensaje (thread_id), añade thread_id a reply y las herramientas crear_tema y cerrar_tema (⛔ delante del nombre al cerrar);
+# reabrir_tema (10-dic-2026) lo deshace al retomar una tarea cerrada.
 # Los avisos de permiso van en español, con el resumen de la centralita y la orden en corto (no solo la herramienta).
 # Se aplica después de comprobar la suma del original; la carpeta lleva la suma del parche, así que cambiarlo reinstala.
 dest=/opt/z4-telegram/plugin-$PLUGIN_COMMIT-z4-$(sha256sum z4-plugin.patch | cut -c1-12)

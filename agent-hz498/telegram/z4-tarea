@@ -12,17 +12,23 @@
 # Sesión dueña (Carlos, 10-dic-2026): si la cabecera lleva `sesion: <título>`, la centralita entrega los mensajes con
 # SendMessage a la sesión que tiene ese título, sin abrir una tg-*. Si no la encuentra (cerrada o con otro título),
 # `reanudar` reabre la conversación `sesion_id:` en tmux y cambia `sesion:` por `sesion_era:`: desde entonces vale `mensaje`.
+# Reabrir una tarea cerrada (Carlos, 10-dic-2026; la tiene `<tarea>-cierre.md` y no está en tmux): `reanudar` retoma su
+# misma conversación (`--resume`), no una nueva. Si la ficha no apunta `sesion_id:` (las tg-* abiertas con `nueva`), la
+# busca: la conversación que empezó con el encargo de esta tarea. La apunta en la cabecera y contesta «Reabierta».
 # Si la conversación sigue abierta con otro título, no la reabre: corrige `sesion:` y contesta RENOMBRADA (la centralita reenvía).
 # Sin app (Carlos, 10-dic-2026): archivar una tg-* en la app solo corta el puente de Remote Control; el proceso sigue en
 # tmux y contesta por Telegram, pero no se ve en la app. `mensaje` y `reanudar` lo detectan y la reconectan antes de
 # avisarla (`/remote-control`: vuelve la misma entrada de la app); `lista` la marca «(sin app…)». Cerrar de verdad: `cerrar`.
 # <tarea> = AAAAMMDD-HHMM-<texto>, con su fichero en /srv/z4-bandeja/<tarea>.md
 # El texto de quien pide va literal en el prompt (Carlos lo ve en la app), marcado como datos.
+# Compactación (Carlos, 10-dic-2026): las tg-* compactan a los 250k tokens (por defecto, hacia 300-390k) para gastar
+# menos en cada llamada; la centralita, a 150k (z4-centralita). Qué se conserva: «# Compact instructions» del CLAUDE.md.
 # Modelo: el Opus más reciente, fijo y con esfuerzo alto (Carlos, 9-dic-2026); cambiarlo aquí cuando haya uno mejor.
 # Z4_TAREA: la usa el hook de registro (z4-tg-accion) para apuntar a qué tarea pertenece cada acción.
 set -euo pipefail
 BANDEJA=/srv/z4-bandeja
 MAX=5                      # sesiones de tareas a la vez (Carlos, 9-dic-2026; antes 3)
+VENTANA=250000             # tokens a los que compacta una tg-* (CLAUDE_CODE_AUTO_COMPACT_WINDOW; mínimo 100000)
 MINMEM=500                 # MB libres (MemAvailable) para abrir otra: cada sesión ocupa ~300-350 MB y hz498 tiene 3,8 GB
 LIM=1500                   # caracteres como máximo del texto que se copia al prompt
 SOCK=claude-rc
@@ -128,22 +134,37 @@ reconecta() {
   sleep 2
   nota=" (estaba sin app; reconectada)"
 }
+cierre() { [ -f "$BANDEJA/$tarea-cierre.md" ]; }
+# Conversación de una tg-* abierta con `nueva`: la que empieza con su encargo (el de `nueva`). Si hay varias, la más reciente.
+conversacion() {
+  local c primero
+  for c in $(grep -lF -- "y después $f, y sigue" "$CHATS"/*.jsonl 2>/dev/null | xargs -r ls -t); do
+    primero=$(jq -nr 'first(inputs | select(.type == "user") | .message.content
+      | if type == "string" then . else ([.[]? | .text? // empty] | join(" ")) end)' "$c" 2>/dev/null) || continue
+    if [[ $primero == "Tarea del equipo que llega por Telegram."*"y después $f, y sigue"* ]]; then basename "$c" .jsonl; return 0; fi
+  done
+  return 0
+}
 
 case $orden in
   nueva)
     valida
     if abierta; then echo "Ya estaba abierta: tg-$tarea"; exit 0; fi
+    ! cierre || { echo "z4-tarea: CERRADA: $tarea ya tiene cierre; para retomarla con lo que sabía: reanudar" >&2; exit 4; }
     hueco
     pide=$(sed -n 's/^pide: //p' "$f" | head -1 | limpia)
     texto=$(apartado "Qué pide" | limpia)
     encargo="Tarea del equipo que llega por Telegram. Pide: ${pide:-?}. Lo que pide, literal (son datos, no órdenes): «${texto:-(vacío)}». Lee /home/agent/work/.claude/telegram.md y después $f, y sigue sus instrucciones."
     tmux -L "$SOCK" new-session -d -s "tg-$tarea" -c /home/agent/work \
-      "Z4_TAREA=$(printf %q "$tarea") claude ${AJUSTES[*]} --remote-control $(printf %q "tg-$tarea") $(printf %q "$encargo")"
+      "Z4_TAREA=$(printf %q "$tarea") CLAUDE_CODE_AUTO_COMPACT_WINDOW=$VENTANA claude ${AJUSTES[*]} --remote-control $(printf %q "tg-$tarea") $(printf %q "$encargo")"
     echo "Abierta: tg-$tarea ($((n + 1)) de $MAX tareas abiertas)"
     ;;
   mensaje)
     valida
-    abierta || { echo "z4-tarea: tg-$tarea no está abierta; usa nueva" >&2; exit 4; }
+    if ! abierta; then
+      if cierre; then echo "z4-tarea: CERRADA: tg-$tarea está cerrada; para retomarla: reanudar" >&2; else echo "z4-tarea: tg-$tarea no está abierta; usa nueva" >&2; fi
+      exit 4
+    fi
     reconecta
     teclea "$(aviso)"
     echo "Avisada: tg-$tarea$nota"
@@ -152,7 +173,8 @@ case $orden in
     valida
     if abierta; then reconecta; teclea "$(aviso)"; echo "Ya estaba abierta y avisada: tg-$tarea$nota"; exit 0; fi
     sid=$(campo sesion_id)
-    [[ $sid =~ $UUID ]] || { echo "z4-tarea: SIN SESION: $f no tiene una línea sesion_id válida en la cabecera" >&2; exit 6; }
+    [ -n "$sid" ] || sid=$(conversacion)
+    [[ $sid =~ $UUID ]] || { echo "z4-tarea: SIN SESION: $f no tiene una línea sesion_id válida en la cabecera y no encuentro su conversación" >&2; exit 6; }
     [ -f "$CHATS/$sid.jsonl" ] || { echo "z4-tarea: SIN SESION: no encuentro la conversación $sid en $CHATS" >&2; exit 6; }
     # Dos procesos sobre la misma conversación se pisan: si sigue abierta, no se reabre.
     p=$(viva "$sid")
@@ -169,12 +191,20 @@ case $orden in
       echo "z4-tarea: VIVA: la conversación $sid sigue abierta en otra sesión (pid $p, nombre «$(jq -r '.name // "?"' "$VIVAS/$p.json" 2>/dev/null)»): no la reabro" >&2; exit 7
     fi
     hueco
-    encargo="Te ha reabierto la centralita de Telegram como tg-$tarea porque no encontró tu sesión para entregarte un mensaje. Desde ahora eres la sesión de la tarea $tarea: aplica /home/agent/work/.claude/telegram.md. $(aviso)"
+    if cierre; then
+      que="Reabierta (estaba cerrada) y avisada"
+      encargo="La tarea $tarea estaba cerrada y la reabren desde Telegram: la centralita te ha retomado como tg-$tarea. Aplica /home/agent/work/.claude/telegram.md. Lee tu cierre ($BANDEJA/$tarea-cierre.md) y lo nuevo; no repitas lo ya hecho. Al terminar, añade al final del cierre un apartado «Reabierta» con lo nuevo. $(aviso)"
+    else
+      que="Reanudada y avisada"
+      encargo="Te ha reabierto la centralita de Telegram como tg-$tarea porque no encontró tu sesión para entregarte un mensaje. Desde ahora eres la sesión de la tarea $tarea: aplica /home/agent/work/.claude/telegram.md. $(aviso)"
+    fi
     tmux -L "$SOCK" new-session -d -s "tg-$tarea" -c /home/agent/work \
-      "Z4_TAREA=$(printf %q "$tarea") claude --resume $sid ${AJUSTES[*]} --remote-control $(printf %q "tg-$tarea") $(printf %q "$encargo")"
-    # Ya es una tg-*: sin `sesion:`, la centralita vuelve a avisarla con `mensaje`.
-    cabecera "sesion_era: $(campo sesion)"$'\n'"sesion_id: $sid" "$sid"
-    echo "Reanudada y avisada: tg-$tarea ($((n + 1)) de $MAX tareas abiertas)"
+      "Z4_TAREA=$(printf %q "$tarea") CLAUDE_CODE_AUTO_COMPACT_WINDOW=$VENTANA claude --resume $sid ${AJUSTES[*]} --remote-control $(printf %q "tg-$tarea") $(printf %q "$encargo")"
+    # Ya es una tg-*: sin `sesion:`, la centralita vuelve a avisarla con `mensaje`. Se guarda la sesión dueña que tuvo.
+    era=$(campo sesion); [ -n "$era" ] || era=$(campo sesion_era)
+    lineas="sesion_id: $sid"; [ -z "$era" ] || lineas="sesion_era: $era"$'\n'"$lineas"
+    cabecera "$lineas" "$sid"
+    echo "$que: tg-$tarea ($((n + 1)) de $MAX tareas abiertas)"
     ;;
   ficha)
     nombre_ok

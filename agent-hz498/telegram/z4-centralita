@@ -4,11 +4,12 @@
 # Queda en tmux (socket «tg», sesión «centralita») y con Remote Control, para seguirla desde la app.
 # --continue: al reiniciarla retoma su conversación (y carga las instrucciones nuevas).
 # Z4_TAREA=centralita: el hook de registro (z4-tg-accion) apunta sus acciones en journald.
+# CLAUDE_CODE_AUTO_COMPACT_WINDOW (Carlos, 10-dic-2026): con --continue su conversación no acaba nunca; compacta a los 150k.
 set -euo pipefail
 [ "$(id -un)" = telegram_agent ] || { echo "z4-centralita: solo como telegram_agent" >&2; exit 1; }
 if tmux -L tg has-session -t =centralita 2>/dev/null; then echo "Ya está en marcha: tmux -L tg attach -t centralita"; exit 0; fi
 # El lanzador va primero en el PATH: el plugin llama a «bun» y así arranca la puerta como tg_puerta.
 export PATH=/usr/local/lib/z4-telegram/bin:/home/telegram_agent/.local/bin:/usr/bin:/bin
 tmux -L tg new-session -d -s centralita -c /home/telegram_agent/trabajo \
-  "Z4_TAREA=centralita claude --continue --channels plugin:telegram@claude-plugins-official --remote-control centralita"
+  "Z4_TAREA=centralita CLAUDE_CODE_AUTO_COMPACT_WINDOW=150000 claude --continue --channels plugin:telegram@claude-plugins-official --remote-control centralita"
 echo "Arrancada: tmux -L tg attach -t centralita"

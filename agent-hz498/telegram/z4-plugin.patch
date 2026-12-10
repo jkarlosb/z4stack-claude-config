@@ -48,7 +48,7 @@
            files: {
              type: 'array',
              items: { type: 'string' },
-@@ -522,6 +540,34 @@
+@@ -522,6 +540,43 @@
          required: ['chat_id', 'message_id', 'text'],
        },
      },
@@ -80,10 +80,19 @@
 +        required: ['chat_id', 'thread_id'],
 +      },
 +    },
++    {
++      name: 'reabrir_tema',
++      description: 'Z4: reabre el tema de una tarea cerrada que se retoma: le quita ⛔ del nombre y le pone un icono de la tarea (si no vale o no se da, 💻).',
++      inputSchema: {
++        type: 'object',
++        properties: { chat_id: { type: 'string' }, thread_id: { type: 'string' }, icono: { type: 'string' } },
++        required: ['chat_id', 'thread_id'],
++      },
++    },
    ],
  }))
  
-@@ -533,6 +579,7 @@
+@@ -533,6 +588,7 @@
          const chat_id = args.chat_id as string
          const text = args.text as string
          const reply_to = args.reply_to != null ? Number(args.reply_to) : undefined
@@ -91,7 +100,7 @@
          const files = (args.files as string[] | undefined) ?? []
          const format = (args.format as string | undefined) ?? 'text'
          const parseMode = format === 'markdownv2' ? 'MarkdownV2' as const : undefined
-@@ -561,6 +608,7 @@
+@@ -561,6 +617,7 @@
                replyMode !== 'off' &&
                (replyMode === 'all' || i === 0)
              const sent = await bot.api.sendMessage(chat_id, chunks[i], {
@@ -99,7 +108,7 @@
                ...(shouldReplyTo ? { reply_parameters: { message_id: reply_to } } : {}),
                ...(parseMode ? { parse_mode: parseMode } : {}),
              })
-@@ -578,9 +626,10 @@
+@@ -578,9 +635,10 @@
          for (const f of files) {
            const ext = extname(f).toLowerCase()
            const input = new InputFile(f)
@@ -113,7 +122,7 @@
            if (PHOTO_EXTS.has(ext)) {
              const sent = await bot.api.sendPhoto(chat_id, input, opts)
              sentIds.push(sent.message_id)
-@@ -634,6 +683,53 @@
+@@ -634,6 +692,76 @@
          const id = typeof edited === 'object' ? edited.message_id : args.message_id
          return { content: [{ type: 'text', text: `edited (id: ${id})` }] }
        }
@@ -164,10 +173,33 @@
 +        process.stderr.write(`z4-tema ${JSON.stringify({ ev: 'tema_cerrado', chat, thread_id: hilo, marca })}\n`)
 +        return { content: [{ type: 'text', text: `tema cerrado (thread_id: ${hilo}); ${marca}` }] }
 +      }
++      case 'reabrir_tema': {
++        // Z4 (10-dic-2026): una tarea cerrada se retoma en su mismo tema. Lo contrario de cerrar_tema.
++        assertAllowedChat(args.chat_id as string)
++        const chat = String(args.chat_id), hilo = Number(args.thread_id)
++        await bot.api.reopenForumTopic(chat, hilo)
++        const nombre = z4Temas()[`${chat}:${hilo}`]
++        const ic = await z4Icono(args.icono as string | undefined)
++        const cambios: { name?: string; icon_custom_emoji_id?: string } = {}
++        const notas: string[] = []
++        if (nombre && nombre.startsWith('⛔')) cambios.name = nombre.replace(/^⛔\s*/, '').slice(0, 128) || nombre
++        else if (!nombre) notas.push('no tengo guardado su nombre: si lleva ⛔, quítalo a mano')
++        if (ic.id) cambios.icon_custom_emoji_id = ic.id
++        if (cambios.name || cambios.icon_custom_emoji_id) {
++          try {
++            await bot.api.editForumTopic(chat, hilo, cambios)
++            if (cambios.name) { z4GuardaTema(chat, hilo, cambios.name); notas.push(`renombrado a «${cambios.name}»`) }
++            if (cambios.icon_custom_emoji_id) notas.push(`icono ${ic.nota}`)
++          } catch (e) { notas.push(`no he podido cambiar nombre o icono: ${e}`) }
++        }
++        const marca = notas.join('; ')
++        process.stderr.write(`z4-tema ${JSON.stringify({ ev: 'tema_reabierto', chat, thread_id: hilo, marca })}\n`)
++        return { content: [{ type: 'text', text: `tema reabierto (thread_id: ${hilo}); ${marca}` }] }
++      }
        default:
          return {
            content: [{ type: 'text', text: `unknown tool: ${req.params.name}` }],
-@@ -753,7 +849,7 @@
+@@ -753,7 +881,7 @@
    if (behavior === 'more') {
      const details = pendingPermissions.get(request_id)
      if (!details) {
@@ -176,7 +208,7 @@
        return
      }
      const { tool_name, description, input_preview } = details
-@@ -764,13 +860,12 @@
+@@ -764,13 +892,12 @@
        prettyInput = input_preview
      }
      const expanded =
@@ -195,7 +227,7 @@
      await ctx.editMessageText(expanded, { reply_markup: keyboard }).catch(() => {})
      await ctx.answerCallbackQuery().catch(() => {})
      return
-@@ -781,7 +876,7 @@
+@@ -781,7 +908,7 @@
      params: { request_id, behavior },
    })
    pendingPermissions.delete(request_id)
@@ -204,7 +236,7 @@
    await ctx.answerCallbackQuery({ text: label }).catch(() => {})
    // Replace buttons with the outcome so the same request can't be answered
    // twice and the chat history shows what was chosen.
-@@ -965,6 +1060,10 @@
+@@ -965,6 +1092,10 @@
  
    const imagePath = downloadImage ? await downloadImage() : undefined
  
@@ -215,7 +247,7 @@
    // image_path goes in meta only — an in-content "[image attached — read: PATH]"
    // annotation is forgeable by any allowlisted sender typing that string.
    mcp.notification({
-@@ -985,6 +1084,22 @@
+@@ -985,6 +1116,22 @@
            ...(attachment.mime ? { attachment_mime: attachment.mime } : {}),
            ...(attachment.name ? { attachment_name: attachment.name } : {}),
          } : {}),
@@ -238,7 +270,7 @@
        },
      },
    }).catch(err => {
-@@ -998,6 +1113,91 @@
+@@ -998,6 +1145,91 @@
    process.stderr.write(`telegram channel: handler error (polling continues): ${err.error}\n`)
  })
  
