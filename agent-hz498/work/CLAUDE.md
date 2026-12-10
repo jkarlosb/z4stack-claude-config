@@ -1,5 +1,7 @@
 # CLAUDE.md — agent-hz498 (servidor dedicado a Claude de Z4 Studios)
 
+**Nombres (Carlos, 10-dic-2026): Zerebro** = este Claude (usuario `agent`, el que trabaja en los servidores); **Zentralita** = la centralita de Telegram (`telegram_agent`); **Claudina** = los dos. Las firmas en los documentos no cambian (sección N del global).
+
 Un solo cerebro desde el 6-dic-2026: Claude trabaja aquí y entra por SSH con certificados de la CA de Carlos en el resto. En staging-hz499 y foros-hz470 ya no hay Claude instalado. Instrucciones globales: `~/.claude/CLAUDE.md`. Cada servidor tiene su carpeta con su CLAUDE.md y `.claude/` (hechos, pendientes y la memoria de antes en `memoria-*.md`); las rutas que nombran son **del servidor remoto**, no de aquí.
 
 ## Servidores y acceso (`~/.ssh/config`)
