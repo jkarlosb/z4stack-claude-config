@@ -43,5 +43,6 @@ Listado oficial de todos los servidores de Z4: [Z4 Servers](https://docs.google.
 ## Estado
 - Alta de agent-hz498: avance, lo que queda y el plan en `.claude/pendientes.md` (aquí).
 - CA en hardware (8-dic): la CA del Mac (Secure Enclave) ya vale en los 4 servidores y Carlos firma con `z4-firma`; la YubiKey llega el 16-dic. Documentado el 8-dic en Agentes IA («Cómo entra Claude en los servidores»). **Siguiente: la YubiKey (16-dic)** (pendientes → «Acceso de Claude a todos los servidores y documentación»).
+- Contingencia y mudanza a `agent-hz511` (10-dic): plan aprobado, script de backup a Drive escrito y sin instalar, fila en Z4 Servers. **Siguiente: pendientes → «Contingencia y mudanza a agent-hz511» → relevo del 10-dic** (6 puntos que esperan a Carlos; aviso en el calendario el 14-dic).
 - Bot de Telegram (9-dic): en rodaje, con centralita (`telegram_agent`) y tareas `tg-*` de agent; registro en journald (`sudo z4-tg-registro`) y contesta sin mención. Siguiente: pendientes → bloque «Telegram», «Siguiente (Telegram)» (pruebas 3 y 4, dominios, Doc diario y Drive).
 - Correo de clientes y respuestas de Telegram a la sesión que ya existe (10-dic): plan con OK de Carlos, sin montar. Siguiente: pendientes → «Correo de clientes y prioridades con Claude», «Relevo del 10-dic».
