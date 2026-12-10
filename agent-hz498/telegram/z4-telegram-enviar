@@ -34,8 +34,16 @@ args=(--form-string "chat_id=$chat" --form-string "text=$cuerpo")
 respuesta=$(printf 'url = "https://api.telegram.org/bot%s/sendMessage"\n' "$token" | curl -sS --max-time 20 -K - "${args[@]}")
 ok=$(printf '%s' "$respuesta" | jq -r '.ok // false')
 # Registro (journald, etiqueta z4-tg-enviar): qué tarea, a qué chat, si salió y el texto enviado.
-jq -cn --arg tarea "$tarea" --arg chat "$chat" --arg tema "$tema" --arg ok "$ok" --arg id "$(printf '%s' "$respuesta" | jq -r '.result.message_id // empty')" \
+id=$(printf '%s' "$respuesta" | jq -r '.result.message_id // empty')
+jq -cn --arg tarea "$tarea" --arg chat "$chat" --arg tema "$tema" --arg ok "$ok" --arg id "$id" \
   --arg texto "$cuerpo" '{ev: "sale", tarea: $tarea, chat: $chat, tema: $tema, ok: ($ok == "true"), msg: $id, texto: $texto}' \
   | logger -t z4-tg-enviar || true
+# Lista de envíos para la centralita (Carlos, 10-dic-2026): Telegram no le pasa los mensajes de su propio bot.
+# Una línea por envío correcto: hora, tarea, tema, id del mensaje y el comienzo del texto. La escribe tg_puerta
+# y la centralita la lee por el grupo z4bandeja solo cuando la necesita. Es una ayuda; la fuente de la verdad es journald.
+if [ "$ok" = true ]; then
+  inicio=$(tr '\t\n' '  ' < "$real"); inicio=$(LC_ALL=C.UTF-8 bash -c 'printf "%s" "${1:0:150}"' _ "$inicio")
+  printf '%s\t%s\t%s\t%s\t%s\n' "$(date '+%F %H:%M')" "$tarea" "${tema:--}" "${id:--}" "$inicio" >> "$BANDEJA/enviados.tsv" || true
+fi
 if [ "$ok" = true ]; then echo "Enviado al grupo $chat"; else
   echo "Telegram ha respondido con error: $(printf '%s' "$respuesta" | jq -r '.description // "sin detalle"')" >&2; exit 4; fi
