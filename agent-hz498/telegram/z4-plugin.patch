@@ -113,7 +113,7 @@
            if (PHOTO_EXTS.has(ext)) {
              const sent = await bot.api.sendPhoto(chat_id, input, opts)
              sentIds.push(sent.message_id)
-@@ -634,6 +683,45 @@
+@@ -634,6 +683,53 @@
          const id = typeof edited === 'object' ? edited.message_id : args.message_id
          return { content: [{ type: 'text', text: `edited (id: ${id})` }] }
        }
@@ -140,18 +140,26 @@
 +        const chat = String(args.chat_id), hilo = Number(args.thread_id)
 +        // Antes de cerrarlo, ⛔ delante del nombre (Carlos, 9-dic-2026): en la lista se ve qué tareas están terminadas.
 +        // Los iconos de tema permitidos no incluyen ⛔ ni 🚫; el nombre sí admite cualquier emoji.
++        // Y el icono de «cerrado» (10-dic-2026), para verlo también en la barra de temas, que solo enseña iconos:
++        // su custom_emoji_id va en z4-icono-cerrado (una línea); sin ese fichero, el icono no se toca.
 +        const nombre = z4Temas()[`${chat}:${hilo}`]
-+        let marca: string
-+        if (!nombre) marca = 'no tengo guardado su nombre: no he podido ponerle ⛔'
-+        else if (nombre.startsWith('⛔')) marca = 'ya tenía ⛔'
-+        else {
-+          const nuevo = `⛔ ${nombre}`.slice(0, 128)
++        let iconoCerrado = ''
++        try { iconoCerrado = readFileSync(join(STATE_DIR, 'z4-icono-cerrado'), 'utf8').trim() } catch {}
++        if (!/^[0-9]{1,30}$/.test(iconoCerrado)) iconoCerrado = ''
++        const cambios: { name?: string; icon_custom_emoji_id?: string } = {}
++        const notas: string[] = []
++        if (!nombre) notas.push('no tengo guardado su nombre: no he podido ponerle ⛔')
++        else if (nombre.startsWith('⛔')) notas.push('ya tenía ⛔')
++        else cambios.name = `⛔ ${nombre}`.slice(0, 128)
++        if (iconoCerrado) cambios.icon_custom_emoji_id = iconoCerrado
++        if (cambios.name || cambios.icon_custom_emoji_id) {
 +          try {
-+            await bot.api.editForumTopic(chat, hilo, { name: nuevo })
-+            z4GuardaTema(chat, hilo, nuevo)
-+            marca = `renombrado a «${nuevo}»`
-+          } catch (e) { marca = `no he podido ponerle ⛔: ${e}` }
++            await bot.api.editForumTopic(chat, hilo, cambios)
++            if (cambios.name) { z4GuardaTema(chat, hilo, cambios.name); notas.push(`renombrado a «${cambios.name}»`) }
++            if (cambios.icon_custom_emoji_id) notas.push('icono de cerrado puesto')
++          } catch (e) { notas.push(`no he podido cambiar nombre o icono: ${e}`) }
 +        }
++        const marca = notas.join('; ')
 +        await bot.api.closeForumTopic(chat, hilo)
 +        process.stderr.write(`z4-tema ${JSON.stringify({ ev: 'tema_cerrado', chat, thread_id: hilo, marca })}\n`)
 +        return { content: [{ type: 'text', text: `tema cerrado (thread_id: ${hilo}); ${marca}` }] }
@@ -159,7 +167,7 @@
        default:
          return {
            content: [{ type: 'text', text: `unknown tool: ${req.params.name}` }],
-@@ -753,7 +841,7 @@
+@@ -753,7 +849,7 @@
    if (behavior === 'more') {
      const details = pendingPermissions.get(request_id)
      if (!details) {
@@ -168,7 +176,7 @@
        return
      }
      const { tool_name, description, input_preview } = details
-@@ -764,13 +852,12 @@
+@@ -764,13 +860,12 @@
        prettyInput = input_preview
      }
      const expanded =
@@ -187,7 +195,7 @@
      await ctx.editMessageText(expanded, { reply_markup: keyboard }).catch(() => {})
      await ctx.answerCallbackQuery().catch(() => {})
      return
-@@ -781,7 +868,7 @@
+@@ -781,7 +876,7 @@
      params: { request_id, behavior },
    })
    pendingPermissions.delete(request_id)
@@ -196,7 +204,7 @@
    await ctx.answerCallbackQuery({ text: label }).catch(() => {})
    // Replace buttons with the outcome so the same request can't be answered
    // twice and the chat history shows what was chosen.
-@@ -965,6 +1052,10 @@
+@@ -965,6 +1060,10 @@
  
    const imagePath = downloadImage ? await downloadImage() : undefined
  
@@ -207,7 +215,7 @@
    // image_path goes in meta only — an in-content "[image attached — read: PATH]"
    // annotation is forgeable by any allowlisted sender typing that string.
    mcp.notification({
-@@ -985,6 +1076,22 @@
+@@ -985,6 +1084,22 @@
            ...(attachment.mime ? { attachment_mime: attachment.mime } : {}),
            ...(attachment.name ? { attachment_name: attachment.name } : {}),
          } : {}),
@@ -230,7 +238,7 @@
        },
      },
    }).catch(err => {
-@@ -998,6 +1105,87 @@
+@@ -998,6 +1113,91 @@
    process.stderr.write(`telegram channel: handler error (polling continues): ${err.error}\n`)
  })
  
@@ -288,6 +296,10 @@
 +  if (!loadAccess().groups[chat]) return
 +  const nombre = ctx.message.forum_topic_created?.name ?? ctx.message.forum_topic_edited?.name
 +  if (ctx.message.message_thread_id != null && nombre) z4GuardaTema(chat, ctx.message.message_thread_id, nombre)
++  // Traza (10-dic-2026): quién crea o edita un tema y con qué icono (custom_emoji_id), para poder reutilizarlo.
++  const icono = ctx.message.forum_topic_created?.icon_custom_emoji_id ?? ctx.message.forum_topic_edited?.icon_custom_emoji_id
++  process.stderr.write(`z4-tema ${JSON.stringify({ ev: ctx.message.forum_topic_created ? 'tema_creado_aviso' : 'tema_editado',
++    chat, thread_id: ctx.message.message_thread_id, de: String(ctx.from?.id ?? ''), nombre: nombre ?? null, icono_id: icono ?? null })}\n`)
 +})
 +
 +bot.on('my_chat_member', ctx => {
