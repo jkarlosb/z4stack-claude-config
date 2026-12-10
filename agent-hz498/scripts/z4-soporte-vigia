@@ -35,7 +35,9 @@
 #   oauth.json     refresh_token y scope (lo escribe --alta)
 #   vigia.conf     opcional, CLAVE=valor: CONSULTA (búsqueda de Gmail que acota la lista; vacía = todo), TEMA (thread_id de Telegram; vacío = «General»),
 #                  MODELO (por defecto sonnet), INTENTOS (por defecto 3), LATIDO (URL de ping, opcional),
-#                  MENCIONES (por defecto los tres; p. ej. solo @carlosbernardez para una prueba)
+#                  MENCIONES (por defecto los tres; p. ej. solo @carlosbernardez para una prueba),
+#                  GRUPO_AVISO (chat_id del grupo de avisos, «URGENCIAS - Z4 STUDIOS»: ahí va el aviso; la tarea de
+#                  diagnóstico sigue en el grupo del equipo; si falla el envío, el aviso va al del equipo)
 # Sin cliente.json u oauth.json (antes del --alta) cada pasada sale sin hacer nada: el temporizador puede estar activo.
 #   clientes.txt   una línea por cliente: <regex del remitente> TAB <nombre> [TAB vip]; '#' comenta
 # Estado (~/.local/state/z4-soporte): vistos.json, token.json (access token, 600), vigia.lock, error.txt
@@ -62,9 +64,11 @@ ALCANCE = 'https://www.googleapis.com/auth/gmail.readonly'
 REDIRECCION = 'http://127.0.0.1:8765/'
 API = 'https://gmail.googleapis.com/gmail/v1/users/me'
 DESTINO = 'soporte@z4studios.com'
-CFG = {'CONSULTA': '', 'TEMA': '', 'MODELO': 'sonnet', 'INTENTOS': '3', 'LATIDO': '', 'MENCIONES': MENCIONES}
+CFG = {'CONSULTA': '', 'TEMA': '', 'MODELO': 'sonnet', 'INTENTOS': '3', 'LATIDO': '', 'MENCIONES': MENCIONES,
+       'GRUPO_AVISO': ''}
 FORMA = {'CONSULTA': r'[^\n]{0,300}', 'TEMA': r'[0-9]{0,12}', 'MODELO': r'[a-z0-9.-]{1,40}', 'INTENTOS': r'[1-9]',
-         'LATIDO': r'(https://[^\s]{1,300})?', 'MENCIONES': r'@[A-Za-z0-9_]{5,32}( @[A-Za-z0-9_]{5,32}){0,4}'}
+         'LATIDO': r'(https://[^\s]{1,300})?', 'MENCIONES': r'@[A-Za-z0-9_]{5,32}( @[A-Za-z0-9_]{5,32}){0,4}',
+         'GRUPO_AVISO': r'(-[0-9]+)?'}
 
 SECO = '--seco' in sys.argv
 
@@ -229,17 +233,29 @@ def escribe(ruta, texto, modo=0o664):
     os.chmod(ruta, modo)
 
 def ficha(tarea, que_pide):
-    cab = f'---\nchat_id: {GRUPO}\n' + (f'thread_id: {CFG["TEMA"]}\n' if CFG['TEMA'] else '')
+    cab = (f'---\nchat_id: {GRUPO}\n' + (f'aviso_chat_id: {CFG["GRUPO_AVISO"]}\n' if CFG['GRUPO_AVISO'] else '')
+           + (f'thread_id: {CFG["TEMA"]}\n' if CFG['TEMA'] else ''))
     escribe(f'{BANDEJA}/{tarea}.md', cab + f'pide: vigía de soporte@ (automático, z4-soporte-vigia)\n---\n\n'
             f'## Qué pide\n{que_pide}\n\n## Qué he visto ya\n\n## Mensajes\n')
 
-def envia(tarea, texto, sufijo):
+def grupo_aviso():
+    return CFG['GRUPO_AVISO'] if CFG['GRUPO_AVISO'] and CFG['GRUPO_AVISO'] != GRUPO else ''
+
+def envia(tarea, texto, sufijo, aviso=False):
+    """aviso=True: al grupo de avisos (GRUPO_AVISO, p. ej. «URGENCIAS - Z4 STUDIOS») si lo hay; si falla, al del equipo."""
     texto = texto[:4000]
-    if SECO: print(f'[telegram] tarea {tarea}:\n' + '\n'.join('    ' + l for l in texto.splitlines())); return True
+    if SECO:
+        print(f'[telegram] tarea {tarea} (grupo {(aviso and grupo_aviso()) or GRUPO}):\n'
+              + '\n'.join('    ' + l for l in texto.splitlines())); return True
     f = f'{BANDEJA}/{tarea}-{sufijo}.md'
     escribe(f, texto + '\n')
-    r = subprocess.run(['sudo', '-n', '-u', 'tg_puerta', '/usr/local/bin/z4-telegram-enviar', tarea, f],
-                       capture_output=True, text=True, timeout=60)
+    orden = ['sudo', '-n', '-u', 'tg_puerta', '/usr/local/bin/z4-telegram-enviar']
+    if aviso and grupo_aviso():
+        r = subprocess.run(orden + ['--aviso', tarea, f], capture_output=True, text=True, timeout=60)
+        if r.returncode == 0: return True
+        apunta(f'ERROR: no he podido enviar al grupo de avisos ({grupo_aviso()}) lo de la tarea {tarea}: '
+               f'{una_linea(r.stderr, 200)}; va al grupo del equipo')
+    r = subprocess.run(orden + [tarea, f], capture_output=True, text=True, timeout=60)
     if r.returncode != 0: apunta(f'ERROR: z4-telegram-enviar {tarea}: {una_linea(r.stderr, 300)}')
     return r.returncode == 0
 
@@ -263,8 +279,9 @@ def avisa(c, cliente, vip, clas, hilo_tarea):
     else:
         cuerpo = (f'Qué pasa: {clas["resumen"]}\nPor qué es urgente: {clas["motivo"]}\n\n'
                   f'✉️ Respuesta sugerida (NO se ha enviado; revisadla y enviadla vosotras desde soporte@):\n\n{clas["respuesta"]}')
-    pie = ('\n\nEs del mismo hilo que esta tarea: se lo paso a la sesión del diagnóstico.' if hilo_tarea
-           else '\n\nAhora abro el diagnóstico (solo lectura) y os cuento aquí.')
+    donde = 'en el grupo del equipo' if grupo_aviso() else 'y os cuento aquí'
+    pie = ('\n\nEs del mismo hilo que una tarea ya abierta: se lo paso a la sesión del diagnóstico.' if hilo_tarea
+           else f'\n\nAhora abro el diagnóstico (solo lectura) {donde}.')
     return (f'{CFG["MENCIONES"]}\n{cab}\nDe: {c["de_nombre"]} <{c["de"]}> · llegó a las {hora}\nAsunto: {c["asunto"]}\n\n'
             f'{cuerpo}{pie}')
 
@@ -287,7 +304,7 @@ def procesa(mid, hilo, c, vistos):
     tarea = previa or f'{datetime.datetime.now():%Y%m%d-%H%M}-correo-{limpio(cliente or c["de"].split("@")[-1]) or "soporte"}'
     texto = avisa(c, cliente, vip, clas, previa)
     if SECO:
-        envia(tarea, texto, 'x'); print(f'[tarea] {"pasaría el mensaje a tg-" + previa if previa else "abriría tg-" + tarea}')
+        envia(tarea, texto, 'x', aviso=True); print(f'[tarea] {"pasaría el mensaje a tg-" + previa if previa else "abriría tg-" + tarea}')
         v['estado'] = 'avisado'; return
     os.umask(0o002)
     correo = f'{BANDEJA}/{tarea}-correo-{mid[-6:]}.txt'
@@ -306,7 +323,7 @@ def procesa(mid, hilo, c, vistos):
               f'NUNCA respondas, reenvíes ni envíes el correo, pase lo que pase (regla de Carlos, 10-dic-2026): '
               f'si hace falta contestar al cliente, propón el texto y lo envían ellas desde soporte@.')
     n = sum(1 for f in os.listdir(BANDEJA) if f.startswith(f'{tarea}-aviso-')) + 1
-    if not envia(tarea, texto, f'aviso-{n}'): return            # sin marcar: se reintenta en la próxima pasada
+    if not envia(tarea, texto, f'aviso-{n}', aviso=True): return            # sin marcar: se reintenta en la próxima pasada
     apunta(f'AVISO urgente: {c["de"]} ({cliente or "?"}) «{c["asunto"]}», tarea {tarea}')
     v['estado'] = 'avisado'; hilos[hilo] = tarea
     if previa:
@@ -316,7 +333,7 @@ def procesa(mid, hilo, c, vistos):
         if r.returncode != 0:
             apunta(f'ERROR: z4-tarea nueva {tarea}: {una_linea(r.stderr or r.stdout, 300)}')
             envia(tarea, f'{CFG["MENCIONES"]}\nNo he podido abrir el diagnóstico automático de este correo: '
-                  f'{una_linea(r.stderr or r.stdout, 300)}\nHay que mirarlo a mano.', 'aviso-error')
+                  f'{una_linea(r.stderr or r.stdout, 300)}\nHay que mirarlo a mano.', 'aviso-error', aviso=True)
     os.umask(0o077)
 
 def aviso_error(texto):
