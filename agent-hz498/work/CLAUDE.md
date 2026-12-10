@@ -5,7 +5,7 @@
 Un solo cerebro desde el 6-dic-2026: Claude trabaja aquí y entra por SSH con certificados de la CA de Carlos en el resto. En staging-hz499 y foros-hz470 ya no hay Claude instalado. Instrucciones globales: `~/.claude/CLAUDE.md`. Cada servidor tiene su carpeta con su CLAUDE.md y `.claude/` (hechos, pendientes y la memoria de antes en `memoria-*.md`); las rutas que nombran son **del servidor remoto**, no de aquí.
 
 ## Servidores y acceso (`~/.ssh/config`)
-Listado oficial de todos los servidores de Z4: [Z4 Servers](https://docs.google.com/spreadsheets/d/1HcJSjMk8ttA0_Su0g0HFMiUR6ueIJkV5aAyrGouEA7g/edit?gid=0#gid=0) (edición directa). Aquí, solo los que usa Claude. **Importancia (Carlos, 7-dic-2026): 1.º PR (hz492), 2.º IAP (`iap-internationalacademicprograms-hz503`, Dinahosting; sin acceso de Claude), 3.º z4studios-com-hz455.** **Clientes VIP (Carlos, 10-dic-2026): PR, Corner Salud e IAP:** si se cae uno, es una urgencia muy grave (puede hundir Z4); el resto es urgente, pero menos. foros, resources y z4studios-com son producción; solo staging-hz499 es staging.
+Listado oficial de todos los servidores de Z4: [Z4 Servers](https://docs.google.com/spreadsheets/d/1HcJSjMk8ttA0_Su0g0HFMiUR6ueIJkV5aAyrGouEA7g/edit?gid=0#gid=0) (edición directa). Aquí, solo los que usa Claude. **Importancia (Carlos, 7-dic-2026): 1.º PR (hz492), 2.º IAP (`iap-internationalacademicprograms-hz503`, Dinahosting; sin acceso de Claude), 3.º z4studios-com-hz455.** **Clientes y webs VIP:** CLAUDE.md global, sección O. foros, resources y z4studios-com son producción; solo staging-hz499 es staging.
 
 | Servidor | Carpeta | Lectura (`agent`, sin sudo ni docker) | Root (`agent-root`, certificado corto) |
 |---|---|---|---|
