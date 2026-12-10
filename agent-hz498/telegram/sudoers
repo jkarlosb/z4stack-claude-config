@@ -7,4 +7,5 @@ telegram_agent ALL=(agent) NOPASSWD: /usr/local/bin/z4-pendientes
 # Las sesiones de tarea contestan en el grupo que pidió la tarea.
 agent ALL=(tg_puerta) NOPASSWD: /usr/local/bin/z4-telegram-enviar
 # Registro del bot: agent vuelca de journald las líneas del bot de un día (solo lectura) para la copia legible en Docs.
-agent ALL=(root) NOPASSWD: /usr/local/bin/z4-tg-registro "", /usr/local/bin/z4-tg-registro [0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]
+# sudo-rs (el sudo de agent-hz498) no admite comodines en los argumentos: aquí no se limitan y la fecha la valida el script.
+agent ALL=(root) NOPASSWD: /usr/local/bin/z4-tg-registro
