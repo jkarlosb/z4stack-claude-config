@@ -48,3 +48,6 @@ Listado oficial de todos los servidores de Z4: [Z4 Servers](https://docs.google.
 - Correo de clientes (10-dic): plan con OK de Carlos, sin montar. Siguiente: pendientes → «Correo de clientes y prioridades con Claude».
 - **Escribir al equipo por Telegram desde una sesión ya abierta** (sesión dueña; montado y probado el 10-dic): las respuestas vuelven a esa sesión. Cómo: `.claude/telegram.md`, último apartado.
 - Hechos comprobados de agent-hz498 (navegador con Playwright, PageSpeed con `curl -4`): `.claude/hechos.md`.
+
+# Compact instructions
+Al compactar (Carlos, 10-dic-2026; las `tg-*` lo hacen a los 250k), conserva: la tarea y su fichero en `/srv/z4-bandeja/` si la hay; lo cambiado en cada servidor o documento y cómo deshacerlo; los OK y decisiones de Carlos con su fecha; lo pendiente, el siguiente paso exacto y lo que espera respuesta; commits sin subir. Lo demás, en una línea.
