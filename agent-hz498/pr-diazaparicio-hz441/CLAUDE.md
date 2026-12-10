@@ -10,6 +10,7 @@ Droplet de DigitalOcean, 178.128.207.70, Ubuntu 18.04 (sin soporte), SSH 22400. 
 
 ## Reglas
 - **Hackeado (jun-dic 2026) y restaurado el 10-dic desde la copia de Akeeba del 2-jun-2026** (la última limpia; desde la del 2-jul, infectadas). Si vuelve a pasar: comparar con esa copia por CRC (`/z4/web/maintenance/backups/`).
+- **Disco de 25G (11-dic-2026):** lo llenaban el journal, el log json de `web` y los logs de Akeeba. Topes: `journald.conf.d/z4.conf` (200M), `/etc/logrotate.d/z4web` (nginx y `*-json.log`, 200M), `/etc/cron.daily/z4-akeeba-logs` y alerta a tech@ al 80 % (`/etc/cron.d/z4-alerta-disco`). Sin binlogs (MySQL 5.6, `log_bin=0`). Copias limpias: la del 2-jun y desde la del 10-dic 23:30.
 - Cambiar la carpeta `httpdocs` (mover o renombrar) obliga a reiniciar `web`, `server` y `backups`, que la montan; nginx resuelve `web:443` al arrancar.
 - Revisión de Yago (regla O, 10-dic-2026): existían `yago` (uid 1002) y `macconian` (1001), con sudo y docker; sin la huella de Yago en ningún `authorized_keys`. Los dos bloqueados con `z4-bloquea-usuario.sh` (copias en `/root/z4-baja-*-20261210-*`).
 
