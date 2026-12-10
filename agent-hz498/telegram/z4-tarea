@@ -13,6 +13,9 @@
 # SendMessage a la sesión que tiene ese título, sin abrir una tg-*. Si no la encuentra (cerrada o con otro título),
 # `reanudar` reabre la conversación `sesion_id:` en tmux y cambia `sesion:` por `sesion_era:`: desde entonces vale `mensaje`.
 # Si la conversación sigue abierta con otro título, no la reabre: corrige `sesion:` y contesta RENOMBRADA (la centralita reenvía).
+# Sin app (Carlos, 10-dic-2026): archivar una tg-* en la app solo corta el puente de Remote Control; el proceso sigue en
+# tmux y contesta por Telegram, pero no se ve en la app. `mensaje` y `reanudar` lo detectan y la reconectan antes de
+# avisarla (`/remote-control`: vuelve la misma entrada de la app); `lista` la marca «(sin app…)». Cerrar de verdad: `cerrar`.
 # <tarea> = AAAAMMDD-HHMM-<texto>, con su fichero en /srv/z4-bandeja/<tarea>.md
 # El texto de quien pide va literal en el prompt (Carlos lo ve en la app), marcado como datos.
 # Modelo: el Opus más reciente, fijo y con esfuerzo alto (Carlos, 9-dic-2026); cambiarlo aquí cuando haya uno mejor.
@@ -100,6 +103,31 @@ viva() {
   done
   return 0
 }
+# Sesión de la app a la que está conectada tg-$1 (vacío = sin puente). Sale de la ficha de la sesión de Claude que corre
+# en ese tmux. Devuelve 1 si no hay ficha (sesión arrancando, o Claude Code ha cambiado el formato): entonces no se sabe.
+puente() {
+  local j p
+  for j in "$VIVAS"/*.json; do
+    [ -f "$j" ] || continue
+    [[ $(jq -r '.tmux // empty' "$j" 2>/dev/null) == "tg-$1:"* ]] || continue
+    p=$(jq -r '.pid // empty' "$j" 2>/dev/null)
+    if ! [[ $p =~ ^[0-9]+$ ]] || ! kill -0 "$p" 2>/dev/null; then continue; fi
+    jq -r '.bridgeSessionId // empty' "$j" 2>/dev/null
+    return 0
+  done
+  return 1
+}
+# Si tg-$tarea ha perdido el puente, lo recupera antes de avisarla. Si no se sabe, no hace nada (como antes del 10-dic).
+# La pausa deja que Claude Code despache la orden antes de que llegue el aviso.
+reconecta() {
+  local b
+  nota=""
+  b=$(puente "$tarea") || return 0
+  [ -z "$b" ] || return 0
+  teclea "/remote-control tg-$tarea"
+  sleep 2
+  nota=" (estaba sin app; reconectada)"
+}
 
 case $orden in
   nueva)
@@ -116,12 +144,13 @@ case $orden in
   mensaje)
     valida
     abierta || { echo "z4-tarea: tg-$tarea no está abierta; usa nueva" >&2; exit 4; }
+    reconecta
     teclea "$(aviso)"
-    echo "Avisada: tg-$tarea"
+    echo "Avisada: tg-$tarea$nota"
     ;;
   reanudar)
     valida
-    if abierta; then teclea "$(aviso)"; echo "Ya estaba abierta y avisada: tg-$tarea"; exit 0; fi
+    if abierta; then reconecta; teclea "$(aviso)"; echo "Ya estaba abierta y avisada: tg-$tarea$nota"; exit 0; fi
     sid=$(campo sesion_id)
     [[ $sid =~ $UUID ]] || { echo "z4-tarea: SIN SESION: $f no tiene una línea sesion_id válida en la cabecera" >&2; exit 6; }
     [ -f "$CHATS/$sid.jsonl" ] || { echo "z4-tarea: SIN SESION: no encuentro la conversación $sid en $CHATS" >&2; exit 6; }
@@ -171,6 +200,11 @@ case $orden in
     tmux -L "$SOCK" kill-session -t "=tg-$tarea"
     echo "Cerrada: tg-$tarea"
     ;;
-  lista) tmux -L "$SOCK" ls -F '#S #{session_created_string}' 2>/dev/null | grep '^tg-' || echo "Ninguna" ;;
+  lista)
+    tmux -L "$SOCK" ls -F '#S #{session_created_string}' 2>/dev/null | grep '^tg-' | while read -r s resto; do
+      if b=$(puente "${s#tg-}") && [ -z "$b" ]; then resto+=" (sin app: abierta, pero no se ve en la app; se reconecta con el siguiente mensaje)"; fi
+      echo "$s $resto"
+    done || echo "Ninguna"
+    ;;
   *) echo "Uso: z4-tarea nueva|mensaje|reanudar|cerrar <tarea> | lista | ficha <tarea> <thread_id> <título> | sesion <tarea> <título>" >&2; exit 1 ;;
 esac

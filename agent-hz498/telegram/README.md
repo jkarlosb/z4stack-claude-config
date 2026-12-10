@@ -44,6 +44,7 @@ El equipo (Aida, Nuria y Carlos) encarga tareas a Claude por Telegram. Fuente de
 - Ver: `sudo -u telegram_agent tmux -L tg attach -t centralita` (o Remote Control: «centralita»).
 - Parar: `sudo -u telegram_agent tmux -L tg kill-session -t centralita`.
 - Tareas abiertas: `sudo -u agent /usr/local/bin/z4-tarea lista`.
+- **Archivar una `tg-*` en la app no la cierra** (10-dic-2026): solo corta Remote Control; el proceso sigue en tmux, ocupa plaza y memoria y contesta por Telegram. `lista` la marca «(sin app…)» y, con el siguiente mensaje, `z4-tarea` teclea `/remote-control tg-<tarea>` antes del aviso: si se archivó en la app, vuelve la misma entrada; si se desconectó desde la propia sesión, sale una entrada nueva. Se cierra de verdad con `cerrar`. A mano: esa misma orden en su tmux, solo si está sin app (con puente abre un menú).
 - **Grupos de `agent`:** las sesiones `tg-*` heredan los grupos del tmux `claude-rc`, que arranca con el gestor de servicios de usuario de `agent`. Tras añadir `agent` a un grupo (como `z4bandeja`), hay que reiniciarlo: `sudo systemctl restart user@1002` (corta todas las sesiones de `agent`; con linger, `claude-rc` vuelve solo). Comprobar en una sesión nueva con `id`. Hasta entonces, `sg z4bandeja -c '…'`. (9-dic-2026)
 
 ## Deshacer todo
