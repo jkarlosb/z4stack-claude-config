@@ -1,0 +1,35 @@
+#!/bin/bash
+# z4-instala-aviso-contexto.sh — instala en agent-hz498 el hook z4-aviso-contexto (Carlos, 11-dic-2026).
+# Avisa a Claude, al recibir cada mensaje, cuando la sesión pasa de 200k tokens (y cada 75k más) o se
+# retoma una grande tras más de 1 h parada, para que proponga relevo (CLAUDE.md global, sección P).
+# Va en la política gestionada porque /etc/claude-code/managed-settings.json tiene allowManagedHooksOnly:
+# los hooks del settings.json de usuario no se ejecutan (comprobado el 11-dic-2026 con claude --debug).
+# Uso, como root: sudo bash ~agent/claude-config/agent-hz498/scripts/z4-instala-aviso-contexto.sh
+# Deshacer:       sudo rm -f /usr/local/bin/z4-aviso-contexto /etc/claude-code/managed-settings.d/z4-aviso-contexto.json
+set -euo pipefail
+
+[ "$(id -u)" -eq 0 ] || { echo "Hay que ejecutarlo como root (con sudo)." >&2; exit 1; }
+ORIGEN="$(cd "$(dirname "$0")" && pwd)/z4-aviso-contexto.py"
+BIN=/usr/local/bin/z4-aviso-contexto
+POLITICA=/etc/claude-code/managed-settings.d/z4-aviso-contexto.json
+
+# Comprueba la sintaxis sin dejar __pycache__ en el repo.
+/usr/bin/python3 -I -c 'import sys; compile(open(sys.argv[1]).read(), sys.argv[1], "exec")' "$ORIGEN"
+
+install -m 755 -o root -g root "$ORIGEN" "$BIN"
+install -d -m 755 -o root -g root /etc/claude-code/managed-settings.d
+
+TMP=$(mktemp)
+trap 'rm -f "$TMP"' EXIT
+cat > "$TMP" <<EOF
+{
+  "hooks": {
+    "UserPromptSubmit": [{"hooks": [{"type": "command", "command": "/usr/bin/python3 -I $BIN", "timeout": 5}]}]
+  }
+}
+EOF
+/usr/bin/python3 -I -c 'import json, sys; json.load(open(sys.argv[1]))' "$TMP"
+install -m 644 -o root -g root "$TMP" "$POLITICA"
+
+ls -l "$BIN" "$POLITICA"
+echo "Instalado. Vale para las sesiones de Claude que se abran a partir de ahora."
