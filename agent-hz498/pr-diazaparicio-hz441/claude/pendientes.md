@@ -10,6 +10,12 @@ Incidente del 10-dic-2026 cerrado (web en marcha desde las 22:04). Detalle en el
 - Binlogs: no hay (MySQL 5.6, `log_bin=0`).
 - Joomla: contraseña aleatoria en los 4 usuarios con acceso al panel (342, 344, 345, 587) y sesiones cerradas. Copia de sus filas en `/root/z4-joomla-admins-antes-20261211.sql` (vuelta atrás: `mysql z4joomla <` esa copia). Decisión de Carlos: nadie las necesita; si hace falta, se entra por CLI o BD.
 
+## Acceso de lectura de Claude (caída del 11-dic, 10:33-10:44; OK de Carlos del 12-dic)
+Documentado en el historial del cliente, entrada del 11-dic (sugerencia): https://docs.google.com/document/d/1msoybwTr41Dq2By6eLlzzbV945Ds_llzB5O2em35Zb4/edit?tab=t.0#heading=h.rta6u3nwktlu. Causa de la caída desconocida: el certificado `agent-diazaparicio` nunca se firmó en el alta del 10-dic. Carlos: «debes poder entrar siempre en modo lectura… sin mi firma».
+1. Carlos firma (hz441 solo acepta la CA de fichero): `Z4_CA=~/.ssh/z4-ca-usuarios z4-firma agent-diazaparicio +25d ~/.ssh/z4-ca-mac/llaves/z4-pr-diazaparicio-hz441.pub "Lectura de Claude en hz441"` y pega `ssh-keygen -Lf` y `cat` del `-cert.pub`. Una sesión normal (no `tg-*`) lo guarda en `~/.ssh/z4-pr-diazaparicio-hz441-cert.pub` y prueba `ssh pr-diazaparicio-hz441 true`.
+2. Comprobar que el aviso de renovación del 28-dic (`trig_013FnS6qe9rXixkt3weXhyJZ`) incluye hz441.
+3. Script `z4-certs-estado` (tarea aparte, con OK de Carlos): lista cada alias de `~/.ssh/config` con su certificado de lectura (falta / caduca en N días) y avisa. Proponer antes pros y contras.
+
 ## Siguiente: pasar diazaparicio.com a estática (decidido por Carlos el 11-dic)
 Por qué: el área de clientes no la usa nadie (último acceso de un cliente, 16-dic-2022; las cuentas de 2024 nunca entraron) y Joomla 3 + Ubuntu 18.04 con las mismas extensiones puede volver a hackearse. **Condición de Carlos: guardar la web en Joomla de forma que, si algún día el cliente la pide, se pueda volver a poner en un servidor.** Sesión propia; cada fase con su OK (no hay vía libre para esto).
 
