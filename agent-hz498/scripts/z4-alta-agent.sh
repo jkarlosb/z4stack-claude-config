@@ -25,6 +25,8 @@ cat >> "$F" <<'EOF'
 # Acceso de Claude desde agent-hz498 (6-dic-2026). Cortar al momento: rm /etc/ssh/principales/agent
 Match User agent
     AuthorizedKeysFile none
+    DisableForwarding yes
+    AllowStreamLocalForwarding no
     AllowTcpForwarding no
     AllowAgentForwarding no
     X11Forwarding no
