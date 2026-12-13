@@ -1,12 +1,12 @@
-# Precios y límites oficiales de hosting (13 y 14-dic-2026)
+# Precios y límites oficiales de hosting (12 y 13-dic-2026)
 
-Cifras sacadas de páginas oficiales el 13-dic-2026 (subagente de la sesión «plataforma de hosting»; JSON y HTML de las propias páginas de precios). «calc.» = precio por hora × 730. Contexto y decisiones: `pendientes.md` → «Plataforma de hosting para todas las webs».
+Cifras sacadas de páginas oficiales el 12-dic-2026 (noche; subagente de la sesión «plataforma de hosting»; JSON y HTML de las propias páginas de precios). «calc.» = precio por hora × 730. Contexto y decisiones: `pendientes.md` → «Plataforma de hosting para todas las webs».
 
 ## Lo que decide
-- **Límites de cuenta:** Amazon EC2, 5 vCPU on-demand por región por defecto (2 máquinas de 2 vCPU). DigitalOcean: **la cuenta de Z4 está en el nivel 5** (captura de Carlos, 14-dic): 100 droplets, hoy 6; nunca más de 10 creaciones a la vez. Hetzner: no amplía hasta un mes de antigüedad y la primera factura; restringió las altas de clientes nuevos del 26-jun al 27-nov-2026 ([incidente](https://status.hetzner.com/incident/0a75c7ae-3377-41dc-aabe-601063724d24)). OVH Public Cloud: se amplía al momento comprando crédito por tramos. Google: cuota sin publicar.
+- **Límites de cuenta:** Amazon EC2, 5 vCPU on-demand por región por defecto (2 máquinas de 2 vCPU). DigitalOcean: **la cuenta de Z4 está en el nivel 5** (captura de Carlos, 13-dic): 100 droplets, hoy 6; nunca más de 10 creaciones a la vez. Hetzner: no amplía hasta un mes de antigüedad y la primera factura; restringió las altas de clientes nuevos del 26-jun al 27-nov-2026 ([incidente](https://status.hetzner.com/incident/0a75c7ae-3377-41dc-aabe-601063724d24)). OVH Public Cloud: se amplía al momento comprando crédito por tramos. Google: cuota sin publicar.
 - **Recuperación automática ante avería:** Google, rearranque en «typically 3 minutes», «up to 5.5» ([doc](https://docs.cloud.google.com/compute/docs/instances/host-maintenance-overview)). Amazon, «simplified automatic recovery» activada por defecto en T3 y T4g, sin tiempo publicado ([doc](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-configuration-recovery.html)). DigitalOcean y Hetzner: migración en caliente ante avisos de hardware; nada documentado para una caída imprevista.
-- **OVH VPS (capturas de Carlos, 14-dic):** sin permanencia obligatoria; 6 meses −5 %, 12 meses −15 %, se renueva sola. VPS-1 2027: 4,49 €/mes sin permanencia y 3,81 € con 12 meses (45,72 €/año), **solo en Australia, Canadá y Singapur**. En Europa (Alemania, Francia, Polonia, Reino Unido), desde VPS-2. Copia diaria «Automated Backup Standard» incluida.
-- **RAM de z4stack** (z4studios-com-hz455, VPS de 4 GB, `free` y `ps` con `agent`, 14-dic): 1,3 GB en uso, 2,2 GB disponibles; mysqld ~741 MB, php-fpm ~497 MB, nginx ~24 MB.
+- **OVH VPS (capturas de Carlos, 13-dic):** sin permanencia obligatoria; 6 meses −5 %, 12 meses −15 %, se renueva sola. VPS-1 2027: 4,49 €/mes sin permanencia y 3,81 € con 12 meses (45,72 €/año), **solo en Australia, Canadá y Singapur**. En Europa (Alemania, Francia, Polonia, Reino Unido), desde VPS-2. Copia diaria «Automated Backup Standard» incluida.
+- **RAM de z4stack** (z4studios-com-hz455, VPS de 4 GB, `free` y `ps` con `agent`, 13-dic): 1,3 GB en uso, 2,2 GB disponibles; mysqld ~741 MB, php-fpm ~497 MB, nginx ~24 MB.
 
 ## DigitalOcean (USD; impuestos según país) — [precios](https://www.digitalocean.com/pricing/droplets)
 | Plan | vCPU/RAM/disco | $/mes |
