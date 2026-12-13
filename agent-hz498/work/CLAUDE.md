@@ -26,6 +26,7 @@ Listado oficial de todos los servidores de Z4: [Z4 Servers](https://docs.google.
 ## Edición directa en Docs (sección N del global)
 - [Protocolo de alta de servidores](https://docs.google.com/document/d/1D6YHZltvRB799abeK1seFcOSpnzEvn4syi4x-4xlu-0/edit): edición directa (`z4-gdocs-entrada.py --editar`), OK de Carlos del 6-dic; sigue siendo editable en la unidad compartida (comprobado el 7-dic).
 - [agent-hz498](https://docs.google.com/document/d/1bTOruymQKUkge2nZ1WUw-1mAf6yYc1b2fRK2iVbyKa4/edit): desde el 7-dic, en la unidad compartida, `update_doc` en modo EDIT da «Permission denied»: sugerencias.
+- [iap-hz512](https://docs.google.com/document/d/14BUy7s-da1uiTXetAY1Ij_fTndtd8YYmvxYl7L0JQkw/edit): edición directa (`--editar`), OK de Carlos del 13-dic-2026; creado por Claude (propiedad por transferir).
 - [Z4 Servers](https://docs.google.com/spreadsheets/d/1HcJSjMk8ttA0_Su0g0HFMiUR6ueIJkV5aAyrGouEA7g/edit?gid=0#gid=0): **Claude es editor; se edita con el conector de Sheets** (Carlos, 7-dic). El `canEdit: false` de Drive solo dice lo que puede hacer la herramienta de Drive, no Sheets ni Docs.
 
 ## Reglas para todos los servidores
