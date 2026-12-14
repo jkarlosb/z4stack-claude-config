@@ -27,6 +27,7 @@ Listado oficial de todos los servidores de Z4: [Z4 Servers](https://docs.google.
 - [Protocolo de alta de servidores](https://docs.google.com/document/d/1D6YHZltvRB799abeK1seFcOSpnzEvn4syi4x-4xlu-0/edit): edición directa (`z4-gdocs-entrada.py --editar`), OK de Carlos del 6-dic; sigue siendo editable en la unidad compartida (comprobado el 7-dic).
 - [agent-hz498](https://docs.google.com/document/d/1bTOruymQKUkge2nZ1WUw-1mAf6yYc1b2fRK2iVbyKa4/edit): desde el 7-dic, en la unidad compartida, `update_doc` en modo EDIT da «Permission denied»: sugerencias.
 - [iap-hz512](https://docs.google.com/document/d/14BUy7s-da1uiTXetAY1Ij_fTndtd8YYmvxYl7L0JQkw/edit): edición directa (`--editar`), OK de Carlos del 13-dic-2026; creado por Claude (propiedad por transferir).
+- [Filosofía de Z4](https://docs.google.com/document/d/1mN7OxbQkGvkLAmtS_Y1RKLJIGPe8rRVsy10f1kilwLQ/edit): edición directa (`--editar`), Carlos el 14-dic-2026 («da igual»); creado por Claude (propiedad por transferir).
 - [Z4 Servers](https://docs.google.com/spreadsheets/d/1HcJSjMk8ttA0_Su0g0HFMiUR6ueIJkV5aAyrGouEA7g/edit?gid=0#gid=0): **Claude es editor; se edita con el conector de Sheets** (Carlos, 7-dic). El `canEdit: false` de Drive solo dice lo que puede hacer la herramienta de Drive, no Sheets ni Docs.
 
 ## Reglas para todos los servidores
@@ -57,6 +58,7 @@ Listado oficial de todos los servidores de Z4: [Z4 Servers](https://docs.google.
 - **Acceso a todas las webs (13-dic; plan por tandas aprobado el 14-dic):** siguiente, tanda 0 (inventario de solo lectura) y tanda 1 (SiteGround Hosting Cloud, disco al 96 %) (pendientes → «Acceso de Claude a todos los servidores…», punto del 14-dic). **Antes, el incidente de las llaves de Holaducha** (pendientes → «Incidente: llaves SSH…» → «Siguiente»).
 - Vigía de soporte@ (10-dic): `z4-soporte-vigia` funcionando cada 2 min (copia de soporte@ en z4agente@ → si es urgente, aviso en «URGENCIAS - Z4 STUDIOS» con respuesta sugerida y tarea `tg-*-correo-*` en el grupo del equipo; nunca responde; latido en Site24x7). Desde el 10-dic, 18:4x, también avisa al grupo del equipo de peticiones sin respuesta desde soporte@ en 30 min de horario laboral (L-V 8:30-19:30; festivos aún no). Queda: pendientes → «Correo de clientes…» → «Vigía de soporte@».
 - **Escribir al equipo por Telegram desde una sesión ya abierta** (sesión dueña; montado y probado el 10-dic): las respuestas vuelven a esa sesión. Cómo: `.claude/telegram.md`, último apartado.
+- **Filosofía de Z4 (11 y 14-dic):** en el CLAUDE.md global y en su documento. Siguiente: pendientes → «Filosofía de Z4 frente a Cultura de empresa» (pregunta de Carlos: ¿dos documentos o uno?).
 - Hechos comprobados de agent-hz498 (navegador con Playwright, PageSpeed con `curl -4`): `.claude/hechos.md`.
 
 # Compact instructions
