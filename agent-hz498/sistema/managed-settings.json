@@ -1,0 +1,7 @@
+{
+  "allowManagedHooksOnly": true,
+  "autoUpdatesChannel": "stable",
+  "permissions": {
+    "disableBypassPermissionsMode": "disable"
+  }
+}

@@ -1,0 +1,14 @@
+[Unit]
+Description=Claude Code Remote Control (/home/agent/work)
+
+[Service]
+Type=forking
+WorkingDirectory=/home/agent/work
+Environment=PATH=/home/agent/.local/bin:/usr/local/bin:/usr/bin:/bin
+ExecStart=/usr/bin/tmux -L claude-rc new-session -d -s rc -c /home/agent/work /home/agent/.local/bin/claude remote-control
+ExecStop=/usr/bin/tmux -L claude-rc kill-server
+Restart=always
+RestartSec=30
+
+[Install]
+WantedBy=default.target
