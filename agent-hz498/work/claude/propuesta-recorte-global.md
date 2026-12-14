@@ -1,5 +1,20 @@
 # Propuesta: recortar el CLAUDE.md global (7-dic-2026, para verla con Carlos sección a sección)
 
+## Medida de nuevo el 14-dic-2026 (manda sobre lo del 7-dic de más abajo)
+Sesión «Limpieza del cerebro CLAUDE», https://claude.ai/code/session_01RiKWLneQVV9owNkos27dEu, id local ec0a1a9f-1893-5896-8ab6-7f22a57d91f6. **OK de Carlos (14-dic) a hacer el recorte «paso a paso y con contexto, despacio y bien para no perjudicar nada, sino mejorarlo», «con mucho cuidado».** Empezar por procedimientos y anécdotas; lo de mover datos (p. ej. VIP) se decide al ver el resultado.
+- **Tamaño:** 57.285 bytes, 56.254 caracteres, unas 245 líneas (el 7-dic: 34.771 bytes). Aviso oficial a partir de 40.000 caracteres → hay que quitar unos 16.300 (−29 %). La recomendación oficial es menos de 200 líneas: «Longer files consume more context and reduce adherence» (https://code.claude.com/docs/en/memory).
+- **Por sección (bytes):** Filosofía 1.951 · A 3.013 · B 227 · C 2.147 · D 5.792 · E 2.014 · F 2.587 · G 384 · H 6.913 · I 1.060 · J 1.991 · K 169 · L 2.605 · M 777 · N 7.869 · O 10.215 · P 7.571. Párrafos más grandes: P «Guardar el estado» 3.284; D «Vía libre» 1.998; N «Fecha y autor» 1.899; N «diagramas» 1.863; O «VIP» 1.677; H «Inyección» 1.331.
+- **Anécdotas fechadas** del tipo «(7-dic-2026: …)»: 42, con 4.441 caracteres. Dejar solo la fecha ahorra unos 3.500.
+- **Estimación:** procedimientos fuera (M, imágenes y chip de N, Yago al protocolo de alta, cifras del plan, z4-drive, ssh-agent, explicación de compactar) unos 7.500, más las anécdotas unos 3.500: **unos 11.000 → queda en unos 45.000**. Para bajar de 40.000 hay que mover también datos.
+- **Mecanismo, cambio frente al 7-dic** (docs oficiales, leídas el 14-dic): los **imports `@ruta` no sirven**, porque se cargan siempre con el CLAUDE.md («don't reduce its context cost»). Lo que sí sirve: **skills personales** en `~/.claude/skills/<nombre>/SKILL.md` (se cargan siempre el nombre y la descripción, y el cuerpo «loads only when it's used»; Claude la usa sola según la descripción; `disable-model-invocation: true` hace que solo se dispare con `/nombre`; la descripción se corta a 1.536 caracteres; https://code.claude.com/docs/en/skills). Otra opción: `.claude/rules/` con `paths`, que solo carga al tocar ciertos ficheros (sirve poco aquí). Las skills personales no valen en sesiones cloud ni Cowork; las nuestras corren en agent-hz498, así que valen.
+- **Hoy no hay skills personales** (`~/.claude/skills/` solo tiene `synced`, las de claude.ai) y **`sync.sh` no las respalda** (solo `global/CLAUDE.md` y `global/settings.json`).
+
+### Paso 1 propuesto (a preguntar a Carlos en la sesión nueva; nada aplicado)
+1. **Decisión A, el mecanismo:** skills personales en lugar de la carpeta `procedimientos/` del 7-dic. Recomendado, porque es el mecanismo oficial y Claude las carga solo, sin depender de que se acuerde de leer un fichero. Requiere que `sync.sh` respalde `~/.claude/skills/` en `global/skills/`; es un cambio en `sync.sh`, que comparten todos los servidores. **Tipo: reversible:** `git revert` y borrar la skill.
+2. **Piloto con la sección M** (recuperar chats con tmux, 777 bytes, la que menos riesgo tiene): skill `z4-recuperar-chat` con el texto movido tal cual; en el global queda una línea. Prueba: en una sesión nueva, «recupera la conversación X» tiene que cargar la skill (se ve en la salida). Si funciona, se sigue sección a sección (N, L, F, D, O, P), con diff y OK en cada una y midiendo después de cada paso.
+3. **Anécdotas:** enseñar la lista de las 42 de una vez (antes → después) para un solo OK.
+4. Al terminar: volver a medir y, en una semana, comparar el gasto con `z4-coste-claude.py`.
+
 ## Por qué
 - El global se manda entero en cada mensaje. Hoy ocupa 34.771 bytes, unos 13.400 tokens por llamada. Con la medida del 5-dic (10 KB ≈ 2 $/semana a precio de API) son unos 7 $/semana, solo por este fichero.
 - Además del dinero, cuanto más largo es, más se diluyen las reglas importantes entre procedimientos que solo hacen falta de vez en cuando.

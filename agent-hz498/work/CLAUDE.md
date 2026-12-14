@@ -60,7 +60,7 @@ Listado oficial de todos los servidores de Z4: [Z4 Servers](https://docs.google.
 - Vigía de soporte@ (10-dic): `z4-soporte-vigia` funcionando cada 2 min (copia de soporte@ en z4agente@ → si es urgente, aviso en «URGENCIAS - Z4 STUDIOS» con respuesta sugerida y tarea `tg-*-correo-*` en el grupo del equipo; nunca responde; latido en Site24x7). Desde el 10-dic, 18:4x, también avisa al grupo del equipo de peticiones sin respuesta desde soporte@ en 30 min de horario laboral (L-V 8:30-19:30; festivos aún no). Queda: pendientes → «Correo de clientes…» → «Vigía de soporte@».
 - **Escribir al equipo por Telegram desde una sesión ya abierta** (sesión dueña; montado y probado el 10-dic): las respuestas vuelven a esa sesión. Cómo: `.claude/telegram.md`, último apartado.
 - **Filosofía de Z4 (11 y 14-dic):** en el CLAUDE.md global; para el equipo, sección «Cómo decidimos» de Cultura de empresa (14-dic, decisión de Carlos: un solo documento; sugerencia). Siguiente: cuando Carlos acepte las sugerencias, dejar el documento Filosofía solo con el enlace (pendientes → «Filosofía de Z4 frente a Cultura de empresa»).
-- **Limpieza del cerebro (14-dic): hecha.** Aviso `z4-cerebro-aviso` cada 15 días (lunes alternos 08:47) en el tema «Cerebro» del grupo del equipo. Cabos sueltos: pendientes → «Limpieza del cerebro…».
+- **Limpieza del cerebro (14-dic): hecha y documentada** (Agentes IA, sugerencia). Aviso `z4-cerebro-aviso` cada 15 días (lunes alternos 08:47) en el tema «Cerebro», con su regla en la centralita. **Siguiente: el recorte del CLAUDE.md global**, paso a paso (pendientes → «Limpieza del cerebro…» → «Siguiente gran paso»).
 - Hechos comprobados de agent-hz498 (navegador con Playwright, PageSpeed con `curl -4`): `.claude/hechos.md`.
 
 # Compact instructions
