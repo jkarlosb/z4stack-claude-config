@@ -1,0 +1,15 @@
+---
+name: z4-google-docs
+description: Convenciones de Z4 para leer o escribir en Google Docs (historiales, fichas, protocolos, cualquier Doc de Drive) - lectura barata, z4-gdocs-entrada.py, chip de fecha, color morado en modo SUGGEST, formato de párrafos y listas, documentos nuevos (compartir, propiedad, sin páginas) y diagramas o fórmulas como imagen. Úsala antes de leer o escribir en cualquier Google Doc; complementa a google-workspace.
+---
+
+# Google Docs en Z4: cómo se hace
+(Procedimientos de la sección N del CLAUDE.md global, movidos aquí tal cual el 15-dic-2026. Las reglas de qué se escribe y cómo se ve siguen en la sección N.)
+
+- **Leer y escribir con poco gasto** (5-dic-2026; medido: Docs era el 29 % del gasto). Para leer, Drive `read_file_content` con `includeComments: true`. `read_doc` solo para escribir, y su JSON nunca se lee entero: se procesa con `docs_index.py` (skill google-workspace). Para escribir una entrada, `~/claude-config/scripts/z4-gdocs-entrada.py` genera el lote completo (morado, párrafos vacíos, viñetas, enlaces, SUGGEST y revisión). Después, `outline` para comprobar que todo sale como `[+…]`.
+- **Documentos que crees tú:** se crean en la Mi unidad de `agent-claudina@`. Nada más crearlos, compártelos con `carlos.b@z4studios.com` como editor: el conector no transfiere la propiedad, y `agent-claudina@` (Cloud Identity Free) no puede ser colaboradora en carpetas de unidades compartidas. Pásame el enlace y recuérdame que tengo que pasarme la propiedad desde la sesión de `agent-claudina@` (Compartir → mi cuenta → Transferir la propiedad) y moverlo a su sitio en la unidad compartida de Z4. (6-dic-2026) **Sin páginas (pageless)** siempre que se pueda: al crearlo, `updateDocumentStyle` con `documentFormat.documentMode: "PAGELESS"`. (Carlos, 9-dic-2026)
+- Color morado en modo SUGGEST:
+  - En modo SUGGEST, cambiar el estilo de párrafo (`namedStyleType`) borra el color sugerido del texto: aplica el color después del estilo de párrafo, no antes. (1-dic-2026: la entrada de resources salió sin morado y hubo que repetirlo.)
+  - Chip de fecha con `update_doc`, también en modo SUGGEST: `insertDate` con `dateElementProperties` = `{"timestamp": "AAAA-MM-DDT12:00:00Z", "dateFormat": "DATE_FORMAT_MONTH_DAY_YEAR_ABBREVIATED", "locale": "es", "timeFormat": "TIME_FORMAT_DISABLED"}`. Va como última petición del lote, en la posición donde empieza el título, y después se le aplica el color. `read_doc` devuelve `displayText` «nov 30, 2026», pero en pantalla sale bien («30 nov 2026»): no hay que corregirlo. (30-nov-2026) Lo hace `z4-gdocs-entrada.py` con el marcador `¤` y `--fecha`. (8-dic-2026)
+- Formato en Google Docs: un párrafo vacío después de cada párrafo y de cada punto de una lista. Las listas que cuelgan de una línea de título («Qué hemos decidido:») van con la sangría por defecto de Docs (36/18 pt), como en las entradas aceptadas, y una lista nueva nunca empieza pegada al último punto de la anterior. Lo aplica el script; comprueba el resultado antes de darlo por terminado. (24-nov-2026: tuviste que dar formato a mano a una entrada.)
+- Diagramas y fórmulas: [imagenes.md](imagenes.md).
