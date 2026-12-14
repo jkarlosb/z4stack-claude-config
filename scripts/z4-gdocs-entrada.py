@@ -18,14 +18,23 @@ Markdown admitido (una línea por bloque):
   ¤ · Carlos (Claude) -> chip de fecha de --fecha en el lugar de ¤ (p. ej. la línea de fecha y autor)
   **negrita**, [texto](https://url) y URLs sueltas https://… (enlazadas). Las `comillas
   invertidas` se quitan (los documentos de Z4 no usan monoespaciado).
+  ```                -> abre y cierra un bloque de código: sus líneas van tal cual (espacios, líneas
+                        vacías, sin negritas ni enlaces), en Roboto Mono, sin párrafos vacíos entre
+                        ellas; uno solo al final del bloque. Para código que alguien copiará (sha256).
+  @sesion          -> (línea sola) dónde va la línea de la sesión de origen; si no está, va
+                        después del título, o de la línea de fecha y autor (¤) si la sigue.
+
+Sesión de origen (CLAUDE.md global, sección O; Carlos, 14-dic-2026): --sesion es obligatorio,
+"TÍTULO|https://claude.ai/code/session_…|ID_LOCAL" (get_session sin argumentos y el nombre del
+.jsonl de ~/.claude/projects/<proyecto>/). Sale como «Sesión: <título enlazado> · id local <id>».
 
 Imágenes: --img N=ID_DE_DRIVE:ALTO_PT (ancho fijo de 449,8 pt, el de la página; alto = 449,8 × alto
 del PNG / ancho del PNG). El PNG tiene que estar compartido como «cualquiera con el enlace»
 (sección N). El chip de fecha va al final del lote, con su color, como pide la sección N.
 
 Uso:
-  z4-gdocs-entrada.py ENTRADA.md --doc ID --at INDICE --revision REV [--tab t.0] [--editar]
-                      [--img 1=ID:ALTO_PT ...] [--fecha AAAA-MM-DD] > args.json
+  z4-gdocs-entrada.py ENTRADA.md --doc ID --at INDICE --revision REV --sesion "TÍTULO|URL|ID"
+                      [--tab t.0] [--editar] [--img 1=ID:ALTO_PT ...] [--fecha AAAA-MM-DD] > args.json
 --at es el índice donde empieza el párrafo delante del cual va la entrada (p. ej. el startIndex
 del H2 más reciente del historial, sacado con docs_index.py outline). La salida es el JSON con
 documentId, requests y writeControl para pasar tal cual a update_doc.
@@ -38,6 +47,7 @@ import sys
 MORADO = {"red": 0.1254902, "green": 0.07058824, "blue": 0.3019608}  # #20124d
 AZUL = {"red": 0.06666667, "green": 0.33333334, "blue": 0.8}  # #1155cc, enlaces de Docs
 ESTILOS = {"#": "HEADING_1", "##": "HEADING_2", "###": "HEADING_3", "####": "HEADING_4"}
+MONO = "Roboto Mono"  # bloques de código
 ANCHO_IMG = 449.8  # pt: el ancho útil de página que usan las imágenes de los documentos de Z4
 TOKEN = re.compile(r"\*\*(.+?)\*\*|\[([^\]]+)\]\((https?://[^)\s]+)\)|(https?://[^\s)»]+)")
 
@@ -70,35 +80,65 @@ def inline(texto):
     return plano, marcas
 
 
-def bloques(md):
-    for linea in md.splitlines():
+def bloques(md, sesion):
+    """(estilo, viñeta, contenido, tipo): tipo = 'texto', 'codigo' o 'fin_codigo'."""
+    lineas, codigo, puesta = md.splitlines(), False, False
+    linea_sesion = "Sesión: [{0}]({1}) · id local {2}".format(*sesion)
+    for n, linea in enumerate(lineas):
+        if linea.strip() == "```":
+            codigo = not codigo
+            if not codigo:
+                yield "NORMAL_TEXT", False, "", "fin_codigo"
+            continue
+        if codigo:
+            yield "NORMAL_TEXT", False, linea.rstrip("\r"), "codigo"
+            continue
         linea = linea.rstrip()
         if not linea.strip():
             continue
+        if linea.strip() == "@sesion":
+            if puesta:
+                sys.exit("@sesion repetido")
+            puesta = True
+            yield "NORMAL_TEXT", False, linea_sesion, "texto"
+            continue
         m = re.match(r"^(#{1,4}) (.+)$", linea)
         if m:
-            yield ESTILOS[m.group(1)], False, m.group(2)
+            yield ESTILOS[m.group(1)], False, m.group(2), "texto"
         elif re.match(r"^\s*[-*] ", linea):
-            yield "NORMAL_TEXT", True, re.sub(r"^\s*[-*] ", "", linea)
+            yield "NORMAL_TEXT", True, re.sub(r"^\s*[-*] ", "", linea), "texto"
         else:
-            yield "NORMAL_TEXT", False, linea.strip()
+            yield "NORMAL_TEXT", False, linea.strip(), "texto"
+        sig = next((x for x in lineas[n + 1:] if x.strip()), "")
+        if not puesta and "¤" not in sig and "@sesion" not in (x.strip() for x in lineas[n + 1:]):
+            puesta = True
+            yield "NORMAL_TEXT", False, linea_sesion, "texto"
+    if codigo:
+        sys.exit("Bloque de código sin cerrar (falta ```)")
 
 
-def construye(md, doc, at, revision, tab, editar=False, imgs=None, fecha=None):
+def construye(md, doc, at, revision, tab, sesion, editar=False, imgs=None, fecha=None):
     def rng(a, b):
         r = {"startIndex": a, "endIndex": b}
         if tab:
             r["tabId"] = tab
         return r
 
-    texto, parrafos, marcas = "", [], []
-    for estilo, vineta, contenido in bloques(md):
-        plano, ms = inline(contenido)
-        ini = at + u16(texto)
-        texto += plano + "\n"
-        fin = at + u16(texto)
-        parrafos.append((ini, fin, estilo, vineta))
-        marcas += [(ini + a, ini + b, v) for a, b, v in ms]
+    texto, parrafos, marcas, mono = "", [], [], []
+    for estilo, vineta, contenido, tipo in bloques(md, sesion):
+        if tipo == "codigo":  # tal cual, sin marcas ni párrafo vacío detrás
+            ini = at + u16(texto)
+            texto += contenido + "\n"
+            mono.append((ini, at + u16(texto)))
+            parrafos.append((ini, at + u16(texto), "NORMAL_TEXT", False))
+            continue
+        if tipo == "texto":
+            plano, ms = inline(contenido)
+            ini = at + u16(texto)
+            texto += plano + "\n"
+            fin = at + u16(texto)
+            parrafos.append((ini, fin, estilo, vineta))
+            marcas += [(ini + a, ini + b, v) for a, b, v in ms]
         vacio = at + u16(texto)
         texto += "\n"  # párrafo vacío de separación
         parrafos.append((vacio, vacio + 1, "NORMAL_TEXT", False))
@@ -125,7 +165,11 @@ def construye(md, doc, at, revision, tab, editar=False, imgs=None, fecha=None):
     req.append({"updateTextStyle": {"range": rng(at, fin_total),
                 "textStyle": {"foregroundColor": {"color": {"rgbColor": MORADO}}, "bold": False},
                 "fields": "foregroundColor,bold"}})
-    # 4) negritas y enlaces
+    # 4) código en monoespaciado
+    for a, b in mono:
+        req.append({"updateTextStyle": {"range": rng(a, b), "textStyle": {
+            "weightedFontFamily": {"fontFamily": MONO}}, "fields": "weightedFontFamily"}})
+    # 5) negritas y enlaces
     for a, b, v in marcas:
         if v == "bold":
             req.append({"updateTextStyle": {"range": rng(a, b), "textStyle": {"bold": True},
@@ -208,7 +252,14 @@ def main():
     ap.add_argument("--img", action="append", default=[], metavar="N=ID:ALTO_PT",
                     help="imagen para el marcador §N (ID de Drive y alto en pt)")
     ap.add_argument("--fecha", metavar="AAAA-MM-DD", help="fecha del chip que sustituye a ¤")
+    ap.add_argument("--sesion", required=True, metavar="TÍTULO|URL|ID_LOCAL",
+                    help="sesión de origen (obligatoria; CLAUDE.md global, sección O)")
     a = ap.parse_args()
+    sesion = a.sesion.split("|")
+    if (len(sesion) != 3 or not sesion[0].strip()
+            or not re.fullmatch(r"https://claude\.ai/code/session_\w+", sesion[1])
+            or not re.fullmatch(r"[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}", sesion[2])):
+        sys.exit("--sesion mal formada: se espera \"TÍTULO|https://claude.ai/code/session_…|ID_LOCAL\"")
     imgs = {}
     for i in a.img:
         if not re.fullmatch(r"\d=[\w-]+:\d+(\.\d+)?", i):
@@ -217,7 +268,7 @@ def main():
         imgs[n] = v
     md = open(a.entrada, encoding="utf-8").read()
     sys.stdout.reconfigure(encoding="utf-8")  # algunos servidores tienen locale ISO-8859-1
-    json.dump(construye(md, a.doc, a.at, a.revision, a.tab, a.editar, imgs, a.fecha), sys.stdout, ensure_ascii=False)
+    json.dump(construye(md, a.doc, a.at, a.revision, a.tab, sesion, a.editar, imgs, a.fecha), sys.stdout, ensure_ascii=False)
     print()
 
 
