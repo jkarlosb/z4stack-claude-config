@@ -1,36 +1,38 @@
 # Claude Code: configuración y respaldo
 
-Configuración de Claude Code de los servidores de Z4 Studios y copia de lo que no se puede perder si un servidor se formatea.
+Configuración de Claude Code de Z4 Studios y copia de lo que no se puede perder si el servidor de Claude se formatea.
 
 ## Servidores
 
-Listado oficial de todos los servidores de Z4: [Z4 Servers](https://docs.google.com/spreadsheets/d/1HcJSjMk8ttA0_Su0g0HFMiUR6ueIJkV5aAyrGouEA7g/edit?gid=0#gid=0). Desde el 6-dic-2026 Claude solo está instalado en `agent-hz498` (un solo cerebro); el CLAUDE.md y los pendientes de cada servidor están en `agent-hz498/<servidor>/`. Las copias de cuando staging y foros tenían Claude se borraron el 7-dic-2026 (siguen en el historial de git, commit `bf79367`); `staging-hz499/scripts/` se queda porque son scripts instalados en ese servidor.
+Listado oficial de todos los servidores de Z4: [Z4 Servers](https://docs.google.com/spreadsheets/d/1HcJSjMk8ttA0_Su0g0HFMiUR6ueIJkV5aAyrGouEA7g/edit?gid=0#gid=0). Desde el 6-dic-2026 Claude solo está instalado en **`agent-hz498`** (un solo cerebro: `vps-0d79ec17.vps.ovh.net`, 54.38.78.60, usuario `agent`, SSH en el puerto 22498) y entra en los demás por SSH con certificados de la CA de Carlos. Proyectos (carpeta del repo → ruta): `agent-hz498/proyectos.txt`. Las copias de cuando staging y foros tenían Claude se borraron el 7-dic-2026 (commit «bf79367») y sus scripts de traspaso, cierre y vigilancia el 14-dic-2026; todo sigue en el historial de git.
 
-| Nombre clave | Qué es | Acceso | Proyectos (carpeta en el repo → ruta) |
-|---|---|---|---|
-| `agent-hz498` | Servidor dedicado a Claude (entra por SSH con certificados en los demás) | `vps-0d79ec17.vps.ovh.net` (54.38.78.60), usuario `agent`, SSH en el puerto 22498 | `work` → `/home/agent/work`, `staging-hz499` → `/home/agent/work/staging-hz499`, `foros-hz470` → `/home/agent/work/foros-hz470`, `resources-hz458` → `/home/agent/work/resources-hz458`, `z4studios-com-hz455` → `/home/agent/work/z4studios-com-hz455` |
-| `staging-hz499` | Staging de prnoticias.com | `vps-2b7b2b65.vps.ovh.net`, usuario `akuario`, SSH en el puerto 22400 | Sin Claude desde el 6-dic-2026 |
-| `foros-hz470` | Foros phpBB en Docker (producción). VM 111 en `hz447` | Hostname `z4-foros-hz470`, alias SSH `z4-foros-hz470`, usuario `akuario`, SSH en el puerto 22400 | Sin Claude desde el 6-dic-2026 |
+**Servidor nuevo para Claude** (que Claude entre en él): [Protocolo de alta de servidores](https://docs.google.com/document/d/1D6YHZltvRB799abeK1seFcOSpnzEvn4syi4x-4xlu-0/edit) + `agent-hz498/scripts/z4-alta-servidor.sh`; después, carpeta `~/work/<servidor>/` con su CLAUDE.md y `.claude/`, y una línea en `agent-hz498/proyectos.txt`.
 
 ## Qué hay en el repo
 
 | En el repo | Original en el servidor | Qué es |
 |---|---|---|
-| `global/CLAUDE.md` | `~/.claude/CLAUDE.md` | Instrucciones personales, **comunes a todos los servidores** |
-| `global/settings.json` | `~/.claude/settings.json` | Ajustes de Claude Code, como `cleanupPeriodDays`, comunes a todos |
+| `global/CLAUDE.md` | `~/.claude/CLAUDE.md` | Instrucciones personales, comunes a todos los proyectos |
+| `global/settings.json` | `~/.claude/settings.json` | Ajustes de Claude Code, como `cleanupPeriodDays` |
+| `scripts/` | | Scripts comunes (`z4-gdocs-entrada.py`, `z4-coste-claude.py`) |
 | `<servidor>/proyectos.txt` | | Proyectos del servidor: una línea `<carpeta> <ruta>` por proyecto |
-| `<servidor>/scripts/` | Donde diga su cabecera o el pendiente | Scripts instalados en ese servidor fuera de los repos de las webs. Es la copia de referencia; dónde está instalado y cómo quitarlo va en su cabecera o en el pendiente |
-| `<servidor>/<carpeta>/CLAUDE.md` | `<ruta>/CLAUDE.md` | Instrucciones del proyecto. En staging, `/z4/CLAUDE.md` está fuera de git a propósito, para que no lo borre la sincronización de prod a staging |
-| `<servidor>/<carpeta>/memory/` | `~/.claude/projects/<ruta con / → ->/memory/` | Memoria automática del proyecto (`/z4` → `-z4`) |
+| `<servidor>/<carpeta>/CLAUDE.md` | `<ruta>/CLAUDE.md` | Instrucciones del proyecto |
+| `<servidor>/<carpeta>/claude/` | `<ruta>/.claude/*.md` | Estado del proyecto: hechos, pendientes y demás ficheros de trabajo |
+| `<servidor>/<carpeta>/memory/` | `~/.claude/projects/<ruta con / → ->/memory/` | Memoria automática del proyecto (`/home/agent/work` → `-home-agent-work`) |
+| `agent-hz498/scripts/` | Donde diga su cabecera | Scripts de Claude (altas de servidores y usuarios, CA, vigías y sus `.service`/`.timer`, auditd…). Es la copia de referencia; dónde está instalado y cómo quitarlo va en su cabecera |
+| `agent-hz498/scripts/mac/` | Mac de Carlos | `z4-firma.sh` (firma de certificados con la CA del Mac) |
+| `agent-hz498/ca/` | `/etc/ssh/z4-ca-usuarios.pub` de cada servidor | Claves públicas de las CA de Carlos (`z4-ca-usuarios.pub` lleva las dos: Mac y fichero) |
+| `agent-hz498/telegram/` | `/usr/local/bin`, `/usr/local/lib/z4-telegram`, `/opt/z4-telegram` | Bot de Telegram (centralita y tareas); se instala con `instalar.sh` (su README) |
+| `agent-hz498/sistema/` | `~/.config/systemd/user/claude-rc.service`, `/etc/claude-code/managed-settings.json` | Remote Control como servicio y ajustes gestionados de Claude Code (versionados el 14-dic-2026 para la mudanza a agent-hz511) |
+| `agent-hz498/croquis/` | | Fuentes SVG de los croquis de Agentes IA |
 | `sync.sh` | | Sincroniza el servidor con el repo (apartado 2) |
-| `NUEVO-SERVIDOR.md` | | Primeras instrucciones para el Claude de un servidor nuevo |
 | `.servidor` | | Nombre clave de este servidor. Es local: no está en git |
 
-**Las conversaciones no van en este repo.** Están en texto plano y contienen secretos (como mínimo, la clave de PageSpeed). Si quieres guardar alguna, expórtala (apartado 3).
+**Las conversaciones no van en este repo.** Están en texto plano y contienen secretos. Si quieres guardar alguna, expórtala (apartado 3).
 
 `~/.claude/.credentials.json` (el token de sesión de Claude) **no se copia nunca** a ningún sitio.
 
-**Seguridad:** cada servidor tiene una deploy key con escritura en el repo entero, así que puede leer y cambiar también lo de los demás servidores. Por eso aquí no van secretos, y conviene leer el diff de `sync.sh` antes de aceptar cambios en `global/`.
+**Seguridad:** solo agent-hz498 tiene deploy key, con escritura en el repo entero. Aquí no van secretos, y conviene leer el diff de `sync.sh` antes de aceptar cambios en `global/`.
 
 ---
 
@@ -42,7 +44,7 @@ La memoria (`projects/<proyecto>/memory/`) no se borra nunca, con o sin este aju
 
 Fuentes: https://code.claude.com/docs/en/settings-reference y https://code.claude.com/docs/en/claude-directory
 
-Para aplicarlo en cualquier servidor (necesita `jq`; crea una copia de seguridad antes de tocar nada):
+Para aplicarlo (necesita `jq`; crea una copia de seguridad antes de tocar nada):
 
 ```bash
 f=~/.claude/settings.json
@@ -56,10 +58,10 @@ jq . "$f"
 Las conversaciones crecen sin límite, así que conviene vigilar el espacio y borrar a mano lo que sobre:
 
 ```bash
-du -sh ~/.claude/projects/*                    # espacio por proyecto
+du -sh ~/.claude/projects/*                                   # espacio por proyecto
 ID=<id-de-la-conversacion>
-rm -i ~/.claude/projects/-z4/"$ID".jsonl       # la conversación
-rm -ri ~/.claude/projects/-z4/"$ID"            # sus subagentes y resultados, si la carpeta existe
+rm -i ~/.claude/projects/-home-agent-work/"$ID".jsonl         # la conversación
+rm -ri ~/.claude/projects/-home-agent-work/"$ID"              # sus subagentes y resultados, si la carpeta existe
 ```
 
 Para deshacer el ajuste: `cp -p ~/.claude/settings.json-bck-AAAAMMDD ~/.claude/settings.json`
@@ -75,17 +77,17 @@ Para deshacer el ajuste: `cp -p ~/.claude/settings.json-bck-AAAAMMDD ~/.claude/s
 
 Qué hace:
 
-- **`global/`** (común): fusiona a tres bandas (`git merge-file`) la versión de este servidor, la del repo y la de la última sincronización, guardada en `.git/z4-base/`. Así, si dos servidores cambian partes distintas, los dos cambios se conservan. Si cambian la misma línea, avisa de conflicto, enseña el diff y no toca nada. Se resuelve a mano: se edita `~/.claude/CLAUDE.md` y se vuelve a ejecutar.
-- **`<servidor>/`** (solo de este servidor): copia el CLAUDE.md y la memoria de cada proyecto de `proyectos.txt` al repo. Si en el servidor faltan (servidor reinstalado), los restaura desde el repo.
-- Antes de empezar, `git pull --rebase`. Si el push se rechaza porque otro servidor subió algo entretanto, otra vez `pull --rebase` y push.
-- Se niega a empezar si el repo tiene cambios sin commit.
+- **`global/`** (común): fusiona a tres bandas (`git merge-file`) la versión del servidor, la del repo y la de la última sincronización, guardada en `.git/z4-base/`. Si cambian la misma línea, avisa de conflicto, enseña el diff y no toca nada. Se resuelve a mano: se edita `~/.claude/CLAUDE.md` y se vuelve a ejecutar.
+- **`<servidor>/`**: copia el CLAUDE.md, los `.claude/*.md` y la memoria de cada proyecto de `proyectos.txt` al repo. Si en el servidor faltan (servidor reinstalado), los restaura desde el repo.
+- Antes de empezar, `git pull --rebase`. Si el push se rechaza porque llegó algo entretanto, otra vez `pull --rebase` y push.
+- No toca los cambios sin commit de otras sesiones (los enseña y los deja).
 
 La primera vez en un servidor que ya tenía `~/.claude/CLAUDE.md` o `settings.json` distintos de los del repo no hay versión común con la que fusionar: enseña el diff y se para. Elige una versión, cópiala encima de la otra y vuelve a ejecutarlo.
 
 ### Acceso a GitHub (deploy key)
 
-El repo es `git@github.com:jkarlosb/z4stack-claude-config.git` (privado). Cada servidor sube los cambios con su propia *deploy key*: una clave SSH que solo da acceso a este repo, así que no hace falta guardar en el servidor la cuenta personal de GitHub. GitHub no deja usar la misma deploy key en dos repos ni en dos servidores.
-La clave está en `~/.ssh-deploy/` y no en `~/.ssh/`, porque en staging `~/.ssh` es de `root`. En GitHub (Settings → Deploy keys), la de staging se llama `pr-staging`. Se revoca borrándola de ahí.
+El repo es `git@github.com:jkarlosb/z4stack-claude-config.git` (privado). El servidor sube los cambios con una *deploy key*: una clave SSH que solo da acceso a este repo, así que no hace falta guardar en el servidor la cuenta personal de GitHub. GitHub no deja usar la misma deploy key en dos repos ni en dos servidores.
+La clave está en `~/.ssh-deploy/z4stack-claude-config` (la misma que usaba foros-hz470). Se revoca borrándola en GitHub (Settings → Deploy keys).
 
 Para crearla en un servidor nuevo:
 
@@ -109,11 +111,11 @@ Sirve para protegerla de un borrado accidental o para poder leerla con el servid
 
 ### Buscar el ID (en el servidor)
 
-Lista las conversaciones de `/z4` (en otro proyecto, cambia `-z4` por su carpeta), de la más reciente a la más antigua, con fecha, tamaño y el primer mensaje:
+Lista las conversaciones de `~/work` (en otro proyecto, cambia la carpeta), de la más reciente a la más antigua, con fecha, tamaño y el primer mensaje:
 
 ```bash
 # shellcheck disable=SC2045  # los nombres son IDs sin espacios; ls -t ordena por fecha
-cd ~/.claude/projects/-z4 && for f in $(ls -t ./*.jsonl); do
+cd ~/.claude/projects/-home-agent-work && for f in $(ls -t ./*.jsonl); do
   printf '%s  %s  %5s  ' "$(basename "$f" .jsonl)" "$(date -r "$f" '+%F %R')" "$(du -h "$f" | cut -f1)"
   jq -r 'select(.type=="user" and (.isMeta|not)) | .message.content
     | if type=="string" then . else (map(select(.type=="text").text)|join(" ")) end
@@ -126,47 +128,33 @@ done
 
 Cada conversación es `<ID>.jsonl`. Si usó subagentes o guardó resultados largos, además tiene una carpeta `<ID>/`. Exporta las dos.
 
-### Opción A: descargarla a tu ordenador con scp
+### Descargarla a tu ordenador con scp
 
-Desde tu ordenador, no desde el servidor:
-
-```bash
-ID=<id-de-la-conversacion>
-scp -P 22400 akuario@149.202.42.203:".claude/projects/-z4/$ID.jsonl" .
-scp -P 22400 -r akuario@149.202.42.203:".claude/projects/-z4/$ID" .   # solo si existe la carpeta
-```
-
-### Opción B: subirla a Google Drive con z4-drive.sh
-
-En el servidor. **No la subas a la unidad compartida «Mantenimientos»**, que es la opción por defecto: la conversación lleva secretos. Usa una carpeta privada compartida con la cuenta de servicio del servidor y pasa su ID con `-c`:
+Desde tu Mac, con tu alias SSH de agent-hz498:
 
 ```bash
 ID=<id-de-la-conversacion>
-CARPETA=<id-de-carpeta-privada-de-drive>   # la última parte de https://drive.google.com/drive/folders/ID
-P=~/.claude/projects/-z4
-QUE=("$P/$ID.jsonl"); [ -d "$P/$ID" ] && QUE+=("$P/$ID")
-sudo /z4/web/maintenance/z4-drive.sh --tar -n "chat-$ID" -c "$CARPETA" "${QUE[@]}"
+scp <alias-de-agent-hz498>:".claude/projects/-home-agent-work/$ID.jsonl" .
+scp -r <alias-de-agent-hz498>:".claude/projects/-home-agent-work/$ID" .   # solo si existe la carpeta
 ```
-
-Se sube como `chat-<ID>.tar.gz`. El script enseña lo que va a hacer y pide confirmación. Ayuda: `/z4/web/maintenance/z4-drive.sh --help`.
 
 ### Volver a abrir una conversación exportada
 
-*(Deducido, sin probar.)* Copia `<ID>.jsonl`, y su carpeta si la tiene, a `~/.claude/projects/-z4/` y ejecuta `claude --resume` desde `/z4`.
+*(Deducido, sin probar.)* Copia `<ID>.jsonl`, y su carpeta si la tiene, a `~/.claude/projects/-home-agent-work/` y ejecuta `claude --resume` desde `~/work`.
 
 ---
 
-## 4. Añadir un servidor nuevo (o reinstalar uno)
+## 4. Reinstalar el cerebro (p. ej. mudanza de agent-hz498 a agent-hz511)
 
-Todo como el usuario que va a usar Claude, no como root. Sustituye los valores de la primera línea.
+Todo como el usuario `agent`, no como root. Plan de la mudanza y contingencia: `~/work/.claude/pendientes.md` → «Contingencia y mudanza a agent-hz511».
 
 ```bash
-S=foros-hz470; CARPETA=docker; PROYECTO=/home/docker
+S=agent-hz511; CARPETA=work; PROYECTO=/home/agent/work
 
 # 0. Claude Code necesita SSE4.2. En una VM con CPU genérica (kvm64), cambia antes el tipo de CPU
 grep -qw sse4_2 /proc/cpuinfo || echo "FALTA SSE4.2: cambia el tipo de CPU de la VM (p. ej. x86-64-v2-AES) antes de instalar Claude Code"
 
-# 1. Dependencias (con los índices de apt viejos, la descarga puede dar 404)
+# 1. Dependencias
 sudo apt-get update
 sudo apt install -y git tmux rsync curl jq
 
@@ -188,60 +176,36 @@ R=~/claude-config
 SSHCMD="ssh -i ~/.ssh-deploy/z4stack-claude-config -o IdentitiesOnly=yes -o UserKnownHostsFile=~/.ssh-deploy/known_hosts"
 GIT_SSH_COMMAND="$SSHCMD" git clone git@github.com:jkarlosb/z4stack-claude-config.git "$R"
 git -C "$R" config core.sshCommand "$SSHCMD"
-echo "$S" > "$R/.servidor"
-mkdir -p "$R/$S"
-# sync.sh se niega a empezar con cambios sin commit: proyectos.txt va en su propio commit
 git config --global user.name >/dev/null || git config --global user.name "Carlos"
-git config --global user.email >/dev/null || git config --global user.email "carlos@z4studios.com"
-[ -f "$R/$S/proyectos.txt" ] || {
-  echo "$CARPETA $PROYECTO" > "$R/$S/proyectos.txt"
-  git -C "$R" add "$S/proyectos.txt"
-  git -C "$R" commit -m "chore($S): alta del servidor"
-}
+git config --global user.email >/dev/null || git config --global user.email "carlos.b@z4studios.com"
+#    Para recuperar los proyectos de agent-hz498 tal cual, .servidor = agent-hz498 (sync.sh lee esa carpeta).
+#    Si el servidor nuevo va a tener su propia carpeta en el repo, otro nombre y su proyectos.txt.
+echo agent-hz498 > "$R/.servidor"
+mkdir -p "$PROYECTO"
 
-# 5b. Si la carpeta del proyecto no es de este usuario, crea solo lo que Claude necesita, sin cambiar
-#     los permisos de la carpeta. En una reinstalación, CLAUDE.md sale con la copia del repo.
-F="$R/$S/$CARPETA/CLAUDE.md"; [ -f "$F" ] || F=/dev/null
-[ -w "$PROYECTO" ] || [ -e "$PROYECTO/CLAUDE.md" ] || sudo install -o "$USER" -g "$(id -gn)" -m 644 "$F" "$PROYECTO/CLAUDE.md"
-[ -w "$PROYECTO" ] || [ -d "$PROYECTO/.claude" ] || sudo install -d -o "$USER" -g "$(id -gn)" -m 755 "$PROYECTO/.claude"
-
-# 6. Instalar el CLAUDE.md global y settings.json (y, si el servidor se reinstala, restaurar sus proyectos)
+# 6. Instalar el CLAUDE.md global y settings.json, y restaurar los proyectos
 "$R/sync.sh"
 "$R/sync.sh" --si "chore($S): primera sincronización"
-#    Si dice que settings.json «es distinto aquí y en el repo», ya había uno en el servidor. Mira el diff
-#    y, si no hay nada que conservar: cp "$R/global/settings.json" ~/.claude/settings.json, y repite.
 
-# 7. Confiar en la carpeta del proyecto (pregunta «Trust …?» → sí) y activar Remote Control
+# 7. Ajustes gestionados (hooks, sin bypass): ver agent-hz498/sistema/ y el instalador del hook de contexto
+sudo install -D -o root -g root -m 644 "$R/agent-hz498/sistema/managed-settings.json" /etc/claude-code/managed-settings.json
+#    z4-aviso-contexto: agent-hz498/scripts/z4-instala-aviso-contexto.sh
+
+# 8. Confiar en la carpeta del proyecto (pregunta «Trust …?» → sí) y activar Remote Control
 #    («Enable Remote Control?» → y). Sal de cada uno con Ctrl-C o /exit.
 cd "$PROYECTO" && claude
-cd "$PROYECTO" && claude remote-control --remote-control-session-name-prefix "$S"
+cd "$PROYECTO" && claude remote-control
 
-# 8. Remote Control como servicio: arranca con el servidor y se reinicia si se cae
+# 9. Remote Control como servicio (la unidad real, versionada); revisa su WorkingDirectory y su prefijo
 mkdir -p ~/.config/systemd/user
-cat > ~/.config/systemd/user/claude-rc.service <<UNIT
-[Unit]
-Description=Claude Code Remote Control ($PROYECTO)
-
-[Service]
-Type=forking
-WorkingDirectory=$PROYECTO
-Environment=PATH=%h/.local/bin:/usr/local/bin:/usr/bin:/bin
-ExecStart=/usr/bin/tmux -L claude-rc new-session -d -s rc -c $PROYECTO %h/.local/bin/claude remote-control --remote-control-session-name-prefix $S
-ExecStop=/usr/bin/tmux -L claude-rc kill-server
-Restart=always
-RestartSec=30
-
-[Install]
-WantedBy=default.target
-UNIT
+cp "$R/agent-hz498/sistema/claude-rc.service" ~/.config/systemd/user/
 sudo loginctl enable-linger "$USER"     # que los servicios del usuario corran sin sesión abierta
 systemctl --user daemon-reload
 systemctl --user enable --now claude-rc
 systemctl --user status claude-rc --no-pager
 ```
 
-9. Abre `claude.ai/code`, entra en el servidor nuevo y escribe como primer mensaje:
-   «Lee `~/claude-config/NUEVO-SERVIDOR.md` y sigue sus pasos.»
+10. Lo demás de agent-hz498: bot de Telegram (`agent-hz498/telegram/README.md`, `sudo ./instalar.sh`), vigías (`agent-hz498/scripts/z4-*-vigia` en `~/.local/bin` con su `.service`/`.timer` en `~/.config/systemd/user/` y su configuración en `~/.config/`, que no está en el repo), `~/.ssh` con llaves y certificados (se piden de nuevo: solo valen desde la IP de agent-hz498) y los secretos de `~/.config/z4/` (los escribe Carlos, global H).
 
 Notas:
 
