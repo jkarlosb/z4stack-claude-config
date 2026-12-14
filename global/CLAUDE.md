@@ -143,11 +143,7 @@ L) Git
 - **GitHub desde el Mac de Carlos: URL HTTPS** (`https://github.com/<dueño>/<repo>.git`), no SSH. (8-dic-2026: el clone de `claude-config` por SSH falló y por HTTPS funcionó.)
 - **Repos de los servidores: tú haces el commit y Carlos el push desde su Mac.** El Mac trae el commit del servidor por SSH y lo sube al remoto; los servidores no necesitan credenciales de GitHub ni del git privado. Al terminar el commit, dale la línea para pegar en el Mac: `cd ~/z4-repos/<repo> && git pull --ff-only servidor <rama> && git push origin <rama>`. Si es la primera vez para ese repo (pregúntalo en una línea si no lo sabes), dale antes su preparación, solo de ese repo, con la rama y el remoto comprobados en el servidor en ese momento: `git clone -o servidor -b <rama> <alias SSH del servidor en su Mac>:<ruta> ~/z4-repos/<repo>` y `git -C ~/z4-repos/<repo> remote add origin <URL del remoto>`, y una comprobación sin cambios (`git -C ~/z4-repos/<repo> ls-remote origin <rama>`). Nada de preparar todos los repos de golpe. (7-dic-2026)
 
-M) Recuperar conversaciones de Claude Code (archivadas o no) para usarlas por Remote Control
-- Cuando te pida abrir, recuperar o desarchivar una conversación, NO uses unarchive_session (desarchiva, pero queda sin conectar). Usa siempre:
-  `tmux new -d -s <nombre-corto> "cd <carpeta-del-proyecto> && claude --resume <id-local> --rc"`
-- Las sesiones tmux que lanzas tú van al socket `claude-rc`: `tmux -L claude-rc attach -t <nombre>`.
-- Rewind (comprobado el 24-nov-2026): en la web y el móvil (Remote Control) no hay rewind en ninguna sesión; la alternativa es Fork desde un mensaje anterior, que solo rebobina la conversación, no los archivos. El rewind de código existe en VS Code y en la terminal (`Esc Esc` o `/rewind`), y no deshace los cambios hechos con Bash.
+M) Conversaciones de Claude Code: para abrir, recuperar o desarchivar una (o dudas de rewind y Fork), skill `z4-recuperar-chat`; nunca `unarchive_session` (desarchiva, pero queda sin conectar).
 
 
 
