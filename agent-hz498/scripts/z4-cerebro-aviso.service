@@ -1,0 +1,8 @@
+# Una pasada del aviso del cerebro (cada 15 días lo decide el propio script). Ver la cabecera de z4-cerebro-aviso.
+[Unit]
+Description=Z4: aviso para revisar el cerebro de agent-hz498 (una pasada)
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/bin/z4-cerebro-aviso
+TimeoutStartSec=60

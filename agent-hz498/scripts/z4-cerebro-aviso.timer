@@ -1,0 +1,11 @@
+# Lanza el aviso del cerebro cada lunes a las 08:47 de Madrid; el script solo sigue en semanas alternas (cada 15 días).
+# Persistent: si el servidor estaba apagado, se lanza al arrancar (el script cuenta la semana, no el día).
+[Unit]
+Description=Z4: aviso del cerebro, lunes alternos 08:47 (Madrid)
+
+[Timer]
+OnCalendar=Mon *-*-* 08:47:00 Europe/Madrid
+Persistent=true
+
+[Install]
+WantedBy=timers.target

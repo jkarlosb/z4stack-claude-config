@@ -1,0 +1,88 @@
+#!/usr/bin/python3 -I
+# z4-cerebro-aviso — cada 15 días mide el «cerebro» de agent-hz498 y, solo si algo pide revisión, avisa en el tema
+# «Cerebro» del grupo del equipo de Telegram (Carlos, 14-dic-2026: «aviso para revisar los pendientes», opción A, cada
+# 15 días; una tarea programada abriría una sesión de ~93k tokens solo para recordar, esto no gasta nada).
+# Cuándo: el temporizador z4-cerebro-aviso.timer lo lanza cada lunes a las 08:47 (Madrid) y el script solo sigue en
+# semanas alternas, contadas desde el lunes REFERENCIA (no por semana ISO par: 2026 tiene 53 semanas y la paridad se
+# rompería en año nuevo). Instalado en ~/.local/bin y ~/.config/systemd/user (como los vigías).
+# Deshacer: systemctl --user disable --now z4-cerebro-aviso.timer; rm ~/.local/bin/z4-cerebro-aviso
+#   ~/.config/systemd/user/z4-cerebro-aviso.{service,timer}; la ficha /srv/z4-bandeja/<FICHA>.md se puede dejar.
+# Qué mira:
+#   - Tamaño de cada pendientes.md (el general y los de cada servidor, según proyectos.txt): umbral UMBRAL_GENERAL / UMBRAL_SERVIDOR.
+#   - Tamaño del CLAUDE.md global y de cada proyecto: aviso oficial de Claude Code a partir de 40.000 caracteres por fichero.
+#   - Bloques «## …» de cada pendientes.md cuya fecha más nueva tiene más de DIAS_PARADO días (fechas tipo «13-dic» o «13-dic-2026»).
+#   - Apuntes de «Desde Telegram» sin ordenar.
+# Uso: z4-cerebro-aviso [--simula] [--forzar]   (--simula: imprime el mensaje y no envía; --forzar: aunque no toque esta semana)
+# Envío: sudo -u tg_puerta /usr/local/bin/z4-telegram-enviar <FICHA> <texto>, como los vigías. Si nada pasa de umbral, no envía.
+import datetime, os, re, subprocess, sys
+
+HOME = '/home/agent'
+PROYECTOS = f'{HOME}/claude-config/agent-hz498/proyectos.txt'
+GLOBAL = f'{HOME}/.claude/CLAUDE.md'
+BANDEJA = '/srv/z4-bandeja'
+FICHA = os.environ.get('Z4_FICHA', '20261214-1900-cerebro-aviso')   # ficha fija: chat_id del grupo del equipo y thread_id del tema «Cerebro»
+REFERENCIA = datetime.date(2026, 12, 21)   # primer lunes con aviso; después, cada 14 días
+UMBRAL_GENERAL, UMBRAL_SERVIDOR, UMBRAL_CLAUDEMD = 40_000, 20_000, 40_000
+DIAS_PARADO = 21
+MESES = dict(ene=1, feb=2, mar=3, abr=4, may=5, jun=6, jul=7, ago=8, sep=9, oct=10, nov=11, dic=12)
+FECHA = re.compile(r'\b(\d{1,2})-(ene|feb|mar|abr|may|jun|jul|ago|sep|oct|nov|dic)(?:-(\d{4}))?\b')
+hoy = datetime.date.today()
+if '--forzar' not in sys.argv and '--simula' not in sys.argv and ((hoy - REFERENCIA).days // 7) % 2:
+    print('z4-cerebro-aviso: esta semana no toca (cada 15 días)'); sys.exit(0)
+
+def fechas(texto):
+    for d, m, a in FECHA.findall(texto):
+        cands = []
+        for anio in ([int(a)] if a else [hoy.year - 1, hoy.year, hoy.year + 1]):
+            try: cands.append(datetime.date(anio, MESES[m], int(d)))
+            except ValueError: pass
+        if not cands: continue
+        f = min(cands, key=lambda x: abs((x - hoy).days))   # sin año: el más cercano a hoy («5-ene» visto en diciembre = el que viene)
+        if f <= hoy: yield f
+
+def proyectos():
+    for linea in open(PROYECTOS, encoding='utf-8'):
+        if linea.strip() and not linea.startswith('#'):
+            nombre, ruta = linea.split(None, 1)
+            yield nombre, ruta.strip()
+
+avisos = []
+kb = lambda n: f'{n / 1000:.0f} KB'
+if (n := len(open(GLOBAL, encoding='utf-8').read())) > UMBRAL_CLAUDEMD:
+    avisos.append(f'• CLAUDE.md global: {n:,} caracteres (aviso de Claude Code: 40.000)'.replace(',', '.'))
+for nombre, ruta in proyectos():
+    cm = os.path.join(ruta, 'CLAUDE.md')
+    if os.path.isfile(cm) and (n := len(open(cm, encoding='utf-8').read())) > UMBRAL_CLAUDEMD:
+        avisos.append(f'• CLAUDE.md de {nombre}: {n:,} caracteres'.replace(',', '.'))
+    p = os.path.join(ruta, '.claude', 'pendientes.md')
+    if not os.path.isfile(p): continue
+    texto = open(p, encoding='utf-8').read()
+    umbral = UMBRAL_GENERAL if nombre == 'work' else UMBRAL_SERVIDOR
+    etiqueta = 'general' if nombre == 'work' else nombre
+    tam = len(texto.encode())
+    if tam > umbral: avisos.append(f'• Pendientes {etiqueta}: {kb(tam)} (umbral {kb(umbral)})')
+    for bloque in re.split(r'(?m)^(?=## )', texto):
+        if not bloque.startswith('## '): continue
+        titulo = bloque.splitlines()[0][3:].strip()
+        if titulo.startswith('Desde Telegram'):
+            n = sum(1 for l in bloque.splitlines()[1:] if l.startswith('- '))
+            if n: avisos.append(f'• {n} apunte{"s" if n > 1 else ""} de Telegram sin ordenar ({etiqueta})')
+            continue
+        fs = list(fechas(bloque))
+        if fs and (dias := (hoy - max(fs)).days) > DIAS_PARADO:
+            avisos.append(f'• Parado {dias} días ({etiqueta}): «{titulo[:70]}»')
+
+print(f'z4-cerebro-aviso: {len(avisos)} avisos')
+if not avisos: sys.exit(0)
+texto = ('Revisión quincenal del cerebro: hay cosas que mirar.\n\n' + '\n'.join(avisos[:25]) +
+         ('\n…' if len(avisos) > 25 else '') +
+         '\n\nPara revisarlo: abre una sesión en ~/work y dile «revisa los pendientes con el aviso de hoy».')
+if '--simula' in sys.argv:
+    print(texto); sys.exit(0)
+fichero = f'{BANDEJA}/{FICHA}-aviso-{hoy:%Y%m%d}.md'
+with open(fichero, 'w', encoding='utf-8') as f:
+    f.write(texto)
+os.chmod(fichero, 0o664)
+r = subprocess.run(['sudo', '-n', '-u', 'tg_puerta', '/usr/local/bin/z4-telegram-enviar', FICHA, fichero], capture_output=True, text=True)
+print(r.stdout.strip(), r.stderr.strip())
+sys.exit(r.returncode)
