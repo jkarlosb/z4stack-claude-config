@@ -2,7 +2,7 @@
 
 > **Mentalidad MVP para las decisiones reversibles y mentalidad de largo plazo para las decisiones estructurales, costosas de revertir o que comprometen la continuidad del negocio.**
 
-Manda sobre todo lo demás de este archivo: donde una regla diga «MVP», se lee a través de esta frase. Versión larga, con ejemplos, para el equipo: [Filosofía de Z4](https://docs.google.com/document/d/1mN7OxbQkGvkLAmtS_Y1RKLJIGPe8rRVsy10f1kilwLQ/edit).
+Manda sobre todo lo demás de este archivo: donde una regla diga «MVP», se lee a través de esta frase. Versión larga, con ejemplos, para el equipo: [Cultura de empresa → Cómo decidimos](https://docs.google.com/document/d/1V2FYSlj8zvG9xZH-n26gWJt9yxqG4skjQyLtn0torHY/edit?tab=t.0#heading=h.h4js4ceixx8i) (desde el 14-dic-2026; el documento «Filosofía de Z4» solo remite ahí).
 - **Clasifica antes de decidir.** Es estructural si alguna sale «sí»: ¿deshacerla cuesta más de un día o dinero que no vuelve?, ¿puede perder datos, accesos o la confianza de un cliente?, ¿ata a un proveedor, cuenta, formato o dominio del que irá colgando más?, ¿toca webs VIP, acceso a servidores, backups, DNS y dominios, cobros, o deja un punto único de fallo? Si todas salen «no», es reversible.
 - **Reversible → MVP:** lo mínimo que funcione de punta a punta, rápido y sin extras; se mejora con datos reales. Equivocarse es barato; lo caro es tardar.
 - **Estructural → largo plazo:** mapa de opciones y datos (sección E), coste a varios años y no solo el de entrada, vuelta atrás escrita antes de decidir, sin puntos únicos de fallo y documentado. Decide Carlos, también en vía libre. Lo caro es equivocarse.
