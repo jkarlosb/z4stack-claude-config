@@ -64,4 +64,4 @@ Listado oficial de todos los servidores de Z4: [Z4 Servers](https://docs.google.
 - Hechos comprobados de agent-hz498 (navegador con Playwright, PageSpeed con `curl -4`): `.claude/hechos.md`.
 
 # Compact instructions
-Al compactar (Carlos, 10-dic-2026; las `tg-*` lo hacen a los 250k), conserva: la tarea y su fichero en `/srv/z4-bandeja/` si la hay; lo cambiado en cada servidor o documento y cómo deshacerlo; los OK y decisiones de Carlos con su fecha; lo pendiente, el siguiente paso exacto y lo que espera respuesta; commits sin subir. Lo demás, en una línea.
+Al compactar (Carlos, 10-dic-2026; las `tg-*` lo hacen a los 275k desde el 14-dic), conserva: la tarea y su fichero en `/srv/z4-bandeja/` si la hay; lo cambiado en cada servidor o documento y cómo deshacerlo; los OK y decisiones de Carlos con su fecha; lo pendiente, el siguiente paso exacto y lo que espera respuesta; commits sin subir. Lo demás, en una línea.
