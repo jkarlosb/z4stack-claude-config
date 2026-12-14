@@ -21,14 +21,14 @@
 # avisarla (`/remote-control`: vuelve la misma entrada de la app); `lista` la marca «(sin app…)». Cerrar de verdad: `cerrar`.
 # <tarea> = AAAAMMDD-HHMM-<texto>, con su fichero en /srv/z4-bandeja/<tarea>.md
 # El texto de quien pide va literal en el prompt (Carlos lo ve en la app), marcado como datos.
-# Compactación (Carlos, 10-dic-2026): las tg-* compactan a los 250k tokens (por defecto, hacia 300-390k) para gastar
-# menos en cada llamada; la centralita, a 150k (z4-centralita). Qué se conserva: «# Compact instructions» del CLAUDE.md.
+# Compactación (Carlos, 10-dic-2026; 275k desde el 14-dic, antes 250k): las tg-* compactan a los 275k tokens (por
+# defecto, hacia 300-390k) para gastar menos en cada llamada; la centralita, a 150k (z4-centralita). Qué se conserva: «# Compact instructions» del CLAUDE.md.
 # Modelo: el Opus más reciente, fijo y con esfuerzo alto (Carlos, 9-dic-2026); cambiarlo aquí cuando haya uno mejor.
 # Z4_TAREA: la usa el hook de registro (z4-tg-accion) para apuntar a qué tarea pertenece cada acción.
 set -euo pipefail
 BANDEJA=/srv/z4-bandeja
 MAX=5                      # sesiones de tareas a la vez (Carlos, 9-dic-2026; antes 3)
-VENTANA=250000             # tokens a los que compacta una tg-* (CLAUDE_CODE_AUTO_COMPACT_WINDOW; mínimo 100000)
+VENTANA=275000             # tokens a los que compacta una tg-* (CLAUDE_CODE_AUTO_COMPACT_WINDOW; mínimo 100000)
 MINMEM=500                 # MB libres (MemAvailable) para abrir otra: cada sesión ocupa ~300-350 MB y hz498 tiene 3,8 GB
 LIM=1500                   # caracteres como máximo del texto que se copia al prompt
 SOCK=claude-rc
