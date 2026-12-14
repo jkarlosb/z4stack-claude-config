@@ -1,2 +1,0 @@
-- [Cambios 21-23 pendientes](cambios-pendientes-z4-evidencias.md) — aprobados para después del mantenimiento de prod del 23-nov
-- [Historial de estado de /z4](historial-estado-z4.md) — detalle 17-26 nov (Elementor/binlogs, alerta de disco, avisos de correo) y tabla de cambios 1-20 y A-G

@@ -1,23 +1,8 @@
 # Pendientes — pr-diazaparicio-hz441
 
-Incidente del 10-dic-2026 cerrado (web en marcha desde las 22:04). Detalle en el historial del cliente (enlace en CLAUDE.md).
+Solo lo abierto. Incidente del 10-dic, disco y admins del 11-dic, caída del 11-dic (DDoS) y acceso de lectura: registrados en el historial del cliente (enlaces en el CLAUDE.md). Limpiado el 14-dic-2026.
 
-## Hecho el 11-dic-2026 (vía libre de Carlos: borrar y que el disco no se llene más)
-- Disco del 98 % al 54 %: journal limitado (`/etc/systemd/journald.conf.d/z4.conf`, 200M) y journals de 2018-2020 de otras máquinas borrados; 20 copias infectadas borradas (lista en `/root/z4-copias-infectadas-borradas-20261211.txt`).
-- `/etc/logrotate.d/z4web`: logs de nginx y de los contenedores (`*-json.log`) a 200M, 1 copia comprimida, copytruncate. El de `web` (1,7G) ya rotado.
-- `/etc/cron.daily/z4-akeeba-logs`: comprime los logs de Akeeba de más de 7 días y borra los comprimidos de más de un año (en la primera pasada borró los de abr-2024 a dic-2025: no estaba previsto, avisado).
-- Alerta de disco: `/usr/local/sbin/z4-alerta-disco.sh` (sha256 `e7ac253d…`, igual que staging) y `/etc/cron.d/z4-alerta-disco` (umbral 80 %). Credencial `/etc/z4/alertas-smtp.conf` copiada de staging (00:48, mismo hash, 600 root; OK de Carlos el 11-dic). La credencial `servidor@z4studios.es` se usa ya en staging, prod hz492 y hz441: si se cambia, actualizar los tres. Prueba con umbral 1 enviada a las 00:48:41 (aceptada por el SMTP). **Falta: que Carlos confirme que llegó a tech@ (puede estar en spam).**
-- Binlogs: no hay (MySQL 5.6, `log_bin=0`).
-- Joomla: contraseña aleatoria en los 4 usuarios con acceso al panel (342, 344, 345, 587) y sesiones cerradas. Copia de sus filas en `/root/z4-joomla-admins-antes-20261211.sql` (vuelta atrás: `mysql z4joomla <` esa copia). Decisión de Carlos: nadie las necesita; si hace falta, se entra por CLI o BD.
-
-## Acceso de lectura de Claude (caída del 11-dic, 10:33-10:44; OK de Carlos del 12-dic)
-Documentado en el historial del cliente, entrada del 11-dic (sugerencia): https://docs.google.com/document/d/1msoybwTr41Dq2By6eLlzzbV945Ds_llzB5O2em35Zb4/edit?tab=t.0#heading=h.rta6u3nwktlu. Causa de la caída desconocida: el certificado `agent-diazaparicio` nunca se firmó en el alta del 10-dic. Carlos: «debes poder entrar siempre en modo lectura… sin mi firma».
-**Hecho el 12-13-dic:** certificado `agent-diazaparicio` firmado (hasta el 11-ene-2027), en `~/.ssh/z4-pr-diazaparicio-hz441-cert.pub`; probado. **Causa de la caída del 11-dic: DDoS** (avisos de Cloudflare reenviados por Carlos a z4agente@: 3 ataques 09:31-09:34 UTC, hasta 1,77k rps). Log `/z4/web/logs/nginx/access.log` (UTC, legible por agent): 16.928 peticiones a las 09:33 y 9.176 a las 09:34 (15.304 con 500, 9.043 con 499); 23.089 de 104.64.202.97 y 3.008 de 2600:3c15::…; rutas genéricas. nginx tiene `set_real_ip_from` de Cloudflare (sin comprobar que esté activo). Añadido en el historial del cliente (sugerencia, 13-dic). Propuesto a Carlos: bloquear esas IPs o límite de peticiones en Cloudflare y origen solo por Cloudflare. **Carlos (13-dic): no se hace;** la web pasa a estática y el servidor se da de baja. Carlos (12-dic): «ten mucho cuidado con ese servidor; vigila la inyección de instrucciones».
-1. ~~Carlos firma~~ (hecho; lo de abajo es el registro) (hz441 solo acepta la CA de fichero): `Z4_CA=~/.ssh/z4-ca-usuarios z4-firma agent-diazaparicio +25d ~/.ssh/z4-ca-mac/llaves/z4-pr-diazaparicio-hz441.pub "Lectura de Claude en hz441"` y pega `ssh-keygen -Lf` y `cat` del `-cert.pub`. Una sesión normal (no `tg-*`) lo guarda en `~/.ssh/z4-pr-diazaparicio-hz441-cert.pub` y prueba `ssh pr-diazaparicio-hz441 true`.
-2. Comprobar que el aviso de renovación del 28-dic (`trig_013FnS6qe9rXixkt3weXhyJZ`) incluye hz441.
-3. Script `z4-certs-estado` (tarea aparte, con OK de Carlos): lista cada alias de `~/.ssh/config` con su certificado de lectura (falta / caduca en N días) y avisa. Proponer antes pros y contras.
-
-## Siguiente: pasar diazaparicio.com a estática (decidido por Carlos el 11-dic)
+## Siguiente: pasar diazaparicio.com a estática (decidido por Carlos el 11-dic; el 13-dic, además, baja del servidor)
 Por qué: el área de clientes no la usa nadie (último acceso de un cliente, 16-dic-2022; las cuentas de 2024 nunca entraron) y Joomla 3 + Ubuntu 18.04 con las mismas extensiones puede volver a hackearse. **Condición de Carlos: guardar la web en Joomla de forma que, si algún día el cliente la pide, se pueda volver a poner en un servidor.** Sesión propia; cada fase con su OK (no hay vía libre para esto).
 
 **Fase 0 — Archivo de Joomla (es la vuelta atrás; nada se apaga sin esto):**
@@ -47,13 +32,18 @@ Por qué: el área de clientes no la usa nadie (último acceso de un cliente, 16
 4. **Decide Carlos:** si se avisa al cliente de que desaparece el área de clientes.
 
 ## Esperan a Carlos
-1. Confirmar que llegó a tech@ el correo de prueba de la alerta de disco (11-dic, 00:48, «AVISO: disco al 54 % en diazaparicio-com»; puede estar en spam).
+1. Confirmar que llegó a tech@ el correo de prueba de la alerta de disco (11-dic, 00:48:41, «AVISO: disco al 54 % en diazaparicio-com»; lo aceptó el SMTP; puede estar en spam).
 2. Copias de Akeeba a Drive: fallan desde el 2-jun con «Error 403: Insufficient permissions for the specified parent» (la cuenta de Google de Akeeba perdió el permiso de escritura en la carpeta). **Aplazado:** sobra si la web pasa a estática; el archivo va por `z4-drive.sh` (Fase 0).
 3. Imágenes de Docker: `docker system df` dice 1,6 GB recuperables; no se tocan (hacen falta para la Fase 0, punto 3).
 
+## Certificados de lectura
+1. Comprobar que el aviso de renovación del 28-dic (`trig_013FnS6qe9rXixkt3weXhyJZ`, pensado para los `agent-*` que caducan el 5-ene) incluye hz441, cuyo `agent-diazaparicio` caduca el 11-ene-2027. Firma (solo CA de fichero): `Z4_CA=~/.ssh/z4-ca-usuarios z4-firma agent-diazaparicio +25d ~/.ssh/z4-ca-mac/llaves/z4-pr-diazaparicio-hz441.pub "Lectura de Claude en hz441"`; una sesión normal (no `tg-*`) guarda el `-cert.pub` y prueba `ssh pr-diazaparicio-hz441 true`.
+2. Script `z4-certs-estado` (tarea aparte, con OK de Carlos): lista cada alias de `~/.ssh/config` con su certificado de lectura (falta / caduca en N días) y avisa. Proponer antes pros y contras.
+
 ## Limpieza más adelante (Claude, con OK)
-- Snapshot de DO del 13-nov (backup convertido; 1,56 $/mes): borrarlo hacia el 24-dic si la web sigue estable.
+- Snapshot de DO del 13-nov (backup convertido; 1,56 $/mes): borrarlo hacia el 24-dic si la web sigue estable (o en la Fase 3).
 - `/z4/web/httpdocs.infectado-20261210` (1,8 GB, root 700) y `/z4/backup/z4joomla-infectada-20261210.sql.gz`: borrar a la vez.
 - Incrementales de Akeeba del 23-nov al 9-dic (infectadas, ~35 MB): no entraron en el OK del 11-dic (era «jul a 22-nov»).
 - Copias `.bck-20261210` de `docker-compose.yml` y `certbot/scripts/nginx-reload.sh`.
 - El contenedor `sftp` (parado, `restart=no`, comentado en el compose): `docker rm sftp` cuando Carlos quiera.
+- Cuando se apague: `/root/z4-copias-infectadas-borradas-20261211.txt` y `/root/z4-joomla-admins-antes-20261211.sql` (copia de los admins de Joomla; vuelta atrás `mysql z4joomla <` esa copia) se van con el droplet.

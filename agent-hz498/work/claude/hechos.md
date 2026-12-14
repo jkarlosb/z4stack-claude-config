@@ -21,3 +21,23 @@
 - **API de Gmail de z4agente@:** cliente OAuth «Cliente de escritorio 1» del proyecto de Google Cloud **Claudina-SEO** (Google Auth Platform externo y en producción, sin verificar; en «Prueba» el token caducaría a los 7 días). Alcance `gmail.readonly`; `~/.config/z4-soporte/{cliente,oauth}.json` (600). Rehacer la llave: `z4-soporte-vigia --alta` (lo ejecuta Carlos; el código de vuelta se pega en hz498, nunca en el chat).
 - **Latido del vigía de soporte@:** monitor `355051000054029002` («Vigia de soporte (agent-hz498)», `unique_name` `vigia-soporte-agent-hz498`), con el mismo perfil de umbral (`355051000054009001`), perfil de avisos (`355051000000025074`) y grupo («Equipo de aplicación») que el del vigía de webs. URL de ping en `~/.config/z4-soporte/vigia.conf` (`LATIDO`, lleva la device key: no mostrarla). Creado el 10-dic por la API con `POST /monitors` (`type: HEARTBEAT`) y un permiso temporal `Site24x7.Admin.Create` de `z4-zoho-consola.py … token x Site24x7.Admin.Create "<desc>"` con `Z4_DESTINO=zoho-oauth-alta.json`, revocado después (`POST accounts.zoho.com/oauth/v2/token/revoke`).
 - **`claude -p` sin el CLAUDE.md global:** `CLAUDE_CODE_DISABLE_CLAUDE_MDS=1` baja el contexto de 19.480 a 614 tokens por llamada (Haiku, medido). `--bare` no vale con el login de Max (solo clave de API). Bajo systemd, `claude` no está en el PATH: ruta completa `/home/agent/.local/bin/claude`.
+
+## Acceso a los servidores (8-13 dic 2026)
+Movido de pendientes.md en la limpieza del 14-dic (sesión «Limpieza cerebro aplicación», https://claude.ai/code/session_01RiKWLnagWQ6C1hUBP4SNkz, id local bfcad60a-c816-538f-bdaa-37dffcd366bb).
+- **`agent-root` y `-tt`:** con `ssh -tt`, `agent-root` no ejecuta la orden (el servidor no da terminal). No hace falta, pero hay que saberlo (8-dic).
+- **Sesiones de Claude en hz498:** `~/.claude/sessions/<pid>.json` relaciona pid, id local y sesión de claude.ai, y guarda el título (`nameSource: user` si lo puso Carlos); entre sesiones de agent, la dirección de `SendMessage` es el nombre local (`work-xx`) o el título; un renombre tarda en propagarse (a los 7 s aún llegaba al título viejo). Crear una sesión de la app desde otra sesión lo rechaza el servicio (`elevated_session_untrusted_device`): tiene que abrirla Carlos (10-dic).
+- **Alias SSH de Carlos en su Mac (apuntados el 5-dic; por confirmar):** staging `z4-staging-prnoticias2024-hz499`, foros `z4-foros-hz470`, prod de PR `pr-prnoticias-hz492`. Son de antes de la regla «suele ser el nombre clave»: confirmar que siguen así antes de usarlos.
+- **hz401 (git `z4stackweb`):** mitigación DDoS de OVH en modo permanente (llamada con Matías, de OVH). Por pasar a su documento o a Z4 Servers.
+
+## Contingencia (10-dic-2026)
+- **Backup de OVH de hz498:** hz498 no tiene el backup automático de OVH (los 6,60 €/mes que se vieron el 10-dic eran su precio, sin contratar).
+
+## Bot de Telegram (8-9 dic 2026)
+Movido de pendientes.md en la limpieza del 14-dic (sesión «Limpieza cerebro aplicación», https://claude.ai/code/session_01RiKWLnagWQ6C1hUBP4SNkz, id local bfcad60a-c816-538f-bdaa-37dffcd366bb).
+- **Bot:** id 9118790453; usuario `claudina_agent` (BotFather lo muestra como @claudina_agent_bot). Con el modo privacidad activo, las menciones `@claudina_agent` no llegaban al bot (los comandos `/start@claudina_agent` sí): se arregló el 8-dic con `/setprivacy` → Disable. `/setjoingroups` sigue en Disable: para meter el bot en un grupo hay que activarlo antes y desactivarlo después.
+- **Grupo del equipo:** supergrupo `-1005910514077` («Claudina Agent - Z4») desde el 9-dic a las 17:00 (era `-5587167552`; al convertirse se quedó fuera el bot y no leyó nada de 17:00 a 17:35). Un supergrupo ya no cambia de ID. Los miembros pueden invitar a gente: Carlos lo deja así.
+- **Riesgo asumido por Carlos (8-dic):** los Consumer Terms dicen «You also may not make your Account available to anyone else»; el bot usa su cuenta Max y él lo asume para el MVP.
+- **`/home/agent/.claude` es 755** (1.255 ficheros legibles por otros usuarios el 9-dic; 755 comprobado el 14-dic): por eso la centralita no tiene acceso a `~/work` (opción A).
+
+## Google Docs
+- **`z4-gdocs-entrada.py` solo inserta bien delante de un título o de un párrafo sin viñeta.** Para meter puntos entre viñetas, insertar en el párrafo vacío que las separa (`\n` + puntos) y dejar un vacío detrás. En listas nuevas en modo SUGGEST, las viñetas quedan como sugerencia de formato (`suggestedBulletChanges`) y `outline` no las muestra. (6-dic-2026)

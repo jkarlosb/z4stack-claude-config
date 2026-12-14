@@ -1,6 +1,6 @@
 # CLAUDE.md — resources-hz458 (PRODUCCIÓN)
 
-> Claude trabaja desde agent-hz498. Las rutas son de resources-hz458. Leer: `ssh resources-hz458` (agent, sin sudo ni docker). Administrar: `resources-hz458-admin` (akuario, certificado `admin-resources` que firma Carlos para cada tarea); root solo por el grupo docker, siempre `--pull=never` (imagen `akeeba-cron-2-cron-akeeba`).
+> Claude trabaja desde agent-hz498. Las rutas son de resources-hz458. Leer: `ssh resources-hz458` (agent, sin sudo ni docker). Root: `ssh resources-hz458-root 'sudo -n …'` (agent-root, certificado corto `root-resources` que firma Carlos). Root por docker como akuario (`resources-hz458-admin`, imagen `akeeba-cron-2-cron-akeeba`, siempre `--pull=never`): solo como excepción puntual con OK de Carlos.
 
 ## Qué es
 VM 105 de Proxmox en el host `hz447` (OVH). Hostname `z4-resources-hz458`, 188.165.132.133, Ubuntu 22.04, SSH 22400. **Producción**: servidor git y sftp de Z4 (migrado de hz401; `git.cookinapps.com`), matrículas (backend Node con MongoDB, nginx y certbot), bot de Telegram, cron de Akeeba. Datos generales: [Z4 Servers](https://docs.google.com/spreadsheets/d/1HcJSjMk8ttA0_Su0g0HFMiUR6ueIJkV5aAyrGouEA7g/edit?gid=0#gid=0).

@@ -2,7 +2,7 @@
 
 **Nombres (Carlos, 10-dic-2026): Zerebro** = este Claude (usuario `agent`, el que trabaja en los servidores); **Zentralita** = la centralita de Telegram (`telegram_agent`); **Claudina** = los dos. Las firmas en los documentos no cambian (sección N del global).
 
-Un solo cerebro desde el 6-dic-2026: Claude trabaja aquí y entra por SSH con certificados de la CA de Carlos en el resto. En staging-hz499 y foros-hz470 ya no hay Claude instalado. Instrucciones globales: `~/.claude/CLAUDE.md`. Cada servidor tiene su carpeta con su CLAUDE.md y `.claude/` (hechos, pendientes y la memoria de antes en `memoria-*.md`); las rutas que nombran son **del servidor remoto**, no de aquí.
+Un solo cerebro desde el 6-dic-2026: Claude trabaja aquí y entra por SSH con certificados de la CA de Carlos en el resto. En staging-hz499 y foros-hz470 ya no hay Claude instalado. Instrucciones globales: `~/.claude/CLAUDE.md`. Cada servidor tiene su carpeta con su CLAUDE.md y `.claude/` (hechos y pendientes; las `memoria-*.md` de staging se repartieron en ellos el 14-dic); las rutas que nombran son **del servidor remoto**, no de aquí.
 
 ## Servidores y acceso (`~/.ssh/config`)
 Listado oficial de todos los servidores de Z4: [Z4 Servers](https://docs.google.com/spreadsheets/d/1HcJSjMk8ttA0_Su0g0HFMiUR6ueIJkV5aAyrGouEA7g/edit?gid=0#gid=0) (edición directa). Aquí, solo los que usa Claude. **Importancia (Carlos, 7-dic-2026): 1.º PR (hz492), 2.º IAP (`iap-internationalacademicprograms-hz503`, Dinahosting; sin acceso de Claude), 3.º z4studios-com-hz455.** **Clientes y webs VIP:** CLAUDE.md global, sección O. foros, resources y z4studios-com son producción; solo staging-hz499 es staging.
@@ -13,7 +13,7 @@ Listado oficial de todos los servidores de Z4: [Z4 Servers](https://docs.google.
 | `foros-hz470` | `foros-hz470/` | `foros-hz470` | `foros-hz470-root` |
 | `resources-hz458` | `resources-hz458/` | `resources-hz458` | `resources-hz458-root` |
 | `z4studios-com-hz455` | `z4studios-com-hz455/` | `z4studios-com-hz455` | `z4studios-com-hz455-root` |
-| `pr-diazaparicio-hz441` | `pr-diazaparicio-hz441/` | `pr-diazaparicio-hz441` (sin certificado aún) | `pr-diazaparicio-hz441-root` (solo CA de fichero) |
+| `pr-diazaparicio-hz441` | `pr-diazaparicio-hz441/` | `pr-diazaparicio-hz441` (certificado hasta el 11-ene-2027) | `pr-diazaparicio-hz441-root` (solo CA de fichero) |
 | `iap-hz512` | `iap-hz512/` | `iap-hz512` (puerto 22 hasta A.4; luego 22512) | `iap-hz512-root`; `agent-web`: `iap-hz512-web` |
 
 - Certificados en `~/.ssh/*-cert.pub` (`ssh-keygen -Lf` para ver la caducidad); solo valen desde 54.38.78.60. `agent-*`: hasta el 5-ene-2027. `root-*`: Carlos los firma por tarea, con la duración que decida (yo la propongo).
