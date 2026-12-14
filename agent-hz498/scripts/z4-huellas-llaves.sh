@@ -27,7 +27,7 @@ if [ "$(id -u)" -eq 0 ]; then
   RAICES=$(findmnt -rno TARGET -t ext2,ext3,ext4,xfs,btrfs,zfs | sort -u)
   MODO=root
 else
-  RAICES=$HOME
+  RAICES="$HOME/"   # barra final: en SiteGround el home es un enlace simbólico y find -xdev no lo sigue (14-dic-2026)
   MODO="usuario $(id -un)"
 fi
 echo "# $(hostname) | $(date '+%F %T %Z') | modo: $MODO | buscadas: ${#BUSCA[@]}"
@@ -63,7 +63,7 @@ done <<<"$LISTA"
 echo
 echo "# Llaves privadas (solo huella; atime anotado antes de leer)"
 printf 'marca\thuella\tbits\ttipo\tfichero\tdueño\tpermisos\tmodificado\túltimo_acceso\n'
-if [ "$MODO" = root ]; then DIRS=$(ls -d /root /home /z4 /srv /opt /var/www /var/lib/docker/volumes /etc/ssh 2>/dev/null); else DIRS=$HOME; fi
+if [ "$MODO" = root ]; then DIRS=$(ls -d /root /home /z4 /srv /opt /var/www /var/lib/docker/volumes /etc/ssh 2>/dev/null); else DIRS="$HOME/"; fi
 for d in $DIRS; do
   nice -n 19 find "$d" -xdev -type f -size -20k ! -name '*.pub' ! -name 'ssh_host_*' \
     \( -path '*/.ssh/*' -o -name 'id_*' -o -name '*.pem' -o -name '*.key' \) 2>/dev/null
