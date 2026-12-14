@@ -235,15 +235,19 @@ def marcadores(req, at, tab, imgs, fecha):
     req[0]["insertText"]["text"] = texto
     # imágenes de la más alta a la más baja (no se mueven entre sí); la fecha, la última
     req += sorted(imagenes, key=lambda q: -q["insertInlineImage"]["location"]["index"])
+    # rangos de los títulos (ya desplazados): un chip dentro de un título va sin color, como el título
+    titulos = [q["updateTextStyle"]["range"] for q in req if "updateTextStyle" in q
+               and q["updateTextStyle"]["textStyle"] == {} and q["updateTextStyle"]["fields"] == "foregroundColor"]
     for pos in sorted(fechas, reverse=True):
         rango = {"startIndex": pos, "endIndex": pos + 1}
         if tab:
             rango["tabId"] = tab
+        en_titulo = any(r["startIndex"] <= pos < r["endIndex"] for r in titulos)
         req.append({"insertDate": {"location": loc(pos), "dateElementProperties": {
             "timestamp": f"{fecha}T12:00:00Z", "dateFormat": "DATE_FORMAT_MONTH_DAY_YEAR_ABBREVIATED",
             "locale": "es", "timeFormat": "TIME_FORMAT_DISABLED"}}})
         req.append({"updateTextStyle": {"range": rango,
-                    "textStyle": {"foregroundColor": {"color": {"rgbColor": MORADO}}},
+                    "textStyle": {} if en_titulo else {"foregroundColor": {"color": {"rgbColor": MORADO}}},
                     "fields": "foregroundColor"}})
     return req
 
