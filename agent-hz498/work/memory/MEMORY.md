@@ -1,0 +1,1 @@
+- [Carlos prefiere CLI, pero no siempre](carlos-prefiere-cli.md) — ofrecer primero terminal y preguntar si hay alternativa gráfica
