@@ -147,7 +147,10 @@ def main():
             f.write(json.dumps([{"deleteContentRange": {"range": {
                 "startIndex": x, "endIndex": y, "tabId": tab}}} for x, y in rangos[i:i + a.trozo]],
                 separators=(",", ":")) + "\n")
-    print("revisionId: " + d["revisionId"], file=sys.stderr)
+    if a.json:
+        print("revisionId: " + d["revisionId"], file=sys.stderr)
+    else:
+        print("Con --clave, el revisionId no vale en el conector: ver mover-contenido.md", file=sys.stderr)
 
 
 if __name__ == "__main__":
