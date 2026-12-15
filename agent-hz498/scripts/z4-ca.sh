@@ -15,7 +15,7 @@
 #   cp -p /etc/ssh/z4-ca-usuarios.pub.bck-<fecha> /etc/ssh/z4-ca-usuarios.pub
 set -euo pipefail
 
-SERVIDORES=(staging-hz499 foros-hz470 resources-hz458 z4studios-com-hz455)
+SERVIDORES=(staging-hz499 foros-hz470 resources-hz458 z4studios-com-hz455 iap-hz512)
 
 # Lo que se ejecuta como root en cada servidor. $1 = alta|baja, $2 = clave en base64 | huella.
 # Z4_CA_FICHERO solo existe para probar el script en local con un fichero de prueba.
