@@ -1,6 +1,6 @@
 ---
 name: z4-google-docs
-description: Convenciones de Z4 para leer o escribir en Google Docs (historiales, fichas, protocolos, cualquier Doc de Drive) - lectura barata, z4-gdocs-entrada.py, chip de fecha, color morado en modo SUGGEST, formato de párrafos y listas, documentos nuevos (compartir, propiedad, sin páginas) y diagramas o fórmulas como imagen. Úsala antes de leer o escribir en cualquier Google Doc; complementa a google-workspace.
+description: Convenciones de Z4 para leer o escribir en Google Docs (historiales, fichas, protocolos, cualquier Doc de Drive) - lectura barata, z4-gdocs-entrada.py, chip de fecha, color morado en modo SUGGEST, formato de párrafos y listas, documentos nuevos (compartir, propiedad, sin páginas), diagramas o fórmulas como imagen, y mover contenido de un documento a otro. Úsala antes de leer o escribir en cualquier Google Doc; complementa a google-workspace.
 ---
 
 # Google Docs en Z4: cómo se hace
@@ -13,3 +13,4 @@ description: Convenciones de Z4 para leer o escribir en Google Docs (historiales
   - Chip de fecha con `update_doc`, también en modo SUGGEST: `insertDate` con `dateElementProperties` = `{"timestamp": "AAAA-MM-DDT12:00:00Z", "dateFormat": "DATE_FORMAT_MONTH_DAY_YEAR_ABBREVIATED", "locale": "es", "timeFormat": "TIME_FORMAT_DISABLED"}`. Va como última petición del lote, en la posición donde empieza el título, y después se le aplica el color. `read_doc` devuelve `displayText` «nov 30, 2026», pero en pantalla sale bien («30 nov 2026»): no hay que corregirlo. (30-nov-2026) Lo hace `z4-gdocs-entrada.py` con el marcador `¤` y `--fecha`. (8-dic-2026)
 - Formato en Google Docs: un párrafo vacío después de cada párrafo y de cada punto de una lista. Las listas que cuelgan de una línea de título («Qué hemos decidido:») van con la sangría por defecto de Docs (36/18 pt), como en las entradas aceptadas, y una lista nueva nunca empieza pegada al último punto de la anterior. Lo aplica el script; comprueba el resultado antes de darlo por terminado. (24-nov-2026: tuviste que dar formato a mano a una entrada.)
 - Diagramas y fórmulas: [imagenes.md](imagenes.md).
+- Mover contenido de un documento a otro (o separar un proyecto en su propio documento): [mover-contenido.md](mover-contenido.md).
