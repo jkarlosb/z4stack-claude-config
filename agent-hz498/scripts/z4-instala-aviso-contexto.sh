@@ -4,7 +4,14 @@
 # retoma una grande tras más de 1 h parada, para que proponga relevo (CLAUDE.md global, sección P).
 # Va en la política gestionada porque /etc/claude-code/managed-settings.json tiene allowManagedHooksOnly:
 # los hooks del settings.json de usuario no se ejecutan (comprobado el 11-dic-2026 con claude --debug).
-# Uso, como root: sudo bash ~agent/claude-config/agent-hz498/scripts/z4-instala-aviso-contexto.sh
+# Uso, como root (regla «congelar antes de revisar», CLAUDE.md global, H): nunca desde ~agent, que puede cambiar Claude.
+#   1) Copia de los dos ficheros a una ruta de root (lee el .py de su misma carpeta):
+#        sudo install -d -m 755 -o root -g root /usr/local/sbin/z4
+#        sudo install -m 644 -o root -g root ~agent/claude-config/agent-hz498/scripts/z4-instala-aviso-contexto.sh \
+#             ~agent/claude-config/agent-hz498/scripts/z4-aviso-contexto.py /usr/local/sbin/z4/
+#      Al actualizar, antes del 1: sudo cp -a /usr/local/sbin/z4/z4-instala-aviso-contexto.sh{,.bck}; sudo cp -a /usr/local/sbin/z4/z4-aviso-contexto.py{,.bck}
+#   2) Revisar esas copias (al actualizar, diff con los .bck); para cotejar con Claude: sha256sum /usr/local/sbin/z4/z4-*aviso-contexto*
+#   3) Ejecutar la copia: sudo bash /usr/local/sbin/z4/z4-instala-aviso-contexto.sh
 # Deshacer:       sudo rm -f /usr/local/bin/z4-aviso-contexto /etc/claude-code/managed-settings.d/z4-aviso-contexto.json
 set -euo pipefail
 
