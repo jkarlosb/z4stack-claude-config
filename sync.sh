@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Sincroniza la configuración de Claude Code de este servidor con el repo claude-config.
 #   sync.sh                   enseña qué cambiaría (solo hace git pull en el repo)
-#   sync.sh --si ["mensaje"]  aplica los cambios, hace commit y push
+#   sync.sh --si ["mensaje"] --huella <h>  aplica los cambios, hace commit y push, solo si lo que
+#                             subiría sigue siendo lo que enseñó el modo prueba (su «Huella: <h>»)
 #   --acepto-borrados         (con --si) deja que la fusión quite líneas del global de este servidor
 # Barreras (Carlos, 9-dic-2026; una prueba quitó una regla del global): nunca borra líneas del
 # global sin --acepto-borrados, copia cada fichero antes de escribirlo (~/.claude/z4-sync-copias,
@@ -13,16 +14,21 @@
 # Solo toca lo que respalda (global/ y <servidor>/<proyecto>/{CLAUDE.md,memory,claude}):
 # el código a medias de otras sesiones (p. ej. <servidor>/telegram/) ni lo bloquea ni se mezcla.
 # Cada sesión hace commit de su código; el push sube todos los commits.
+# Huella (Carlos, 15-dic-2026: dos --si subieron cambios de otras sesiones que no había visto): el modo
+# prueba resume en una huella todo lo que subiría (repo frente al remoto, commits sin subir incluidos) y
+# lo que cambiaría en el servidor; --si exige esa huella y, si no coincide, no toca nada.
 set -euo pipefail
 
 SI=0
 MENSAJE=""
 BORRADOS=0
+HUELLA=""
 while [ $# -gt 0 ]; do
   case "$1" in
     --si) SI=1; if [ $# -gt 1 ] && [[ $2 != --* ]]; then MENSAJE=$2; shift; fi ;;
     --acepto-borrados) BORRADOS=1 ;;
-    *) echo "Uso: $0 [--si [\"mensaje del commit\"]] [--acepto-borrados]" >&2; exit 2 ;;
+    --huella) HUELLA=${2:-}; shift ;;
+    *) echo "Uso: $0 [--si [\"mensaje del commit\"] --huella <h>] [--acepto-borrados]" >&2; exit 2 ;;
   esac
   shift
 done
@@ -37,6 +43,16 @@ if [ "$(cd "$HOME" && pwd -P)" = "$(cd "$HOME_REAL" && pwd -P)" ] && \
   exit 1
 fi
 cd "$R"
+if [ "$SI" = 1 ]; then
+  [ -n "$HUELLA" ] || { echo "Falta --huella <h>: ejecuta antes $0 sin --si, enséñale el cambio a Carlos y usa la huella que imprime." >&2; exit 2; }
+  prueba=("$0"); [ "$BORRADOS" = 1 ] && prueba+=(--acepto-borrados)
+  actual=$("${prueba[@]}" 2>/dev/null | sed -n 's/^Huella: //p' | tail -n 1) || true
+  if [ "$actual" != "$HUELLA" ]; then
+    echo "ALTO: lo que subiría ha cambiado desde el modo prueba (huella ${actual:-desconocida}, no $HUELLA)." >&2
+    echo "Otra sesión ha tocado algo. No se ha tocado nada: vuelve a ejecutar $0, enséñale el cambio a Carlos y pide su OK." >&2
+    exit 1
+  fi
+fi
 COPIAS=~/.claude/z4-sync-copias
 S=$(cat .servidor 2>/dev/null) || { echo "Falta $R/.servidor (nombre clave del servidor)" >&2; exit 1; }
 [ -f "$S/proyectos.txt" ] || { echo "Falta $R/$S/proyectos.txt" >&2; exit 1; }
@@ -70,7 +86,7 @@ a_local() {
   if cmp -s "$1" "$2"; then return 0; fi
   CAMBIOS_LOCALES=1
   echo "== Cambia en el servidor: $1"
-  diff -uN "$1" "$2" || true
+  diff -uN "$1" "$2" | tee -a "$TMP/locales" || true
   if [ "$SI" = 1 ]; then
     mkdir -p "$(dirname "$1")"
     # Barrera 2: copia con fecha antes de escribir; se guardan las 20 últimas de cada fichero.
@@ -173,18 +189,38 @@ else
   echo "== Cambios en el repo:"
   git diff --cached --stat
   git diff --cached
+  # Fechas futuras en lo añadido (CLAUDE.md global, sección I): solo avisa, hay plazos que lo son.
+  futuras=$(git diff --cached -U0 | grep '^+[^+]' | python3 -I "$R/scripts/z4_fechas.py" || true)
+  if [ -n "$futuras" ]; then
+    echo "== ⚠ Fecha futura en líneas añadidas (¿plazo o error? Un hecho nunca lleva fecha futura):"
+    printf '%s\n' "$futuras"
+  fi
 fi
 
+sinsubir=$(git log --format='%h %an %s' '@{u}..HEAD')
+if [ -n "$sinsubir" ]; then
+  echo "== Commits sin subir (también se suben):"
+  printf '%s\n' "$sinsubir"
+  git diff --stat '@{u}' HEAD
+fi
+huella=$( { cat "$TMP/locales" 2>/dev/null || true; git diff --cached --full-index --binary '@{u}'; } | sha256sum | cut -c1-12)
+
 if [ "$SI" = 0 ]; then
+  echo "Huella: $huella"
   git reset -q -- "${P[@]}"
   mapfile -t enhead < <(git ls-tree -r --name-only HEAD -- "${P[@]}")
   [ "${#enhead[@]}" = 0 ] || git checkout -q HEAD -- "${enhead[@]}"
   git clean -fdq -- "${P[@]}"
   [ "$CAMBIOS_LOCALES" = 0 ] && echo "== Servidor: sin cambios"
-  echo "Modo prueba: no se ha tocado nada. Para aplicarlo: $0 --si [\"mensaje\"]"
+  echo "Modo prueba: no se ha tocado nada. Para aplicarlo, con el OK de Carlos a este cambio: $0 --si [\"mensaje\"] --huella $huella"
   exit 0
 fi
 
+if [ "$huella" != "$HUELLA" ]; then
+  echo "ALTO: la huella ha cambiado entre la comprobación y el commit ($huella, no $HUELLA); no se sube nada." >&2
+  git reset -q -- "${P[@]}"
+  exit 1
+fi
 if ! git diff --cached --quiet; then
   git commit -q -m "$MENSAJE"
 fi
