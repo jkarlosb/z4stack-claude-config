@@ -1,10 +1,22 @@
 ---
 name: z4-google-docs
-description: Convenciones de Z4 para leer o escribir en Google Docs (historiales, fichas, protocolos, cualquier Doc de Drive) - lectura barata, z4-gdocs-entrada.py, chip de fecha, color morado en modo SUGGEST, formato de párrafos y listas, documentos nuevos (compartir, propiedad, sin páginas), diagramas o fórmulas como imagen, y mover contenido de un documento a otro. Úsala antes de leer o escribir en cualquier Google Doc; complementa a google-workspace.
+description: Convenciones de Z4 para leer o escribir en Google Docs (historiales, fichas, protocolos, cualquier Doc de Drive) - lectura barata, z4-gdocs-entrada.py, chip de fecha, color morado en modo SUGGEST, formato de párrafos y listas, documentos nuevos (compartir, propiedad, sin páginas), diagramas o fórmulas como imagen, mover contenido de un documento a otro, y cómo documentar en Z4 (enlazar lo parecido y lo que ayudó a decidir, normas de la wiki de documentación). Úsala antes de leer o escribir en cualquier Google Doc y al documentar algo; complementa a google-workspace.
 ---
 
 # Google Docs en Z4: cómo se hace
 (Procedimientos de la sección N del CLAUDE.md global, movidos aquí tal cual el 15-dic-2026. Las reglas de qué se escribe y cómo se ve siguen en la sección N.)
+
+## Cómo documentar (Carlos, 15-dic-2026)
+- **Guía de Z4 para documentar:** [Documentación de Z4 (wiki, base de conocimiento...) - for dummies](https://docs.google.com/document/d/1a_327Gc58hJXsNu3qEAoDxymJBOjQuUF0yneXVpJ_0I/edit?tab=t.0#heading=h.6gfvm7hduwh). Léela si una duda de cómo documentar no está aquí ni en las secciones N y O del global.
+- **Enlaza lo que ya se hizo y se parece, y lo que ayudó a decidir.** En cada entrada, un enlace a los trabajos anteriores similares (otro cliente, otro servidor, un documento personal de Carlos) y a lo que se usó para tomar la decisión, con una línea de para qué sirve. Ejemplo: la VM con Chrome para el panel de SiteGround enlaza la VM de macOS de Sngular ([Servicio Web - Atlassian/Bar (Sngular)](https://docs.google.com/document/d/1-BuZZy1vgI_5YyX5BmiIko-iwnxuXpahqN_c1Zhjsok/edit?tab=t.0#heading=h.nh8w2d1o7xjj)) y [Máquinas virtuales for dummies](https://docs.google.com/document/d/14884ZnfNOiBgnrelX0n0hgpyNX9n6VpA07qZJBgJih4/edit?tab=t.0#heading=h.pbshx97e1nz3). Lo que lea durante la tarea y sirva para esto, apúntalo en el momento en `.claude/pendientes.md`, junto a la tarea, para no perderlo al documentar.
+- **De la wiki, lo que más afecta a Claude:**
+  - **Nunca un salto de línea delante de un título:** cambia el ancla (`#heading=h.…`) y rompe los enlaces que apuntan ahí. Al insertar, hazlo de forma que el título existente conserve su párrafo. **Sin comprobar** si `z4-gdocs-entrada.py --at <inicio del título siguiente>` mueve el ancla de ese título (pendientes de agent-hz498).
+  - No borrar, y menos lo que no has escrito tú: tachar (en sugerencia ya se ve).
+  - Antes de documentar, buscar si ya está documentado; si hace falta en dos sitios, se enlaza (sección O).
+  - Un H2 nuevo va justo debajo de su H1, o justo después del «Historial» si lo hay; en los protocolos, en su orden.
+  - Protocolos: lo que no ha validado Carlos va entre «[[ No validado Z4:» y «]]» (Nuria, 10-nov-2026). En sugerencia no hace falta: la sugerencia sin aceptar ya lo marca.
+  - Imágenes, solo si son imprescindibles y con una línea que diga qué se ve, para poder buscarla. Los recursos (ficheros), en la carpeta «Recursos» del cliente o proyecto, enlazados.
+  - Si el documento usa línea «Tags:» o código con el estilo «Subtítulo», seguir esa costumbre.
 
 - **Leer y escribir con poco gasto** (5-dic-2026; medido: Docs era el 29 % del gasto). Para leer, Drive `read_file_content` con `includeComments: true`. `read_doc` solo para escribir, y su JSON nunca se lee entero: se procesa con `docs_index.py` (skill google-workspace). Para escribir una entrada, `~/claude-config/scripts/z4-gdocs-entrada.py` genera el lote completo (morado, párrafos vacíos, viñetas, enlaces, SUGGEST y revisión). Después, `outline` para comprobar que todo sale como `[+…]`.
 - **Documentos que crees tú:** se crean en la Mi unidad de `agent-claudina@`. Nada más crearlos, compártelos con `carlos.b@z4studios.com` como editor: el conector no transfiere la propiedad, y `agent-claudina@` (Cloud Identity Free) no puede ser colaboradora en carpetas de unidades compartidas. Pásame el enlace y recuérdame que tengo que pasarme la propiedad desde la sesión de `agent-claudina@` (Compartir → mi cuenta → Transferir la propiedad) y moverlo a su sitio en la unidad compartida de Z4. (6-dic-2026) **Sin páginas (pageless)** siempre que se pueda: al crearlo, `updateDocumentStyle` con `documentFormat.documentMode: "PAGELESS"`. (Carlos, 9-dic-2026)
