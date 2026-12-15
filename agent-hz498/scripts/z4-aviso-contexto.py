@@ -12,8 +12,8 @@ Nunca falla la petición: ante cualquier error, sale con 0 sin decir nada.
 import json, os, sys
 from datetime import datetime, timezone
 
-UMBRAL = int(os.environ.get("Z4_AVISO_UMBRAL", 200_000))  # tokens; una vacía arranca con ~93k (11-dic-2026); la variable, solo para pruebas
-PASO = 75_000      # se repite cada 75k más (275k, 350k...)
+UMBRAL = int(os.environ.get("Z4_AVISO_UMBRAL", 275_000))  # tokens (Carlos, 15-dic-2026: antes 200k); una vacía arranca con ~93k (11-dic-2026); la variable, solo para pruebas
+PASO = 75_000      # se repite cada 75k más (350k, 425k...)
 COLA = 4 << 20     # solo se leen los últimos 4 MB del transcript
 PAUSA = 3600       # s; tras 1 h parada la caché caduca y el contexto se recarga entero
 GRANDE = 150_000   # a partir de aquí, retomar tras PAUSA merece aviso

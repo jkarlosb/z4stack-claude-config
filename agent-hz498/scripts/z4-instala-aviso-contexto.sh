@@ -1,6 +1,6 @@
 #!/bin/bash
 # z4-instala-aviso-contexto.sh — instala en agent-hz498 el hook z4-aviso-contexto (Carlos, 11-dic-2026).
-# Avisa a Claude, al recibir cada mensaje, cuando la sesión pasa de 200k tokens (y cada 75k más) o se
+# Avisa a Claude, al recibir cada mensaje, cuando la sesión pasa de 275k tokens (200k hasta el 15-dic-2026) (y cada 75k más) o se
 # retoma una grande tras más de 1 h parada, para que proponga relevo (CLAUDE.md global, sección P).
 # Va en la política gestionada porque /etc/claude-code/managed-settings.json tiene allowManagedHooksOnly:
 # los hooks del settings.json de usuario no se ejecutan (comprobado el 11-dic-2026 con claude --debug).
