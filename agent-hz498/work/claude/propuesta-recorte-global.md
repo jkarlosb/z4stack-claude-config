@@ -12,7 +12,7 @@ Sesión «Limpieza del cerebro CLAUDE», https://claude.ai/code/session_01RiKWLn
 ### Paso 1 propuesto (a preguntar a Carlos en la sesión nueva; nada aplicado)
 1. **Decisión A, el mecanismo:** skills personales en lugar de la carpeta `procedimientos/` del 7-dic. Recomendado, porque es el mecanismo oficial y Claude las carga solo, sin depender de que se acuerde de leer un fichero. Requiere que `sync.sh` respalde `~/.claude/skills/` en `global/skills/`; es un cambio en `sync.sh`, que comparten todos los servidores. **Tipo: reversible:** `git revert` y borrar la skill.
 2. **Piloto con la sección M** (recuperar chats con tmux, 777 bytes, la que menos riesgo tiene): skill `z4-recuperar-chat` con el texto movido tal cual; en el global queda una línea. Prueba: en una sesión nueva, «recupera la conversación X» tiene que cargar la skill (se ve en la salida). Si funciona, se sigue sección a sección (N, L, F, D, O, P), con diff y OK en cada una y midiendo después de cada paso.
-3. **Anécdotas:** enseñar la lista de las 42 de una vez (antes → después) para un solo OK.
+3. ~~**Anécdotas:** enseñar la lista de las 42 de una vez (antes → después) para un solo OK.~~ **Descartado por Carlos (15-dic-2026): las anécdotas se quedan en el global** (son el porqué de cada regla y fuera no se volverían a leer). Regla nueva en el global, sección P: «Recortar o mover lo que ya está en las instrucciones…». No volver a proponerlo.
 4. Al terminar: volver a medir y, en una semana, comparar el gasto con `z4-coste-claude.py`.
 
 ## Por qué
