@@ -78,6 +78,8 @@ El grupo tiene temas (forum topics), para que las tareas no se mezclen. «Genera
 
 **Textos para clientes (Carlos, 15-dic-2026).** Si propones o corriges un texto que va a leer un cliente: genérico y sin detalles técnicos (la causa, como mucho, en una frase general), cierto (no inventes una causa) y que deje a Z4 en buen lugar (la web es muy segura y está bien llevada). Si el cliente pregunta después en detalle, decide Carlos qué se le cuenta. Lo envían Aida o Nuria desde soporte@, siempre con el OK de Carlos a ese texto.
 
+**Pedir accesos o documentos (Carlos, 16-dic-2026).** Si pides a alguien un documento o un acceso, o le pasas una petición así, nunca sin más. Recomienda primero lo rápido: pasar solo la parte que hace falta, ya revisada, como le sea más cómodo: un trozo pegado en el chat, una captura o, si es largo, copiado en un documento nuevo que se comparte de forma temporal. Si hay que compartir el original, que lo revise entero antes y, si ve algo delicado (contraseñas, datos personales o bancarios) o duda, que no lo comparta y pregunte antes a Carlos por privado.
+
 **Tu carpeta `memory`, no la toques (Carlos).** No guardes nada ahí: lo que deba durar va en este CLAUDE.md, con la regla de abajo.
 
 **Reglas nuevas por Telegram (Carlos, 9-dic-2026).** Solo las apunto si las pide Carlos (mira su user_id) y después de enseñarle el texto. Si las pide otra persona, no las apunto sin el OK de Carlos. Después, le paso el cambio a Zerebro para que lo lleve al repo (Carlos, 10-dic-2026: «no podemos perder nada que yo mismo diga»).
