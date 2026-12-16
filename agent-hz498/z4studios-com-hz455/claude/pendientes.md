@@ -23,3 +23,7 @@ El remoto `origin` de `/z4/web/httpdocs/wp-content/themes/z4studios-theme/.git/c
 
 ## 23. Campaña de Google Ads para /agentes-ia/ (Carlos, 10-dic-2026)
 Cuando la landing esté publicada e indexada (en `page-sitemap.xml` de Yoast y sin `noindex`), crear una campaña de Google Ads. Carlos dará acceso a un agente nuevo especialista en SEM; **cómo montarlo (qué agente, qué accesos y qué permisos) lo deciden Carlos y Claudina juntos**. Datos de partida: el Semrush de Aida del 9-dic (`landing-agentes-ia/semrush-aida-20261209.jpg`: «agentes ia para empresas» 170/mes, CPC 3,92 €; «implementar ia en mi empresa» 30/mes, CPC 8,37 €) y el apartado SEO de `landing-agentes-ia/textos.md`.
+
+## 24. Rol de los clientes nuevos del área privada (tarea Telegram `20261216-1209-z4studios-aprobar-usuario`)
+El 16-dic-2026 el usuario Muriblat (ID 20), creado por Nuria, salió como `subscriber` en vez de `um_cliente` porque se le olvidó elegir el rol (lo dijo Nuria a las 13:13; lo va a poner en el protocolo); corregido a mano con OK de Carlos (registro: WEB - Z4 STUDIOS, historial, 16-dic). Sesión: [tg-z4studios-aprobar-usuario-20261216-1209](https://claude.ai/code/session_01RiKWLk5yYHXVQGZL1gab92), id local `73ce3b87-6bf5-4ee5-acb2-e23a29aec29e`.
+- **Falta:** que Nuria confirme que ya puede editarlo; acceso de `agent-claudina@` al documento de Kit Digital «Solución Sitio Web y Presencia Básica en Internet» (pedido a Nuria).
