@@ -16,7 +16,7 @@ Markdown admitido (una línea por bloque):
   - Punto          -> viñeta
   Texto            -> párrafo normal
   §1               -> (línea sola) la imagen 1 de --img, en su propio párrafo (§2, §3…)
-  ¤ · Carlos (Claude) -> chip de fecha de --fecha en el lugar de ¤ (p. ej. la línea de fecha y autor)
+  ¤ · Carlos (Claude) -> chip de fecha de --fecha (por defecto hoy; nunca futura) en el lugar de ¤ (p. ej. la línea de fecha y autor)
   **negrita**, [texto](https://url) y URLs sueltas https://… (enlazadas). Las `comillas
   invertidas` se quitan (los documentos de Z4 no usan monoespaciado).
   ```                -> abre y cierra un bloque de código: sus líneas van tal cual (espacios, líneas
@@ -35,15 +35,21 @@ del PNG / ancho del PNG). El PNG tiene que estar compartido como «cualquiera co
 
 Uso:
   z4-gdocs-entrada.py ENTRADA.md --doc ID --at INDICE --revision REV --sesion "TÍTULO|URL|ID"
-                      [--tab t.0] [--editar] [--img 1=ID:ALTO_PT ...] [--fecha AAAA-MM-DD] > args.json
+                      [--tab t.0] [--editar] [--img 1=ID:ALTO_PT ...] [--fecha AAAA-MM-DD [--fecha-futura]] > args.json
 --at es el índice donde empieza el párrafo delante del cual va la entrada (p. ej. el startIndex
 del H2 más reciente del historial, sacado con docs_index.py outline). La salida es el JSON con
 documentId, requests y writeControl para pasar tal cual a update_doc.
 """
 import argparse
+import datetime
 import json
+import os
 import re
 import sys
+
+sys.dont_write_bytecode = True  # sin __pycache__ en claude-config
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import z4_fechas  # noqa: E402  (fechas futuras, CLAUDE.md global, sección I)
 
 MORADO = {"red": 0.1254902, "green": 0.07058824, "blue": 0.3019608}  # #20124d
 AZUL = {"red": 0.06666667, "green": 0.33333334, "blue": 0.8}  # #1155cc, enlaces de Docs
@@ -262,7 +268,10 @@ def main():
     ap.add_argument("--editar", action="store_true", help="edición directa (modo EDIT) en lugar de sugerencia")
     ap.add_argument("--img", action="append", default=[], metavar="N=ID:ALTO_PT",
                     help="imagen para el marcador §N (ID de Drive y alto en pt)")
-    ap.add_argument("--fecha", metavar="AAAA-MM-DD", help="fecha del chip que sustituye a ¤")
+    ap.add_argument("--fecha", metavar="AAAA-MM-DD",
+                    help="fecha del chip que sustituye a ¤ (por defecto, hoy en Madrid; nunca futura)")
+    ap.add_argument("--fecha-futura", action="store_true",
+                    help="permite un --fecha posterior a hoy (solo para un plazo, nunca para un hecho)")
     ap.add_argument("--sesion", required=True, metavar="TÍTULO|URL|ID_LOCAL",
                     help="sesión de origen (obligatoria; CLAUDE.md global, sección O)")
     a = ap.parse_args()
@@ -277,7 +286,19 @@ def main():
             sys.exit(f"--img mal formada: {i} (se espera N=ID:ALTO_PT)")
         n, v = i.split("=", 1)
         imgs[n] = v
+    hoy = z4_fechas.hoy()
+    if a.fecha is None:
+        a.fecha = hoy.isoformat()
+    try:
+        f = datetime.date.fromisoformat(a.fecha)
+    except ValueError:
+        sys.exit(f"--fecha mal formada: {a.fecha} (se espera AAAA-MM-DD)")
+    if f > hoy and not a.fecha_futura:
+        sys.exit(f"--fecha {a.fecha} es posterior a hoy ({hoy}): un hecho nunca lleva fecha futura. "
+                 "Si es un plazo, añade --fecha-futura.")
     md = open(a.entrada, encoding="utf-8").read()
+    for n, literal, _ in z4_fechas.futuras(md, hoy):
+        print(f"Aviso: fecha futura en la línea {n} de la entrada: {literal} (¿plazo o error?)", file=sys.stderr)
     sys.stdout.reconfigure(encoding="utf-8")  # algunos servidores tienen locale ISO-8859-1
     json.dump(construye(md, a.doc, a.at, a.revision, a.tab, sesion, a.editar, imgs, a.fecha), sys.stdout, ensure_ascii=False)
     print()
