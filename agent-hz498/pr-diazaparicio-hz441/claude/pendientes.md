@@ -2,6 +2,19 @@
 
 Solo lo abierto. Incidente del 10-dic, disco y admins del 11-dic, caída del 11-dic (DDoS) y acceso de lectura: registrados en el historial del cliente (enlaces en el CLAUDE.md). Limpiado el 14-dic-2026.
 
+## 16-dic-2026: hackeada de nuevo (en pausa por decisión de Carlos)
+**Decisión de Carlos (16-dic, 16:21, por Telegram, respondiendo al aviso del hackeo):** «No hagas nada de momento. La pondremos estática pronto y ya cerramos ese server». No se contiene ni se apaga: el acceso remoto del atacante sigue abierto hasta entonces. No insistir ni escribir en URGENCIAS. Los puntos 1-3 y 5 esperan a que él retome la web estática.
+Sesión: tarea `20261216-1616-caida-diaz-aparicio-despacho-de-abog`, https://claude.ai/code/session_01RiKWLiQBs55ADCy9MZ4MH6, id local f68210b1-1689-4bf3-a84f-a8d06200d6ba. Horas de Madrid (el log de nginx va en UTC).
+- **Comprobado:** 10-dic 22:16:40, primeras peticiones `{source}<?=file_put_contents(…)` (188.166.81.135); 22:16:50, `/d9d6b2f24461.php` ya responde 200. Está instalado el plugin `sourcerer` (Regular Labs), que ejecuta ese código. También hay webshells con nombre `jce*` en `tmp/` e `images/`. 781 rutas PHP distintas (sin contar `index.php`) han respondido 200 desde entonces; no todas tienen por qué ser webshells. Spam servido a Googlebot desde el 11-dic (~6.900 páginas). `index.php` y `.htaccess` cambiados.
+- **Acceso remoto abierto:** `/var/www/html/tmp/.c/gs -li … -e /bin/bash` (gsocket), PID 24693, www-data, desde el 14-dic 08:41:11. Sin indicios de salto al host (ni ficheros nuevos en /etc, /usr/local y cron, ni usuarios); visto con `agent`, sin root: no es concluyente.
+- **Corte de hoy:** 403 vacíos de 16:09 a 16:14 durante un escaneo de 185.150.0.97 (17.118 peticiones desde las 15:49; carga 31). Vuelta a las 16:18. Quién devuelve ese 403: sin confirmar.
+- **Pruebas:** `20261216-1616-caida/pruebas/` (logs, listado de ficheros con fechas, procesos) con `SHA256SUMS`. No subir a git.
+1. **Contener (OK de Carlos + certificado root):** pruebas con root (`/proc/24693`, `tmp/.c`, webshells, con hash), snapshot en DigitalOcean y parar `web`.
+2. **Credenciales expuestas** (lo que lee www-data en el contenedor `web`: `configuration.php`, quizá `../certs`): mirar, con OK, si alguna se usa en otro sitio.
+3. Estática desde la copia del 2-jun, montada en un sitio aislado, no desde la web actual (cambia la Fase 1 de abajo; la Fase 0 tampoco puede salir de la web actual).
+4. Vigía: `sin-aviso.txt` preparado y probado en seco (`20261216-1616-caida/vigia.diff`); falta OK para instalarlo y llevarlo al repo.
+5. Documentar en el historial del cliente (skill `z4-incidente`), con OK. Corregir allí que las copias desde el 10-dic son limpias.
+
 ## Siguiente: pasar diazaparicio.com a estática (decidido por Carlos el 11-dic; el 13-dic, además, baja del servidor)
 Por qué: el área de clientes no la usa nadie (último acceso de un cliente, 16-dic-2022; las cuentas de 2024 nunca entraron) y Joomla 3 + Ubuntu 18.04 con las mismas extensiones puede volver a hackearse. **Condición de Carlos: guardar la web en Joomla de forma que, si algún día el cliente la pide, se pueda volver a poner en un servidor.** Sesión propia; cada fase con su OK (no hay vía libre para esto).
 

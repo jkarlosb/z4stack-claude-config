@@ -1,5 +1,8 @@
 # Hechos comprobados de z4studios-com-hz455
 
+## Usuarios «Cliente» del área privada (Carlos, 16-dic-2026; sesión `tg-z4studios-aprobar-usuario-20261216-1209`, https://claude.ai/code/session_01RiKWLk5yYHXVQGZL1gab92, local `73ce3b87-6bf5-4ee5-acb2-e23a29aec29e`)
+- Son para tener a los clientes registrados en nuestra plataforma. Que Carlos sepa, no llevan su correo real, salvo que el cliente pida acceso; entonces se le dan usuario y contraseña. El protocolo de Nuria pone `info@dominiodecliente.com`: antes de algo que mande correo a esa dirección, preguntar a Nuria si existe y quién lo lee. `info@muriblat.com` no existe ni lo lee el cliente (Nuria, 16-dic-2026, 18:23).
+
 ## Landings de servicio (comprobado el 9-dic-2026, landing «Agentes IA», borrador 13354)
 - Página con plantilla `page-servicios.php` + término `servicios` de la taxonomía `page-cat`. Así salen los campos ACF `z4_*` (cabecera `z4_antetitulo`, `z4_primer_titular` con `[typed …]`, `z4_subtitulo`, botones; bloque `z4_btc_*` + tarjetas `z4_bc_*`; imagen+texto `z4_btif_*`; cita `z4_bp_*` con foto del autor; FAQ en el repetidor `z4_preguntas_faq`; `z4_cta_text`) y la plantilla del Theme Builder 5838.
 - Bloques compartidos (plantillas de Elementor, no se editan desde una landing): 5410, 5452, 6026, 7170, 6806, 6640, 6570, 6458, 7682 (subvenciones), 7434, 6951 (FAQ); cabecera 3461, pie 53 (comprobado desde fuera el 10-dic: `data-elementor-type="header"` = 3461).

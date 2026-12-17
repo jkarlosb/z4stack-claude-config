@@ -1,10 +1,15 @@
 ---
 name: z4-respuestas-clientes
-description: Cómo redactar un texto para un cliente de Z4 (respuesta a un correo de soporte@, aviso de que algo está resuelto, explicación de un fallo) - genérico, sin detalles técnicos, dejando a Z4 en buen lugar, con un ejemplo real de Carlos. Úsala siempre antes de proponer o revisar un texto que vaya a leer un cliente.
+description: Relación con clientes de Z4 - decidir si se contesta a un correo o mensaje suyo y cómo redactar el texto (respuesta a un correo de soporte@, aviso de que algo está resuelto, explicación de un fallo) - genérico, sin detalles técnicos, dejando a Z4 en buen lugar, con un ejemplo real de Carlos. Úsala siempre que llegue un mensaje de un cliente y antes de proponer o revisar un texto que vaya a leer.
 ---
 
 # Respuestas a clientes
-(Reglas de Carlos, 15-dic-2026.)
+(Reglas de Carlos, 15-dic-2026; la de si se contesta, del 17-dic-2026.)
+
+## Primero: ¿hay que contestar?
+**No se contesta a todo lo que responde un cliente.** Si ya le hemos dicho que lo estamos resolviendo, no se le escribe otra vez ni se propone otro texto hasta que haya algo nuevo: está resuelto, o hace falta algo que de verdad tenga que hacer él. «El cliente no manda, manda Z4»; si no, sería un bucle infinito. (Carlos, 17-dic-2026: propuse un tercer correo a Laura, de PR, para pedirle una captura cuando ya le habíamos dicho que lo íbamos a resolver.)
+
+## Cómo se escribe
 
 1. **Genéricas, sin detalles técnicos.** Qué pasa ahora, qué tiene que hacer el cliente y qué hacer si vuelve a fallar. La causa, como mucho, en una frase general: nada de plugins, claves, dominios, captchas ni errores de configuración.
 2. **Si después el cliente pregunta en detalle, decide Carlos** qué se le cuenta. No se redacta una explicación técnica por adelantado: se le pasa la pregunta a Carlos.
