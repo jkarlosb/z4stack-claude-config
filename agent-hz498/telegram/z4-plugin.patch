@@ -55,7 +55,7 @@
 +    // Z4 (parche z4-temas, 9-dic-2026): un tema por tarea, para que no se mezclen en el grupo.
 +    {
 +      name: 'crear_tema',
-+      description: 'Z4: crea un tema (forum topic) en el grupo para una tarea y devuelve su thread_id. Nombre: 1-128 caracteres. Icono: siempre 🔥, el de los temas abiertos (el campo icono se ignora).',
++      description: 'Z4: crea un tema (forum topic) en el grupo para una tarea y devuelve su thread_id. Nombre: 1-128 caracteres, sin el número: el bot le añade « [id: N]» al final. Icono: siempre 🔥, el de los temas abiertos (el campo icono se ignora).',
 +      inputSchema: {
 +        type: 'object',
 +        properties: { chat_id: { type: 'string' }, nombre: { type: 'string' }, icono: { type: 'string' } },
@@ -64,7 +64,7 @@
 +    },
 +    {
 +      name: 'poner_icono',
-+      description: 'Z4: pone el icono de tema abierto, 🔥, a un tema (p. ej. uno creado a mano). El campo icono se ignora.',
++      description: 'Z4: pone el icono de tema abierto, 🔥, a un tema (p. ej. uno creado a mano) y le añade « [id: N]» al final del nombre si no lo lleva. El campo icono se ignora.',
 +      inputSchema: {
 +        type: 'object',
 +        properties: { chat_id: { type: 'string' }, thread_id: { type: 'string' }, icono: { type: 'string' } },
@@ -73,7 +73,7 @@
 +    },
 +    {
 +      name: 'cerrar_tema',
-+      description: 'Z4: cierra el tema de una tarea terminada y le pone 🏁 (se puede seguir leyendo; no se borra). Sirve también con un tema ya cerrado, para quitarle el ⛔ antiguo del nombre.',
++      description: 'Z4: cierra el tema de una tarea terminada y le pone 🏁 (se puede seguir leyendo; no se borra). Deja el nombre sin el ⛔ antiguo y con « [id: N]» al final. Sirve también con un tema ya cerrado, para arreglarle el nombre.',
 +      inputSchema: {
 +        type: 'object',
 +        properties: { chat_id: { type: 'string' }, thread_id: { type: 'string' } },
@@ -82,7 +82,7 @@
 +    },
 +    {
 +      name: 'reabrir_tema',
-+      description: 'Z4: reabre el tema de una tarea cerrada que se retoma: le pone 🔥, el icono de los temas abiertos, y le quita ⛔ del nombre si lo lleva (marca antigua).',
++      description: 'Z4: reabre el tema de una tarea cerrada que se retoma: le pone 🔥, el icono de los temas abiertos, le quita ⛔ del nombre si lo lleva (marca antigua) y le añade « [id: N]» al final si no lo lleva.',
 +      inputSchema: {
 +        type: 'object',
 +        properties: { chat_id: { type: 'string' }, thread_id: { type: 'string' }, icono: { type: 'string' } },
@@ -122,7 +122,7 @@
            if (PHOTO_EXTS.has(ext)) {
              const sent = await bot.api.sendPhoto(chat_id, input, opts)
              sentIds.push(sent.message_id)
-@@ -634,6 +692,78 @@
+@@ -634,6 +692,95 @@
          const id = typeof edited === 'object' ? edited.message_id : args.message_id
          return { content: [{ type: 'text', text: `edited (id: ${id})` }] }
        }
@@ -132,23 +132,39 @@
 +        if (!nombre) throw new Error('crear_tema: falta el nombre')
 +        const ic = await z4Icono(args.icono as string | undefined)
 +        const t = await bot.api.createForumTopic(args.chat_id as string, nombre, ic.id ? { icon_custom_emoji_id: ic.id } : {})
-+        z4GuardaTema(String(args.chat_id), t.message_thread_id, nombre)
-+        process.stderr.write(`z4-tema ${JSON.stringify({ ev: 'tema_creado', chat: String(args.chat_id), thread_id: t.message_thread_id, nombre, icono: ic.emoji })}\n`)
-+        return { content: [{ type: 'text', text: `tema creado (thread_id: ${t.message_thread_id}); icono ${ic.nota}` }] }
++        const chat = String(args.chat_id), hilo = t.message_thread_id
++        // El número del tema solo se sabe después de crearlo: se añade al nombre con una segunda llamada.
++        let final = nombre, notaId = `nombre «${nombre}»`
++        try {
++          final = z4NombreFinal(nombre, hilo)
++          await bot.api.editForumTopic(chat, hilo, { name: final })
++          notaId = `nombre «${final}»`
++        } catch (e) { final = nombre; notaId = `sin [id] en el nombre: ${e}` }
++        z4GuardaTema(chat, hilo, final)
++        process.stderr.write(`z4-tema ${JSON.stringify({ ev: 'tema_creado', chat, thread_id: hilo, nombre: final, icono: ic.emoji })}\n`)
++        return { content: [{ type: 'text', text: `tema creado (thread_id: ${hilo}); icono ${ic.nota}; ${notaId}` }] }
 +      }
 +      case 'poner_icono': {
 +        assertAllowedChat(args.chat_id as string)
++        const chat = String(args.chat_id), hilo = Number(args.thread_id)
 +        const ic = await z4Icono(args.icono as string | undefined)
 +        if (!ic.id) throw new Error('poner_icono: Telegram no ha dado la lista de iconos')
-+        await bot.api.editForumTopic(String(args.chat_id), Number(args.thread_id), { icon_custom_emoji_id: ic.id })
-+        process.stderr.write(`z4-tema ${JSON.stringify({ ev: 'tema_icono', chat: String(args.chat_id), thread_id: Number(args.thread_id), icono: ic.emoji })}\n`)
-+        return { content: [{ type: 'text', text: `icono ${ic.nota}` }] }
++        // Además, el nombre con « [id: N]» al final (Carlos, 17-dic-2026), si lo tenemos guardado.
++        const nombre = z4Temas()[`${chat}:${hilo}`]
++        const cambios: { name?: string; icon_custom_emoji_id: string } = { icon_custom_emoji_id: ic.id }
++        const notas: string[] = [`icono ${ic.nota}`]
++        if (!nombre) notas.push('no tengo guardado su nombre: no he podido añadirle el [id]')
++        else if (z4NombreFinal(nombre, hilo) !== nombre) cambios.name = z4NombreFinal(nombre, hilo)
++        await bot.api.editForumTopic(chat, hilo, cambios)
++        if (cambios.name) { z4GuardaTema(chat, hilo, cambios.name); notas.push(`renombrado a «${cambios.name}»`) }
++        process.stderr.write(`z4-tema ${JSON.stringify({ ev: 'tema_icono', chat, thread_id: hilo, icono: ic.emoji, nombre: cambios.name ?? null })}\n`)
++        return { content: [{ type: 'text', text: notas.join('; ') }] }
 +      }
 +      case 'cerrar_tema': {
 +        assertAllowedChat(args.chat_id as string)
 +        const chat = String(args.chat_id), hilo = Number(args.thread_id)
-+        // El nombre no se toca (Carlos, 17-dic-2026): los abiertos llevan 🔥 y los cerrados 🏁, y eso basta.
-+        // Del 9 al 17-dic-2026 se ponía ⛔ delante del nombre: si lo lleva, se le quita.
++        // Nombre (Carlos, 17-dic-2026): sin marca de cerrado (los abiertos llevan 🔥 y los cerrados 🏁, y eso basta)
++        // y con « [id: N]» al final. Del 9 al 17-dic-2026 se ponía ⛔ delante del nombre: si lo lleva, se le quita.
 +        // Y el icono de «cerrado» (10-dic-2026), para verlo también en la barra de temas, que solo enseña iconos:
 +        // su custom_emoji_id va en z4-icono-cerrado (una línea); sin ese fichero, el icono no se toca.
 +        const nombre = z4Temas()[`${chat}:${hilo}`]
@@ -157,7 +173,8 @@
 +        if (!/^[0-9]{1,30}$/.test(iconoCerrado)) iconoCerrado = ''
 +        const cambios: { name?: string; icon_custom_emoji_id?: string } = {}
 +        const notas: string[] = []
-+        if (nombre && nombre.startsWith('⛔')) cambios.name = nombre.replace(/^⛔\uFE0F?\s*/, '').slice(0, 128) || nombre
++        if (!nombre) notas.push('no tengo guardado su nombre: no he podido quitarle el ⛔ ni añadirle el [id]')
++        else if (z4NombreFinal(nombre, hilo) !== nombre) cambios.name = z4NombreFinal(nombre, hilo)
 +        if (iconoCerrado) cambios.icon_custom_emoji_id = iconoCerrado
 +        if (cambios.name || cambios.icon_custom_emoji_id) {
 +          try {
@@ -184,8 +201,8 @@
 +        const ic = await z4Icono(args.icono as string | undefined)
 +        const cambios: { name?: string; icon_custom_emoji_id?: string } = {}
 +        const notas: string[] = []
-+        if (nombre && nombre.startsWith('⛔')) cambios.name = nombre.replace(/^⛔\s*/, '').slice(0, 128) || nombre
-+        else if (!nombre) notas.push('no tengo guardado su nombre: si lleva ⛔, quítalo a mano')
++        if (!nombre) notas.push('no tengo guardado su nombre: si lleva ⛔, quítalo a mano; tampoco he podido añadirle el [id]')
++        else if (z4NombreFinal(nombre, hilo) !== nombre) cambios.name = z4NombreFinal(nombre, hilo)
 +        if (ic.id) cambios.icon_custom_emoji_id = ic.id
 +        if (cambios.name || cambios.icon_custom_emoji_id) {
 +          try {
@@ -201,7 +218,7 @@
        default:
          return {
            content: [{ type: 'text', text: `unknown tool: ${req.params.name}` }],
-@@ -753,7 +883,7 @@
+@@ -753,7 +900,7 @@
    if (behavior === 'more') {
      const details = pendingPermissions.get(request_id)
      if (!details) {
@@ -210,7 +227,7 @@
        return
      }
      const { tool_name, description, input_preview } = details
-@@ -764,13 +894,12 @@
+@@ -764,13 +911,12 @@
        prettyInput = input_preview
      }
      const expanded =
@@ -229,7 +246,7 @@
      await ctx.editMessageText(expanded, { reply_markup: keyboard }).catch(() => {})
      await ctx.answerCallbackQuery().catch(() => {})
      return
-@@ -781,7 +910,7 @@
+@@ -781,7 +927,7 @@
      params: { request_id, behavior },
    })
    pendingPermissions.delete(request_id)
@@ -238,7 +255,7 @@
    await ctx.answerCallbackQuery({ text: label }).catch(() => {})
    // Replace buttons with the outcome so the same request can't be answered
    // twice and the chat history shows what was chosen.
-@@ -965,6 +1094,10 @@
+@@ -965,6 +1111,10 @@
  
    const imagePath = downloadImage ? await downloadImage() : undefined
  
@@ -249,7 +266,7 @@
    // image_path goes in meta only — an in-content "[image attached — read: PATH]"
    // annotation is forgeable by any allowlisted sender typing that string.
    mcp.notification({
-@@ -985,6 +1118,22 @@
+@@ -985,6 +1135,22 @@
            ...(attachment.mime ? { attachment_mime: attachment.mime } : {}),
            ...(attachment.name ? { attachment_name: attachment.name } : {}),
          } : {}),
@@ -272,7 +289,7 @@
        },
      },
    }).catch(err => {
-@@ -998,6 +1147,94 @@
+@@ -998,6 +1164,104 @@
    process.stderr.write(`telegram channel: handler error (polling continues): ${err.error}\n`)
  })
  
@@ -293,6 +310,16 @@
 +const Z4_TEMAS = join(STATE_DIR, 'z4-temas.json')
 +function z4Temas(): Record<string, string> {
 +  try { return JSON.parse(readFileSync(Z4_TEMAS, 'utf8')) } catch { return {} }
++}
++// Nombre que debe llevar un tema (Carlos, 17-dic-2026): sin el ⛔ antiguo delante y con « [id: N]» al final, para que
++// el equipo vea el número del que hablan Claude y Zentralita. Si ya lleva un [id], se sustituye. Máximo 128 caracteres.
++function z4NombreFinal(nombre: string, hilo: number): string {
++  const sufijo = ` [id: ${hilo}]`
++  const sinId = nombre.replace(/\s*\[id: \d+\]\s*$/, '').trim()
++  const letras = [...(sinId.replace(/^⛔\uFE0F?\s*/, '').trim() || sinId || 'tema')]
++  // Telegram cuenta en unidades UTF-16; se corta por caracteres enteros para no partir un emoji.
++  while (letras.join('').trimEnd().length + sufijo.length > 128) letras.pop()
++  return letras.join('').trimEnd() + sufijo
 +}
 +function z4GuardaTema(chat: string, hilo: number, nombre: string): void {
 +  try {
