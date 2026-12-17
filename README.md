@@ -71,11 +71,16 @@ Para deshacer el ajuste: `cp -p ~/.claude/settings.json-bck-AAAAMMDD ~/.claude/s
 ## 2. Sincronizar con `sync.sh`
 
 ```bash
-~/claude-config/sync.sh                               # enseña qué cambiaría (solo hace git pull)
-~/claude-config/sync.sh --si "docs: qué ha cambiado"  # aplica, commit y push
+~/claude-config/sync.sh --trozos                                      # lista los cambios sin subir, con su código
+~/claude-config/sync.sh --si "docs: qué ha cambiado" --trozos a1b2,c3d4  # sube solo esos (lo normal)
+
+~/claude-config/sync.sh                                               # enseña todo lo que cambiaría, con su huella
+~/claude-config/sync.sh --si "docs: qué ha cambiado" --huella <h>     # lo aplica y lo sube todo junto
 ```
 
-Qué hace:
+**Por trozos (desde el 17-dic-2026):** cada sesión sube solo lo suyo aunque otras tengan cambios a medias en los mismos ficheros. Un trozo es un grupo de líneas cambiadas; su código sale del contenido, así que no cambia si otra sesión escribe en otro sitio, y si alguien toca esas líneas no se sube nada. `--commits <hash>` sube además esos commits de código. Dos cambios en líneas pegadas cuentan como un solo trozo. Lo hace `scripts/z4_trozos.py`, sin tocar los ficheros del servidor. Pruebas: `scripts/z4_trozos_prueba.sh`. La subida de todo junto queda para fusionar cambios de otro servidor o restaurar uno reinstalado.
+
+Qué hace la de todo junto:
 
 - **`global/`** (común): fusiona a tres bandas (`git merge-file`) la versión del servidor, la del repo y la de la última sincronización, guardada en `.git/z4-base/`. Si cambian la misma línea, avisa de conflicto, enseña el diff y no toca nada. Se resuelve a mano: se edita `~/.claude/CLAUDE.md` y se vuelve a ejecutar.
 - **`<servidor>/`**: copia el CLAUDE.md, los `.claude/*.md` y la memoria de cada proyecto de `proyectos.txt` al repo. Si en el servidor faltan (servidor reinstalado), los restaura desde el repo.

@@ -1,0 +1,64 @@
+#!/usr/bin/env bash
+# Pruebas de sync.sh --trozos con un HOME falso y un remoto local: no toca nada real. Uso: scripts/z4_trozos_prueba.sh
+set -uo pipefail
+O=$(cd "$(dirname "$0")/.." && pwd); T=$(mktemp -d); trap 'rm -rf "$T"' EXIT; export HOME=$T/home
+export GIT_CONFIG_GLOBAL=$T/gc; mkdir -p "$HOME/.claude/skills/z4-a" "$HOME/w/.claude" 
+git config --global user.name p; git config --global user.email p@p; git config --global init.defaultBranch main
+git init -q --bare "$T/remoto.git"; git clone -q "$T/remoto.git" "$HOME/claude-config" 2>/dev/null
+C=$HOME/claude-config; cd "$C" || exit 1
+mkdir -p scripts srv global; cp "$O/sync.sh" .; cp "$O/scripts/z4_trozos.py" "$O/scripts/z4_fechas.py" scripts/
+echo srv > .servidor; echo .servidor > .gitignore; echo "w $HOME/w" > srv/proyectos.txt
+seq -f 'regla %g' 30 > "$HOME/.claude/CLAUDE.md"; echo '{}' > "$HOME/.claude/settings.json"; echo skill > "$HOME/.claude/skills/z4-a/SKILL.md"
+echo pro > "$HOME/w/CLAUDE.md"; seq -f 'pendiente %g' 30 > "$HOME/w/.claude/pendientes.md"
+cp "$HOME/.claude/CLAUDE.md" "$HOME/.claude/settings.json" global/
+git add -A; git commit -qm base; git push -q origin main
+h=$(./sync.sh | sed -n 's/^Huella: //p'); ./sync.sh --si inicio --huella "$h" | tail -1
+ok(){ if eval "$2"; then echo "BIEN  $1"; else echo "MAL   $1"; fi; }
+hash(){ ./sync.sh --trozos | awk -v p="$1" '/^== Trozo/{h=$3} index($0,p){print h; exit}'; }
+rem(){ git show "origin/main:$1"; }
+P=$HOME/w/.claude/pendientes.md; G=$HOME/.claude/CLAUDE.md
+
+sed -i '5a MIO uno' "$P"; sed -i '20a AJENO uno' "$P"; sed -i '10s/$/ MIA/' "$G"; sed -i '25s/$/ AJENA/' "$G"
+a=$(hash 'MIO uno'); b=$(hash ' MIA'); sed -i '1i AJENO dos' "$P"; antes=$(cat "$P" "$G" | md5sum)
+ok "el hash no cambia si otra sesión escribe en otro sitio" '[ "$a" = "$(hash "MIO uno")" ]'
+out=$(./sync.sh --si "docs: lo mio" --trozos "$a,$b" 2>&1); echo "$out"
+ok "sube lo mío" 'rem srv/w/claude/pendientes.md | grep -q "MIO uno" && rem global/CLAUDE.md | grep -q " MIA"'
+ok "no sube lo ajeno" '! git grep -q AJEN origin/main'
+ok "no toca los ficheros del servidor" '[ "$antes" = "$(cat "$P" "$G" | md5sum)" ]'
+ok "repo limpio y al día" '[ -z "$(git status --porcelain)" ] && [ "$(git rev-parse HEAD)" = "$(git rev-parse origin/main)" ]'
+ok "la prueba en seco antigua sigue y solo ve lo ajeno" './sync.sh > "$T/o" 2>&1; grep -q "^+AJENO dos" "$T/o" && ! grep -q "^+MIO" "$T/o"'
+
+c=$(hash 'AJENO uno'); sed -i 's/AJENO uno/AJENO uno bis/' "$P"; r0=$(git rev-parse origin/main)
+out=$(./sync.sh --si x --trozos "$c" 2>&1); e=$?
+ok "si el trozo cambió tras enseñarlo, se niega" '[ $e -ne 0 ] && [ "$r0" = "$(git rev-parse origin/main)" ] && grep -q "Nada\|No se ha subido nada" <<<"$out"'
+
+echo cod1 > scripts/uno.sh; git add scripts/uno.sh; git commit -qm "feat: codigo ajeno"; echo cod2 > scripts/dos.sh; git add scripts/dos.sh; git commit -qm "feat: codigo mio"; echo medias > scripts/medias.sh
+cm=$(git rev-parse --short HEAD); sed -i '15a MIO tres' "$P"; d=$(hash 'MIO tres')
+./sync.sh --si "docs: con commit" --trozos "$d" --commits "$cm" 2>&1 | tail -2
+ok "sube mi commit y mi trozo, no el commit ajeno" 'rem scripts/dos.sh >/dev/null && ! rem scripts/uno.sh 2>/dev/null && rem srv/w/claude/pendientes.md | grep -q "MIO tres"'
+ok "el commit ajeno y el fichero a medias siguen" 'git log origin/main..HEAD --format=%s | grep -q "codigo ajeno" && [ -f scripts/medias.sh ]'
+./sync.sh > "$T/o" 2>&1; e=$?
+ok "después, sync.sh normal hace pull sin conflicto y no duplica" '[ $e = 0 ] && [ "$(git log origin/main..HEAD --format=%s)" = "feat: codigo ajeno" ]'
+
+# carrera: otra sesión sube entre la lectura y el push
+git clone -q "$T/remoto.git" "$T/otro"; sed -i '28a MIO carrera' "$P"; f=$(hash 'MIO carrera')
+cat > "$C/.git/hooks/pre-push" <<H
+#!/bin/sh
+[ -f "$T/ya" ] && exit 0
+touch "$T/ya"; cd "$T/otro" && env -u GIT_DIR sh -c 'echo z > scripts/z.sh; git add scripts/z.sh; git commit -qm otra; git push -q origin main'
+H
+chmod +x "$C/.git/hooks/pre-push"; ./sync.sh --si "docs: carrera" --trozos "$f" 2>&1 | tail -1; rm "$C/.git/hooks/pre-push"
+ok "carrera: se rehace encima de la otra subida" 'rem scripts/z.sh >/dev/null && rem srv/w/claude/pendientes.md | grep -q "MIO carrera"'
+
+# otro servidor cambia el global
+cd "$T/otro" || exit 1; git pull -q; sed -i '2s/$/ REMOTA/' global/CLAUDE.md; git commit -qam remoto; git push -q origin main; cd "$C" || exit 1
+ok "global cambiado en otro servidor: avisa y no ofrece trozos del global" './sync.sh --trozos > "$T/o"; grep -q "Aviso: global/CLAUDE.md" "$T/o" && ! grep -q "Trozo.*global/CLAUDE.md" "$T/o"'
+# skill nueva, fichero borrado, sin salto final, carpeta vacía
+mkdir -p "$HOME/.claude/skills/z4-b"; printf 'sin salto' > "$HOME/.claude/skills/z4-b/SKILL.md"; g=$(hash 'sin salto')
+rm "$HOME/.claude/skills/z4-a/SKILL.md"; k=$(./sync.sh --trozos | awk '/z4-a/{print $3}')
+./sync.sh --si "chore: skills" --trozos "$g,$k" 2>&1 | tail -1
+ok "fichero nuevo sin salto final y fichero borrado" '[ "$(rem global/skills/z4-b/SKILL.md)" = "sin salto" ] && ! rem global/skills/z4-a/SKILL.md 2>/dev/null'
+mv "$P" "$T/p"; ok "carpeta vacía: avisa y no propone borrar" './sync.sh --trozos > "$T/o"; grep -q "está vacía" "$T/o" && ! grep -q "Trozo.*pendientes" "$T/o"'; mv "$T/p" "$P"
+r0=$(git ls-remote "$T/remoto.git" main); ./sync.sh --si x --trozos zzz >/dev/null 2>&1; ./sync.sh --si --trozos "$f" >/dev/null 2>&1; ./sync.sh --trozos "$f" >/dev/null 2>&1
+ok "hash inventado, sin mensaje o sin --si: no sube" '[ "$r0" = "$(git ls-remote "$T/remoto.git" main)" ]'
+ok "lo ajeno nunca ha salido" '! git grep -q AJEN origin/main'

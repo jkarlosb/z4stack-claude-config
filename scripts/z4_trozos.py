@@ -1,0 +1,241 @@
+#!/usr/bin/env python3
+"""Sube a claude-config solo los trozos de cambio elegidos (lo llama sync.sh --trozos).
+
+  z4_trozos.py                                  lista los trozos sin subir, con su hash
+  z4_trozos.py --si MENSAJE [--trozos a,b] [--commits c,d]   sube solo esos
+
+Un trozo es un grupo de líneas cambiadas de un fichero respaldado. Su hash sale del contenido, no de
+la posición: si otra sesión escribe en otro sitio no cambia; si alguien toca esas líneas, sí, y no se
+sube nada. El commit se monta en un índice temporal encima de lo que hay en GitHub: no toca los
+ficheros del servidor ni los del repo. (Carlos, 15 y 17-dic-2026: cada sesión, lo suyo.)
+"""
+import argparse, difflib, hashlib, os, re, shutil, subprocess, sys, tempfile
+from pathlib import Path
+
+R = Path(__file__).resolve().parent.parent
+CASA = Path(os.environ["HOME"])
+BASE = R / ".git" / "z4-base"
+
+
+def fin(texto):
+    print(f"ALTO: {texto}\nNo se ha subido nada.", file=sys.stderr)
+    sys.exit(1)
+
+
+def git(*a, entrada=None, env=None, ok=(0,)):
+    p = subprocess.run(["git", "-C", str(R), *a], input=entrada, capture_output=True,
+                       env={**os.environ, **(env or {})})
+    if p.returncode not in ok:
+        fin(f"git {a[0]}: {p.stderr.decode(errors='replace').strip()}")
+    return p.stdout
+
+
+def texto(*a, **k):
+    return git(*a, **k).decode().strip()
+
+
+def blob(rev, ruta):
+    p = subprocess.run(["git", "-C", str(R), "show", f"{rev}:{ruta}"], capture_output=True)
+    return p.stdout if p.returncode == 0 else None
+
+
+def en_remoto(rev, carpeta):
+    return [x for x in git("ls-tree", "-r", "-z", "--name-only", rev, "--", carpeta).decode().split("\0") if x]
+
+
+def respaldados(rev):
+    """{ruta en el repo: fichero del servidor}, lo mismo que respalda sync.sh."""
+    pares, avisos = {}, []
+
+    def carpeta(repo, local, vale):
+        aqui = {p.relative_to(local).as_posix() for p in local.rglob("*")
+                if p.is_file() and vale(p.relative_to(local).as_posix())} if local.is_dir() else set()
+        alli = {x[len(repo) + 1:] for x in en_remoto(rev, repo)}
+        if alli and not aqui:
+            avisos.append(f"{local} está vacía aquí y no en GitHub: no se toca (usa sync.sh, que la restaura)")
+            return
+        for n in aqui | alli:
+            pares[f"{repo}/{n}"] = local / n
+
+    def suelto(repo, local):
+        if local.is_file():
+            pares[repo] = local
+        elif blob(rev, repo) is not None:
+            avisos.append(f"falta {local}: no se toca (usa sync.sh, que lo restaura)")
+
+    for f in ("CLAUDE.md", "settings.json"):
+        suelto(f"global/{f}", CASA / ".claude" / f)
+    carpeta("global/skills", CASA / ".claude/skills", lambda n: n.startswith("z4-"))
+    s = (R / ".servidor").read_text().strip()
+    for linea in (R / s / "proyectos.txt").read_text().splitlines():
+        if not linea.strip() or linea.startswith("#"):
+            continue
+        nombre, ruta = linea.split(None, 1)
+        ruta = ruta.strip()
+        suelto(f"{s}/{nombre}/CLAUDE.md", Path(ruta) / "CLAUDE.md")
+        memoria = CASA / ".claude/projects" / re.sub(r"[^a-zA-Z0-9]", "-", ruta) / "memory"
+        carpeta(f"{s}/{nombre}/memory", memoria, lambda n: True)
+        carpeta(f"{s}/{nombre}/claude", Path(ruta) / ".claude", lambda n: "/" not in n and n.endswith(".md"))
+    return pares, avisos
+
+
+def trozos(rev):
+    """Lista de (hash, ruta, opcodes) y los datos para reconstruir cada fichero."""
+    pares, avisos = respaldados(rev)
+    lista, datos = [], {}
+    for repo, local in sorted(pares.items()):
+        viejo, nuevo = blob(rev, repo), local.read_bytes() if local.is_file() else None
+        if viejo == nuevo:
+            continue
+        if repo.startswith("global/"):
+            base = BASE / repo[len("global/"):]
+            if viejo is not None and (not base.is_file() or base.read_bytes() != viejo):
+                avisos.append(f"{repo} ha cambiado en otro servidor: hay que fusionar antes con sync.sh")
+                continue
+        a, b = ((x or b"").splitlines(keepends=True) for x in (viejo, nuevo))
+        ops = difflib.SequenceMatcher(None, a, b, autojunk=False).get_opcodes()
+        if viejo is None or nuevo is None:      # fichero nuevo o borrado: un solo trozo
+            ops = [("replace", 0, len(a), 0, len(b))]
+        marcas, vistos = [], {}
+        for op, i1, i2, j1, j2 in ops:
+            if op == "equal":
+                marcas.append(None)
+                continue
+            clave = repr((repo, viejo is None, nuevo is None, a[i1:i2], b[j1:j2]))
+            vistos[clave] = vistos.get(clave, 0) + 1
+            h = hashlib.sha256(f"{clave}{vistos[clave]}".encode()).hexdigest()[:8]
+            marcas.append(h)
+            lista.append((h, repo, a[i1:i2], b[j1:j2]))
+        datos[repo] = (a, b, ops, marcas, nuevo is None, local)
+    return lista, datos, avisos
+
+
+def sin_subir(rev):
+    return [x.split(" ", 1) for x in texto("log", "--reverse", "--no-merges", "--format=%H %s", f"{rev}..HEAD").splitlines()]
+
+
+def fechas(lineas):
+    p = subprocess.run([sys.executable, "-I", str(R / "scripts/z4_fechas.py")], capture_output=True,
+                       input=b"".join(b"+" + x.rstrip(b"\n") + b"\n" for x in lineas))
+    if p.returncode == 0 and p.stdout.strip():
+        print("== ⚠ Fecha futura en líneas añadidas (¿plazo o error? Un hecho nunca lleva fecha futura):")
+        print(p.stdout.decode(errors="replace").rstrip())
+
+
+def lista(rev):
+    ts, _, avisos = trozos(rev)
+    for x in avisos:
+        print(f"== Aviso: {x}")
+    for h, repo, quita, pone in ts:
+        print(f"\n== Trozo {h} · {repo} (+{len(pone)} -{len(quita)})")
+        for signo, ls in (("-", quita), ("+", pone)):
+            for x in ls:
+                print(signo + x.decode(errors="replace").rstrip("\n"))
+    if ts:
+        print()
+        fechas([x for t in ts for x in t[3]])
+    cs = sin_subir(rev)
+    for c, m in cs:
+        print(f"== Commit sin subir {c[:7]} · {m}")
+    print(f"\n{len(ts)} trozos y {len(cs)} commits sin subir. Enséñale a Carlos solo los tuyos; con su OK:\n"
+          '  sync.sh --si "tipo: mensaje" --trozos <hash,hash> [--commits <hash,hash>]')
+
+
+def monta(rev, mensaje, elegidos, commits):
+    """Devuelve (commit nuevo, {ruta global: contenido subido})."""
+    punta = rev
+    pend = [c for c, _ in sin_subir(rev)]
+    sel = []
+    for c in commits:
+        m = [x for x in pend if x.startswith(c)]
+        if len(m) != 1:
+            fin(f"el commit {c} no está entre los que faltan por subir")
+        sel.append(m[0])
+    for c in sorted(sel, key=pend.index):
+        if texto("rev-parse", f"{c}^") == punta:
+            punta = c
+            continue
+        arbol = git("merge-tree", "--write-tree", f"--merge-base={c}^", punta, c, ok=(0, 1))
+        if subprocess.run(["git", "-C", str(R), "cat-file", "-e", arbol.decode().splitlines()[0]]).returncode or \
+           b"CONFLICT" in arbol:
+            fin(f"el commit {c[:7]} choca con lo que hay en GitHub o depende de otro sin subir")
+        n, e, d = texto("log", "-1", "--format=%an%n%ae%n%aI", c).splitlines()
+        punta = texto("commit-tree", arbol.decode().splitlines()[0], "-p", punta, "-F", "-",
+                      entrada=git("log", "-1", "--format=%B", c),
+                      env={"GIT_AUTHOR_NAME": n, "GIT_AUTHOR_EMAIL": e, "GIT_AUTHOR_DATE": d})
+    subidos = {}
+    if elegidos:
+        ts, datos, _ = trozos(rev)
+        faltan = set(elegidos) - {t[0] for t in ts}
+        if faltan:
+            fin(f"estos trozos han cambiado desde que los viste o ya están subidos: {', '.join(sorted(faltan))}.\n"
+                "Vuelve a ejecutar sync.sh --trozos, enséñale a Carlos los tuyos y pide su OK.")
+        with tempfile.TemporaryDirectory() as tmp:
+            indice = {"GIT_INDEX_FILE": f"{tmp}/indice"}
+            git("read-tree", punta, env=indice)
+            for repo, (a, b, ops, marcas, borrado, local) in datos.items():
+                if not set(marcas) & set(elegidos):
+                    continue
+                if blob(punta, repo) != blob(rev, repo):
+                    fin(f"un commit elegido también cambia {repo}")
+                if borrado:
+                    git("update-index", "--force-remove", "--", repo, env=indice)
+                    subidos[repo] = None
+                    continue
+                cont = b"".join(x for (op, i1, i2, j1, j2), h in zip(ops, marcas)
+                                for x in (b[j1:j2] if h in elegidos else a[i1:i2]))
+                oid = texto("hash-object", "-w", "--stdin", entrada=cont)
+                modo = "100755" if os.access(local, os.X_OK) else "100644"
+                git("update-index", "--add", "--cacheinfo", f"{modo},{oid},{repo}", env=indice)
+                subidos[repo] = cont
+            arbol = texto("write-tree", env=indice)
+        punta = texto("commit-tree", arbol, "-p", punta, "-F", "-", entrada=mensaje.encode())
+    return punta, subidos
+
+
+def main():
+    p = argparse.ArgumentParser()
+    p.add_argument("--si", metavar="MENSAJE")
+    p.add_argument("--trozos", default="")
+    p.add_argument("--commits", default="")
+    o = p.parse_args()
+    el, co = ([x for x in v.split(",") if x] for v in (o.trozos, o.commits))
+    rama = texto("rev-parse", "--abbrev-ref", "HEAD@{upstream}")
+    remoto, nombre = rama.split("/", 1)
+    git("fetch", "-q", remoto)
+    if o.si is None:
+        lista(texto("rev-parse", rama))
+        return
+    if not (el or co):
+        fin("di qué subir con --trozos o --commits")
+    for intento in range(3):    # si otra sesión sube a la vez, se rehace encima de lo suyo
+        rev = texto("rev-parse", rama)
+        nuevo, subidos = monta(rev, o.si, el, co)
+        if subprocess.run(["git", "-C", str(R), "push", "-q", remoto, f"{nuevo}:refs/heads/{nombre}"]).returncode == 0:
+            break
+        git("fetch", "-q", remoto)
+        if texto("rev-parse", rama) == rev:
+            fin("GitHub ha rechazado la subida (mira el error de arriba)")
+    else:
+        fin("tres intentos y siempre se ha adelantado otra sesión; repite la orden")
+    git("fetch", "-q", remoto)
+    if subprocess.run(["git", "-C", str(R), "merge-base", "--is-ancestor", nuevo, rama]).returncode:
+        print("ERROR: el push no ha quedado confirmado en GitHub", file=sys.stderr)
+        sys.exit(1)
+    for repo, cont in subidos.items():     # base de la fusión de global/, igual que hace sync.sh
+        if repo.startswith("global/"):
+            f = BASE / repo[len("global/"):]
+            if cont is None:
+                f.unlink(missing_ok=True)
+            else:
+                f.parent.mkdir(parents=True, exist_ok=True)
+                f.write_bytes(cont)
+    # Pone al día el repo local si se puede sin tocar nada de nadie; si no, lo hace el próximo sync.sh.
+    subprocess.run(["git", "-C", str(R), "merge", "-q", "--ff-only", rama], capture_output=True)
+    quedan = len(trozos(texto("rev-parse", rama))[0])
+    print(f"Quedan {quedan} trozos de otras sesiones sin subir (siguen en el servidor)." if quedan else "No queda nada sin subir.")
+    print(f"Hecho y subido: {texto('log', '-1', '--format=%h %s', nuevo)}")
+
+
+if __name__ == "__main__":
+    main()

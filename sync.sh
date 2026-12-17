@@ -3,6 +3,9 @@
 #   sync.sh                   enseña qué cambiaría (solo hace git pull en el repo)
 #   sync.sh --si ["mensaje"] --huella <h>  aplica los cambios, hace commit y push, solo si lo que
 #                             subiría sigue siendo lo que enseñó el modo prueba (su «Huella: <h>»)
+#   sync.sh --trozos          lista los cambios sin subir, uno a uno y con su hash
+#   sync.sh --si "mensaje" --trozos a,b [--commits c]  sube solo esos, aunque otra sesión tenga cambios
+#                             a medias (scripts/z4_trozos.py). Es la forma normal de subir lo de una sesión.
 #   --acepto-borrados         (con --si) deja que la fusión quite líneas del global de este servidor
 # Barreras (Carlos, 9-dic-2026; una prueba quitó una regla del global): nunca borra líneas del
 # global sin --acepto-borrados, copia cada fichero antes de escribirlo (~/.claude/z4-sync-copias,
@@ -23,12 +26,17 @@ SI=0
 MENSAJE=""
 BORRADOS=0
 HUELLA=""
+TROZOS=0
+ELEGIDOS=""
+COMMITS=""
 while [ $# -gt 0 ]; do
   case "$1" in
     --si) SI=1; if [ $# -gt 1 ] && [[ $2 != --* ]]; then MENSAJE=$2; shift; fi ;;
     --acepto-borrados) BORRADOS=1 ;;
     --huella) HUELLA=${2:-}; shift ;;
-    *) echo "Uso: $0 [--si [\"mensaje del commit\"] --huella <h>] [--acepto-borrados]" >&2; exit 2 ;;
+    --trozos) TROZOS=1; if [ $# -gt 1 ] && [[ $2 != --* ]]; then ELEGIDOS=$2; shift; fi ;;
+    --commits) TROZOS=1; COMMITS=${2:-}; shift ;;
+    *) echo "Uso: $0 [--si [\"mensaje del commit\"] --huella <h> | --trozos a,b] [--acepto-borrados]" >&2; exit 2 ;;
   esac
   shift
 done
@@ -43,13 +51,22 @@ if [ "$(cd "$HOME" && pwd -P)" = "$(cd "$HOME_REAL" && pwd -P)" ] && \
   exit 1
 fi
 cd "$R"
+if [ "$TROZOS" = 1 ]; then
+  [ -z "$HUELLA" ] || { echo "--trozos y --huella no van juntos." >&2; exit 2; }
+  if [ "$SI" = 0 ]; then
+    [ -z "$ELEGIDOS$COMMITS" ] || { echo "Para subirlos falta --si \"mensaje\"." >&2; exit 2; }
+    exec python3 -I scripts/z4_trozos.py
+  fi
+  [ -n "$MENSAJE" ] || { echo "Falta el mensaje: $0 --si \"tipo: mensaje\" --trozos a,b" >&2; exit 2; }
+  exec python3 -I scripts/z4_trozos.py --si "$MENSAJE" --trozos "$ELEGIDOS" --commits "$COMMITS"
+fi
 if [ "$SI" = 1 ]; then
   [ -n "$HUELLA" ] || { echo "Falta --huella <h>: ejecuta antes $0 sin --si, enséñale el cambio a Carlos y usa la huella que imprime." >&2; exit 2; }
   prueba=("$0"); [ "$BORRADOS" = 1 ] && prueba+=(--acepto-borrados)
   actual=$("${prueba[@]}" 2>/dev/null | sed -n 's/^Huella: //p' | tail -n 1) || true
   if [ "$actual" != "$HUELLA" ]; then
     echo "ALTO: lo que subiría ha cambiado desde el modo prueba (huella ${actual:-desconocida}, no $HUELLA)." >&2
-    echo "Otra sesión ha tocado algo. No se ha tocado nada: vuelve a ejecutar $0, enséñale el cambio a Carlos y pide su OK." >&2
+    echo "Otra sesión ha tocado algo. No se ha tocado nada. Para subir solo lo tuyo: $0 --trozos, enséñale a Carlos tus trozos y pide su OK." >&2
     exit 1
   fi
 fi
