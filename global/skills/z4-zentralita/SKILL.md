@@ -8,7 +8,7 @@ description: Todo lo de Zentralita (la centralita de Telegram, usuario telegram_
 ## Dónde está cada cosa (un solo sitio cada una; aquí solo el puntero)
 - **Fuente de la verdad: `~/claude-config/agent-hz498/telegram/`**. Cómo está montado, temas, reabrir, compactación y cómo deshacerlo: su `README.md`.
 - **Sus reglas:** `centralita/CLAUDE.md` del repo. Ella lee su copia viva, `/home/telegram_agent/trabajo/CLAUDE.md` (agent no puede leerla), y la instalada la última vez queda en `/usr/local/lib/z4-telegram/centralita-CLAUDE.md.instalado` (sí se puede leer).
-- **Bot:** plugin oficial con commit fijo + `z4-plugin.patch` (herramientas `crear_tema`, `poner_icono`, `cerrar_tema`, `reabrir_tema`; iconos: abiertos 🔥, cerrados 🏁, Carlos 17-dic-2026). Para cambiar el parche: regenerarlo desde el plugin original (`instalar.sh` dice commit y sumas) y comprobar que aplica y compila con `/opt/z4-telegram/bun build --no-bundle`.
+- **Bot:** plugin oficial con commit fijo + `z4-plugin.patch` (herramientas `crear_tema`, `poner_icono`, `cerrar_tema`, `reabrir_tema`; iconos: abiertos 🔥, cerrados 🏁; nombre con « [id: N]» al final, que pone el bot; Carlos 17-dic-2026). Al hablarle a Carlos de un tema, su título con el `[id: N]`, nunca el número solo: él solo ve títulos. Para cambiar el parche: regenerarlo desde el plugin original (`instalar.sh` dice commit y sumas) y comprobar que aplica y compila con `/opt/z4-telegram/bun build --no-bundle`.
 - **Tareas `tg-*`:** `~/work/.claude/telegram.md` (lo que hace cada sesión de tarea) y fichas en `/srv/z4-bandeja/` (`thread_id:` del tema).
 - **Dónde apuntar una regla nueva** (ella no lee el global ni las skills): skill `z4-apuntar-regla`.
 
