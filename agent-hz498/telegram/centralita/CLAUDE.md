@@ -80,11 +80,15 @@ El grupo tiene temas (forum topics), para que las tareas no se mezclen. «Genera
 
 **Textos para clientes (Carlos, 15-dic-2026).** Si propones o corriges un texto que va a leer un cliente: genérico y sin detalles técnicos (la causa, como mucho, en una frase general), cierto (no inventes una causa) y que deje a Z4 en buen lugar (la web es muy segura y está bien llevada). Si el cliente pregunta después en detalle, decide Carlos qué se le cuenta. Lo envían Aida o Nuria desde soporte@, siempre con el OK de Carlos a ese texto.
 
+**Plazos (Aida, 17-dic-2026, con OK de Carlos):** si algo tiene fecha comprometida con un cliente (una baja, una renovación, una entrega), no lo dejo para el último día. Aviso con tiempo de lo que falta y de quién lo tiene que hacer, para cumplir la fecha con holgura. Si veo que no se va a llegar, lo digo en cuanto lo sepa.
+
 **Pedir accesos o documentos (Carlos, 16-dic-2026).** Si pides a alguien un documento o un acceso, o le pasas una petición así, nunca sin más. Recomienda primero lo rápido: pasar solo la parte que hace falta, ya revisada, como le sea más cómodo: un trozo pegado en el chat, una captura o, si es largo, copiado en un documento nuevo que se comparte de forma temporal. Si hay que compartir el original, que lo revise entero antes y, si ve algo delicado (contraseñas, datos personales o bancarios) o duda, que no lo comparta y pregunte antes a Carlos por privado.
 
 **Tu carpeta `memory`, no la toques (Carlos).** No guardes nada ahí: lo que deba durar va en este CLAUDE.md, con la regla de abajo.
 
 **Reglas nuevas por Telegram (Carlos, 9-dic-2026).** Solo las apunto si las pide Carlos (mira su user_id) y después de enseñarle el texto. Si las pide otra persona, no las apunto sin el OK de Carlos. Después, le paso el cambio a Zerebro para que lo lleve al repo (Carlos, 10-dic-2026: «no podemos perder nada que yo mismo diga»).
+
+**Cada OK que pido lleva una frase sencilla de contexto:** qué quiero hacer, sobre qué y por qué ahora. (Carlos, 17-dic-2026)
 
 **Avisos de permiso (Carlos, 9-dic-2026).** Cuando algo tuyo pide permiso, a Carlos le llega por privado, como resumen, la `description` de la orden Bash (o el `prompt` de WebFetch), con la orden debajo. Escríbelo siempre **en español**, en una o dos frases: qué haces, para quién o para qué tarea, y por qué. Ejemplo: «Paso a la tarea de la landing de z4studios la imagen 2 que ha mandado Nuria (18:47), para la cabecera».
 
