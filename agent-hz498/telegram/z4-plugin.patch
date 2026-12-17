@@ -55,7 +55,7 @@
 +    // Z4 (parche z4-temas, 9-dic-2026): un tema por tarea, para que no se mezclen en el grupo.
 +    {
 +      name: 'crear_tema',
-+      description: 'Z4: crea un tema (forum topic) en el grupo para una tarea y devuelve su thread_id. Nombre: 1-128 caracteres. icono: un emoji que tenga que ver con la tarea, de los que Telegram admite para temas; si no vale, se pone 💻.',
++      description: 'Z4: crea un tema (forum topic) en el grupo para una tarea y devuelve su thread_id. Nombre: 1-128 caracteres. Icono: siempre 🔥, el de los temas abiertos (el campo icono se ignora).',
 +      inputSchema: {
 +        type: 'object',
 +        properties: { chat_id: { type: 'string' }, nombre: { type: 'string' }, icono: { type: 'string' } },
@@ -64,7 +64,7 @@
 +    },
 +    {
 +      name: 'poner_icono',
-+      description: 'Z4: cambia el icono de un tema (p. ej. uno creado a mano). icono: un emoji de los que Telegram admite para temas; si no vale, se pone 💻.',
++      description: 'Z4: pone el icono de tema abierto, 🔥, a un tema (p. ej. uno creado a mano). El campo icono se ignora.',
 +      inputSchema: {
 +        type: 'object',
 +        properties: { chat_id: { type: 'string' }, thread_id: { type: 'string' }, icono: { type: 'string' } },
@@ -73,7 +73,7 @@
 +    },
 +    {
 +      name: 'cerrar_tema',
-+      description: 'Z4: cierra el tema de una tarea terminada (se puede seguir leyendo; no se borra).',
++      description: 'Z4: cierra el tema de una tarea terminada y le pone 🏁 (se puede seguir leyendo; no se borra). Sirve también con un tema ya cerrado, para quitarle el ⛔ antiguo del nombre.',
 +      inputSchema: {
 +        type: 'object',
 +        properties: { chat_id: { type: 'string' }, thread_id: { type: 'string' } },
@@ -82,7 +82,7 @@
 +    },
 +    {
 +      name: 'reabrir_tema',
-+      description: 'Z4: reabre el tema de una tarea cerrada que se retoma: le quita ⛔ del nombre y le pone un icono de la tarea (si no vale o no se da, 💻).',
++      description: 'Z4: reabre el tema de una tarea cerrada que se retoma: le pone 🔥, el icono de los temas abiertos, y le quita ⛔ del nombre si lo lleva (marca antigua).',
 +      inputSchema: {
 +        type: 'object',
 +        properties: { chat_id: { type: 'string' }, thread_id: { type: 'string' }, icono: { type: 'string' } },
@@ -122,7 +122,7 @@
            if (PHOTO_EXTS.has(ext)) {
              const sent = await bot.api.sendPhoto(chat_id, input, opts)
              sentIds.push(sent.message_id)
-@@ -634,6 +692,76 @@
+@@ -634,6 +692,78 @@
          const id = typeof edited === 'object' ? edited.message_id : args.message_id
          return { content: [{ type: 'text', text: `edited (id: ${id})` }] }
        }
@@ -147,8 +147,8 @@
 +      case 'cerrar_tema': {
 +        assertAllowedChat(args.chat_id as string)
 +        const chat = String(args.chat_id), hilo = Number(args.thread_id)
-+        // Antes de cerrarlo, ⛔ delante del nombre (Carlos, 9-dic-2026): en la lista se ve qué tareas están terminadas.
-+        // Los iconos de tema permitidos no incluyen ⛔ ni 🚫; el nombre sí admite cualquier emoji.
++        // El nombre no se toca (Carlos, 17-dic-2026): los abiertos llevan 🔥 y los cerrados 🏁, y eso basta.
++        // Del 9 al 17-dic-2026 se ponía ⛔ delante del nombre: si lo lleva, se le quita.
 +        // Y el icono de «cerrado» (10-dic-2026), para verlo también en la barra de temas, que solo enseña iconos:
 +        // su custom_emoji_id va en z4-icono-cerrado (una línea); sin ese fichero, el icono no se toca.
 +        const nombre = z4Temas()[`${chat}:${hilo}`]
@@ -157,9 +157,7 @@
 +        if (!/^[0-9]{1,30}$/.test(iconoCerrado)) iconoCerrado = ''
 +        const cambios: { name?: string; icon_custom_emoji_id?: string } = {}
 +        const notas: string[] = []
-+        if (!nombre) notas.push('no tengo guardado su nombre: no he podido ponerle ⛔')
-+        else if (nombre.startsWith('⛔')) notas.push('ya tenía ⛔')
-+        else cambios.name = `⛔ ${nombre}`.slice(0, 128)
++        if (nombre && nombre.startsWith('⛔')) cambios.name = nombre.replace(/^⛔\uFE0F?\s*/, '').slice(0, 128) || nombre
 +        if (iconoCerrado) cambios.icon_custom_emoji_id = iconoCerrado
 +        if (cambios.name || cambios.icon_custom_emoji_id) {
 +          try {
@@ -168,8 +166,12 @@
 +            if (cambios.icon_custom_emoji_id) notas.push('icono de cerrado puesto')
 +          } catch (e) { notas.push(`no he podido cambiar nombre o icono: ${e}`) }
 +        }
++        // Si ya estaba cerrado (p. ej. para quitarle el ⛔ antiguo), Telegram da error al cerrarlo otra vez: se anota y sigue.
++        try { await bot.api.closeForumTopic(chat, hilo) } catch (e) {
++          if (!/NOT_MODIFIED|CLOSED/i.test(String(e))) throw e
++          notas.push(`ya estaba cerrado (${e})`)
++        }
 +        const marca = notas.join('; ')
-+        await bot.api.closeForumTopic(chat, hilo)
 +        process.stderr.write(`z4-tema ${JSON.stringify({ ev: 'tema_cerrado', chat, thread_id: hilo, marca })}\n`)
 +        return { content: [{ type: 'text', text: `tema cerrado (thread_id: ${hilo}); ${marca}` }] }
 +      }
@@ -199,7 +201,7 @@
        default:
          return {
            content: [{ type: 'text', text: `unknown tool: ${req.params.name}` }],
-@@ -753,7 +881,7 @@
+@@ -753,7 +883,7 @@
    if (behavior === 'more') {
      const details = pendingPermissions.get(request_id)
      if (!details) {
@@ -208,7 +210,7 @@
        return
      }
      const { tool_name, description, input_preview } = details
-@@ -764,13 +892,12 @@
+@@ -764,13 +894,12 @@
        prettyInput = input_preview
      }
      const expanded =
@@ -227,7 +229,7 @@
      await ctx.editMessageText(expanded, { reply_markup: keyboard }).catch(() => {})
      await ctx.answerCallbackQuery().catch(() => {})
      return
-@@ -781,7 +908,7 @@
+@@ -781,7 +910,7 @@
      params: { request_id, behavior },
    })
    pendingPermissions.delete(request_id)
@@ -236,7 +238,7 @@
    await ctx.answerCallbackQuery({ text: label }).catch(() => {})
    // Replace buttons with the outcome so the same request can't be answered
    // twice and the chat history shows what was chosen.
-@@ -965,6 +1092,10 @@
+@@ -965,6 +1094,10 @@
  
    const imagePath = downloadImage ? await downloadImage() : undefined
  
@@ -247,7 +249,7 @@
    // image_path goes in meta only — an in-content "[image attached — read: PATH]"
    // annotation is forgeable by any allowlisted sender typing that string.
    mcp.notification({
-@@ -985,6 +1116,22 @@
+@@ -985,6 +1118,22 @@
            ...(attachment.mime ? { attachment_mime: attachment.mime } : {}),
            ...(attachment.name ? { attachment_name: attachment.name } : {}),
          } : {}),
@@ -270,7 +272,7 @@
        },
      },
    }).catch(err => {
-@@ -998,6 +1145,91 @@
+@@ -998,6 +1147,94 @@
    process.stderr.write(`telegram channel: handler error (polling continues): ${err.error}\n`)
  })
  
@@ -303,8 +305,10 @@
 +}
 +
 +// Z4 (parche z4-temas): iconos de tema. Telegram solo admite los de getForumTopicIconStickers (112 el 9-dic-2026);
-+// sin icono sale un círculo con la inicial del nombre, que a Carlos no le gusta. Si el emoji no vale, el fijo: 💻.
-+const Z4_ICONO_FIJO = '💻'
++// sin icono sale un círculo con la inicial del nombre, que a Carlos no le gusta.
++// Todos los temas abiertos llevan el mismo, 🔥 (Carlos, 17-dic-2026: con uno distinto por tarea costaba distinguirlos;
++// antes, uno según la tarea y 💻 si no valía). El emoji que se pida se ignora.
++const Z4_ICONO_FIJO = '🔥'
 +let z4Iconos: Map<string, string> | undefined
 +const z4Norm = (e: string) => e.replace(/\uFE0F/g, '').trim()
 +async function z4Icono(emoji?: string): Promise<{ id?: string; emoji: string; nota: string }> {
@@ -317,7 +321,8 @@
 +      return { emoji: '', nota: 'sin poner (Telegram no ha dado la lista de iconos)' }
 +    }
 +  }
-+  const pedido = z4Norm(emoji ?? '')
++  void emoji
++  const pedido = z4Norm(Z4_ICONO_FIJO)
 +  const id = z4Iconos.get(pedido)
 +  if (id) return { id, emoji: pedido, nota: pedido }
 +  return { id: z4Iconos.get(z4Norm(Z4_ICONO_FIJO)), emoji: Z4_ICONO_FIJO, nota: `${Z4_ICONO_FIJO} (el que pediste${pedido ? `, ${pedido},` : ''} no es de los admitidos)` }
