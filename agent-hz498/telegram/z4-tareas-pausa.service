@@ -1,0 +1,8 @@
+# Una pasada de `z4-tarea recoger` (ver la cabecera de z4-tarea, «En pausa»).
+[Unit]
+Description=Z4: pausa las tareas de Telegram que esperan respuesta (una pasada)
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/z4-tarea recoger
+TimeoutStartSec=2min

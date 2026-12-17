@@ -1,0 +1,11 @@
+# Cada 15 minutos, `z4-tarea recoger`: pausa las tg-* que llevan más de 2 h sin actividad (Carlos, 17-dic-2026).
+# Temporizador de usuario de agent: ~/.config/systemd/user/, `systemctl --user enable --now z4-tareas-pausa.timer`.
+[Unit]
+Description=Z4: pausa las tareas de Telegram que esperan respuesta, cada 15 minutos
+
+[Timer]
+OnCalendar=*:7/15
+AccuracySec=30s
+
+[Install]
+WantedBy=timers.target
