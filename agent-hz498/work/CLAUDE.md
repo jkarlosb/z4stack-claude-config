@@ -34,10 +34,10 @@ Listado oficial de todos los servidores de Z4: [Z4 Servers](https://docs.google.
 ## Reglas para todos los servidores
 - **Producción** (foros, resources, z4studios-com y hz492): nada que cambie sin OK de Carlos. Nada de reinicios ni `apt autoremove` como arreglo; `apt`, `ufw`, cron, permisos y cualquier cambio en `/etc`, con OK.
 - **Acceso** (decidido el 8-dic): lectura con `agent`, root con `agent-root` y certificado corto (arriba). Root por docker, solo como excepción puntual con OK de Carlos.
-- **Varias sesiones a la vez en hz498:** commit solo de lo tuyo, fichero a fichero. Si `sync.sh` se niega por cambios sin commit de otra sesión, no los toques: espera o avisa.
+- **Varias sesiones a la vez en hz498:** commit solo de lo tuyo, fichero a fichero. Lo de otra sesión no se toca ni se sube: `sync.sh --trozos` sube solo lo tuyo (Carlos, 17-dic-2026).
 
 ## Respaldo
-`~/claude-config` (GitHub `jkarlosb/z4stack-claude-config`, deploy key `~/.ssh-deploy/z4stack-claude-config`, la misma que usaba foros-hz470). `.servidor` = `agent-hz498`; proyectos en `agent-hz498/proyectos.txt`. Tras cambiar un CLAUDE.md o un `.claude/*.md`: `~/claude-config/sync.sh` (y `--si "mensaje" --huella <h>` solo con OK de Carlos a ese cambio; el push no se pide aparte: global, sección P).
+`~/claude-config` (GitHub `jkarlosb/z4stack-claude-config`, deploy key `~/.ssh-deploy/z4stack-claude-config`, la misma que usaba foros-hz470). `.servidor` = `agent-hz498`; proyectos en `agent-hz498/proyectos.txt`. Tras cambiar un CLAUDE.md o un `.claude/*.md`: `~/claude-config/sync.sh --trozos` (y `--si "mensaje" --trozos <códigos>` solo con OK de Carlos a ese cambio; el push no se pide aparte: global, sección P).
 
 ## Nunca
 - Tocar prod `hz492` (`pr-prnoticias-hz492`) sin Carlos presente: portero y llaves de escritura por tarea.

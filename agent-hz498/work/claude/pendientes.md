@@ -434,3 +434,10 @@ El plan del 5-6 dic está ejecutado y registrado (doc agent-hz498 → Historial,
 ## Desde Telegram (lo apunta la centralita; lo ordena Claude)
 - 2026-12-10 12:36 Carlos: darle a Claude acceso a Airtable, al sistema Score (lo pidió en el tema «Z4 · ideas con Claude» el 10-dic-2026; Aida propuso que Claude lo gestione junto con otras tareas de administración)
 - 2026-12-16 13:44 Carlos (16-dic, URGENCIAS): Gestion@ (gestionarroba.com) sigue caída con error 526 de Cloudflare desde el 13-dic: el certificado Let's Encrypt del servidor pr-gestionarroba-hz436 (138.68.78.49, sin acceso de Claude) caducó el 13-dic y no se renovó solo. Propuesta de la tarea 20261213-0122-caida-blog-el-cerebro-de-aparicio: parche con SSL Full (no estricto) en Cloudflare y renovar el certificado en el servidor. «ya lo haremos».
+
+## Cada sesión sube solo lo suyo a `claude-config` (Carlos, 15 y 17-dic-2026)
+17-dic-2026 — sesión `tg-correo-pr-20261217-0734`, https://claude.ai/code/session_01RiKWLnm45i6hrUcxTzvx7S, id local `a910fdbb-7f72-4e18-bae6-4a515366b8ca`.
+- Carlos lo pidió el 15-dic; la sesión `ecd72992-c20f-557d-8949-2cc1ff2b95c1` propuso subir por trozos con hash, preguntó si lo hacía y la pregunta quedó sin respuesta y sin apuntar aquí. Solo se hizo la huella, que avisa pero no lo resuelve.
+- **Hecho (17-dic, OK de Carlos):** `sync.sh --trozos` y `scripts/z4_trozos.py` instalados; regla en el global (P), skill `z4-relevo`, CLAUDE.md del proyecto y README. Deshacer: `git revert` del commit «feat: sync.sh --trozos sube solo los cambios de una sesión» y volver a la regla de la huella.
+- También con commit (OK del 17-dic): el aviso de fechas futuras del 15-dic (`z4_fechas.py` y `z4-gdocs-entrada.py`).
+- **Queda:** documentarlo en Agentes IA (historial), con OK de Carlos. Las sesiones abiertas antes del 17-dic, 13:1x, aún tienen la regla de la huella; si se paran, el propio mensaje les dice que usen `--trozos`.
