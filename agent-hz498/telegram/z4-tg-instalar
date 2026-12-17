@@ -1,0 +1,64 @@
+#!/bin/bash
+# z4-tg-instalar <commit> — instala el bot de Telegram (Zentralita) desde un COMMIT de claude-config y la reinicia.
+# Uso (Carlos, en agent-hz498): sudo -v   y después   sudo z4-tg-instalar <commit de 40 caracteres>
+#
+# Por qué (17-dic-2026): ese día la instalación se paró porque Zentralita había cambiado su propio CLAUDE.md, y al
+# repetirla con --pisar-centralita se perdió una regla suya que entró en el repo 2 minutos después de copiar la carpeta.
+# Este script lo evita así:
+#  - Instala lo que hay en el commit (git archive), no la carpeta de trabajo: lo que se revisa es lo que se instala,
+#    aunque otra sesión cambie el repo mientras tanto. Lo que esté sin commit no se instala (lo avisa).
+#  - Antes de tocar nada, busca líneas del CLAUDE.md vivo de Zentralita que no estén ni en lo instalado la última vez
+#    ni en el commit (reglas que ella ha apuntado y aún no se han pasado al repo). Si hay alguna, para y las enseña.
+#  - Solo entonces instala pisando su CLAUDE.md (ya no queda nada suyo que perder) y la reinicia (retoma su conversación).
+# Se instala a sí mismo en /usr/local/sbin con instalar.sh. Deshacer: ver README.md.
+set -euo pipefail
+[ "$(id -u)" = 0 ] || { echo "Ejecutar como root: sudo z4-tg-instalar <commit>" >&2; exit 1; }
+R=/home/agent/claude-config
+VIVO=/home/telegram_agent/trabajo/CLAUDE.md
+REF=/usr/local/lib/z4-telegram/centralita-CLAUDE.md.instalado
+HECHO=/usr/local/lib/z4-telegram/commit-instalado
+g() { git -c safe.directory="$R" -C "$R" "$@"; }
+
+commit=${1:-}
+[[ $commit =~ ^[0-9a-f]{40}$ ]] || { echo "Uso: z4-tg-instalar <commit de 40 caracteres> (git log -1 --format=%H)" >&2; exit 2; }
+g cat-file -e "$commit^{commit}" 2>/dev/null || { echo "No existe el commit $commit en $R" >&2; exit 2; }
+
+d=/usr/local/sbin/z4/telegram-${commit:0:12}
+install -d -m 755 -o root -g root /usr/local/sbin/z4
+rm -rf "$d"; install -d -m 755 -o root -g root "$d"
+g archive "$commit" agent-hz498/telegram | tar -x -C "$d" --strip-components=2 --no-same-owner
+chown -R root:root "$d"; chmod -R go-w "$d"
+echo "== Copia del commit ${commit:0:12} en $d"
+
+sin_commit=$(g status --short -- agent-hz498/telegram)
+[ -z "$sin_commit" ] || { echo "Aviso: estos cambios están sin commit y NO se instalan:"; echo "$sin_commit"; }
+
+if [ -f "$VIVO" ]; then
+  ref=$REF; [ -f "$ref" ] || ref=/dev/null
+  suyas=$(grep -vxF -f "$ref" "$VIVO" | grep -vxF -f "$d/centralita/CLAUDE.md" | grep -v '^[[:space:]]*$' || true)
+  if [ -n "$suyas" ]; then
+    echo "!! PARADO: Zentralita tiene en su CLAUDE.md estas líneas que no están en el commit (se perderían):" >&2
+    printf '%s\n' "$suyas" >&2
+    echo "Pásalas a centralita/CLAUDE.md del repo, haz commit y vuelve a ejecutar con el commit nuevo." >&2
+    exit 3
+  fi
+  echo "== Zentralita no tiene nada que falte en el commit"
+fi
+
+if [ -s "$HECHO" ] && g cat-file -e "$(cat "$HECHO")^{commit}" 2>/dev/null; then
+  antes=$(cat "$HECHO")
+  echo "== Cambios desde lo instalado la última vez (${antes:0:12}):"
+  g --no-pager log --oneline "$antes..$commit" -- agent-hz498/telegram
+  g --no-pager diff "$antes" "$commit" -- agent-hz498/telegram
+else
+  echo "== No consta qué commit se instaló la última vez: revisa el commit con git show ${commit:0:12}"
+fi
+read -rp "¿Instalar el commit ${commit:0:12} y reiniciar Zentralita? (s/N) " ok
+[ "$ok" = s ] || { echo "Cancelado"; exit 1; }
+
+cp -a "$VIVO" "$d/centralita-CLAUDE.md.antes" 2>/dev/null || true
+(cd "$d" && ./instalar.sh --pisar-centralita)
+printf '%s\n' "$commit" > "$HECHO"
+sudo -u telegram_agent tmux -L tg kill-session -t centralita 2>/dev/null || true
+sudo -u telegram_agent -i /usr/local/bin/z4-centralita
+echo "HECHO: instalado el commit ${commit:0:12} y Zentralita reiniciada"

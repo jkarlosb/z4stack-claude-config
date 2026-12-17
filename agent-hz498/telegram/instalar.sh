@@ -103,6 +103,8 @@ chmod 644 /etc/tmpfiles.d/z4-telegram.conf
 
 echo "== Scripts"
 install -m 755 -o root -g root z4-telegram-puerta z4-tarea z4-telegram-enviar z4-centralita z4-transcribir z4-pendientes z4-tg-accion z4-tg-registro /usr/local/bin/
+# z4-tg-instalar (17-dic-2026): instala desde un commit; en sbin, solo para root.
+install -m 755 -o root -g root z4-tg-instalar /usr/local/sbin/z4-tg-instalar
 install -d -m 755 /usr/local/lib/z4-telegram/bin
 install -m 755 -o root -g root bun-lanzador /usr/local/lib/z4-telegram/bin/bun
 install -m 755 -o root -g root z4-tg-registro-mcp /usr/local/lib/z4-telegram/z4-tg-registro-mcp
