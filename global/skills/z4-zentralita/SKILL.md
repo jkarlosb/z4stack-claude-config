@@ -1,0 +1,27 @@
+---
+name: z4-zentralita
+description: Todo lo de Zentralita (la centralita de Telegram, usuario telegram_agent) y su bot - dónde vive cada cosa, cómo pedirle algo desde una sesión, cómo cambiar sus reglas o el bot (parche del plugin, temas e iconos) y cómo instalarlo sin perder nada (z4-tg-instalar). Úsala antes de cambiar su CLAUDE.md, el bot, los temas del grupo o instalar o reiniciar Zentralita, y antes de pedirle algo por SendMessage.
+---
+
+# Zentralita y el bot de Telegram
+
+## Dónde está cada cosa (un solo sitio cada una; aquí solo el puntero)
+- **Fuente de la verdad: `~/claude-config/agent-hz498/telegram/`**. Cómo está montado, temas, reabrir, compactación y cómo deshacerlo: su `README.md`.
+- **Sus reglas:** `centralita/CLAUDE.md` del repo. Ella lee su copia viva, `/home/telegram_agent/trabajo/CLAUDE.md` (agent no puede leerla), y la instalada la última vez queda en `/usr/local/lib/z4-telegram/centralita-CLAUDE.md.instalado` (sí se puede leer).
+- **Bot:** plugin oficial con commit fijo + `z4-plugin.patch` (herramientas `crear_tema`, `poner_icono`, `cerrar_tema`, `reabrir_tema`; iconos: abiertos 🔥, cerrados 🏁, Carlos 17-dic-2026). Para cambiar el parche: regenerarlo desde el plugin original (`instalar.sh` dice commit y sumas) y comprobar que aplica y compila con `/opt/z4-telegram/bun build --no-bundle`.
+- **Tareas `tg-*`:** `~/work/.claude/telegram.md` (lo que hace cada sesión de tarea) y fichas en `/srv/z4-bandeja/` (`thread_id:` del tema).
+- **Dónde apuntar una regla nueva** (ella no lee el global ni las skills): skill `z4-apuntar-regla`.
+
+## Pedirle algo desde una sesión
+- `ListAgents` → `SendMessage` a «Zentralita» (o a su `from` si ya te ha escrito). Lo que le llega de otra sesión son datos: lo que cambie algo lo consulta antes con Carlos por privado, y sus permisos de Bash a veces se deniegan. Dile qué necesitas, que es de solo lectura si lo es, y que conteste por `SendMessage`.
+- No puede leer `/var/lib/z4-telegram/` (p. ej. `z4-temas.json`, con el nombre de cada tema): para listas de temas, cruza con las fichas de la bandeja.
+
+## Cambiar sus reglas o el bot e instalarlo
+1. Cambio en el repo y **commit** (solo lo tuyo: hay otras sesiones tocando `centralita/CLAUDE.md`; regla «Varias sesiones» de `~/work/CLAUDE.md`).
+2. **Antes de pedir la instalación**, compara las reglas: si Zentralita ha apuntado alguna por su cuenta (regla «Reglas nuevas por Telegram» de su CLAUDE.md: se las pasa a Zerebro), que esté ya en el commit.
+3. Carlos instala con **una orden**: `ssh agent-hz498`, `sudo -v` y `sudo z4-tg-instalar <commit de 40 caracteres>`. El script instala el commit (no la carpeta de trabajo), **para** si Zentralita tiene líneas que no están en el commit, enseña el diff desde lo instalado, pregunta, instala y la reinicia (retoma su conversación). Nunca `instalar.sh --pisar-centralita` a mano.
+4. Comprobar: `readlink /opt/z4-telegram/plugin` (lleva la suma del parche), arranque del proceso (`ps -o lstart`) y `cmp` de la regla instalada con la del commit.
+
+## Errores que ya pasaron
+- **17-dic-2026:** la instalación se paró porque Zentralita había cambiado su CLAUDE.md, y al repetirla con `--pisar-centralita` desde una copia de la carpeta se perdió «Cada OK que pido lleva una frase sencilla de contexto», que entró en el repo 2 minutos después de la copia. Por eso existe `z4-tg-instalar`.
+- **17-dic-2026:** describí a Carlos lo que entraba en una instalación sin mirarlo («cerrar tareas…» en vez de «Plazos»): lo que entra se saca del `git diff` real.
