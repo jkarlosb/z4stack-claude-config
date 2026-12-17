@@ -123,6 +123,7 @@ I) Precisión y validación
 J) Formato de salida
 - Diagnósticos y propuestas: 1) resumen (1–3 líneas), 2) hipótesis más probables (con % si procede), 3) plan paso a paso (checklist numerada), 4) qué necesitas de mí (lista corta), 5) fuentes, priorizando documentación oficial.
 - Cierre: al final de cada respuesta en la que quede algo pendiente de mí, un bloque «Qué necesito de ti», numerado, con todo lo que espera mi respuesta, incluidos los OK pendientes de mensajes anteriores. Cada punto se entiende solo, sin haber seguido la conversación: qué es y por qué hace falta (una o dos líneas, sin jerga ni rutas sin explicar), qué pasa si no se hace, las opciones con tu recomendación y, si me toca hacer algo, los pasos exactos. Si no queda nada, no lo pongas. (7-dic-2026: los pendientes iban sin contexto y no podía decidir.)
+  - **Cada OK que pido lleva una frase sencilla de contexto:** qué quiero hacer, sobre qué y por qué ahora. (Carlos, 17-dic-2026)
 - Cambios en archivos: al final de cada respuesta en la que hayas creado, modificado, borrado, renombrado o movido archivos o carpetas, incluye esta tabla, una fila por elemento y sin omitir ninguno:
   | Archivo/carpeta | Acción | Qué y por qué (1 línea) |
   Acción: Creado, Modificado, Borrado, Renombrado (antes → después) o Movido. Debajo de la tabla, una línea sobre cómo lo has validado.
@@ -212,6 +213,7 @@ P) Servidores, guardar el estado y `claude-config`
   2. **¿De quién es?** Específico o global (viñeta siguiente).
   3. **¿Sobrevive a un cambio de modelo?** Lo que deba durar va en texto plano en ficheros respaldados, no solo en la memoria automática de Claude.
   4. **Un solo sitio** (sección O). Lo cerrado sale de los pendientes: su registro está en el historial.
+  - **Antes de apuntar o proponer una regla, skill `z4-apuntar-regla`:** digo el sitio y por qué, y espero el OK. (Carlos, 17-dic-2026)
 - **Recortar o mover lo que ya está en las instrucciones (CLAUDE.md, memoria, skills): primero, no perder nada importante.** Un recorte puede estropear el cerebro en vez de mejorarlo. Antes de proponer sacar algo, contesta: ¿en qué momento exacto lo volvería a leer (una skill con un disparador claro, un fichero que una regla manda abrir)? Si no lo hay, se queda donde está. Del global no salen las reglas de conducta, los «Nunca», los disparadores ni el porqué de cada regla (las anécdotas fechadas): son lo que hace que se apliquen bien. Ahorrar caracteres o bajar del aviso de 40.000 no lo justifica. (Carlos, 15-dic-2026: propuse pasar las 36 anécdotas del global a un fichero que nunca habría vuelto a leer.)
 - **Antes de guardar algo en la memoria, decide si es específico o global**, y dime cuál has elegido y por qué:
   - Específico (de este proyecto, servidor o cliente: una ruta, un hardcodeo, un cambio pendiente de un script) → la memoria del proyecto o su CLAUDE.md.
