@@ -4,7 +4,7 @@
 #   nueva <tarea>    abre la sesión tg-<tarea> (tmux claude-rc + Remote Control) en /home/agent/work
 #   mensaje <tarea>  pasa a la sesión abierta el último mensaje del apartado «Mensajes» de su fichero
 #   reanudar <tarea> respaldo: reabre como tg-<tarea> la conversación apuntada en `sesion_id:` y le pasa el último mensaje
-#   cerrar <tarea>   cierra la sesión tg-<tarea> (solo cuando lo pide Carlos)
+#   cerrar <tarea>   cierra la sesión tg-<tarea> (lo pide Carlos, Aida o Nuria; la regla, en el CLAUDE.md de la centralita, punto 5)
 #   lista            sesiones de tareas abiertas
 # Solo desde una sesión de Claude de agent (usan su CLAUDE_CODE_SESSION_ID; por sudo no llega):
 #   ficha <tarea> <thread_id> <título de esta sesión>   crea la ficha de una tarea que lleva esta sesión («Qué pide», por stdin)
