@@ -395,6 +395,14 @@ Documentado (causa, medidas, mu-plugin y comprobación en staging) en «Historia
   2. Si es otro proveedor, cómo se conecta a Drive y si admite MCP (verificarlo en su documentación en ese momento).
   3. Inventario de los documentos actuales por público (qué rol ve cada uno).
 
+## Idea, sin decidir: ver los ficheros del servidor desde la app de claude.ai (Carlos, 17-dic-2026)
+- **Sesión:** «Herramienta para Claude Code en servidor», https://claude.ai/code/session_01RiKWLijPWvw7oAwRH5KMqV (local `4ce09a8f-a89e-576f-ad3c-77dffa84b516`).
+- **Estado:** solo idea; **no está decidido hacerla**. Carlos: «de momento lo dejamos así hasta que no haya algo mejor». Hoy usa claude.ai (Remote Control con tmux) más `ssh` por CLI.
+- **Lo que querría:** una interfaz tan buena como la de claude.ai pero con lo de VS Code (conectar por SSH y ver y revisar el código). VS Code con Remote-SSH le resulta incómodo y la interfaz del plugin de Claude Code no le gusta tanto como claude.ai.
+- **Probado el 17-dic:** enviar un fichero a la app con SendUserFile no funciona en estas sesiones («this session is not on a project thread»).
+- **Opciones vistas (ninguna le convence):** (A) pegar el fichero o el diff en el chat; (B) script `z4-ver` que genera una página privada de claude.ai (Artifact) con colores de sintaxis o diff lado a lado, sin ficheros de secretos; (C) servidor web solo en localhost y vista previa de la app (sin probar si la app lo muestra con Remote Control).
+- **Cuándo retomarlo:** si Anthropic saca algo nuevo que encaje (visor de ficheros en claude.ai o Remote Control, o una app de escritorio con SSH), o si Carlos lo pide.
+
 ## Alta de agent-hz498: avance (6-dic-2026)
 Hecho y registrado en el doc [agent-hz498](https://docs.google.com/document/d/1bTOruymQKUkge2nZ1WUw-1mAf6yYc1b2fRK2iVbyKa4/edit) → Historial, entrada del 6-dic «Pasos 6 a 9» (certificados, fase 1, usuario `agent`, traspasos, un solo cerebro, desinstalación de los Claude de staging y foros, Z4 Servers). Aviso de renovación de los `agent-*` (caducan el 5-ene-2027): tarea programada `trig_013FnS6qe9rXixkt3weXhyJZ`, 28-dic, 10:23 Madrid (activa, comprobado el 14-dic). Abierto o sin historial:
 - [ ] **Respaldo del historial de `claude-config` frente a un force push desde un hz498 comprometido** (por decidir con Carlos): GitHub Pro (proteger `main`), `git clone --mirror` periódico desde otra máquina, o segunda copia en el servidor git privado de Carlos. `claude-config` no se archiva: es la copia de seguridad de agent-hz498 (Carlos, 6-dic). Va de la mano del backup del cerebro a Drive (bloque «Contingencia y mudanza a agent-hz511»).
