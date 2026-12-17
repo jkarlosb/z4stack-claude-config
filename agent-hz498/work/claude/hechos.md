@@ -40,4 +40,5 @@ Movido de pendientes.md en la limpieza del 14-dic (sesión «Limpieza cerebro ap
 - **`/home/agent/.claude` es 755** (1.255 ficheros legibles por otros usuarios el 9-dic; 755 comprobado el 14-dic): por eso la centralita no tiene acceso a `~/work` (opción A).
 
 ## Google Docs
+- **Documentos que el conector no puede abrir (Ciclo de vida web, WEB & WORDPRESS. Manual para dummies, EC parte 1):** cómo leerlos y escribir en ellos, en la skill `z4-google-docs`, apartado «Documento que el conector no puede abrir» (movido allí el 17-dic-2026).
 - **`z4-gdocs-entrada.py` solo inserta bien delante de un título o de un párrafo sin viñeta.** Para meter puntos entre viñetas, insertar en el párrafo vacío que las separa (`\n` + puntos) y dejar un vacío detrás. En listas nuevas en modo SUGGEST, las viñetas quedan como sugerencia de formato (`suggestedBulletChanges`) y `outline` no las muestra. (6-dic-2026)
