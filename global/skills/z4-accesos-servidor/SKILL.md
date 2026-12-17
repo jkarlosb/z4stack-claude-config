@@ -1,0 +1,19 @@
+---
+name: z4-accesos-servidor
+description: Dar de alta, cambiar, comprobar o quitar el acceso de Claude (agent, agent-web, agent-root o hosting compartido con la CA) en un servidor o hosting de Z4, y elegir con qué nivel entra (lectura, estándar o root). Úsala antes de pedir un certificado, de dar de alta o cortar un acceso de Claude, de entrar en un servidor con un nivel que aún no tiene, o cuando alguien pregunte qué acceso tiene Claude en un servidor.
+---
+
+# Acceso de Claude a un servidor o hosting
+Protocolo (lo manda, léelo entero antes de empezar): [Protocolo de alta de servidores](https://docs.google.com/document/d/1D6YHZltvRB799abeK1seFcOSpnzEvn4syi4x-4xlu-0/edit), apartado **«D. Acceso de Claude a servidores existentes y hostings de terceros»**, y los apartados que enlaza: C (agent y agent-root), B (agent-web y la lectura en z4stack) y A.4 (AllowUsers). Los pasos viven ahí; aquí, solo la lista corta. Skill creada el 17-dic-2026 (OK de Carlos, qn1 punto 2); el D es nuevo: la próxima vez que se pase por él, recuérdale a Carlos que lo vuelva a pensar.
+
+## Lista corta
+1. **Dónde está hoy:** fila del servidor en [Z4 Servers](https://docs.google.com/spreadsheets/d/1HcJSjMk8ttA0_Su0g0HFMiUR6ueIJkV5aAyrGouEA7g/edit?gid=0#gid=0) (manda; columnas «Acceso de Claude», «Bloque SSH» y SO), tabla del CLAUDE.md de agent-hz498 y `~/.ssh/config`. Si no cuadran, díselo a Carlos con el dato.
+2. **Primera vez en ese servidor:** skill `z4-servidor-nuevo`.
+3. **Nivel:** el más bajo que baste (lectura = diagnóstico, logs incluidos; estándar = contenido WordPress; root = estructural). Avisa a Carlos y recomiéndaselo con la orden de `z4-firma` lista (duración y motivo), con las llaves de `~/.ssh/z4-ca-mac/llaves/`.
+4. **Alta:** el orden del D (servidor propio o hosting compartido). Scripts en `~/claude-config/agent-hz498/scripts/` (`z4-alta-servidor.sh`, `z4-alta-agent-web.sh`, `z4-alta-logs.sh`); cada uno lleva su «Deshacer» en la cabecera. Lo que pide root lo ejecuta Carlos, o Claude con `agent-root` y su OK.
+5. **Probar entrando de verdad** antes de darlo por hecho.
+6. **Último punto, sin él no se termina:** apuntarlo en Z4 Servers, `~/.ssh/config`, tabla del CLAUDE.md de agent-hz498 e historial del documento del servidor.
+
+## Excepciones que no se saltan
+- pr-prnoticias-hz492 (PR): sin acceso de Claude (comprobado el 17-dic-2026). Lectura decidida el 12-dic-2026 como `agent-diag` con script fijo forzado por sshd, sin montar; nada en PR sin Carlos presente (CLAUDE.md de agent-hz498, «Nunca»).
+- Root por docker como akuario: solo con OK de Carlos y como excepción puntual.
