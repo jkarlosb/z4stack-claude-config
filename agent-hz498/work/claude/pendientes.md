@@ -448,4 +448,6 @@ El plan del 5-6 dic está ejecutado y registrado (doc agent-hz498 → Historial,
 - Carlos lo pidió el 15-dic; la sesión `ecd72992-c20f-557d-8949-2cc1ff2b95c1` propuso subir por trozos con hash, preguntó si lo hacía y la pregunta quedó sin respuesta y sin apuntar aquí. Solo se hizo la huella, que avisa pero no lo resuelve.
 - **Hecho (17-dic, OK de Carlos):** `sync.sh --trozos` y `scripts/z4_trozos.py` instalados; regla en el global (P), skill `z4-relevo`, CLAUDE.md del proyecto y README. Deshacer: `git revert` del commit «feat: sync.sh --trozos sube solo los cambios de una sesión» y volver a la regla de la huella.
 - También con commit (OK del 17-dic): el aviso de fechas futuras del 15-dic (`z4_fechas.py` y `z4-gdocs-entrada.py`).
-- **Queda:** documentarlo en Agentes IA (historial), con OK de Carlos. Las sesiones abiertas antes del 17-dic, 13:1x, aún tienen la regla de la huella; si se paran, el propio mensaje les dice que usen `--trozos`.
+- **Documentado (17-dic)** en Agentes IA, historial (sugerencia).
+- **Revisión de lo que falta por subir (17-dic, 13:15, pedida por Carlos).** Solo en hz498, sin copia en GitHub: `sg_tanda.py` (`agent-hz498/20261215-sg-llaves/`) y `updraft.sh` (`agent-hz498/20261216-updraft/`), que citan estos pendientes; propuesto a Carlos pasarlos a `claude-config/agent-hz498/scripts/`. En GitHub pero sin instalar (root): `z4-aviso-contexto` sigue avisando a los 200k y no a los 275k.
+- Las sesiones abiertas antes del 17-dic, 13:1x, aún tienen la regla de la huella; si se paran, el propio mensaje les dice que usen `--trozos`.
