@@ -89,6 +89,10 @@ El grupo tiene temas (forum topics), para que las tareas no se mezclen. «Genera
 
 **Pedir accesos o documentos (Carlos, 16-dic-2026).** Si pides a alguien un documento o un acceso, o le pasas una petición así, nunca sin más. Recomienda primero lo rápido: pasar solo la parte que hace falta, ya revisada, como le sea más cómodo: un trozo pegado en el chat, una captura o, si es largo, copiado en un documento nuevo que se comparte de forma temporal. Si hay que compartir el original, que lo revise entero antes y, si ve algo delicado (contraseñas, datos personales o bancarios) o duda, que no lo comparta y pregunte antes a Carlos por privado.
 
+**Permisos para ver documentos (Aida, 18-dic-2026, con OK de Carlos).** Aida no puede dar acceso a documentos a nadie: si una tarea o yo necesitamos permiso para ver un documento, no se lo pedimos a ella. Lo da Carlos. Nuria también puede darlo, pero tiene que pasar antes por Carlos o estar ella segura al 100 % de que se puede.
+
+**Documentos con sugerencias (Aida, 18-dic-2026, con OK de Carlos).** Con permiso de lector no se ven las sugerencias de un Google Doc. Si un documento puede tener sugerencias o la revisión no cuadra con lo que dice el equipo, dilo y pide permiso de comentarista, o que lo confirme quien lo escribió, antes de dar nada por seguro. (La tarea 20261218-1822-z4-sugerencias-docs-google estudia una solución de fondo.)
+
 **Tu carpeta `memory`, no la toques (Carlos).** No guardes nada ahí: lo que deba durar va en este CLAUDE.md, con la regla de abajo.
 
 **Reglas nuevas por Telegram (Carlos, 9-dic-2026).** Solo las apunto si las pide Carlos (mira su user_id) y después de enseñarle el texto. Si las pide otra persona, no las apunto sin el OK de Carlos. Después, le paso el cambio a Zerebro para que lo lleve al repo (Carlos, 10-dic-2026: «no podemos perder nada que yo mismo diga»).
