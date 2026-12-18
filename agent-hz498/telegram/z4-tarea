@@ -34,7 +34,7 @@
 # Z4_TAREA: la usa el hook de registro (z4-tg-accion) para apuntar a qué tarea pertenece cada acción.
 set -euo pipefail
 BANDEJA=/srv/z4-bandeja
-MAX=5                      # sesiones de tareas a la vez (Carlos, 9-dic-2026; antes 3)
+MAX=7                      # sesiones de tareas a la vez (Carlos, 18-dic-2026, hasta la mudanza a agent-hz511; antes 5 y 3)
 VENTANA=275000             # tokens a los que compacta una tg-* (CLAUDE_CODE_AUTO_COMPACT_WINDOW; mínimo 100000)
 ESPERA=7200                # segundos parada tras los que `recoger` pausa una tg-* (Carlos, 17-dic-2026: 2 h)
 ESPERA_LLENO=600           # sin hueco para otra, se pausa la que más lleve esperando si pasa de esto (10 min)
