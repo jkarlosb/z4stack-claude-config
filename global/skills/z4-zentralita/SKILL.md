@@ -18,7 +18,11 @@ description: Todo lo de Zentralita (la centralita de Telegram, usuario telegram_
 
 ## Cambiar sus reglas o el bot e instalarlo
 1. Cambio en el repo y **commit** (solo lo tuyo: hay otras sesiones tocando `centralita/CLAUDE.md`; regla «Varias sesiones» de `~/work/CLAUDE.md`).
-2. **Antes de pedir la instalación**, compara las reglas: si Zentralita ha apuntado alguna por su cuenta (regla «Reglas nuevas por Telegram» de su CLAUDE.md: se las pasa a Zerebro), que esté ya en el commit.
+2. **Antes de pedir la instalación, lo que Zentralita tiene y el commit no** (regla «Reglas nuevas por Telegram» de su CLAUDE.md: se las pasa a Zerebro):
+   a. Busca en `~/work/.claude/pendientes.md` las reglas que haya pasado desde la última instalación (fecha de `/usr/local/lib/z4-telegram/commit-instalado`).
+   b. Pregúntale por `SendMessage` qué tiene en su CLAUDE.md que no esté en el commit: lo añadido o cambiado desde esa fecha, con el texto literal.
+   c. Pásalo al commit.
+   El `cmp` con `centralita-CLAUDE.md.instalado` no sirve para esto: compara con la última instalación, no con su copia viva (18-dic-2026).
 3. Carlos instala con **una orden**: `ssh agent-hz498`, `sudo -v` y `sudo z4-tg-instalar <commit de 40 caracteres>`. El script instala el commit (no la carpeta de trabajo), **para** si Zentralita tiene líneas que no están en el commit, enseña el diff desde lo instalado, pregunta, instala y la reinicia (retoma su conversación). Nunca `instalar.sh --pisar-centralita` a mano.
 4. Comprobar: `readlink /opt/z4-telegram/plugin` (lleva la suma del parche), arranque del proceso (`ps -o lstart`) y `cmp` de la regla instalada con la del commit.
 
@@ -28,3 +32,4 @@ description: Todo lo de Zentralita (la centralita de Telegram, usuario telegram_
 - **17-dic-2026:** al quitar el ⛔ antiguo, `cerrar_tema` devolvió `TOPIC_NOT_MODIFIED` en dos temas y lo apunté como «ya estaban bien»; seguían con ⛔. **`TOPIC_NOT_MODIFIED` no significa «está bien»**: el bot usa el nombre que tiene guardado (no puede leer el real) y, si ese no lleva ⛔, no puede quitarlo; se renombra a mano. Lo que diga una herramienta del bot, se comprueba con una captura de Carlos.
 - **17-dic-2026:** la lista de temas «abiertos» para poner 🔥 salió de las fichas de la bandeja (tarea sin `-cierre.md`), y un tema cerrado con la tarea abierta (IAP) se quedó con 🔥. **Si un tema está abierto o cerrado se saca del registro** (`sudo /usr/local/bin/z4-tg-registro <día>`, eventos `tema_cerrado` y `reabrir_tema`) o de una captura, no de las fichas.
 - **17-dic-2026:** al poner el `[id]` en lote, hice primero los abiertos y luego los cerrados, y los cerrados quedaron arriba de la lista. **Telegram ordena los temas por la última actividad** (un cambio de nombre o de icono cuenta; una edición sin cambios, no): **en un cambio en lote, primero los cerrados y al final los abiertos**, en el orden inverso al que deben quedar (Carlos: «es incómodo y deberías tenerlo en cuenta»).
+- **18-dic-2026:** le dije a Carlos «Zentralita no había apuntado nada por su cuenta» por un `cmp` con el `.instalado`. La instalación se paró por su regla de caídas que no son urgencia, que estaba en `pendientes.md` (12:40-12:42), y le pedí reinstalar sin reconocer el error. Lo que tenga ella se saca de pendientes y de su respuesta (paso 2), nunca del `.instalado`.
