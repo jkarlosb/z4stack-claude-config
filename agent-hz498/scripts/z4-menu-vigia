@@ -1,0 +1,84 @@
+#!/usr/bin/python3 -I
+# z4-menu-vigia — avisa por Telegram cuando una sesión tg-* de tmux se queda parada en un menú de Claude Code.
+# Por qué (Carlos, 18-dic-2026): tg-anka-baja-hosting-20261217-1150 estuvo de 08:37 a 13:11 parada en el diálogo
+# «Teach auto mode about your environment?», que solo se ve en la terminal (no en la app); los mensajes se quedaron en
+# cola y Nuria esperó 4 h. Este vigía SOLO avisa: no pulsa teclas (una tecla a ciegas puede elegir la opción mala,
+# p. ej. «Continue», que escanea el historial de la shell).
+# Cuándo: z4-menu-vigia.timer, cada 15 min (Carlos, 18-dic-2026). Avisa una vez por sesión y menú; si sigue igual, repite cada REPITE_MIN.
+# Instalado en ~/.local/bin y ~/.config/systemd/user (como los vigías).
+# Deshacer: systemctl --user disable --now z4-menu-vigia.timer; rm ~/.local/bin/z4-menu-vigia
+#   ~/.config/systemd/user/z4-menu-vigia.{service,timer}; rm -r ~/.local/state/z4-menu-vigia
+# Uso: z4-menu-vigia [--simula]   (--simula: imprime lo que enviaría y no envía ni guarda estado)
+# Envío: sudo -u tg_puerta /usr/local/bin/z4-telegram-enviar <FICHA> <fichero>, como los vigías (tema «Cerebro»).
+import datetime, hashlib, json, os, re, subprocess, sys, time
+
+BANDEJA = '/srv/z4-bandeja'
+FICHA = os.environ.get('Z4_FICHA', '20261214-1900-cerebro-aviso')   # tema «Cerebro» del grupo del equipo
+ESTADO = os.path.expanduser('~/.local/state/z4-menu-vigia/estado.json')
+REPITE_MIN = 60
+LINEAS = 30   # se miran las últimas líneas no vacías de la pantalla
+# Pies de menú de Claude Code. «esc to interrupt» (trabajando) NO cuenta.
+MENU = re.compile(r'esc to cancel|to navigate|enter to (?:select|confirm)|Do you want to (?:proceed|make this edit|allow)', re.I)
+SIMULA = '--simula' in sys.argv
+SOCK = os.environ.get('Z4_TMUX_SOCK', 'claude-rc')   # socket de tmux de las tg-* (el SOCK de /usr/local/bin/z4-tarea)
+
+def tmux(*a):
+    return subprocess.run(['tmux', '-L', SOCK, *a], capture_output=True, text=True)
+
+r = tmux('ls', '-F', '#S')
+sesiones = [s for s in r.stdout.split() if s.startswith('tg-')] if r.returncode == 0 else []
+
+bloqueadas = {}
+for s in sesiones:
+    p = tmux('capture-pane', '-p', '-t', s)
+    if p.returncode: continue
+    lineas = [l.rstrip() for l in p.stdout.splitlines() if l.strip()][-LINEAS:]
+    if not any(MENU.search(l) for l in lineas): continue
+    # Título del menú: la primera línea con «?» tras la última línea separadora (▔ o ─); si no, la primera tras ella.
+    corte = max([i for i, l in enumerate(lineas) if re.match(r'\s*[▔─]{10,}', l)] or [-1])
+    tras = lineas[corte + 1:] or lineas
+    titulo = next((l.strip() for l in tras if '?' in l), tras[0].strip())[:120]
+    bloqueadas[s] = titulo
+
+try:
+    with open(ESTADO) as f: estado = json.load(f)
+except (OSError, ValueError):
+    estado = {}
+
+ahora = time.time()
+avisar = []
+for s, titulo in bloqueadas.items():
+    clave = hashlib.sha1(f'{s}|{titulo}'.encode()).hexdigest()[:12]
+    previo = estado.get(s)
+    if previo and previo['clave'] == clave and ahora - previo['aviso'] < REPITE_MIN * 60:
+        continue
+    desde = previo['desde'] if previo and previo['clave'] == clave else ahora
+    estado[s] = dict(clave=clave, aviso=ahora, desde=desde)
+    avisar.append((s, titulo, desde))
+for s in list(estado):   # menú cerrado o sesión terminada: se olvida
+    if s not in bloqueadas: del estado[s]
+
+print(f'z4-menu-vigia: {len(sesiones)} sesiones tg-*, {len(bloqueadas)} con menú, {len(avisar)} avisos')
+if not avisar:
+    if not SIMULA:
+        os.makedirs(os.path.dirname(ESTADO), exist_ok=True)
+        with open(ESTADO, 'w') as f: json.dump(estado, f)
+    sys.exit(0)
+
+hhmm = lambda t: datetime.datetime.fromtimestamp(t).strftime('%H:%M')
+texto = ('Sesión de Telegram parada en un menú de Claude Code (no procesa mensajes hasta que alguien lo cierre):\n\n' +
+         '\n'.join(f'• {s}: «{t}» (visto desde las {hhmm(d)})' for s, t, d in avisar) +
+         '\n\nNo he pulsado nada. Para mirarlo: abre una sesión en ~/work y dile «mira el menú de <sesión>».')
+if SIMULA:
+    print(texto); sys.exit(0)
+
+fichero = f'{BANDEJA}/{FICHA}-menu-{datetime.datetime.now():%Y%m%d-%H%M}.md'
+with open(fichero, 'w', encoding='utf-8') as f:
+    f.write(texto)
+os.chmod(fichero, 0o664)
+r = subprocess.run(['sudo', '-n', '-u', 'tg_puerta', '/usr/local/bin/z4-telegram-enviar', FICHA, fichero], capture_output=True, text=True)
+print(r.stdout.strip(), r.stderr.strip())
+if r.returncode == 0:   # solo se guarda el aviso si ha salido; si falla, se reintenta en la siguiente pasada
+    os.makedirs(os.path.dirname(ESTADO), exist_ok=True)
+    with open(ESTADO, 'w') as f: json.dump(estado, f)
+sys.exit(r.returncode)

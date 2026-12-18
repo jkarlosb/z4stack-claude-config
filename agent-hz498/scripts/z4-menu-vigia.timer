@@ -1,0 +1,10 @@
+# Lanza el vigía de menús cada 15 min (avisa una vez por sesión y menú; repite cada hora si sigue).
+[Unit]
+Description=Z4: vigía de menús en sesiones tg-*, cada 15 min
+
+[Timer]
+OnBootSec=2min
+OnUnitActiveSec=15min
+
+[Install]
+WantedBy=timers.target

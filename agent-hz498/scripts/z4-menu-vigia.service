@@ -1,0 +1,8 @@
+# Una pasada del vigía de menús en las sesiones tg-* (ver la cabecera de z4-menu-vigia).
+[Unit]
+Description=Z4: vigía de sesiones tg-* paradas en un menú de Claude Code (una pasada)
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/bin/z4-menu-vigia
+TimeoutStartSec=60
