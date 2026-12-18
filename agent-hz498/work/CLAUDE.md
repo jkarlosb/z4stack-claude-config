@@ -37,7 +37,7 @@ Listado oficial de todos los servidores de Z4: [Z4 Servers](https://docs.google.
 - **Varias sesiones a la vez en hz498:** commit solo de lo tuyo, fichero a fichero. Lo de otra sesión no se toca ni se sube: `sync.sh --trozos` sube solo lo tuyo (Carlos, 17-dic-2026).
 
 ## Respaldo
-`~/claude-config` (GitHub `jkarlosb/z4stack-claude-config`, deploy key `~/.ssh-deploy/z4stack-claude-config`, la misma que usaba foros-hz470). `.servidor` = `agent-hz498`; proyectos en `agent-hz498/proyectos.txt`. Tras cambiar un CLAUDE.md o un `.claude/*.md`: `~/claude-config/sync.sh --trozos` (y `--si "mensaje" --trozos <códigos>` solo con OK de Carlos a ese cambio; el push no se pide aparte: global, sección P).
+`~/claude-config` (GitHub `jkarlosb/z4stack-claude-config`, deploy key `~/.ssh-deploy/z4stack-claude-config`, la misma que usaba foros-hz470). `.servidor` = `agent-hz498`; proyectos en `agent-hz498/proyectos.txt`. Tras cambiar un CLAUDE.md o un `.claude/*.md`: `~/claude-config/sync.sh --trozos` (y `--si "mensaje" --trozos <códigos>` solo con OK de Carlos a ese cambio; los trozos propios de un `.claude/pendientes.md`, sin OK, con `--pendientes "mensaje" --trozos <códigos>`; el push no se pide aparte: global, sección P).
 
 ## Nunca
 - Tocar prod `hz492` (`pr-prnoticias-hz492`) sin Carlos presente: portero y llaves de escritura por tarea.
