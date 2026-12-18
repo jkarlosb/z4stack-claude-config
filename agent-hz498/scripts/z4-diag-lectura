@@ -1,0 +1,123 @@
+#!/bin/bash
+# Z4 (18-dic-2026): diagnóstico de solo lectura de una web con z4stack, para agent-diag (lectura de
+# Claude sin shell; decisión de Carlos del 12-dic-2026 para pr-prnoticias-hz492, OK del 17-dic).
+# Lo instala z4-alta-agent-diag.sh en /usr/local/sbin (root, 755) y agent-diag solo puede ejecutar
+# esto, con sudo y a través de z4-diag-sesion (ForceCommand). No cambia nada, no abre ficheros de
+# la web ni de config/ y nunca muestra el entorno de los contenedores (las contraseñas no salen
+# del contenedor db). De los procesos, solo el nombre (comm): los argumentos pueden llevar claves.
+# Uso: z4-diag-lectura <orden> [minutos]
+#   resumen            carga, memoria, procesos que más gastan, docker ps/stats y disco
+#   mysql              consultas en marcha (sin Sleep; texto recortado a 200) y contadores
+#   nginx [min]        peticiones de los últimos min (15; máx. 1440): códigos, URL, IP y UA
+#   php [min]          PHP lento de los últimos min (60; máx. 1440): scripts y funciones
+#   updraft            copias de UpdraftPlus dentro de la web: nombre, tamaño y fecha (sin abrir)
+#   todo [min]         todo lo anterior
+set -u
+export PATH=/usr/sbin:/usr/bin:/sbin:/bin LC_ALL=C
+W=${Z4_WEB:-/z4/web}
+ACC=$W/logs/web/nginx_access.log
+SLOW=$W/logs/web/php-slow-3s.log
+UP=$W/httpdocs/wp-content/updraft
+
+uso() { sed -n '8,14p' "$0" | sed 's/^# \{0,1\}//' >&2; exit 2; }
+t() { printf '\n== %s (%s)\n' "$1" "$(date '+%F %T %Z')"; }
+
+# Sellos de minuto de los últimos $1 minutos, con el formato que se pida (para grep -F / awk)
+sellos() { local i; for ((i = 0; i < $1; i++)); do date -d "-$i min" "+$2"; done; }
+
+resumen() {
+  t "Carga"; uptime; echo "CPU: $(nproc)"; free -m
+  t "Procesos que más CPU gastan (solo nombre)"
+  ps -eo pid,user:12,pcpu,pmem,etime,comm --sort=-pcpu | head -n 13
+  t "Contenedores"
+  docker ps -a --format 'table {{.Names}}\t{{.Status}}\t{{.Image}}'
+  docker stats --no-stream --format 'table {{.Name}}\t{{.CPUPerc}}\t{{.MemUsage}}\t{{.NetIO}}\t{{.BlockIO}}\t{{.PIDs}}'
+  t "Disco"
+  df -h -x tmpfs -x devtmpfs -x overlay -x squashfs
+  df -i / "$W" 2>/dev/null | awk '!v[$0]++'
+  echo; echo "Logs de la web (los 8 más grandes):"
+  find "$W/logs" -type f -printf '%s\t%TY-%Tm-%Td %TH:%TM\t%p\n' 2>/dev/null | sort -rn | head -n 8 |
+    awk -F'\t' '{printf "%10.1f MB  %s  %s\n", $1/1048576, $2, $3}'
+}
+
+mysql_() {
+  t "MySQL: consultas en marcha (sin Sleep)"
+  # La contraseña se lee dentro del contenedor y no sale de él (ni en la orden ni en la salida).
+  docker exec -i db sh -c 'MYSQL_PWD="$MYSQL_ROOT_PASSWORD" exec mysql -uroot --table' <<'SQL'
+SELECT ID, USER, LEFT(HOST, 25) AS HOST, DB, COMMAND, TIME, LEFT(STATE, 30) AS STATE,
+       LEFT(REPLACE(REPLACE(INFO, '\n', ' '), '\r', ' '), 200) AS INFO
+  FROM information_schema.PROCESSLIST WHERE COMMAND <> 'Sleep' ORDER BY TIME DESC LIMIT 40;
+SELECT COMMAND, COUNT(*) AS N FROM information_schema.PROCESSLIST GROUP BY COMMAND;
+SHOW GLOBAL STATUS WHERE Variable_name IN ('Uptime', 'Threads_connected', 'Threads_running',
+  'Max_used_connections', 'Slow_queries', 'Aborted_connects', 'Questions');
+SELECT @@max_connections AS max_connections, @@long_query_time AS long_query_time;
+SQL
+}
+
+nginx_() {
+  local m=$1 n tmp
+  t "nginx: últimos $m min de $ACC"
+  [ -r "$ACC" ] || { echo "no existe $ACC"; return; }
+  # Como mucho, el último millón de líneas: si no llega al inicio de la ventana, se avisa.
+  tmp=$(mktemp) || return
+  n=$(tail -n 1000000 "$ACC" | grep -F -f <(sellos "$m" '%d/%b/%Y:%H:%M') | tee "$tmp" | wc -l)
+  echo "Peticiones: $n ($(awk -v n="$n" -v m="$m" 'BEGIN{printf "%.1f", n/m}')/min)"
+  if [ "$n" -gt 0 ]; then
+    echo; echo "Códigos:";  awk '{print $9}' "$tmp" | sort | uniq -c | sort -rn | head -n 10
+    echo; echo "URL (sin ?…, 120 car.):"
+    awk '{u=$7; sub(/\?.*/, "", u); print substr(u, 1, 120)}' "$tmp" | sort | uniq -c | sort -rn | head -n 15
+    echo; echo "URL con 5xx:"
+    awk '$9 ~ /^5/ {u=$7; sub(/\?.*/, "", u); print $9, substr(u, 1, 120)}' "$tmp" | sort | uniq -c | sort -rn | head -n 10
+    echo; echo "IP:";        awk '{print $1}' "$tmp" | sort | uniq -c | sort -rn | head -n 10
+    echo; echo "User-Agent (150 car.):"
+    awk -F'"' '{print substr($6, 1, 150)}' "$tmp" | sort | uniq -c | sort -rn | head -n 10
+  fi
+  rm -f "$tmp"
+}
+
+php_() {
+  local m=$1
+  t "PHP lento (>3 s): últimos $m min de $SLOW"
+  [ -r "$SLOW" ] || { echo "no existe $SLOW"; return; }
+  echo "Tamaño del log: $(du -h "$SLOW" | cut -f1)"
+  # Cada entrada empieza por «[18-Dec-2026 17:22:01]  [pool www] pid N»; luego script_filename
+  # y la pila (la 1.ª línea con [0x…] es la función donde estaba parado).
+  tail -n 300000 "$SLOW" | awk -v sellos="$(sellos "$m" '%d-%b-%Y %H:%M' | tr '\n' '|')" '
+    BEGIN { k = split(sellos, s, "|"); for (i = 1; i <= k; i++) if (s[i] != "") ok[s[i]] = 1 }
+    /^\[[0-9][0-9]-[A-Z][a-z][a-z]-[0-9][0-9][0-9][0-9] / {
+      dentro = (substr($0, 2, 17) in ok); if (dentro) n++; marco = 0; next }
+    !dentro { next }
+    /^script_filename = / { sc[$3]++; next }
+    /^\[0x/ && !marco { marco = 1; f = $2 " " $3; sub(/^.*\/wp-content\//, "wp-content/", f); fn[f]++ }
+    END {
+      printf "Entradas: %d\n\nScripts:\n", n
+      for (x in sc) printf "%7d %s\n", sc[x], x | "sort -rn | head -n 10"; close("sort -rn | head -n 10")
+      print "\nDónde estaba parado (1.ª línea de la pila):"
+      for (x in fn) printf "%7d %s\n", fn[x], x | "sort -rn | head -n 15"
+    }'
+}
+
+updraft() {
+  t "UpdraftPlus: $UP"
+  if [ ! -d "$UP" ]; then echo "no existe"; return; fi
+  echo "Total: $(du -sh "$UP" | cut -f1) en $(find "$UP" -type f | wc -l) ficheros"
+  find "$UP" -maxdepth 1 -type f -printf '%TY-%Tm-%Td %TH:%TM\t%s\t%f\n' | sort |
+    awk -F'\t' '{printf "%s  %10.1f MB  %s\n", $1, $2/1048576, $3}' | tail -n 40
+}
+
+[ "$(id -u)" = 0 ] || { echo "z4-diag-lectura: hace falta root (sudo)" >&2; exit 1; }
+[ $# -ge 1 ] && [ $# -le 2 ] || uso
+o=$1; m=${2:-}
+if [ -n "$m" ]; then
+  [[ $m =~ ^[0-9]{1,4}$ ]] && [ "$m" -ge 1 ] && [ "$m" -le 1440 ] || uso
+  case $o in nginx|php|todo) ;; *) uso ;; esac
+fi
+case $o in
+  resumen) resumen ;;
+  mysql)   mysql_ ;;
+  nginx)   nginx_ "${m:-15}" ;;
+  php)     php_ "${m:-60}" ;;
+  updraft) updraft ;;
+  todo)    resumen; mysql_; nginx_ "${m:-15}"; php_ "${m:-60}"; updraft ;;
+  *)       uso ;;
+esac
