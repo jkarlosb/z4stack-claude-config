@@ -1,0 +1,15 @@
+{
+  "hooks": {
+    "PermissionRequest": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/usr/local/bin/z4-permiso-hook",
+            "timeout": 960
+          }
+        ]
+      }
+    ]
+  }
+}

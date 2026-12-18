@@ -1,0 +1,109 @@
+#!/bin/bash
+# z4-permiso — pide a Carlos por Telegram (botón en su privado) un permiso de Claude Code y devuelve su decisión.
+# Lo lanza z4-permiso-hook (hook PermissionRequest de la política gestionada) así:
+#   sudo -n -u tg_puerta /usr/local/bin/z4-permiso   con la entrada del hook (JSON) por stdin.
+# Corre como tg_puerta porque es quien tiene el token del bot. Solo manda y edita mensajes (sendMessage,
+# editMessageText): no lee Telegram; el clic lo recoge la puerta (parche z4-permiso de z4-plugin.patch).
+#
+# Pasos:
+#  1. Crea un id aleatorio de 128 bits y /var/lib/z4-telegram/permisos/<id>.pend (carpeta de tg_puerta, 700: agent
+#     no puede escribir ahí, así que no puede fabricar un veredicto).
+#  2. Manda a cada persona de allowFrom de access.json (solo Carlos) el mensaje: herramienta, orden real (o fichero,
+#     URL…), descripción, carpeta, tarea y sesión, con los botones ✅ Permitir / ❌ Denegar (z4perm:allow|deny:<id>).
+#  3. Espera hasta 15 min a que la puerta escriba <id>.veredicto. La puerta solo lo escribe si el clic llega por
+#     privado, de alguien de allowFrom, con <id>.pend vivo, y una sola vez.
+#  4. allow → escribe en stdout la decisión «allow» para Claude Code; deny → «deny» con un mensaje para Claude.
+#     Caducado (15 min) o TERM (Esc en la sesión, o el timeout del hook) → edita el mensaje y sale sin decisión:
+#     queda el aviso de permiso de siempre (app o Remote Control).
+#  5. Al salir borra <id>.pend y <id>.veredicto: un clic tardío ya no vale.
+# Sale siempre con 0 (salvo usuario equivocado): un hook que sale con 2 bloquearía la herramienta.
+# Registro en journald, etiqueta z4-permiso (qué se pidió, a quién, qué se decidió). Ver: journalctl -t z4-permiso
+# Limitación medida (18-dic-2026): si se contesta antes en la app, Claude Code no corta el hook; el mensaje sigue
+# con botones hasta que caduca y pulsarlo no tiene efecto. El texto lo avisa.
+set -uo pipefail
+export PATH=/usr/bin:/bin
+ESTADO=/var/lib/z4-telegram; DIR=$ESTADO/permisos; ESPERA=900
+[ "$(id -un)" = tg_puerta ] || { echo "z4-permiso: solo como tg_puerta (sudo -n -u tg_puerta …)" >&2; exit 1; }
+umask 077
+
+entrada=$(head -c 200000)
+printf '%s' "$entrada" | jq -e 'type == "object"' >/dev/null 2>&1 || exit 0
+token=$(awk -F= '/^TELEGRAM_BOT_TOKEN=/{print $2; exit}' "$ESTADO/.env")
+[ -n "$token" ] || exit 0
+mapfile -t chats < <(jq -r '.allowFrom[]? | tostring | select(test("^[0-9]+$"))' "$ESTADO/access.json" 2>/dev/null)
+[ "${#chats[@]}" -gt 0 ] || exit 0
+[ -d "$DIR" ] && [ ! -L "$DIR" ] || exit 0
+
+id=$(od -An -tx1 -N16 /dev/urandom | tr -d ' \n')
+[[ $id =~ ^[0-9a-f]{32}$ ]] || exit 0
+pend=$DIR/$id.pend; ver=$DIR/$id.veredicto
+: > "$pend" || exit 0
+
+# Qué se pide: lo mismo que apunta z4-tg-accion, sin cortar la orden hasta 3000 caracteres (Telegram admite 4096).
+caduca=$(date -d "+$ESPERA seconds" '+%H:%M')
+texto=$(printf '%s' "$entrada" | jq -r --arg caduca "$caduca" '
+  def corta(n): if type == "string" then . else tojson end | if length > n then .[:n] + "…" else . end;
+  (.tool_input // {}) as $i
+  | (.tool_name // "?") as $t
+  | (if   $t == "Bash"                        then $i.command
+     elif ($t | test("^(Read|Write|Edit)$"))  then $i.file_path
+     elif $t == "WebFetch"                    then $i.url
+     elif $t == "WebSearch"                   then $i.query
+     else $i end | corta(3000)) as $que
+  | "🔐 Claudina pide permiso (\($t))\n\n\($que)"
+    + (if ($i.description // "") != "" then "\n\nPara qué: \($i.description | corta(300))" else "" end)
+    + "\n\nCarpeta: \(.cwd // "?")"
+    + "\nTarea: \(if (.z4_tarea // "") != "" then .z4_tarea else "(sin tarea de Telegram)" end)"
+    + "\nSesión: \((.session_id // "?")[:8])"
+    + "\n\nCaduca a las \($caduca). Si ya has contestado en la app, estos botones no hacen nada.\n(prototipo, 18-dic-2026)"')
+[ -n "$texto" ] || { rm -f "$pend"; exit 0; }
+botones=$(jq -cn --arg id "$id" '{inline_keyboard: [[{text: "✅ Permitir", callback_data: "z4perm:allow:\($id)"},
+                                                      {text: "❌ Denegar",  callback_data: "z4perm:deny:\($id)"}]]}')
+
+# La URL lleva el token: va por -K (stdin) para que no se vea en la lista de procesos (como z4-telegram-enviar).
+api() { local metodo=$1; shift
+  printf 'url = "https://api.telegram.org/bot%s/%s"\n' "$token" "$metodo" | curl -sS --max-time 20 -K - "$@" 2>/dev/null; }
+reg=$(printf '%s' "$entrada" | jq -c '{tool: .tool_name, sesion: .session_id, cwd, tarea: .z4_tarea,
+  que: ((.tool_input.command // .tool_input.file_path // .tool_input.url // .tool_input) | tostring | .[:2000])}' 2>/dev/null)
+[ -n "$reg" ] || reg='{}'
+apunta() { jq -cn --arg ev "$1" --arg id "$id" --arg datos "${2:-}" --argjson e "$reg" '{ev: $ev, id: $id, datos: $datos} + $e' \
+  | logger -t z4-permiso 2>/dev/null || true; }
+
+declare -A enviados=()
+for c in "${chats[@]}"; do
+  r=$(api sendMessage --form-string "chat_id=$c" --form-string "text=$texto" --form-string "reply_markup=$botones")
+  m=$(printf '%s' "$r" | jq -r 'select(.ok == true) | .result.message_id // empty' 2>/dev/null)
+  [ -n "$m" ] && enviados[$c]=$m
+done
+if [ "${#enviados[@]}" -eq 0 ]; then apunta no_enviado; rm -f "$pend"; exit 0; fi
+apunta pide "${!enviados[*]}"
+
+# Edita los mensajes (quita los botones al no pasar reply_markup) y borra los ficheros de la petición.
+cierra() { local c
+  for c in "${!enviados[@]}"; do
+    api editMessageText --form-string "chat_id=$c" --form-string "message_id=${enviados[$c]}" \
+      --form-string "text=$texto"$'\n\n'"$1" >/dev/null
+  done
+  rm -f "$pend" "$ver"; }
+# shellcheck disable=SC2329  # se llama desde trap
+cancelado() { trap '' TERM INT HUP; cierra "🚫 Cancelado en la sesión ($(date +%H:%M))"; apunta cancelado "$1"; exit 0; }
+trap 'cancelado TERM' TERM; trap 'cancelado INT' INT; trap 'cancelado HUP' HUP
+
+fin=$(( $(date +%s) + ESPERA ))
+while [ "$(date +%s)" -lt "$fin" ]; do
+  if [ -f "$ver" ]; then
+    d=$(head -c 10 "$ver" | tr -d '[:space:]')
+    rm -f "$pend" "$ver"   # la puerta ya ha editado el mensaje (✅/❌ y sin botones)
+    apunta veredicto "$d"
+    case "$d" in
+      allow) printf '%s\n' '{"hookSpecificOutput":{"hookEventName":"PermissionRequest","decision":{"behavior":"allow"}}}' ;;
+      deny)  printf '%s\n' '{"hookSpecificOutput":{"hookEventName":"PermissionRequest","decision":{"behavior":"deny","message":"Carlos lo ha denegado desde Telegram. No lo intentes de otra forma: pregúntale qué prefiere."}}}' ;;
+    esac
+    exit 0
+  fi
+  sleep 1 & wait $!   # con wait, el TERM se atiende enseguida y no al acabar el sleep
+done
+trap '' TERM INT HUP
+cierra "⌛ Caducado ($(date +%H:%M)): contesta en la app."
+apunta caducado
+exit 0

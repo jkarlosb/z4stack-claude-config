@@ -218,7 +218,48 @@
        default:
          return {
            content: [{ type: 'text', text: `unknown tool: ${req.params.name}` }],
-@@ -753,7 +900,7 @@
+@@ -737,6 +884,40 @@
+ // Security mirrors the text-reply path: allowFrom must contain the sender.
+ bot.on('callback_query:data', async ctx => {
+   const data = ctx.callbackQuery.data
++  // Z4 (parche z4-permiso, 18-dic-2026): botones del hook PermissionRequest de las sesiones de agent
++  // (z4-permiso-hook → z4-permiso, como tg_puerta). Solo valen por privado y de alguien de allowFrom (Carlos).
++  // El veredicto se escribe una sola vez (flag 'wx') en /var/lib/z4-telegram/permisos/<id>.veredicto y solo si
++  // z4-permiso sigue esperando (<id>.pend de menos de 15 min). agent no puede escribir en esa carpeta (tg_puerta, 700).
++  const z4p = /^z4perm:(allow|deny):([0-9a-f]{32})$/.exec(data)
++  if (z4p) {
++    const [, decision, id] = z4p
++    const quien = String(ctx.from.id)
++    const privado = ctx.callbackQuery.message?.chat.type === 'private'
++    if (!privado || !loadAccess().allowFrom.includes(quien)) {
++      process.stderr.write(`z4-permiso ${JSON.stringify({ ev: 'rechazado', id, decision, quien, privado })}\n`)
++      await ctx.answerCallbackQuery({ text: 'No autorizado.' }).catch(() => {})
++      return
++    }
++    const dir = join(STATE_DIR, 'permisos')
++    let vale = false
++    try { vale = Date.now() - statSync(join(dir, `${id}.pend`)).mtimeMs < 900_000 } catch {}
++    if (vale) {
++      try { writeFileSync(join(dir, `${id}.veredicto`), `${decision}\n`, { flag: 'wx', mode: 0o600 }) } catch { vale = false }
++    }
++    process.stderr.write(`z4-permiso ${JSON.stringify({ ev: vale ? 'veredicto' : 'sin_efecto', id, decision, quien })}\n`)
++    if (!vale) {
++      await ctx.answerCallbackQuery({ text: 'Esta petición ya no está abierta.' }).catch(() => {})
++      await ctx.editMessageReplyMarkup().catch(() => {})
++      return
++    }
++    const hora = new Date().toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Madrid' })
++    const etiqueta = decision === 'allow' ? `✅ Permitido (${hora})` : `❌ Denegado (${hora})`
++    await ctx.answerCallbackQuery({ text: etiqueta }).catch(() => {})
++    // Sin reply_markup: quita los botones. Si el texto no cabe, al menos quita los botones.
++    await ctx.editMessageText(`${ctx.callbackQuery.message?.text ?? ''}\n\n${etiqueta}`)
++      .catch(() => ctx.editMessageReplyMarkup().catch(() => {}))
++    return
++  }
+   const m = /^perm:(allow|deny|more):([a-km-z]{5})$/.exec(data)
+   if (!m) {
+     await ctx.answerCallbackQuery().catch(() => {})
+@@ -753,7 +934,7 @@
    if (behavior === 'more') {
      const details = pendingPermissions.get(request_id)
      if (!details) {
@@ -227,7 +268,7 @@
        return
      }
      const { tool_name, description, input_preview } = details
-@@ -764,13 +911,12 @@
+@@ -764,13 +945,12 @@
        prettyInput = input_preview
      }
      const expanded =
@@ -246,7 +287,7 @@
      await ctx.editMessageText(expanded, { reply_markup: keyboard }).catch(() => {})
      await ctx.answerCallbackQuery().catch(() => {})
      return
-@@ -781,7 +927,7 @@
+@@ -781,7 +961,7 @@
      params: { request_id, behavior },
    })
    pendingPermissions.delete(request_id)
@@ -255,7 +296,7 @@
    await ctx.answerCallbackQuery({ text: label }).catch(() => {})
    // Replace buttons with the outcome so the same request can't be answered
    // twice and the chat history shows what was chosen.
-@@ -931,7 +1077,11 @@
+@@ -931,7 +1111,11 @@
    // pending permission request, emit the structured event instead of
    // relaying as chat. The sender is already gate()-approved at this point
    // (non-allowlisted senders were dropped above), so we trust the reply.
@@ -268,7 +309,7 @@
    if (permMatch) {
      void mcp.notification({
        method: 'notifications/claude/channel/permission',
-@@ -965,6 +1115,10 @@
+@@ -965,6 +1149,10 @@
  
    const imagePath = downloadImage ? await downloadImage() : undefined
  
@@ -279,7 +320,7 @@
    // image_path goes in meta only — an in-content "[image attached — read: PATH]"
    // annotation is forgeable by any allowlisted sender typing that string.
    mcp.notification({
-@@ -985,6 +1139,22 @@
+@@ -985,6 +1173,22 @@
            ...(attachment.mime ? { attachment_mime: attachment.mime } : {}),
            ...(attachment.name ? { attachment_name: attachment.name } : {}),
          } : {}),
@@ -302,7 +343,7 @@
        },
      },
    }).catch(err => {
-@@ -998,6 +1168,104 @@
+@@ -998,6 +1202,104 @@
    process.stderr.write(`telegram channel: handler error (polling continues): ${err.error}\n`)
  })
  

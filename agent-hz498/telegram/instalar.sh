@@ -39,6 +39,9 @@ install -d -m 750 -o root -g root /etc/z4
 # el token ni la lista); los demás solo pueden atravesarla para leer las fotos de inbox.
 install -d -m 1771 -o root -g tg_puerta /var/lib/z4-telegram
 install -d -m 750 -o tg_puerta -g z4bandeja /var/lib/z4-telegram/inbox
+# Aprobar permisos por Telegram (18-dic-2026): peticiones (<id>.pend) y veredictos (<id>.veredicto). Solo tg_puerta:
+# los escribe la puerta al pulsar Carlos y los lee z4-permiso; agent no puede fabricar un veredicto.
+install -d -m 700 -o tg_puerta -g tg_puerta /var/lib/z4-telegram/permisos
 
 echo "== Token y lista de acceso"
 [ -s /etc/z4/telegram-bot.env ] || { echo "Falta /etc/z4/telegram-bot.env (TELEGRAM_BOT_TOKEN=…)" >&2; exit 1; }
@@ -102,7 +105,7 @@ echo 'e /var/lib/z4-telegram/inbox - - - 3d' > /etc/tmpfiles.d/z4-telegram.conf
 chmod 644 /etc/tmpfiles.d/z4-telegram.conf
 
 echo "== Scripts"
-install -m 755 -o root -g root z4-telegram-puerta z4-tarea z4-telegram-enviar z4-centralita z4-transcribir z4-pendientes z4-tg-accion z4-tg-registro /usr/local/bin/
+install -m 755 -o root -g root z4-telegram-puerta z4-tarea z4-telegram-enviar z4-centralita z4-transcribir z4-pendientes z4-tg-accion z4-tg-registro z4-permiso z4-permiso-hook /usr/local/bin/
 # z4-tg-instalar (17-dic-2026): instala desde un commit; en sbin, solo para root.
 install -m 755 -o root -g root z4-tg-instalar /usr/local/sbin/z4-tg-instalar
 install -d -m 755 /usr/local/lib/z4-telegram/bin
@@ -114,6 +117,12 @@ echo "== Registro: hook de acciones en la política gestionada de Claude Code (e
 install -d -m 755 -o root -g root /etc/claude-code/managed-settings.d
 jq -e . managed-registro.json >/dev/null
 install -m 644 -o root -g root managed-registro.json /etc/claude-code/managed-settings.d/z4-telegram-registro.json
+
+echo "== Aprobar permisos por Telegram: hook PermissionRequest (prototipo, solo /home/agent/prueba-permiso)"
+# Apagarlo al momento sin reinstalar: rm /etc/claude-code/managed-settings.d/z4-permiso.json
+jq -e . z4-permiso.json >/dev/null
+bash -n z4-permiso; bash -n z4-permiso-hook
+install -m 644 -o root -g root z4-permiso.json /etc/claude-code/managed-settings.d/z4-permiso.json
 
 echo "== Centralita (telegram_agent)"
 install -d -m 750 -o telegram_agent -g telegram_agent /home/telegram_agent/trabajo

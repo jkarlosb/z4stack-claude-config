@@ -1,0 +1,24 @@
+#!/bin/bash
+# z4-permiso-hook — hook PermissionRequest (política gestionada: /etc/claude-code/managed-settings.d/z4-permiso.json)
+# que pide a Carlos por Telegram, con un botón en su privado, el permiso que Claude Code va a pedir en una sesión de agent.
+# Diseño (Carlos, 18-dic-2026): solo botón en el privado de Carlos; lo estructural ya lo cubren los certificados cortos
+# (agent-web, agent-root) que firma Carlos con la CA de hardware: un botón nunca da más de lo que permite su firma.
+#
+# PROTOTIPO (18-dic-2026): solo actúa en sesiones del usuario agent cuyo cwd esté en /home/agent/prueba-permiso.
+# En cualquier otro caso sale enseguida sin decir nada (sin decisión = el aviso de permiso de siempre).
+#
+# Cómo funciona: Claude Code enseña el aviso de permiso y a la vez lanza este hook; gana el primero que conteste
+# (medido el 18-dic-2026: ~/work/.claude/hechos.md, «Hooks de Claude Code»). El hook pasa la petición tal cual
+# (más Z4_TAREA, solo para enseñarla) a z4-permiso, que corre como tg_puerta (tiene el token del bot): manda el
+# mensaje con los botones, espera el clic hasta 15 min y escribe en stdout la decisión para Claude Code.
+# exec: así el TERM de Claude Code (Esc, o el timeout de 960 s) le llega a sudo, que se lo pasa a z4-permiso.
+# Nunca sale con 2 (en un hook, 2 = bloquear): sin sudo o con error, 1 = sin decisión.
+# Quitarlo al momento: sudo rm /etc/claude-code/managed-settings.d/z4-permiso.json
+set -u
+D=/home/agent/prueba-permiso
+[ "$(id -un)" = agent ] || exit 0
+entrada=$(head -c 200000)
+cwd=$(printf '%s' "$entrada" | /usr/bin/jq -r '.cwd // empty' 2>/dev/null)
+case "$cwd" in "$D"|"$D"/*) ;; *) exit 0 ;; esac
+entrada=$(printf '%s' "$entrada" | /usr/bin/jq -c --arg t "${Z4_TAREA:-}" '. + {z4_tarea: $t}' 2>/dev/null) || exit 0
+exec /usr/bin/sudo -n -u tg_puerta /usr/local/bin/z4-permiso <<<"$entrada"
