@@ -1,0 +1,27 @@
+#!/bin/bash
+# z4-prueba-permreq — hook PermissionRequest SOLO DE PRUEBA (18-dic-2026): mide cuánto deja esperar Claude Code
+# a un hook PermissionRequest y qué pasa con el aviso de permiso mientras espera.
+# Inerte fuera de la prueba: si no es el usuario agent o la sesión no está en /home/agent/prueba-permreq, sale
+# enseguida sin decir nada (sin decisión = el aviso de permiso de siempre). Se quita con instalar.sh --quitar.
+set -u
+D=/home/agent/prueba-permreq
+[ "$(id -un)" = agent ] || exit 0
+entrada=$(head -c 65536)
+cwd=$(printf '%s' "$entrada" | /usr/bin/jq -r '.cwd // empty' 2>/dev/null)
+case "$cwd" in "$D"|"$D"/*) ;; *) exit 0 ;; esac
+# En la prueba: cuánto esperar y qué contestar, de $cwd/espera ("<segundos> <allow|deny|nada>"; por defecto 30 allow).
+read -r seg dec < "$cwd/espera" 2>/dev/null || true
+[[ ${seg:-} =~ ^[0-9]+$ ]] || seg=30
+case "${dec:-}" in allow|deny|nada) ;; *) dec=allow ;; esac
+log="$cwd/registro.log"; t0=$(date +%s)
+apunta() { printf '%s pid=%s t=+%ss %s\n' "$(date '+%F %T')" "$$" "$(( $(date +%s) - t0 ))" "$*" >> "$log"; }
+# shellcheck disable=SC2064  # $s se expande a propósito al poner la trampa
+for s in TERM INT HUP PIPE; do trap "apunta 'señal $s'; exit 143" "$s"; done
+apunta "inicio herramienta=$(printf '%s' "$entrada" | /usr/bin/jq -r '.tool_name') espera=${seg}s decision=$dec orden=$(printf '%s' "$entrada" | /usr/bin/jq -c '.tool_input.command // .tool_input' | head -c 200)"
+i=0; while [ "$i" -lt "$seg" ]; do sleep 1; i=$((i+1)); done
+apunta "fin, contesto $dec"
+case "$dec" in
+  allow) printf '%s\n' '{"hookSpecificOutput":{"hookEventName":"PermissionRequest","decision":{"behavior":"allow"}}}' ;;
+  deny)  printf '%s\n' '{"hookSpecificOutput":{"hookEventName":"PermissionRequest","decision":{"behavior":"deny","message":"Denegado por la prueba"}}}' ;;
+esac
+exit 0
