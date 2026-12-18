@@ -2,6 +2,11 @@
 
 Plan completo: `staging-hz499/.claude/pendientes.md` → «Alta de `agent-hz498`…» → «6-dic, 03:40» (vía libre de Carlos, pasos 6-9). Aquí, solo lo abierto (limpieza del 14-dic: lo cerrado está en los historiales que se nombran en cada bloque).
 
+## Máximo de tareas `tg-*` y seguridad de las cuentas del equipo (Carlos, 18-dic-2026)
+18-dic-2026, 17:23 — Carlos (Claude); sesión «Límite de tareas Telegram y seguridad de cuentas», https://claude.ai/code/session_01RiKWLixEBSaWky43vh43FE, id local `784fbc63-ff11-531c-95e2-fb92353b60fb`.
+- **Máximo de tareas:** subir `MAX` de `z4-tarea` (hoy 5) a lo que aguante hz498 (3,8 GB) hasta la mudanza a agent-hz511. Medido el 18-dic, 17:21: 1.406 MB disponibles, swap 1.714 de 2.047 MB; las 5 `tg-*`, 121-183 MB cada una; 5 sesiones web del 10 al 14-dic paradas siguen vivas (~0,9 GB entre RAM y swap). Propuesta: 7, y los mensajes de la centralita sin el «5» fijo. **Falta: OK de Carlos.**
+- **Seguridad de las cuentas de Aida y Nuria** (Google Workspace, Google personal y Telegram): passkeys, fuera el SMS como segundo paso y verificación en dos pasos de Telegram; Claude las guía paso a paso cuando puedan y les pide una tarea en Asana. **Falta: OK de Carlos a la recomendación y al mensaje.**
+
 ## IMPORTANTE: auditoría de `z4-firma` (Carlos, 15-dic-2026; cuándo, lo dice Carlos)
 - **15-dic, 21:1x (Carlos):** OK a la medida inmediata (no actualizar `z4-firma` y mirar él `ssh-keygen -Lf` de cada certificado). Sobre la auditoría: «no es tan urgente. Lo miramos más adelante, ya te diré». La regla «congelar antes de revisar» ya está en el global (H).
 15-dic-2026, 20:3x — Carlos (Claude); sesión «z4-firma audit y pendientes», https://claude.ai/code/session_01RiKWLjVrwwrmawkfBeDkUj, id local `fb3157f6-996a-534a-9715-65554d391bb0`.
