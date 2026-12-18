@@ -41,11 +41,14 @@ if [ -e "$PR" ] || [ -e "$S" ] || [ -e "$W" ] || [ -e "$L" ]; then echo "ya exis
 sshd -t || { echo "sshd -t ya falla antes de tocar nada: no sigo"; exit 3; }
 
 # 0) CA de Z4: si ya está, se usa su fichero; si no, se pone (90-z4-ca.conf o arriba del sshd_config)
-CAF=$(grep -rliE '^[[:space:]]*TrustedUserCAKeys[[:space:]]' "$SC" /etc/ssh/sshd_config.d 2>/dev/null | head -n 1 || true)
+# Solo lo que lee sshd: sshd_config y los *.conf (no las copias .bck-*; staging-hz499, 18-dic-2026).
+CAF=$(grep -liE '^[[:space:]]*TrustedUserCAKeys[[:space:]]' "$SC" /etc/ssh/sshd_config.d/*.conf 2>/dev/null | head -n 1 || true)
 PUSO_CA=""
 if [ -n "$CAF" ]; then
   F=$CAF
-  sshd -T -C "user=$U,host=x,addr=54.38.78.60" | grep -qi "^authorizedprincipalsfile $PD/%u" ||
+  # A una variable y sin grep -q: con pipefail, grep -q corta la tubería y sshd -T «falla» (18-dic-2026)
+  APF=$(sshd -T -C "user=$U,host=x,addr=54.38.78.60" | awk '$1 == "authorizedprincipalsfile" {print $2}')
+  [ "$APF" = "$PD/%u" ] ||
     { echo "Hay CA en $F pero AuthorizedPrincipalsFile no es $PD/%u: revisarlo a mano"; exit 4; }
   install -d -o root -g root -m 755 "$PD"
   echo "CA ya configurada en $F"
@@ -140,9 +143,9 @@ if SSH_ORIGINAL_COMMAND="nginx 5; id" sudo -u "$U" --preserve-env=SSH_ORIGINAL_C
   echo "ERROR: z4-diag-sesion acepta órdenes raras"; exit 17
 fi
 echo "z4-diag-sesion rechaza órdenes raras"
-if sshd -T -C user=$U,host=x,addr=54.38.78.60 | grep -qiE '^allowusers '; then
-  sshd -T -C user=$U,host=x,addr=54.38.78.60 | grep -qiE "^allowusers .*\b$U\b" ||
-    echo "AVISO: hay AllowUsers y no incluye $U: añadirlo a mano (A.4) o no podrá entrar"
+AU=$(sshd -T -C user=$U,host=x,addr=54.38.78.60 | awk '$1 == "allowusers" {print $2}')
+if [ -n "$AU" ] && ! grep -qx "$U" <<< "$AU"; then
+  echo "AVISO: hay AllowUsers y no incluye $U: añadirlo a mano (A.4) o no podrá entrar"
 fi
 id "$U"
 stat -c '%a %U:%G %n' "/home/$U" "$PR" "$S" "$W" "$L" "$B"
