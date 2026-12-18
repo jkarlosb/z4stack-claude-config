@@ -6,6 +6,9 @@
   --trozos a:1+3                                sube solo las líneas 1 y 3 de un trozo que solo añade
                                                 (contadas entre sus líneas «+»; para no subir la línea
                                                 de otra sesión pegada a las tuyas; Carlos, 18-dic-2026)
+  --solo-pendientes                             (sync.sh --pendientes) se niega si algún trozo no es de un
+                                                <servidor>/<proyecto>/claude/pendientes.md o si hay --commits:
+                                                esos se suben sin OK de Carlos (Carlos, 18-dic-2026)
 
 Un trozo es un grupo de líneas cambiadas de un fichero respaldado. Su hash sale del contenido, no de
 la posición: si otra sesión escribe en otro sitio no cambia; si alguien toca esas líneas, sí, y no se
@@ -144,7 +147,10 @@ def lista(rev):
           '  sync.sh --si "tipo: mensaje" --trozos <hash,hash> [--commits <hash,hash>]')
 
 
-def monta(rev, mensaje, elegidos, commits):
+PENDIENTES = re.compile(r"[^/]+/[^/]+/claude/pendientes\.md")
+
+
+def monta(rev, mensaje, elegidos, commits, solo_pendientes=False):
     """Devuelve (commit nuevo, {ruta global: contenido subido})."""
     punta = rev
     pend = [c for c, _ in sin_subir(rev)]
@@ -180,6 +186,12 @@ def monta(rev, mensaje, elegidos, commits):
         if faltan:
             fin(f"estos trozos han cambiado desde que los viste o ya están subidos: {', '.join(sorted(faltan))}.\n"
                 "Vuelve a ejecutar sync.sh --trozos, enséñale a Carlos los tuyos y pide su OK.")
+        if solo_pendientes:
+            otros = sorted(repo for repo, d in datos.items()
+                           if set(d[3]) & elegidos and not PENDIENTES.fullmatch(repo))
+            if otros:
+                fin(f"--pendientes solo sube trozos de un .claude/pendientes.md de proyecto; estos no lo son: "
+                    f"{', '.join(otros)}.\nEsos se enseñan a Carlos y, con su OK, van con --si.")
         with tempfile.TemporaryDirectory() as tmp:
             indice = {"GIT_INDEX_FILE": f"{tmp}/indice"}
             git("read-tree", punta, env=indice)
@@ -219,8 +231,11 @@ def main():
     p.add_argument("--si", metavar="MENSAJE")
     p.add_argument("--trozos", default="")
     p.add_argument("--commits", default="")
+    p.add_argument("--solo-pendientes", action="store_true")
     o = p.parse_args()
     el, co = ([x for x in v.split(",") if x] for v in (o.trozos, o.commits))
+    if o.solo_pendientes and (co or not el or o.si is None):
+        fin("--pendientes sube solo trozos de pendientes: sin --commits y con --trozos a,b")
     rama = texto("rev-parse", "--abbrev-ref", "HEAD@{upstream}")
     remoto, nombre = rama.split("/", 1)
     git("fetch", "-q", remoto)
@@ -231,7 +246,7 @@ def main():
         fin("di qué subir con --trozos o --commits")
     for intento in range(3):    # si otra sesión sube a la vez, se rehace encima de lo suyo
         rev = texto("rev-parse", rama)
-        nuevo, subidos = monta(rev, o.si, el, co)
+        nuevo, subidos = monta(rev, o.si, el, co, o.solo_pendientes)
         if subprocess.run(["git", "-C", str(R), "push", "-q", remoto, f"{nuevo}:refs/heads/{nombre}"]).returncode == 0:
             break
         git("fetch", "-q", remoto)

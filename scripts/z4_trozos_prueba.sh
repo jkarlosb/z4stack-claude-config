@@ -61,4 +61,21 @@ ok "fichero nuevo sin salto final y fichero borrado" '[ "$(rem global/skills/z4-
 mv "$P" "$T/p"; ok "carpeta vacía: avisa y no propone borrar" './sync.sh --trozos > "$T/o"; grep -q "está vacía" "$T/o" && ! grep -q "Trozo.*pendientes" "$T/o"'; mv "$T/p" "$P"
 r0=$(git ls-remote "$T/remoto.git" main); ./sync.sh --si x --trozos zzz >/dev/null 2>&1; ./sync.sh --si --trozos "$f" >/dev/null 2>&1; ./sync.sh --trozos "$f" >/dev/null 2>&1
 ok "hash inventado, sin mensaje o sin --si: no sube" '[ "$r0" = "$(git ls-remote "$T/remoto.git" main)" ]'
+# --pendientes (Carlos, 18-dic-2026): solo trozos de un claude/pendientes.md de proyecto, sin --commits
+sed -i '3a MIO pend' "$P"; echo 'MIO hecho' > "$HOME/w/.claude/hechos.md"; printf '\nMIA skill\n' >> "$HOME/.claude/skills/z4-b/SKILL.md"
+p1=$(hash 'MIO pend'); h1=$(hash 'MIO hecho'); s1=$(hash 'MIA skill'); r0=$(git ls-remote "$T/remoto.git" main)
+ok "hay trozos de pendientes, hechos y skill" '[ -n "$p1" ] && [ -n "$h1" ] && [ -n "$s1" ]'
+out=$(./sync.sh --pendientes "docs: hechos" --trozos "$h1" 2>&1); e=$?
+ok "--pendientes rechaza un trozo de hechos.md" '[ $e -ne 0 ] && grep -q "no lo son: srv/w/claude/hechos.md" <<<"$out" && [ "$r0" = "$(git ls-remote "$T/remoto.git" main)" ]'
+./sync.sh --pendientes "docs: skill" --trozos "$s1" >/dev/null 2>&1; e=$?
+ok "--pendientes rechaza un trozo de una skill" '[ $e -ne 0 ] && [ "$r0" = "$(git ls-remote "$T/remoto.git" main)" ]'
+./sync.sh --pendientes "docs: mezcla" --trozos "$p1,$h1" >/dev/null 2>&1; e=$?
+ok "--pendientes rechaza la mezcla y no sube ni lo de pendientes" '[ $e -ne 0 ] && [ "$r0" = "$(git ls-remote "$T/remoto.git" main)" ]'
+echo cod3 > scripts/tres.sh; git add scripts/tres.sh; git commit -qm "feat: tres"; c3=$(git rev-parse --short HEAD)
+./sync.sh --pendientes "docs: con commit" --trozos "$p1" --commits "$c3" >/dev/null 2>&1; e1=$?
+./sync.sh --si "docs: x" --pendientes "docs: y" --trozos "$p1" >/dev/null 2>&1; e2=$?
+./sync.sh --pendientes "docs: sin trozos" >/dev/null 2>&1; e3=$?
+ok "--pendientes con --commits, con --si o sin --trozos: no sube" '[ $e1 -ne 0 ] && [ $e2 -ne 0 ] && [ $e3 -ne 0 ] && [ "$r0" = "$(git ls-remote "$T/remoto.git" main)" ]'
+./sync.sh --pendientes "docs: pendientes" --trozos "$p1" 2>&1 | tail -1
+ok "--pendientes sube un trozo de pendientes y nada más" 'rem srv/w/claude/pendientes.md | grep -q "MIO pend" && ! rem srv/w/claude/hechos.md 2>/dev/null && ! rem global/skills/z4-b/SKILL.md | grep -q "MIA skill" && ! rem scripts/tres.sh 2>/dev/null'
 ok "lo ajeno nunca ha salido" '! git grep -q AJEN origin/main'

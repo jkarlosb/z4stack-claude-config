@@ -73,6 +73,8 @@ Para deshacer el ajuste: `cp -p ~/.claude/settings.json-bck-AAAAMMDD ~/.claude/s
 ```bash
 ~/claude-config/sync.sh --trozos                                      # lista los cambios sin subir, con su código
 ~/claude-config/sync.sh --si "docs: qué ha cambiado" --trozos a1b2,c3d4  # sube solo esos (lo normal)
+~/claude-config/sync.sh --pendientes "docs: pendientes" --trozos a1b2  # solo trozos de un .claude/pendientes.md:
+                                                                      # sin OK de Carlos (18-dic-2026); rechaza los demás
 
 ~/claude-config/sync.sh                                               # enseña todo lo que cambiaría, con su huella
 ~/claude-config/sync.sh --si "docs: qué ha cambiado" --huella <h>     # lo aplica y lo sube todo junto

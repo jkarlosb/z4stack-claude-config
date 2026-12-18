@@ -6,6 +6,8 @@
 #   sync.sh --trozos          lista los cambios sin subir, uno a uno y con su hash
 #   sync.sh --si "mensaje" --trozos a,b [--commits c]  sube solo esos, aunque otra sesión tenga cambios
 #                             a medias (scripts/z4_trozos.py). Es la forma normal de subir lo de una sesión.
+#   sync.sh --pendientes "mensaje" --trozos a,b  igual, pero solo acepta trozos de un .claude/pendientes.md
+#                             de proyecto (sin --commits): se suben sin enseñárselos a Carlos (Carlos, 18-dic-2026)
 #   --acepto-borrados         (con --si) deja que la fusión quite líneas del global de este servidor
 # Barreras (Carlos, 9-dic-2026; una prueba quitó una regla del global): nunca borra líneas del
 # global sin --acepto-borrados, copia cada fichero antes de escribirlo (~/.claude/z4-sync-copias,
@@ -29,9 +31,13 @@ HUELLA=""
 TROZOS=0
 ELEGIDOS=""
 COMMITS=""
+PEND=0
 while [ $# -gt 0 ]; do
   case "$1" in
-    --si) SI=1; if [ $# -gt 1 ] && [[ $2 != --* ]]; then MENSAJE=$2; shift; fi ;;
+    --si) [ "$PEND" = 0 ] || { echo "--si y --pendientes no van juntos." >&2; exit 2; }
+          SI=1; if [ $# -gt 1 ] && [[ $2 != --* ]]; then MENSAJE=$2; shift; fi ;;
+    --pendientes) [ "$SI" = 0 ] || { echo "--si y --pendientes no van juntos." >&2; exit 2; }
+          SI=1; PEND=1; if [ $# -gt 1 ] && [[ $2 != --* ]]; then MENSAJE=$2; shift; fi ;;
     --acepto-borrados) BORRADOS=1 ;;
     --huella) HUELLA=${2:-}; shift ;;
     --trozos) TROZOS=1; if [ $# -gt 1 ] && [[ $2 != --* ]]; then ELEGIDOS=$2; shift; fi ;;
@@ -51,6 +57,7 @@ if [ "$(cd "$HOME" && pwd -P)" = "$(cd "$HOME_REAL" && pwd -P)" ] && \
   exit 1
 fi
 cd "$R"
+[ "$PEND" = 0 ] || [ "$TROZOS" = 1 ] || { echo "--pendientes va con --trozos a,b." >&2; exit 2; }
 if [ "$TROZOS" = 1 ]; then
   [ -z "$HUELLA" ] || { echo "--trozos y --huella no van juntos." >&2; exit 2; }
   if [ "$SI" = 0 ]; then
@@ -58,6 +65,9 @@ if [ "$TROZOS" = 1 ]; then
     exec python3 -I scripts/z4_trozos.py
   fi
   [ -n "$MENSAJE" ] || { echo "Falta el mensaje: $0 --si \"tipo: mensaje\" --trozos a,b" >&2; exit 2; }
+  if [ "$PEND" = 1 ]; then
+    exec python3 -I scripts/z4_trozos.py --solo-pendientes --si "$MENSAJE" --trozos "$ELEGIDOS" --commits "$COMMITS"
+  fi
   exec python3 -I scripts/z4_trozos.py --si "$MENSAJE" --trozos "$ELEGIDOS" --commits "$COMMITS"
 fi
 if [ "$SI" = 1 ]; then
