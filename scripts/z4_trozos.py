@@ -3,6 +3,9 @@
 
   z4_trozos.py                                  lista los trozos sin subir, con su hash
   z4_trozos.py --si MENSAJE [--trozos a,b] [--commits c,d]   sube solo esos
+  --trozos a:1+3                                sube solo las líneas 1 y 3 de un trozo que solo añade
+                                                (contadas entre sus líneas «+»; para no subir la línea
+                                                de otra sesión pegada a las tuyas; Carlos, 18-dic-2026)
 
 Un trozo es un grupo de líneas cambiadas de un fichero respaldado. Su hash sale del contenido, no de
 la posición: si otra sesión escribe en otro sitio no cambia; si alguien toca esas líneas, sí, y no se
@@ -165,6 +168,13 @@ def monta(rev, mensaje, elegidos, commits):
                       env={"GIT_AUTHOR_NAME": n, "GIT_AUTHOR_EMAIL": e, "GIT_AUTHOR_DATE": d})
     subidos = {}
     if elegidos:
+        lineas = {}                     # hash → None (el trozo entero) o las líneas elegidas
+        for e in elegidos:
+            h, _, ls = e.partition(":")
+            if ls and not re.fullmatch(r"[1-9][0-9]*(\+[1-9][0-9]*)*", ls):
+                fin(f"líneas raras en {e}: se escriben así, {h}:1+3")
+            lineas[h] = sorted({int(x) for x in ls.split("+")}) if ls else None
+        elegidos = set(lineas)
         ts, datos, _ = trozos(rev)
         faltan = set(elegidos) - {t[0] for t in ts}
         if faltan:
@@ -182,8 +192,19 @@ def monta(rev, mensaje, elegidos, commits):
                     git("update-index", "--force-remove", "--", repo, env=indice)
                     subidos[repo] = None
                     continue
-                cont = b"".join(x for (op, i1, i2, j1, j2), h in zip(ops, marcas)
-                                for x in (b[j1:j2] if h in elegidos else a[i1:i2]))
+                partes = []
+                for (op, i1, i2, j1, j2), h in zip(ops, marcas):
+                    if h not in elegidos:
+                        partes += a[i1:i2]
+                    elif lineas[h] is None:
+                        partes += b[j1:j2]
+                    else:
+                        if i1 != i2:
+                            fin(f"el trozo {h} también quita líneas: por líneas solo se sube un trozo que solo añade")
+                        if lineas[h][-1] > j2 - j1:
+                            fin(f"el trozo {h} solo tiene {j2 - j1} líneas")
+                        partes += [b[j1 + k - 1] for k in lineas[h]]
+                cont = b"".join(partes)
                 oid = texto("hash-object", "-w", "--stdin", entrada=cont)
                 modo = "100755" if os.access(local, os.X_OK) else "100644"
                 git("update-index", "--add", "--cacheinfo", f"{modo},{oid},{repo}", env=indice)
