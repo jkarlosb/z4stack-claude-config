@@ -255,7 +255,20 @@
    await ctx.answerCallbackQuery({ text: label }).catch(() => {})
    // Replace buttons with the outcome so the same request can't be answered
    // twice and the chat history shows what was chosen.
-@@ -965,6 +1111,10 @@
+@@ -931,7 +1077,11 @@
+   // pending permission request, emit the structured event instead of
+   // relaying as chat. The sender is already gate()-approved at this point
+   // (non-allowlisted senders were dropped above), so we trust the reply.
+-  const permMatch = PERMISSION_REPLY_RE.exec(text)
++  // Z4 (parche z4-permisos-privado, 18-dic-2026): aprobar escribiendo «yes <código>» solo por privado y solo
++  // quien está en allowFrom (Carlos), igual que los botones. Antes valía en cualquier grupo de la lista de acceso.
++  const permMatch = ctx.chat?.type === 'private' && access.allowFrom.includes(String(from.id))
++    ? PERMISSION_REPLY_RE.exec(text)
++    : null
+   if (permMatch) {
+     void mcp.notification({
+       method: 'notifications/claude/channel/permission',
+@@ -965,6 +1115,10 @@
  
    const imagePath = downloadImage ? await downloadImage() : undefined
  
@@ -266,7 +279,7 @@
    // image_path goes in meta only — an in-content "[image attached — read: PATH]"
    // annotation is forgeable by any allowlisted sender typing that string.
    mcp.notification({
-@@ -985,6 +1135,22 @@
+@@ -985,6 +1139,22 @@
            ...(attachment.mime ? { attachment_mime: attachment.mime } : {}),
            ...(attachment.name ? { attachment_name: attachment.name } : {}),
          } : {}),
@@ -289,7 +302,7 @@
        },
      },
    }).catch(err => {
-@@ -998,6 +1164,104 @@
+@@ -998,6 +1168,104 @@
    process.stderr.write(`telegram channel: handler error (polling continues): ${err.error}\n`)
  })
  
