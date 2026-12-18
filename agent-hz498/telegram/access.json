@@ -13,7 +13,7 @@
       ]
     },
     "-1003035451460": {
-      "requireMention": true,
+      "requireMention": false,
       "allowFrom": [
         "217885049",
         "1682996204",
