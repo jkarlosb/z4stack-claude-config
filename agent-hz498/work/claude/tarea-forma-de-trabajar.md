@@ -1,6 +1,6 @@
 # Tarea: nueva forma de trabajar (un chat por tarea, compactar en vez de relevo, cerebro ordenado)
 
-Chat: «Forma de trabajar - relevos, formato y autonomía · 5f08a294», https://claude.ai/code/session_01RiKWLjNyU7mPHgVJt32eTh (`claude --resume 5f08a294-ec14-5688-a427-abd31a69fa05`). Actualizado: 19-dic-2026, 22:08. Fichero de tarea del piloto: se relee entero tras cada compactación. Último «Qué necesito de ti» usado: [11].
+Chat: «Forma de trabajar - relevos, formato y autonomía · 5f08a294», https://claude.ai/code/session_01RiKWLjNyU7mPHgVJt32eTh (`claude --resume 5f08a294-ec14-5688-a427-abd31a69fa05`). Actualizado: 19-dic-2026, 22:49. Fichero de tarea del piloto: se relee entero tras cada compactación. Último «Qué necesito de ti» usado: [12].
 
 ## Objetivo
 Que Carlos trabaje con un chat por tarea, sin perder el objetivo ni información, con menos preguntas de organización y con un cerebro (CLAUDE.md, skills, pendientes) más corto y sin contradicciones.
@@ -50,9 +50,11 @@ Objetivo leído por mí: terminar lo que queda de esta tarea en agent-hz498. Eli
 - Los transcripts no se borran solos (`cleanupPeriodDays` 36500). `/tmp` es memoria: borradores de los chats viejos, en `~/work/borradores-chats-20261219/`.
 - Chats archivados el 19-dic (ids locales): a85a7635, 15f2ddc9, eba9f5e8, 3200e085, 88b68170, 86f36f30, 99427924, 971cf3cd, 3ca24a92, 5135d32f y 9bed7f2c. Lo vivo de cada uno, en su bloque de pendientes; de Claude queda documentar `z4-hook-horas` (3200e085). Volver a uno: skill `z4-recuperar-chat`.
 
-## Siguiente paso exacto (vía libre cumplida a las 22:08, salvo lo que espera a Carlos)
-1. Espera a Carlos (lista [11]): (1) OK al plan de `pendientes.md`: cambiar `z4-pendientes` para leer `pendientes*.md` (instala él) y mover cada bloque a su fichero cuando su frente abra chat (recomendado), o dejarlo como está hasta la medición del 2-ene; (2) por qué chat empieza (recomendado: IAP parches en su chat 78975076; después backup del cerebro y contingencia; después copias en Drive).
-2. Volver a medir hacia el 2-ene-2027 (script 5 y analítica). Ver una compactación automática en este chat y la primera `tg-*` a 400k.
+## Siguiente paso exacto (encargo de Carlos de las 22:49, respuesta a la [11])
+- Carlos, qn11: (1) `pendientes.md`: **B, «tengo dudas, lo decidimos más adelante»** (no partir; no tocar `z4-pendientes`). (2) «Lo de IAP ya se ha hecho, ¿no lo has leído? Si no lo ves será porque algo hemos hecho mal.» **Error mío:** recomendé empezar por «IAP parches» sin leer su fichero de tarea ni su bloque; va lo primero de la respuesta, con el dato de dónde consta (o no) que está hecho.
+- **Encargo: «Lee todos los pendientes, no te dejes nada y dime lista por orden de prioridad y si no aciertas yo te corrijo».** Cómo: subagentes en paralelo, cada uno lee enteros sus bloques de `~/work/.claude/pendientes.md` (44 bloques `## `, 462 KB) y los `pendientes.md` de las carpetas de servidor, más `estado.md` y los `tarea-*.md`; devuelven por bloque: abierto/cerrado/espera a Carlos, qué falta, quién espera, fechas y riesgo. Yo cuadro recuentos (bloques de cada fuente frente a la lista) y ordeno por: seguridad o caída en web VIP, puntos únicos de fallo, clientes o equipo esperando, lo que Carlos marcó prioridad, resto. Resultados de los subagentes: scratchpad `prioridades/`. Respuesta: lista [12].
+- 23:03: lista [12] entregada (lectores en el scratchpad `prioridades/`; 3 de 8 los cortó Carlos por coste, cubiertos por mí en vista recortada). IAP: error contado; línea añadida en `estado.md`. Títulos de Docs: plan en pendientes, espera OK. Carlos pide gastar menos: Opus 5.5 y sin subagentes salvo que lo pida.
+- Después: volver a medir hacia el 2-ene-2027; ver una compactación automática en este chat y la primera `tg-*` a 400k.
 
 ## Documentación en Drive
 - Agentes IA: entrada del 19-dic con 4 añadidos (arriba); agent-hz498: https://docs.google.com/document/d/1bTOruymQKUkge2nZ1WUw-1mAf6yYc1b2fRK2iVbyKa4/edit?tab=t.0#heading=h.9rr9nyjlm4ez. Todo como sugerencia. Falta: añadido con el Estado movido y la armonización, al cerrarlos.
