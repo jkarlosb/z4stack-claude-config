@@ -1,0 +1,36 @@
+---
+name: z4-webs-prioridad
+description: Webs VIP, urgentes y no urgentes de Z4 - qué web es de cada nivel y dónde tiene que estar igual (CLAUDE.md global, Z4 Servers, listas del vigía de Site24x7, monitores de Site24x7, reglas de Zentralita y vigía de soporte@). Úsala siempre que se hable de una web VIP, de si una caída es urgencia o no, de la prioridad de una web, de un monitor de Site24x7 o del grupo al que avisa el vigía, y al dar de alta o de baja una web.
+---
+
+# Webs VIP, urgentes y no urgentes: revisar todos los sitios
+(Carlos, 19-dic-2026: «Cada vez que toquemos el tema de webs VIP, urgentes y no urgentes, debes revisar Z4 Servers (sheet) y el vigía, etc., monitores». Nace de la queja del 19-dic, 02:12: la regla de caídas no urgentes del 18-dic solo la tenía Zentralita y el vigía siguió avisando en URGENCIAS.)
+
+Protocolo de Drive: aún no hay. Si el tema vuelve, proponer a Carlos crear uno (regla B del global).
+
+## Los tres niveles
+- **VIP** (urgencia muy grave): aviso en URGENCIAS, mención a los tres, umbral `UMBRAL_VIP`.
+- **Urgente** (lo normal): URGENCIAS, mención a los tres, umbral `UMBRAL`.
+- **No urgente**: grupo del equipo, tema «Caídas (no urgentes) [id: 849]», sin menciones (el diagnóstico menciona a quien tenga que actuar).
+
+## Los sitios, que tienen que decir lo mismo (revisarlos todos, siempre)
+1. **CLAUDE.md global, sección O**: clientes y webs VIP (la regla).
+2. **[Z4 Servers](https://docs.google.com/spreadsheets/d/1HcJSjMk8ttA0_Su0g0HFMiUR6ueIJkV5aAyrGouEA7g/edit?gid=0#gid=0), pestaña «Webs»**: columna C «Prioridad» (número; 1000 = Z4 STUDIOS), B «Hosting» (✓ = la mantenemos) y N «Servidor». No tiene columna de nivel de aviso: el nivel vive en las listas del vigía.
+3. **Vigía de Site24x7** (`~/.config/z4-site24x7/`, en agent-hz498, código en `claude-config/agent-hz498/scripts/z4-site24x7-vigia`):
+   - `vip.txt` y `no-urgente.txt`: nombres exactos de monitor (`^Nombre$`); lo que no está en ninguna, urgente. VIP manda sobre no urgente.
+   - `vigia.conf`: `UMBRAL`, `UMBRAL_VIP`, `GRUPO_AVISO` (URGENCIAS) y `TEMA_NO_URGENTE` (849).
+   - Antes de cambiar una lista, copia con fecha (`<fichero>.antes-AAAAMMDD-HHMM`); después, comprobar la lista contra los nombres reales (punto 4) y que ninguna no urgente case con VIP.
+4. **Monitores de Site24x7**: cada web con Hosting ✓ en Z4 Servers tiene que tener su monitor, con el nombre que usan las listas. La lista de nombres sale de la API con el token del vigía (`current_status`), **con OK de Carlos** (regla de tokens, sección H). El token es de solo lectura: **los monitores los crea Nuria** (o Carlos); a ella se le dice el nombre exacto que debe poner.
+5. **Zentralita**: `claude-config/agent-hz498/telegram/centralita/CLAUDE.md`, «Caídas que no son urgencia» (y el tema 849). Un cambio de nivel se le pasa con `SendMessage` (skill `z4-zentralita`, `z4-apuntar-regla`).
+6. **Vigía de soporte@**: `~/.config/z4-soporte/clientes.txt` (prioridad por cliente: Pedro y Lucas, máxima).
+
+Al terminar: decir a Carlos qué sitio no cuadraba con qué, qué se ha cambiado y cómo se deshace, y apuntar lo que quede en `~/work/.claude/pendientes.md`.
+
+## Foto del 19-dic-2026 (02:3x)
+- VIP en el vigía: Prnoticias, Website - prnoticias.com, SSL - prnoticias.com, Agencia IAP, Corner Salud, Z4 STUDIOS y Dolibarr (añadido el 19-dic).
+- No urgentes: Android Foros, iPad Foros, PS4 Foros, Smart TV Foros, www.foroipod.com, XOF (Xbox One Foros), Windows Foros y Tizen Foros (sin monitor aún), iOSXtreme, Smart TV Noticias, Gestion@, Díaz Aparicio - Despacho de abogados, Profesionales Farmaceuticos y El Correo del Orinoco.
+- Webs con Hosting ✓ en Z4 Servers sin monitor: Windows Foros, Tizen Foros y clubagencias.com (Carlos: «sin duda sí»; encargados a Nuria para el lunes 21-dic); Z4 Cubicaje, xthefirst.com, xpramerican.com, xthelastuniverse.com, ankalog.es (de baja el 4-ene-2027) y Beagle (prioridad 0): lo que diga Nuria (Carlos, 19-dic-2026).
+
+## Pendiente (el detalle, en `~/work/.claude/pendientes.md`; al cerrarlo, quita la línea)
+- Monitores que faltan y su nivel (bloque «Desde Telegram», 18-dic, 12:40 → «En marcha (19-dic…)»).
+- Idea, sin decidir: un script que compare Z4 Servers, los monitores y las dos listas, en lugar de hacerlo a mano.
