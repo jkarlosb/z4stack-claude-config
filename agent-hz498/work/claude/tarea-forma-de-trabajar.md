@@ -47,5 +47,10 @@ a85a7635 Autorizar Claude por Telegram (hook de encargos duplicados; 7 decisione
 3. Sugerencia en Cultura de empresa («Las dos, bien hechas»). Estado a `.claude/estado.md` y partir `pendientes.md` (con los chats archivados). Armonizar reglas y reescribir `z4-relevo`.
 4. Lista de prioridades con el primer mensaje de cada chat. Volver a medir a las dos semanas.
 
+## Documentación en Drive (se revisa al cerrar cada paso; regla O del global)
+- 19-dic: no se estaba documentando en Drive (lo preguntó Carlos). Entrada del 19-dic en el historial de Agentes IA y línea en el de agent-hz498, como sugerencia: encargadas a las 19:36; falta comprobar que han quedado escritas y pasarle el enlace.
+- Falta: sugerencia en Cultura de empresa («Las dos, bien hechas»); añadido a Agentes IA con cada paso que se cierre (Telegram a 400k, reinicio, vigía de versiones, hook).
+- Hallazgo del 19-dic, 19:37: este chat, abierto antes del cambio, pasó de 367k (376k) sin compactarse: los chats ya abiertos no cogen el ajuste; sí los nuevos (prueba sin pantalla). Ojo para el reinicio: `ExecStop` de `claude-rc.service` hace `tmux -L claude-rc kill-server`, que mata también las `tg-*` abiertas en ese tmux; reiniciar solo con ese tmux sin tareas, o matando solo la sesión `rc`.
+
 ## Aparcado
 - Estructura C. `/doctor prompt-audit` tras armonizar. `sync.sh --trozos` lista como «sin subir» commits ya subidos (cuenta por hash, no por contenido): mejorarlo.
