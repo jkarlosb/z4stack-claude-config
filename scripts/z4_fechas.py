@@ -11,6 +11,8 @@ año actual (en diciembre, «5-ene» sin año no avisa: se prefiere callar a avi
 Con --horas avisa también de una hora futura (21:46, o 22:0x, que cuenta como 22:00) que va detrás
 de la fecha de hoy en la misma línea: cada hora se toma con la fecha más cercana que la precede.
 Lo usa z4_trozos.py (Carlos, 18-dic-2026: escribí «22:0x» a las 21:46).
+Con --solo-horas, solo eso: lo usa z4_trozos.py --solo-pendientes para parar la subida, porque
+esos trozos no los ve Carlos (19-dic-2026: «19-dic, 04:1x» escrito a las 03:53 subió sin aviso).
 """
 import datetime
 import re
@@ -34,7 +36,7 @@ def hoy():
     return datetime.datetime.now(zoneinfo.ZoneInfo("Europe/Madrid")).date()
 
 
-HORA = re.compile(r"(?<![\d:])([01]?\d|2[0-3]):([0-5])(\d|x)(?![\d:])", re.I)
+HORA = re.compile(r"(?<![\d:])([01]?\d|2[0-3]):([0-5])(\d|x)(?!\d|:\d)", re.I)  # «04:1x:» sí; «03:50:39», no
 
 
 def ahora():
@@ -94,7 +96,11 @@ def horas_futuras(texto, momento=None):
 
 def main():
     texto = sys.stdin.read()
-    avisos = futuras(texto) + (horas_futuras(texto) if "--horas" in sys.argv[1:] else [])
+    a = sys.argv[1:]
+    if "--solo-horas" in a:
+        avisos = horas_futuras(texto)
+    else:
+        avisos = futuras(texto) + (horas_futuras(texto) if "--horas" in a else [])
     for n, literal, linea in sorted(avisos, key=lambda x: x[0]):
         corta = linea.strip()
         if len(corta) > 160:

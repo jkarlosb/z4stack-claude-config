@@ -100,3 +100,13 @@ import sys, datetime as d; sys.path.insert(0, \"scripts\"); import z4_fechas as 
 t = \"(18-dic-2026, 22:0x) a\\n(18-dic, 21:4x) b\\n(17-dic, 23:00; 18-dic, 10:00) c\\n22:30 d\\n2026-12-18T23:44:25 e\"
 r = f.horas_futuras(t, d.datetime(2026, 12, 18, 21, 46)); sys.exit(0 if [x[1] for x in r] == [\"22:0x\"] else 1)"'
 ok "lo ajeno nunca ha salido" '! git grep -q AJEN origin/main'
+# --pendientes se para con una hora de hoy posterior a ahora (19-dic-2026: «04:1x» escrito a las 03:53 subió sin aviso)
+t4=$(hash 'MIO hora ('); r0=$(git ls-remote "$T/remoto.git" main)
+out=$(./sync.sh --pendientes "docs: hora" --trozos "$t4" 2>&1); e=$?
+ok "--pendientes se para con una hora futura de hoy" '[ $e -ne 0 ] && grep -q "hora de hoy posterior" <<<"$out" && [ "$r0" = "$(git ls-remote "$T/remoto.git" main)" ]'
+out=$(./sync.sh --pendientes "docs: hora" --hora-futura-ok --trozos "$t4" 2>&1); e=$?
+ok "--hora-futura-ok la deja subir" '[ $e -eq 0 ] && rem srv/w/claude/pendientes.md | grep -q "MIO hora ("'
+ok "z4_fechas: «04:1x:» con dos puntos detrás sí cuenta; «22:00:15», no" 'python3 -I -c "
+import sys, datetime as d; sys.path.insert(0, \"scripts\"); import z4_fechas as f
+t = \"**19-dic, 04:1x:** a\\n19-dic 22:00:15 b\"
+r = f.horas_futuras(t, d.datetime(2026, 12, 19, 3, 53)); sys.exit(0 if [x[1] for x in r] == [\"04:1x\"] else 1)"'

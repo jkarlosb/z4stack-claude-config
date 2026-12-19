@@ -13,6 +13,9 @@
   --solo-pendientes                             (sync.sh --pendientes) se niega si algún trozo no es de un
                                                 <servidor>/<proyecto>/claude/pendientes.md o si hay --commits:
                                                 esos se suben sin OK de Carlos (Carlos, 18-dic-2026)
+                                                y se para si una línea añadida lleva una hora de hoy posterior a
+                                                ahora (un hecho nunca la lleva; 19-dic-2026: «04:1x» a las 03:53).
+  --hora-futura-ok                              con --solo-pendientes, sube aunque haya hora futura (un plazo de hoy)
 
 Un trozo es un grupo de líneas cambiadas de un fichero respaldado. Su hash sale del contenido, no de
 la posición: si otra sesión escribe en otro sitio no cambia; si alguien toca esas líneas, sí, y no se
@@ -188,7 +191,7 @@ def lista(rev):
 PENDIENTES = re.compile(r"[^/]+/[^/]+/claude/pendientes\.md")
 
 
-def monta(rev, mensaje, elegidos, commits, solo_pendientes=False):
+def monta(rev, mensaje, elegidos, commits, solo_pendientes=False, hora_ok=False):
     """Devuelve (commit nuevo, {ruta global: contenido subido})."""
     punta = rev
     pend = [c for c, _ in sin_subir(rev)]
@@ -230,6 +233,16 @@ def monta(rev, mensaje, elegidos, commits, solo_pendientes=False):
             if otros:
                 fin(f"--pendientes solo sube trozos de un .claude/pendientes.md de proyecto; estos no lo son: "
                     f"{', '.join(otros)}.\nEsos se enseñan a Carlos y, con su OK, van con --si.")
+            nuevas = []
+            for h, _, _, pone in ts:
+                if h in elegidos:
+                    nuevas += pone if lineas[h] is None else [pone[i - 1] for i in lineas[h] if i <= len(pone)]
+            p = subprocess.run([sys.executable, "-I", str(R / "scripts/z4_fechas.py"), "--solo-horas"],
+                               capture_output=True, input=b"".join(x.rstrip(b"\n") + b"\n" for x in nuevas))
+            if p.stdout.strip() and not hora_ok:
+                fin("hora de hoy posterior a ahora en lo que vas a subir (un hecho nunca la lleva; la hora, de `date`):\n"
+                    f"{p.stdout.decode(errors='replace').rstrip()}\n"
+                    "Corrígela y repite. Si es un plazo de hoy, añade --hora-futura-ok.")
         with tempfile.TemporaryDirectory() as tmp:
             indice = {"GIT_INDEX_FILE": f"{tmp}/indice"}
             git("read-tree", punta, env=indice)
@@ -281,6 +294,7 @@ def main():
     p.add_argument("--trozos", default="")
     p.add_argument("--commits", default="")
     p.add_argument("--solo-pendientes", action="store_true")
+    p.add_argument("--hora-futura-ok", action="store_true")
     o = p.parse_args()
     el, co = ([x for x in v.split(",") if x] for v in (o.trozos, o.commits))
     if o.solo_pendientes and (co or not el or o.si is None):
@@ -295,7 +309,7 @@ def main():
         fin("di qué subir con --trozos o --commits")
     for intento in range(3):    # si otra sesión sube a la vez, se rehace encima de lo suyo
         rev = texto("rev-parse", rama)
-        nuevo, subidos = monta(rev, o.si, el, co, o.solo_pendientes)
+        nuevo, subidos = monta(rev, o.si, el, co, o.solo_pendientes, o.hora_futura_ok)
         if subprocess.run(["git", "-C", str(R), "push", "-q", remoto, f"{nuevo}:refs/heads/{nombre}"]).returncode == 0:
             break
         git("fetch", "-q", remoto)

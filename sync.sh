@@ -32,6 +32,7 @@ TROZOS=0
 ELEGIDOS=""
 COMMITS=""
 PEND=0
+HORA_OK=()
 while [ $# -gt 0 ]; do
   case "$1" in
     --si) [ "$PEND" = 0 ] || { echo "--si y --pendientes no van juntos." >&2; exit 2; }
@@ -39,6 +40,7 @@ while [ $# -gt 0 ]; do
     --pendientes) [ "$SI" = 0 ] || { echo "--si y --pendientes no van juntos." >&2; exit 2; }
           SI=1; PEND=1; if [ $# -gt 1 ] && [[ $2 != --* ]]; then MENSAJE=$2; shift; fi ;;
     --acepto-borrados) BORRADOS=1 ;;
+    --hora-futura-ok) HORA_OK=(--hora-futura-ok) ;;
     --huella) HUELLA=${2:-}; shift ;;
     --trozos) TROZOS=1; if [ $# -gt 1 ] && [[ $2 != --* ]]; then ELEGIDOS=$2; shift; fi ;;
     --commits) TROZOS=1; COMMITS=${2:-}; shift ;;
@@ -66,7 +68,7 @@ if [ "$TROZOS" = 1 ]; then
   fi
   [ -n "$MENSAJE" ] || { echo "Falta el mensaje: $0 --si \"tipo: mensaje\" --trozos a,b" >&2; exit 2; }
   if [ "$PEND" = 1 ]; then
-    exec python3 -I scripts/z4_trozos.py --solo-pendientes --si "$MENSAJE" --trozos "$ELEGIDOS" --commits "$COMMITS"
+    exec python3 -I scripts/z4_trozos.py --solo-pendientes "${HORA_OK[@]}" --si "$MENSAJE" --trozos "$ELEGIDOS" --commits "$COMMITS"
   fi
   exec python3 -I scripts/z4_trozos.py --si "$MENSAJE" --trozos "$ELEGIDOS" --commits "$COMMITS"
 fi
