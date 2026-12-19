@@ -34,7 +34,6 @@ Que Carlos trabaje con un chat por tarea, sin perder el objetivo ni información
 - 54 compactaciones en 14 días: 49 de `tg-*` (ventana 275k − 33k de búfer = 242k; en reposo a los 55 min con más de 200k) y 5 de chats abiertos en la app (2 a mano; 3 automáticas mientras corrían en terminal). Servidos por la app: 0 automáticas; 31 chats pasaron de 300k. Script: `5-compactaciones-por-tipo.py`.
 - La app la sirve `claude remote-control` (pid 229836, desde el 9-dic) con la 2.1.332; antes de la 2.1.334 «Automático» = 1M. En disco, 2.1.352.
 - Arranque de un chat: 107k (CLAUDE.md 36,7k; herramientas 56,5k; skills 8,4k). Compactar, 0,9 $; relevo, 2,6 $; retomar tras 1 h, 1,06 $ de mediana.
-- Coste por llamada estimado: 275k, 0,054 $; 300k, 0,053 $; 400k, 0,057 $; 500k, 0,064 $.
 - `z4-aviso-contexto`: solo avisa; instalado a 200k y dice «relevo»; tras un `/compact` da la cifra vieja.
 - Los transcripts no se borran solos (`cleanupPeriodDays` 36500). `/tmp` es memoria: borradores de los chats viejos copiados en `~/work/borradores-chats-20261219/`.
 
