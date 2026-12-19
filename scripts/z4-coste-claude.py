@@ -9,8 +9,11 @@ import json
 import os
 import sys
 
-# USD por millón de tokens (platform.claude.com/docs/en/about-claude/pricing, 2-dic-2026)
+# USD por millón de tokens (platform.claude.com/docs/en/about-claude/pricing, 2-dic-2026;
+# Fable, de la skill claude-api 2.1.332 → shared/models.md, 19-dic-2026: faltaba y su gasto no se sumaba)
 P = {
+    'claude-fable-5-2': dict(i=8, o=40, w5=10, w1=16, r=0.20),
+    'claude-fable-5-1': dict(i=10, o=50, w5=12.5, w1=20, r=0.25),
     'claude-opus-5-5': dict(i=4, o=20, w5=5, w1=8, r=0.20),
     'claude-haiku-5-5': dict(i=0.10, o=0.50, w5=0.125, w1=0.20, r=0.01),
     'claude-sonnet-5-5': dict(i=2, o=10, w5=2.5, w1=4, r=0.10),
