@@ -46,4 +46,8 @@ Sesión de origen de la medición: «Autorizar Claude por Telegram con seguridad
 ## Google Docs
 - **Documentos que el conector no puede abrir (Ciclo de vida web, WEB & WORDPRESS. Manual para dummies, EC parte 1):** cómo leerlos y escribir en ellos, en la skill `z4-google-docs`, apartado «Documento que el conector no puede abrir» (movido allí el 17-dic-2026).
 - **`z4-gdocs-entrada.py` solo inserta bien delante de un título o de un párrafo sin viñeta.** Para meter puntos entre viñetas, insertar en el párrafo vacío que las separa (`\n` + puntos) y dejar un vacío detrás. En listas nuevas en modo SUGGEST, las viñetas quedan como sugerencia de formato (`suggestedBulletChanges`) y `outline` no las muestra. (6-dic-2026)
+
+## Cuentas y exclientes (Carlos, 17-dic-2026)
+- `daniel@z4studios.com` (Maka): cuenta archivada en Workspace. No hay que quitarle permisos ni avisar de ella.
 - **«Restringido: Backups web Z4 (z4studios.com)»** (acceso directo en la carpeta `z4studios.com` de «Backups webs», 22-ene-2026): carpeta solo de Carlos para copias importantes de Z4. Claude no la usa; si hace falta guardar algo más seguro, se avisa a Carlos y lo mete él (Carlos, 19-dic-2026).
+- simocaravaning.es: ya no es cliente, y sus contraseñas del protocolo de Ciclo de vida web no están en uso.
