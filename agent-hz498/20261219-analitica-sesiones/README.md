@@ -30,3 +30,9 @@ Precios (USD por millón, de la skill `claude-api`, caché del 3-nov-2026): Opus
 - Las peticiones de fuera de la conversación principal (resúmenes de compactación, títulos, subagentes).
 - El % del límite del plan: solo el equivalente a precio de API.
 - Las clasificaciones por texto (relevo, organización) son por patrones: margen de error de un 20 %.
+
+## Corrección del 19-dic-2026 (tarde): compactaciones por tipo de sesión
+`python3 -I 5-compactaciones-por-tipo.py` (lee los transcripts; no necesita `ses.pkl`).
+- De las 54 compactaciones de arriba, 49 son de tareas `tg-*` (ventana de 275k: saltan a unos 242k trabajando, o en reposo a los 55 min con más de 200k) y 5 de chats abiertos en la app: 2 a mano y 3 automáticas, las tres mientras el chat corría recuperado en terminal.
+- Mientras los sirve la app (`claude remote-control`, Claude Code 2.1.332, «auto» = ventana de 1M), ningún chat se compactó solo: 31 pasaron de 300k y 8 de 367k; máximo, 491k.
+- La cifra «compactan a unos 245k» vale solo para las `tg-*`.
