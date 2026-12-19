@@ -18,21 +18,26 @@ Sesión: tarea `20261216-1616-caida-diaz-aparicio-despacho-de-abog`, https://cla
 ## Siguiente: pasar diazaparicio.com a estática (decidido por Carlos el 11-dic; el 13-dic, además, baja del servidor)
 Por qué: el área de clientes no la usa nadie (último acceso de un cliente, 16-dic-2022; las cuentas de 2024 nunca entraron) y Joomla 3 + Ubuntu 18.04 con las mismas extensiones puede volver a hackearse. **Condición de Carlos: guardar la web en Joomla de forma que, si algún día el cliente la pide, se pueda volver a poner en un servidor.** Sesión propia; cada fase con su OK (no hay vía libre para esto).
 
-**Fase 0 — Archivo de Joomla (revisada el 18-dic por el hackeo del 16-dic; es la vuelta atrás; nada se apaga sin esto):**
-Nada sale de la web actual: ficheros, BD y copias de Akeeba están tocados desde el 10-dic a las 22:16. Origen: la copia completa de Akeeba del 2-jun (`/z4/web/maintenance/backups/site-diazaparicio.com-20260602-033002cest.zip`, 693.904.675 bytes, root 644, se lee con `agent`; comprobado el 18-dic). Es la que se restauró el 10-dic: sin webshells, pero vulnerable (`sourcerer`). En la carpeta de Drive ya está además la completa del 22-may (`site-diazaparicio.com-20260522-033001cest.zip`, 693.896.463 bytes), anterior al hackeo.
-1. **Lo primero y más urgente** (el atacante sigue dentro del servidor donde está la copia): traer la del 2-jun a hz498 con `agent` (sin root) a una carpeta 700, `unzip -t` y `sha256sum`.
-2. Opcional y recomendado: comparar por CRC (`unzip -lv`) con la del 22-may (bajarla con rclone en staging) y revisar los PHP que difieran.
-3. Con root (certificado corto; en hz441 solo vale la CA de fichero: Carlos teclea su frase, no hay Touch ID ni YubiKey porque OpenSSH 7.6 no acepta claves `sk-`): `docker save` de las imágenes del compose (el 11-dic: `config_web`, `config_server`, `config_certs`, `config_backups`, `config_ocache`, `mysql:5.6`, `jwilder/docker-gen:0.7.3`, ~1,8 GB sin comprimir; confirmarlas en el compose) y tar de `/z4/web/config`. Los dos, por la propia conexión SSH hacia hz498: nada se queda en hz441. Apuntar los ID de las imágenes. Ojo: que el atacante no salió del contenedor no es concluyente, y `.env` puede estar expuesto (punto 2 del bloque del 16-dic).
-4. Sin `mysqldump` ni copia nueva de Akeeba: la BD actual puede estar tocada. La buena va dentro del zip del 2-jun.
-5. `SHA256SUMS` y `LEEME.txt`: la receta de abajo y el aviso de que es vulnerable por `sourcerer` (quitarlo o migrar a Joomla 5 antes de exponerla).
-6. Subida a la carpeta [diazaparicio.com](https://drive.google.com/drive/folders/1FOWUrk729A940Ij6ev5vNrZO7tfmvy2x) de «backups webs». `mantenimientos@` ya es Gestor de contenido allí (comprobado el 18-dic). Vía recomendada (11-dic): copiar a staging-hz499 y `sudo -n /z4/web/maintenance/z4-drive.sh -y -c 1FOWUrk729A940Ij6ev5vNrZO7tfmvy2x …`, comprobar hashes y borrar de staging. Certificado root de staging con la CA del Mac o la YubiKey: recordar a Carlos que abra el portátil. Descartado: rclone en hz498 con la llave de `mantenimientos@`, que repartiría un secreto común.
-- **Receta para volver a Joomla (va en el LEEME):** servidor nuevo con Docker → `docker load` de las imágenes → `/z4/web/config` → restaurar con Kickstart desde el zip del 2-jun → quitar `sourcerer` → apuntar el DNS. Advertencia: es Joomla 3 sin soporte; si el cliente la quiere de verdad, lo sensato es migrarla a Joomla 5 en ese momento, usando el archivo como origen.
+**18-12-2026, 21:2x-22:0x: decisiones de Carlos** (sesión «Fase 0 revisada - Sincronización y pendientes», https://claude.ai/code/session_01RiKWLn9EZJoDdUPfQ1UsU1, id local 99427924-905b-5c57-8a82-abc49f7f1b7b):
+- **Aislar todo lo que tenga riesgo; agent-hz498 es sagrado, como su Mac** (regla en el CLAUDE.md global, H). Nada de hz441 (ni la copia del 2-jun) entra en agent-hz498, staging-hz499 ni otro servidor nuestro. No fiarse de nada que se lea aquí.
+- **Todo en un droplet desechable** (descartados staging y el propio hz441: el atacante podría alterar lo que se genere allí). Si dudamos, se resetea entero y se rehace desde una copia antigua. **Lo crea Carlos** en el panel de DigitalOcean; llave dedicada de Claude: `~/.ssh/z4-aislado-diazaparicio` (`SHA256:EBX01UiQtBH5fNJ8EdYkgA1rHMiQM9Gf3HRXJU6U9tM`), sin ninguna otra credencial nuestra dentro.
+- **Origen: la copia completa del 22-may que ya está en Drive** (anterior al hackeo; la web no cambia desde 2022; 8 KB de diferencia con la del 2-jun). **hz441 no se toca** y no se compara con la del 2-jun.
+- **El zip entra al droplet en tubería** desde staging-hz499 (`rclone cat` con sudo → SSH → droplet), sin escribirse en disco en staging ni en agent-hz498. Hace falta un certificado root corto de staging (recordar a Carlos que abra el portátil).
 
-**Fase 1 — Generar la estática (en agent-hz498, no en el servidor):**
-1. Montar la copia del 2-jun en un sitio aislado con las imágenes de la Fase 0, escuchando solo en localhost. **Pregunta para Carlos:** staging-hz499 (recomendado: ya tiene Docker y no cuesta nada) o un droplet desechable. En esa copia, por BD, despublicar el módulo de login y el menú «Área clientes». En prod no se toca nada.
-2. `wget --mirror --page-requisites --adjust-extension --convert-links` contra esa copia, con el nombre diazaparicio.com apuntando al contenedor; no contra la web pública, que sirve spam a Googlebot. Comprobar que no falta nada (`t3-assets`, imágenes, páginas legales, `robots.txt`, sitemap).
-3. Formulario de contacto (Creative Contact Form). **Decidido (Carlos, 11-dic):** `mailto` con el correo y el teléfono del despacho.
-4. Comprobar: sin enlaces rotos, y capturas con Playwright de cada página de la estática frente a la copia montada.
+**Fase 0 — Archivo de Joomla, en el droplet (OK de Carlos al plan, 18-dic; es la vuelta atrás; nada se apaga sin esto):**
+1. Carlos crea el droplet (datos en el chat de la sesión de arriba). Claude: entrada en `~/.ssh/config` sin reenvíos (`ForwardAgent no`, `ClearAllForwardings yes`), ufw solo con SSH desde 54.38.78.60 y Docker con versión fija.
+2. Imágenes desde las oficiales fijadas por digest (`php:7.2-apache`, `mysql:5.6`) con las extensiones que pida Joomla 3.10; `docker save` y `SHA256SUMS`. **Antes de que entre el zip en el droplet.** Si PHP 7.2 no se construye, avisar a Carlos antes de pensar en nada de hz441.
+3. `LEEME.txt` (receta de abajo y aviso de `sourcerer`) y el compose.
+4. Subirlos a la carpeta [diazaparicio.com](https://drive.google.com/drive/folders/1FOWUrk729A940Ij6ev5vNrZO7tfmvy2x) de «backups webs» en tubería (droplet → staging, `rclone rcat` con sudo), sin disco por el camino. Por comprobar antes: cómo llama `z4-drive.sh` a rclone (config y remoto) y si `z4-root-sesion` deja pasar la tubería. Comprobar los hashes en Drive. El zip del 22-may ya está allí.
+- **Receta para volver a Joomla (va en el LEEME):** servidor nuevo con Docker → `docker load` de las imágenes → compose → restaurar con Kickstart desde el zip del 22-may → quitar `sourcerer` → apuntar el DNS. Advertencia: es Joomla 3 sin soporte; si el cliente la quiere de verdad, lo sensato es migrarla a Joomla 5 en ese momento, usando el archivo como origen.
+
+**Fase 1 — Generar la estática, en el mismo droplet:**
+1. Zip del 22-may en tubería desde Drive; `unzip -t` y hash frente al de Drive.
+2. Restaurar con Kickstart, escuchando solo en localhost del droplet. Por BD: despublicar el módulo de login y el menú «Área clientes», y desactivar `sourcerer`.
+3. `wget --mirror --page-requisites --adjust-extension --convert-links` contra esa copia, con diazaparicio.com apuntando al contenedor. Comprobar que no falta nada (`t3-assets`, imágenes, páginas legales, `robots.txt`, sitemap).
+4. Formulario de contacto (Creative Contact Form). **Decidido (Carlos, 11-dic):** `mailto` con el correo y el teléfono del despacho.
+5. Comprobar **en el droplet** (Playwright ahí, no en agent-hz498): sin enlaces rotos, capturas de cada página de la estática frente a la copia montada, y sin scripts ni enlaces a dominios extraños.
+6. Cómo llega la estática a Cloudflare Pages sin pasar por agent-hz498: se decide en la Fase 2.
 
 **Fase 2 — Publicar (con Carlos presente; toca DNS):**
 1. Hosting: Cloudflare Pages (el dominio ya pasa por Cloudflare). **Antes, mirar en cuál de las dos cuentas está el dominio** (`tech@` o `tech.team@`; regla F).
@@ -42,11 +47,11 @@ Nada sale de la web actual: ficheros, BD y copias de Akeeba están tocados desde
 **Fase 3 — Apagar (2-4 semanas después, con OK):**
 1. Apagar el droplet (sin destruirlo) y, pasado el plazo, destruirlo junto con el snapshot del 13-nov (infectado).
 2. Bajas: Z4 Servers, `~/.ssh/config`, carpeta del proyecto, `proyectos.txt` de `claude-config`.
-3. Agentes IA: desaparece la única excepción de la CA de fichero (hz441), así que deja de bloquear su baja. La YubiKey ya está (15-dic), y los otros servidores siguen aceptando la CA de fichero (`SHA256:0CmgcBl…`, comprobado el 11-dic), que los abre sin Touch ID. **Pregunta para Carlos** (recomendación del 11-dic, sin respuesta): quitarla de ellos ya, sin esperar a la Fase 3.
+3. Agentes IA: desaparece la única excepción de la CA de fichero (hz441), así que deja de bloquear su baja. La YubiKey ya está (15-dic), y los otros servidores siguen aceptando la CA de fichero (`SHA256:0CmgcBl…`, comprobado el 11-dic), que los abre sin Touch ID. **Decidido (Carlos, 18-dic, en la sesión «Niveles de acceso y diagnóstico Claude»): baja de la CA de fichero ya** (plan en `work/.claude/pendientes.md`). Con el plan del droplet ya no hace falta root aquí: hz441 no la bloquea; su lectura vale hasta el 11-ene.
 4. **Decidido (Carlos, 11-dic):** no se avisa al cliente. Si algún día pide la web, se le vuelve a poner su Joomla desde el archivo.
 
 ## Esperan a Carlos
-- Imágenes de Docker: `docker system df` dice 1,6 GB recuperables; no se tocan (hacen falta para la Fase 0, punto 3).
+- Imágenes de Docker de hz441: ya no hacen falta (18-dic: las imágenes salen de las oficiales en el droplet); se van con el servidor.
 - Cerrado el 11-dic (apuntarlo en el historial del cliente, entrada del 11-dic, con el punto 5 del bloque del 16-dic): la prueba de la alerta de disco **llegó** a tech@; las copias de Akeeba a Drive **no se arreglan** (Drive no tiene nada posterior al 24-may, aunque la nota decía «desde el 2-jun»).
 
 ## Certificados de lectura

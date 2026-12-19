@@ -20,4 +20,4 @@ Droplet de DigitalOcean, 178.128.207.70, Ubuntu 18.04 (sin soporte), SSH 22400. 
 
 ## Estado
 **16-dic-2026: hackeada otra vez desde el 10-dic a las 22:16 (12 min después de restaurarla), con acceso remoto del atacante abierto. Sin contener por decisión de Carlos (16-dic: «no hagas nada de momento»; irá a estática y se cerrará el servidor)** (`.claude/pendientes.md`, primer bloque). No restaurar la copia del 2-jun sin cerrar la entrada.
-Decidido por Carlos (11 y 13-dic): la web pasa a estática y el servidor se da de baja (por eso no se bloquea el DDoS del 11-dic). Plan por fases y lo que espera a Carlos: `.claude/pendientes.md`. **18-dic: Fase 0 revisada (el archivo y la estática salen de la copia del 2-jun, nada de la web actual); siguiente: Fase 0, punto 1, con OK de Carlos.**
+Decidido por Carlos (11 y 13-dic): la web pasa a estática y el servidor se da de baja (por eso no se bloquea el DDoS del 11-dic). Plan por fases y lo que espera a Carlos: `.claude/pendientes.md`. **18-dic, noche: todo en un droplet desechable desde la copia del 22-may de Drive, sin tocar hz441 (OK de Carlos); siguiente: Carlos crea el droplet (Fase 0, punto 1).**
