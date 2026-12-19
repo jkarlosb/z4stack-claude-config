@@ -88,6 +88,7 @@ Cerrar los fallos de IAP (www.internationalacademicprograms.es, web VIP) explota
 - 21:13-21:16: entrada del 19-dic en el [historial de IAP](https://docs.google.com/document/d/1QVyMo3SV0oLZHTrMxLWB7Hg_LO2zFD-v0-dpEAYMCxw/edit?tab=t.0#heading=h.qt3x2m90ser4) (sugerencia, con las 3 capturas de las reseñas; PNG de Drive a la papelera) y «Update» en «[IMPORTANTE] Antes de actualizar» (Unisco y W3 Total Cache anticuados; invalidar Cloudflare APO desde el panel).
 - 21:17: tema de Telegram «IAP · parche de seguridad (19-dic) [id: 871]», ficha `/srv/z4-bandeja/20261219-2117-iap-parche-seguridad.md` (dueña: esta sesión); aviso enviado (mensaje 873) a @aydoka7 (GA4/GTM del lead 388) y @ndiaz (reseñas). Captura de la portada pedida a Zentralita.
 - Pendientes: bloques «Acceso de Claude a GA4 y GTM de IAP» y «Copias de antes de un parche: ¿30 días y dónde?».
+- qn10 (19-dic): copia, 30 días en el hosting como excepción (opción B); borrar el 18-ene-2027 (pendientes).
 
 ## Siguiente paso exacto
 1. Compactar (356k a las 20:5x).
