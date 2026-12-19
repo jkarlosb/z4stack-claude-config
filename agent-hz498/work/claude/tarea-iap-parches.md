@@ -89,6 +89,7 @@ Cerrar los fallos de IAP (www.internationalacademicprograms.es, web VIP) explota
 - 21:17: tema de Telegram «IAP · parche de seguridad (19-dic) [id: 871]», ficha `/srv/z4-bandeja/20261219-2117-iap-parche-seguridad.md` (dueña: esta sesión); aviso enviado (mensaje 873) a @aydoka7 (GA4/GTM del lead 388) y @ndiaz (reseñas). Captura de la portada pedida a Zentralita.
 - Pendientes: bloques «Acceso de Claude a GA4 y GTM de IAP» y «Copias de antes de un parche: ¿30 días y dónde?».
 - qn10 (19-dic): copia, 30 días en el hosting como excepción (opción B); borrar el 18-ene-2027 (pendientes).
+- 21:25 (19-dic): Carlos ha cerrado el SSH de Dinahosting. Quedan: Aida (GA4/GTM) y Nuria (reseñas) en el tema 871; borrar la copia el 18-ene-2027.
 
 ## Siguiente paso exacto
 1. Compactar (356k a las 20:5x).
