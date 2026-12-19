@@ -1,10 +1,12 @@
 ---
 name: z4-incidente
-description: Registro y cierre de un incidente en la web de un cliente (caída, hackeo, fallo que nota el cliente) - entrada en el historial que empieza con un resumen sin tecnicismos, detalle técnico con cronología y causa, capturas, aviso al equipo por Telegram y relevo. Úsala en cuanto haya un incidente y al documentarlo o cerrarlo.
+description: Registro y cierre de un incidente en la web de un cliente (caída, hackeo, fallo que nota el cliente) - en un hackeo, conservar las pruebas antes de contener o limpiar; entrada en el historial que empieza con un resumen sin tecnicismos, detalle técnico con cronología y causa, capturas, aviso al equipo por Telegram y relevo. Úsala en cuanto haya un incidente o sospecha de hackeo (antes de tocar nada) y al documentarlo o cerrarlo.
 ---
 
 # Incidentes: registro y cierre
 (Sección O del CLAUDE.md global, movida aquí tal cual el 15-dic-2026.)
+
+- **Hackeo o sospecha de hackeo: lo primero, conservar las pruebas**, haya vía libre o no: snapshot del disco si se puede, copia de logs con hash y `stat` antes de leer un fichero sospechoso (sección I del global). Después se contiene y por último se limpia. No se borra nada del atacante sin una copia con hash. Las copias y pruebas, nunca en agent-hz498 ni en otro servidor nuestro (sección H del global, «Lo de riesgo, aislado»). (Carlos, 19-dic-2026: solo estaba en la vía libre del global, y fuera de ella nada lo pedía.) *Paso reciente: la próxima vez que se use, recordárselo a Carlos para que lo repiense.*
 
 - **Incidentes (caída, hackeo, fallo que nota el cliente): registro y cierre, siempre así.** (Carlos, 12-dic-2026: la caída de PR por un scraper quedó así y es muy útil para Z4.)
   1. Entrada en el historial del cliente (sección N) que **empieza con un resumen sin tecnicismos**: qué pasó, a quién afectó, cuánto duró y qué hicimos, para que lo entienda cualquiera del equipo.
