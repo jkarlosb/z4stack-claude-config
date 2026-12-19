@@ -48,4 +48,4 @@ Que Carlos trabaje con un chat por tarea, sin perder el objetivo ni información
 - Falta: añadido a Agentes IA con cada paso que se cierre (reinicio, Telegram a 400k, vigía, hook) y sugerencia en Cultura de empresa.
 
 ## Aparcado
-- Estructura C. `/doctor prompt-audit` tras armonizar. `sync.sh --trozos` lista como «sin subir» commits ya subidos (cuenta por hash): mejorarlo. Carpeta vacía `~/work/.prueba-rc-20261219` (prueba de arranque): la borra Carlos o con su OK.
+- Estructura C. `/doctor prompt-audit` tras armonizar. `sync.sh --trozos` lista como «sin subir» commits ya subidos (cuenta por hash): mejorarlo.
