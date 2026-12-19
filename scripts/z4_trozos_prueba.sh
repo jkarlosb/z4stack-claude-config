@@ -78,4 +78,25 @@ echo cod3 > scripts/tres.sh; git add scripts/tres.sh; git commit -qm "feat: tres
 ok "--pendientes con --commits, con --si o sin --trozos: no sube" '[ $e1 -ne 0 ] && [ $e2 -ne 0 ] && [ $e3 -ne 0 ] && [ "$r0" = "$(git ls-remote "$T/remoto.git" main)" ]'
 ./sync.sh --pendientes "docs: pendientes" --trozos "$p1" 2>&1 | tail -1
 ok "--pendientes sube un trozo de pendientes y nada más" 'rem srv/w/claude/pendientes.md | grep -q "MIO pend" && ! rem srv/w/claude/hechos.md 2>/dev/null && ! rem global/skills/z4-b/SKILL.md | grep -q "MIA skill" && ! rem scripts/tres.sh 2>/dev/null'
+# --trozos h:N en un trozo que también cambia líneas (Carlos, 18-dic-2026, opción B): emparejar por parecido
+sed -i 's/^pendiente 12$/pendiente 12 AJENA cambiada/' "$P"; sed -i '/^pendiente 12 AJENA cambiada$/a MIO pegado' "$P"
+t1=$(hash 'MIO pegado'); ./sync.sh --trozos | grep -q '(para :N: sustituyen a una «-» +1↔-1; nuevas +2)'; e=$?
+ok "la lista enseña cómo se emparejan las líneas" '[ $e = 0 ]'
+./sync.sh --si "docs: pegado" --trozos "$t1:2" 2>&1 | tail -1
+ok "replace: sube mi línea pegada a la que cambió otra sesión, y deja la vieja" 'rem srv/w/claude/pendientes.md | grep -qx "MIO pegado" && rem srv/w/claude/pendientes.md | grep -qx "pendiente 12"'
+sed -i 's/^pendiente 18$/pendiente 18 MIA/' "$P"; sed -i '/^pendiente 18 MIA$/a AJENO tres\nAJENO cuatro' "$P"
+t2=$(hash 'pendiente 18 MIA'); ./sync.sh --si "docs: cambiada" --trozos "$t2:1" 2>&1 | tail -1
+ok "replace: sube mi línea cambiada sin las que otras sesiones pegaron detrás" 'rem srv/w/claude/pendientes.md | grep -qx "pendiente 18 MIA" && ! rem srv/w/claude/pendientes.md | grep -qx "pendiente 18"'
+sed -i 's/^pendiente 22$/MIO reescrita del todo/' "$P"; t3=$(hash 'MIO reescrita'); r0=$(git ls-remote "$T/remoto.git" main)
+out=$(./sync.sh --si x --trozos "$t3:1" 2>&1); e=$?
+ok "replace con una «+» y una «-» sin pareja: se niega" '[ $e -ne 0 ] && grep -q "no se parece" <<<"$out" && [ "$r0" = "$(git ls-remote "$T/remoto.git" main)" ]'
+# aviso de hora futura (Carlos, 18-dic-2026): solo detrás de la fecha de hoy (de 23:50 a 23:59 la primera falla: 23:5x ya no es futura)
+hoy=$(TZ=Europe/Madrid date +%-d)-$(TZ=Europe/Madrid date +%m | sed 's/^01$/ene/;s/^02$/feb/;s/^03$/mar/;s/^04$/abr/;s/^05$/may/;s/^06$/jun/;s/^07$/jul/;s/^08$/ago/;s/^09$/sep/;s/^10$/oct/;s/^11$/nov/;s/^12$/dic/')
+sed -i "26a MIO hora ($hoy, 23:5x)" "$P"; sed -i "27a MIO hora vieja (1-ene-2020, 23:59)" "$P"
+./sync.sh --trozos > "$T/o"
+ok "avisa de una hora futura de hoy y no de la de otro día" 'grep -q "^  23:5x: .*MIO hora" "$T/o" && ! grep -q "^  23:59: .*vieja" "$T/o"'
+ok "z4_fechas: hora futura de hoy, no la pasada, ni la de otra fecha, ni sin fecha" 'python3 -I -c "
+import sys, datetime as d; sys.path.insert(0, \"scripts\"); import z4_fechas as f
+t = \"(18-dic-2026, 22:0x) a\\n(18-dic, 21:4x) b\\n(17-dic, 23:00; 18-dic, 10:00) c\\n22:30 d\\n2026-12-18T23:44:25 e\"
+r = f.horas_futuras(t, d.datetime(2026, 12, 18, 21, 46)); sys.exit(0 if [x[1] for x in r] == [\"22:0x\"] else 1)"'
 ok "lo ajeno nunca ha salido" '! git grep -q AJEN origin/main'

@@ -3,9 +3,13 @@
 
   z4_trozos.py                                  lista los trozos sin subir, con su hash
   z4_trozos.py --si MENSAJE [--trozos a,b] [--commits c,d]   sube solo esos
-  --trozos a:1+3                                sube solo las líneas 1 y 3 de un trozo que solo añade
-                                                (contadas entre sus líneas «+»; para no subir la línea
-                                                de otra sesión pegada a las tuyas; Carlos, 18-dic-2026)
+  --trozos a:1+3                                sube solo las líneas 1 y 3 del trozo, contadas entre sus
+                                                líneas «+» (para no subir la línea de otra sesión pegada a
+                                                las tuyas; Carlos, 18-dic-2026). Si el trozo también quita
+                                                líneas, cada «+» se empareja por parecido con la «-» a la
+                                                que sustituye: la elegida la cambia; la no elegida deja la
+                                                vieja. Una «+» elegida sin pareja en un trozo con «-» sin
+                                                pareja se rechaza (no se sabe si sustituye a una).
   --solo-pendientes                             (sync.sh --pendientes) se niega si algún trozo no es de un
                                                 <servidor>/<proyecto>/claude/pendientes.md o si hay --commits:
                                                 esos se suben sin OK de Carlos (Carlos, 18-dic-2026)
@@ -116,15 +120,44 @@ def trozos(rev):
     return lista, datos, avisos
 
 
+UMBRAL = 0.5    # parecido mínimo (por palabras) para tomar una «+» como sustituta de una «-»
+
+
+def empareja(quita, pone):
+    """Empareja en orden cada línea quitada con la añadida que la sustituye, por parecido de palabras
+    (la mejor suma de parecidos sin cruzarse). Devuelve los pasos ("par", i, j), ("quita", i), ("pone", j)."""
+    n, m = len(quita), len(pone)
+    pq, pp = ([re.findall(rb"\S+", x) for x in ls] for ls in (quita, pone))
+    sim = [[0.0] * m for _ in range(n)]
+    for i in range(n):
+        for j in range(m):
+            sm = difflib.SequenceMatcher(None, pq[i], pp[j], autojunk=False)
+            if sm.real_quick_ratio() >= UMBRAL and sm.quick_ratio() >= UMBRAL and sm.ratio() >= UMBRAL:
+                sim[i][j] = sm.ratio()
+    d = [[0.0] * (m + 1) for _ in range(n + 1)]
+    for i in range(n - 1, -1, -1):
+        for j in range(m - 1, -1, -1):
+            d[i][j] = max(d[i + 1][j], d[i][j + 1], sim[i][j] + d[i + 1][j + 1] if sim[i][j] else 0.0)
+    pasos, i, j = [], 0, 0
+    while i < n or j < m:
+        if i < n and j < m and sim[i][j] and d[i][j] == sim[i][j] + d[i + 1][j + 1]:
+            pasos.append(("par", i, j)); i += 1; j += 1
+        elif i < n and (j == m or d[i][j] == d[i + 1][j]):
+            pasos.append(("quita", i)); i += 1
+        else:
+            pasos.append(("pone", j)); j += 1
+    return pasos
+
+
 def sin_subir(rev):
     return [x.split(" ", 1) for x in texto("log", "--reverse", "--no-merges", "--format=%H %s", f"{rev}..HEAD").splitlines()]
 
 
 def fechas(lineas):
-    p = subprocess.run([sys.executable, "-I", str(R / "scripts/z4_fechas.py")], capture_output=True,
+    p = subprocess.run([sys.executable, "-I", str(R / "scripts/z4_fechas.py"), "--horas"], capture_output=True,
                        input=b"".join(b"+" + x.rstrip(b"\n") + b"\n" for x in lineas))
     if p.returncode == 0 and p.stdout.strip():
-        print("== ⚠ Fecha futura en líneas añadidas (¿plazo o error? Un hecho nunca lleva fecha futura):")
+        print("== ⚠ Fecha u hora futura en líneas añadidas (¿plazo o error? Un hecho nunca lleva fecha ni hora futura):")
         print(p.stdout.decode(errors="replace").rstrip())
 
 
@@ -137,6 +170,11 @@ def lista(rev):
         for signo, ls in (("-", quita), ("+", pone)):
             for x in ls:
                 print(signo + x.decode(errors="replace").rstrip("\n"))
+        if quita and pone and len(quita) + len(pone) > 2 and len(quita) * len(pone) <= 400:
+            pasos = empareja(quita, pone)
+            pares = [f"+{p[2] + 1}↔-{p[1] + 1}" for p in pasos if p[0] == "par"]
+            solas = [f"+{p[1] + 1}" for p in pasos if p[0] == "pone"]
+            print(f"   (para :N: sustituyen a una «-» {' '.join(pares) or 'ninguna'}; nuevas {' '.join(solas) or 'ninguna'})")
     if ts:
         print()
         fechas([x for t in ts for x in t[3]])
@@ -211,11 +249,22 @@ def monta(rev, mensaje, elegidos, commits, solo_pendientes=False):
                     elif lineas[h] is None:
                         partes += b[j1:j2]
                     else:
-                        if i1 != i2:
-                            fin(f"el trozo {h} también quita líneas: por líneas solo se sube un trozo que solo añade")
                         if lineas[h][-1] > j2 - j1:
                             fin(f"el trozo {h} solo tiene {j2 - j1} líneas")
-                        partes += [b[j1 + k - 1] for k in lineas[h]]
+                        quita, pone, elegidas = a[i1:i2], b[j1:j2], set(lineas[h])
+                        pasos = empareja(quita, pone)
+                        sueltas = any(p[0] == "quita" for p in pasos)
+                        for p in pasos:
+                            if p[0] == "par":
+                                partes.append(pone[p[2]] if p[2] + 1 in elegidas else quita[p[1]])
+                            elif p[0] == "quita":
+                                partes.append(quita[p[1]])      # una «-» sin pareja solo sale con el trozo entero
+                            elif p[1] + 1 in elegidas:
+                                if sueltas:
+                                    fin(f"la línea {p[1] + 1} del trozo {h} no se parece a ninguna de las que quita, y el "
+                                        "trozo quita otras sin pareja: no se sabe si sustituye a una. Sube el trozo "
+                                        "entero (con OK de Carlos) o espera a que la otra sesión suba lo suyo.")
+                                partes.append(pone[p[1]])
                 cont = b"".join(partes)
                 oid = texto("hash-object", "-w", "--stdin", entrada=cont)
                 modo = "100755" if os.access(local, os.X_OK) else "100644"

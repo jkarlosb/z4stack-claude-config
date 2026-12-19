@@ -7,6 +7,10 @@ Uso como orden: lee de stdin y escribe las líneas que llevan una fecha posterio
 
 Formatos: 16-dic, 16-dic-2026, 16 dic 2026, 16/12/2026 y 2026-12-16. Sin año se toma el
 año actual (en diciembre, «5-ene» sin año no avisa: se prefiere callar a avisar de más).
+
+Con --horas avisa también de una hora futura (21:46, o 22:0x, que cuenta como 22:00) que va detrás
+de la fecha de hoy en la misma línea: cada hora se toma con la fecha más cercana que la precede.
+Lo usa z4_trozos.py (Carlos, 18-dic-2026: escribí «22:0x» a las 21:46).
 """
 import datetime
 import re
@@ -30,8 +34,20 @@ def hoy():
     return datetime.datetime.now(zoneinfo.ZoneInfo("Europe/Madrid")).date()
 
 
+HORA = re.compile(r"(?<![\d:])([01]?\d|2[0-3]):([0-5])(\d|x)(?![\d:])", re.I)
+
+
+def ahora():
+    return datetime.datetime.now(zoneinfo.ZoneInfo("Europe/Madrid")).replace(tzinfo=None)
+
+
 def fechas(linea, anio):
     """Devuelve las fechas válidas que aparecen en la línea."""
+    return [(lit, f) for _, lit, f in _fechas_pos(linea, anio)]
+
+
+def _fechas_pos(linea, anio):
+    """Como fechas(), con la posición de cada una en la línea, en orden."""
     out = []
     for patron, forma in PATRONES:
         for m in patron.finditer(linea):
@@ -42,10 +58,10 @@ def fechas(linea, anio):
                     d, mes, a = int(m[1]), int(m[2]), int(m[3])
                 else:
                     a, mes, d = int(m[1]), int(m[2]), int(m[3])
-                out.append((m[0], datetime.date(a, mes, d)))
+                out.append((m.start(), m[0], datetime.date(a, mes, d)))
             except ValueError:
                 pass  # 31-feb, 2026-13-01…: no es una fecha
-    return out
+    return sorted(out)
 
 
 def futuras(texto, dia=None):
@@ -59,8 +75,27 @@ def futuras(texto, dia=None):
     return res
 
 
+def horas_futuras(texto, momento=None):
+    """Lista de (número de línea, hora tal cual, línea) con una hora posterior a `momento` que va detrás
+    de una fecha de ese mismo día (la más cercana que la precede en la línea)."""
+    momento = momento or ahora()
+    res = []
+    for n, linea in enumerate(texto.splitlines(), start=1):
+        fs = _fechas_pos(linea, momento.year)
+        for m in HORA.finditer(linea):
+            antes = [f for p, _, f in fs if p < m.start()]
+            if not antes or antes[-1] != momento.date():
+                continue
+            minuto = int(m[2]) * 10 + (0 if m[3].lower() == "x" else int(m[3]))
+            if datetime.time(int(m[1]), minuto) > momento.time():
+                res.append((n, m[0], linea))
+    return res
+
+
 def main():
-    for n, literal, linea in futuras(sys.stdin.read()):
+    texto = sys.stdin.read()
+    avisos = futuras(texto) + (horas_futuras(texto) if "--horas" in sys.argv[1:] else [])
+    for n, literal, linea in sorted(avisos, key=lambda x: x[0]):
         corta = linea.strip()
         if len(corta) > 160:
             i = max(corta.find(literal) - 60, 0)
