@@ -37,3 +37,4 @@ description: Todo lo de Zentralita (la centralita de Telegram, usuario telegram_
 
 ## Pendiente (el detalle, en `~/work/.claude/pendientes.md`; al cerrarlo, quita la línea)
 - Comprobación automática de sus reglas vivas antes de instalar, en lugar de preguntarle (bloque «Zentralita: comprobación automática…», 18-dic-2026).
+- `z4-tarea` → `reconecta()`: desde Claude Code 2.1.347, `/remote-control <nombre>` envía el nombre como mensaje; revisar si se cambia por `/rename` (bloque «Claude Code 2.1.352: revisar más a fondo…», 19-dic-2026, punto 1).
