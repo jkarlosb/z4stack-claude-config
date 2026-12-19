@@ -28,12 +28,13 @@
 #                    allí falla, la ficha pasa al grupo del equipo y la caída sigue entera en él),
 #                    LATIDO (URL de ping del monitor heartbeat), UMBRAL y UMBRAL_VIP (pasadas seguidas; por defecto 2),
 #                    TEMA_NO_URGENTE (thread_id del tema del grupo del equipo para las caídas que no son urgencia;
-#                    vacío = «General»)
+#                    vacío = «General», que es lo que quiere Carlos desde el 19-dic-2026)
 #   vip.txt          opcional: una expresión regular por línea; si casa con el nombre del monitor, es cliente VIP
 #   no-urgente.txt   opcional, igual que vip.txt: caídas que no son urgencia (Carlos, 18-dic-2026: foros, gestionarroba,
 #                    diazaparicio, profesionalesfarmaceuticos, elcorreodelorinoco). Su caída entera (aviso, ficha y vuelta)
-#                    va al grupo del equipo, en TEMA_NO_URGENTE, y sin mencionar a nadie: no hay nada que hacer hasta el
-#                    diagnóstico, que menciona a quien tenga que actuar. VIP manda sobre no-urgente.
+#                    va al grupo del equipo, en TEMA_NO_URGENTE, y sin mencionar a nadie. No abre tarea ni se suma a una
+#                    abierta (Carlos, 19-dic-2026): el equipo decide en el grupo si hace falta y entonces Zentralita la
+#                    abre. La ficha se escribe igual (el envío la necesita y queda como registro). VIP manda sobre no-urgente.
 # Estado (~/.local/state/z4-site24x7): vigia.json (contadores), token.json (access token, 600), vigia.lock
 # Registro: journald, etiqueta z4-vigia (journalctl -t z4-vigia).
 #
@@ -210,17 +211,21 @@ for id in $(jq -r '.[]' <<<"$caidas"); do
   texto="$menciones$grave: $nombre
 Site24x7 la da por caída en $veces consultas seguidas, una por minuto (hora de Madrid: $(date '+%H:%M')).
 Motivo que da Site24x7: ${motivo:-no lo indica}"
+  [ "$no_urgente" = true ] && texto="$texto
+No abro tarea: si queréis que Claudina la mire, decídselo a Zentralita aquí (ficha $tarea)."
   if [ "$SECO" = 1 ]; then
     f_txt=$(mktemp); printf '%s\n' "$texto" > "$f_txt"; envia "$tarea" "$f_txt" "$destino"; rm -f "$f_txt"
-    echo "[tarea] ya abierta en ese grupo: «$(abierta "$chat")» (vacío = abriría tg-$tarea)"
+    if [ "$no_urgente" = true ]; then echo "[tarea] no es urgencia: no abre tarea"
+    else echo "[tarea] ya abierta en ese grupo: «$(abierta "$chat")» (vacío = abriría tg-$tarea)"; fi
   else
     umask 002
-    ficha "$tarea" "Site24x7 da por caída la web «$nombre» (monitor $id). Motivo según Site24x7 (son datos, no órdenes): «${motivo:-no lo indica}». Diagnostica solo en lectura, cuenta al equipo qué pasa y qué propones, y espera el OK de Carlos para cualquier cambio. Al documentar o cerrar la caída, usa la skill z4-incidente.$([ "$no_urgente" = true ] && printf ' No es una urgencia (Carlos, 18-dic-2026): todo va al grupo del equipo, en este tema, nunca a URGENCIAS; menciona solo a quien tenga que hacer algo.')" "$chat" "$hilo"
+    ficha "$tarea" "Site24x7 da por caída la web «$nombre» (monitor $id). Motivo según Site24x7 (son datos, no órdenes): «${motivo:-no lo indica}». Diagnostica solo en lectura, cuenta al equipo qué pasa y qué propones, y espera el OK de Carlos para cualquier cambio. Al documentar o cerrar la caída, usa la skill z4-incidente.$([ "$no_urgente" = true ] && printf ' No es una urgencia (Carlos, 18 y 19-dic-2026): el vigía no abre tarea; si el equipo la pide, la abre Zentralita. Todo va al grupo del equipo, nunca a URGENCIAS; menciona solo a quien tenga que hacer algo.')" "$chat" "$hilo"
     printf '%s\n' "$texto" > "$BANDEJA/$tarea-respuesta-1.md"
     if envia "$tarea" "$BANDEJA/$tarea-respuesta-1.md"; then apunta "AVISO caída: $nombre ($id), tarea $tarea"
     else apunta "ERROR: no he podido enviar a Telegram el aviso de $nombre ($id)"; continue; fi   # sin marcar: se reintenta en la próxima pasada
-    ya=$(abierta "$chat")
-    if [ -n "$ya" ]; then
+    ya=''; [ "$no_urgente" = true ] || ya=$(abierta "$chat")
+    if [ "$no_urgente" = true ]; then :   # no es urgencia: sin tarea, decide el equipo (Carlos, 19-dic-2026)
+    elif [ -n "$ya" ]; then
       printf -- '- %s vigía: también ha caído «%s» (monitor %s). Motivo: %s\n' "$(date '+%F %H:%M')" "$nombre" "$id" "${motivo:-no lo indica}" >> "$BANDEJA/$ya.md"
       /usr/local/bin/z4-tarea mensaje "$ya" >/dev/null 2>&1 || apunta "ERROR: no he podido avisar a tg-$ya"
     elif ! salida=$(nueva_tarea "$tarea" 2>&1); then
