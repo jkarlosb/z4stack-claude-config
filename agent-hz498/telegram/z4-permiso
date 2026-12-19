@@ -18,11 +18,14 @@
 #  5. Al salir borra <id>.pend y <id>.veredicto: un clic tardío ya no vale.
 # Sale siempre con 0 (salvo usuario equivocado): un hook que sale con 2 bloquearía la herramienta.
 # Registro en journald, etiqueta z4-permiso (qué se pidió, a quién, qué se decidió). Ver: journalctl -t z4-permiso
-# Si se contesta antes en la app: con Claude Code 2.1.345 (18-dic-2026) el hook no se cortaba y el mensaje seguía con
-# botones hasta caducar; con 2.1.352 (19-dic-2026) se corta con TERM y el mensaje pasa a «Cancelado». El texto avisa.
+# Si se contesta antes en la app (medido con 2.1.352 el 19-dic-2026): con «No» o Esc el hook se corta con TERM y el
+# mensaje pasa a «Cancelado»; con «Sí» (app o Remote Control) no se corta y acaba en «Caducado». El texto avisa.
+# Tope de 3 avisos abiertos a la vez (plan aprobado por Carlos el 18-dic-2026, programado el 19-dic): contra una sesión
+# desbocada o avisos falsos que inunden su privado. Del 4.º no se manda nada: sale sin decisión y queda el aviso de
+# siempre en la app. Cuenta los .pend de menos de 16 min (uno más viejo es un resto: se ignora).
 set -uo pipefail
 export PATH=/usr/bin:/bin
-ESTADO=/var/lib/z4-telegram; DIR=$ESTADO/permisos; ESPERA=900
+ESTADO=/var/lib/z4-telegram; DIR=$ESTADO/permisos; ESPERA=900; TOPE=3
 [ "$(id -un)" = tg_puerta ] || { echo "z4-permiso: solo como tg_puerta (sudo -n -u tg_puerta …)" >&2; exit 1; }
 umask 077
 
@@ -33,6 +36,13 @@ token=$(awk -F= '/^TELEGRAM_BOT_TOKEN=/{print $2; exit}' "$ESTADO/.env")
 mapfile -t chats < <(jq -r '.allowFrom[]? | tostring | select(test("^[0-9]+$"))' "$ESTADO/access.json" 2>/dev/null)
 [ "${#chats[@]}" -gt 0 ] || exit 0
 [ -d "$DIR" ] && [ ! -L "$DIR" ] || exit 0
+
+abiertos=$(find "$DIR" -maxdepth 1 -type f -name '*.pend' -mmin -16 2>/dev/null | wc -l)
+if [ "$abiertos" -ge "$TOPE" ]; then
+  printf '%s' "$entrada" | jq -c --argjson n "$abiertos" '{ev: "tope", abiertos: $n, tool: .tool_name, sesion: .session_id,
+    cwd, tarea: .z4_tarea}' 2>/dev/null | logger -t z4-permiso 2>/dev/null || true
+  exit 0
+fi
 
 id=$(od -An -tx1 -N16 /dev/urandom | tr -d ' \n')
 [[ $id =~ ^[0-9a-f]{32}$ ]] || exit 0
@@ -104,6 +114,6 @@ while [ "$(date +%s)" -lt "$fin" ]; do
   sleep 1 & wait $!   # con wait, el TERM se atiende enseguida y no al acabar el sleep
 done
 trap '' TERM INT HUP
-cierra "⌛ Caducado ($(date +%H:%M)): contesta en la app."
+cierra "⌛ Caducado ($(date +%H:%M)): si no lo has contestado ya en la app, contesta allí."
 apunta caducado
 exit 0

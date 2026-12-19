@@ -101,7 +101,8 @@ fi
 echo "== Adjuntos recibidos (audios, fotos, documentos): se borran a los 3 días (systemd-tmpfiles-clean.timer, a diario)"
 # El plugin no borra nunca la carpeta inbox. El original sigue en Telegram; el texto de los audios queda en la
 # conversación de la centralita y, si es tarea, en la bandeja.
-echo 'e /var/lib/z4-telegram/inbox - - - 3d' > /etc/tmpfiles.d/z4-telegram.conf
+# Peticiones de permiso: z4-permiso borra las suyas al salir; si muere de golpe, quedan restos (19-dic-2026).
+printf '%s\n' 'e /var/lib/z4-telegram/inbox - - - 3d' 'e /var/lib/z4-telegram/permisos - - - 1d' > /etc/tmpfiles.d/z4-telegram.conf
 chmod 644 /etc/tmpfiles.d/z4-telegram.conf
 
 echo "== Scripts"
