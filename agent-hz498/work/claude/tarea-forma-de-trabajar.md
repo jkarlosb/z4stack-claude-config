@@ -39,7 +39,7 @@ Que Carlos trabaje con un chat por tarea, sin perder el objetivo ni información
 - Los transcripts no se borran solos (`cleanupPeriodDays` 36500). `/tmp` es memoria: borradores de los chats viejos copiados en `~/work/borradores-chats-20261219/`.
 
 ## Los 11 chats por archivar (todo apuntado en pendientes, cotejado dos veces)
-a85a7635 Autorizar Claude por Telegram (hook de encargos duplicados; 7 decisiones de la revisión A) · 15f2ddc9 ID de chat en título · eba9f5e8 Limpieza de copias en Drive (Equipate77; documentar paso 10 de B) · 3200e085 Z4 Servers nombres (documentar `z4-hook-horas`, tarea de Claude) · 88b68170 Niveles de acceso (`agent-diag` en PR) · 86f36f30 Script aviso contexto · 99427924 diazaparicio (droplet e IP) · 971cf3cd Solid (regla de tech@; IAP ya en su chat) · 3ca24a92 tg-anka colgada · 5135d32f Migración de IAP (A.4 y A.5) · 9bed7f2c lista de pendientes. Volver a uno: skill `z4-recuperar-chat`.
+Ids locales: a85a7635, 15f2ddc9, eba9f5e8, 3200e085, 88b68170, 86f36f30, 99427924, 971cf3cd, 3ca24a92, 5135d32f y 9bed7f2c. Lo que deja vivo cada uno está en su bloque de pendientes; de Claude queda documentar `z4-hook-horas` (3200e085). No archivar 5f08a294 (este) ni 78975076 (IAP). Volver a uno: skill `z4-recuperar-chat`.
 
 ## Siguiente paso exacto
 1. Enviar la respuesta [4] con: lo hecho y probado, los planes 2, 4 y 5, las opciones del 3 y la lista de chats que archiva él.
