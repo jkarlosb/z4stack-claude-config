@@ -18,8 +18,8 @@
 #  5. Al salir borra <id>.pend y <id>.veredicto: un clic tardío ya no vale.
 # Sale siempre con 0 (salvo usuario equivocado): un hook que sale con 2 bloquearía la herramienta.
 # Registro en journald, etiqueta z4-permiso (qué se pidió, a quién, qué se decidió). Ver: journalctl -t z4-permiso
-# Limitación medida (18-dic-2026): si se contesta antes en la app, Claude Code no corta el hook; el mensaje sigue
-# con botones hasta que caduca y pulsarlo no tiene efecto. El texto lo avisa.
+# Si se contesta antes en la app: con Claude Code 2.1.345 (18-dic-2026) el hook no se cortaba y el mensaje seguía con
+# botones hasta caducar; con 2.1.352 (19-dic-2026) se corta con TERM y el mensaje pasa a «Cancelado». El texto avisa.
 set -uo pipefail
 export PATH=/usr/bin:/bin
 ESTADO=/var/lib/z4-telegram; DIR=$ESTADO/permisos; ESPERA=900
