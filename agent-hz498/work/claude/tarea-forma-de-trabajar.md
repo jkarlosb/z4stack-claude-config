@@ -1,6 +1,6 @@
 # Tarea: nueva forma de trabajar (un chat por tarea, compactar en vez de relevo, cerebro ordenado)
 
-Chat: «Forma de trabajar - relevos, formato y autonomía · 5f08a294», https://claude.ai/code/session_01RiKWLjNyU7mPHgVJt32eTh (`claude --resume 5f08a294-ec14-5688-a427-abd31a69fa05`). Actualizado: 19-dic-2026, 22:03. Fichero de tarea del piloto: se relee entero tras cada compactación. Último «Qué necesito de ti» usado: [10].
+Chat: «Forma de trabajar - relevos, formato y autonomía · 5f08a294», https://claude.ai/code/session_01RiKWLjNyU7mPHgVJt32eTh (`claude --resume 5f08a294-ec14-5688-a427-abd31a69fa05`). Actualizado: 19-dic-2026, 22:08. Fichero de tarea del piloto: se relee entero tras cada compactación. Último «Qué necesito de ti» usado: [11].
 
 ## Objetivo
 Que Carlos trabaje con un chat por tarea, sin perder el objetivo ni información, con menos preguntas de organización y con un cerebro (CLAUDE.md, skills, pendientes) más corto y sin contradicciones.
@@ -34,10 +34,11 @@ Que Carlos trabaje con un chat por tarea, sin perder el objetivo ni información
 ## Vía libre reglas Z4 (Carlos, 21:57: «Continua via libre reglas z4»)
 Objetivo leído por mí: terminar lo que queda de esta tarea en agent-hz498. Eliminar algo sigue necesitando su OK. Al terminar: resumen, lo documentado y las dudas aplazadas.
 
-## En marcha: armonizar reglas (22:05; corregir el texto que pierde, sin borrar reglas ni anécdotas; enseñar cada diff con el porqué del sitio)
-- Global L (commit sin esperar OK), N («Cambiar una regla de escritura»: decido y enseño), O («No escribas en ningún documento hasta que te dé el OK» pasa a documentar y contarlo), P («razónamelo antes», `z4-apuntar-regla` «y espero el OK», «con mi OK» de `--si`, nivel «Estado corto», y el párrafo «Guardar el estado y relevo»: chat por tarea, compactar en vez de relevo, sin los 275k, dejando lo anterior como historia).
-- `~/work/CLAUDE.md` «Respaldo»; skills `z4-apuntar-regla` (cabecera y pasos 2-3), `z4-relevo` (reescribir: fichero de tarea, compactar, relevo solo al cambiar de tarea o si se tuerce; conservar «relevo sin preguntas», título, fechas de `date`, «Esperando a Carlos» ahora en `estado.md`, y `grep` antes de preguntar), `z4-google-docs` («con el mismo OK») y `z4-incidente` (paso 4).
-- No tocar: «idea tuya → propón y espera OK» (P), conflicto de `global/` en `sync.sh`, edición directa «previo OK» (N), los «Nunca».
+## Armonización de reglas: HECHA y subida (22:06; commit 501d541 de claude-config; copias de antes en el scratchpad `armonizar/`)
+- Global: L (commit sin esperar OK), N (regla de escritura: decido y enseño), O (documentar y contarlo), P (dónde guardar, `z4-apuntar-regla`, `--si` sin OK, Estado de work en `estado.md` y párrafo «Un chat por tarea, guardar el estado y relevo», sin los 275k). Cada texto conserva lo anterior como historia («antes: …»).
+- `~/work/CLAUDE.md` «Respaldo»; skills `z4-apuntar-regla`, `z4-google-docs`, `z4-incidente` (paso 4) y `z4-relevo` (reescrita; las anécdotas fechadas siguen todas).
+- Sin tocar a propósito: «idea tuya → propón y espera OK» (P), conflicto de `global/`, edición directa «previo OK» (N), los «Nunca». El global mide 66.384 caracteres (limpieza: 29-dic).
+- Diffs enseñados a Carlos en la respuesta de las 22:08 (lista [11]). Añadido 5 en Agentes IA: #heading=h.6kaksteemtkd (sugerencia, 22:07).
 
 ## Partir `pendientes.md` (462 KB, 44 bloques): NO hecho, tiene dependientes
 - `/usr/local/bin/z4-pendientes` (root; Zentralita: `ver`, `buscar`, `apuntar`) solo lee `pendientes.md` («una sola lista», Carlos, 9-dic). Otros chats escriben en él (21:45, el del vigía).
@@ -49,10 +50,9 @@ Objetivo leído por mí: terminar lo que queda de esta tarea en agent-hz498. Eli
 - Los transcripts no se borran solos (`cleanupPeriodDays` 36500). `/tmp` es memoria: borradores de los chats viejos, en `~/work/borradores-chats-20261219/`.
 - Chats archivados el 19-dic (ids locales): a85a7635, 15f2ddc9, eba9f5e8, 3200e085, 88b68170, 86f36f30, 99427924, 971cf3cd, 3ca24a92, 5135d32f y 9bed7f2c. Lo vivo de cada uno, en su bloque de pendientes; de Claude queda documentar `z4-hook-horas` (3200e085). Volver a uno: skill `z4-recuperar-chat`.
 
-## Siguiente paso exacto
-1. Terminar la armonización (lista de arriba), con diffs para Carlos, y `sync.sh`.
-2. Preparar el plan de partir `pendientes.md` (sin repartir todavía).
-3. Lista de prioridades para Carlos: a qué chat empezar y con qué primer mensaje (base: `.claude/estado.md`). Volver a medir a las dos semanas (script 5 y analítica).
+## Siguiente paso exacto (vía libre cumplida a las 22:08, salvo lo que espera a Carlos)
+1. Espera a Carlos (lista [11]): (1) OK al plan de `pendientes.md`: cambiar `z4-pendientes` para leer `pendientes*.md` (instala él) y mover cada bloque a su fichero cuando su frente abra chat (recomendado), o dejarlo como está hasta la medición del 2-ene; (2) por qué chat empieza (recomendado: IAP parches en su chat 78975076; después backup del cerebro y contingencia; después copias en Drive).
+2. Volver a medir hacia el 2-ene-2027 (script 5 y analítica). Ver una compactación automática en este chat y la primera `tg-*` a 400k.
 
 ## Documentación en Drive
 - Agentes IA: entrada del 19-dic con 4 añadidos (arriba); agent-hz498: https://docs.google.com/document/d/1bTOruymQKUkge2nZ1WUw-1mAf6yYc1b2fRK2iVbyKa4/edit?tab=t.0#heading=h.9rr9nyjlm4ez. Todo como sugerencia. Falta: añadido con el Estado movido y la armonización, al cerrarlos.
