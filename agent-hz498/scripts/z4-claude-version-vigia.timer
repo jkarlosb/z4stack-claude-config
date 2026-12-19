@@ -1,0 +1,12 @@
+# Lanza el vigía de versiones de Claude Code dos veces al día (11:37 y 19:37 de Madrid).
+# Persistent: si el servidor estaba apagado, se lanza al arrancar.
+[Unit]
+Description=Z4: vigía de versiones de Claude Code, 11:37 y 19:37 (Madrid)
+
+[Timer]
+OnCalendar=*-*-* 11:37:00 Europe/Madrid
+OnCalendar=*-*-* 19:37:00 Europe/Madrid
+Persistent=true
+
+[Install]
+WantedBy=timers.target

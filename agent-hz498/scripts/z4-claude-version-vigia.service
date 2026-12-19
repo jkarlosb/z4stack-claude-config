@@ -1,0 +1,8 @@
+# Una pasada del vigía de versiones de Claude Code. Ver la cabecera de z4-claude-version-vigia.
+[Unit]
+Description=Z4: vigía de versiones de Claude Code (una pasada)
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/bin/z4-claude-version-vigia --real
+TimeoutStartSec=60
