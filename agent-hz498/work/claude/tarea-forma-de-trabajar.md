@@ -1,72 +1,51 @@
 # Tarea: nueva forma de trabajar (un chat por tarea, compactar en vez de relevo, cerebro ordenado)
 
-Chat: «Forma de trabajar - relevos, formato y autonomía · 5f08a294», https://claude.ai/code/session_01RiKWLjNyU7mPHgVJt32eTh (`claude --resume 5f08a294-ec14-5688-a427-abd31a69fa05`). Actualizado: 19-dic-2026, 19:06. Es el fichero de tarea del piloto: se relee entero después de cada compactación. Último «Qué necesito de ti» usado: [3].
+Chat: «Forma de trabajar - relevos, formato y autonomía · 5f08a294», https://claude.ai/code/session_01RiKWLjNyU7mPHgVJt32eTh (`claude --resume 5f08a294-ec14-5688-a427-abd31a69fa05`). Actualizado: 19-dic-2026, 19:37. Fichero de tarea del piloto: se relee entero tras cada compactación. Último «Qué necesito de ti» usado: [3]; la respuesta en curso usa [4].
 
 ## Objetivo
 Que Carlos trabaje con un chat por tarea, sin perder el objetivo ni información, con menos preguntas de organización y con un cerebro (CLAUDE.md, skills, pendientes) más corto y sin contradicciones.
 
 ## Alcance
-- Dentro: reglas de formato y de autonomía; ficheros de tarea y hook que los vuelve a meter tras compactar; ventana de compactación de los chats de la app; texto y umbral del aviso de contexto; sacar el Estado del CLAUDE.md de work; partir `pendientes.md` por frentes; cerrar los chats abiertos sin perder nada; armonizar las reglas que quedaron sustituidas; estructura de los CLAUDE.md.
-- Fuera: el trabajo de fondo de cada chat que se cierra (sigue en pendientes) y la limpieza grande del global (29-dic).
+- Dentro: reglas de formato y autonomía; ficheros de tarea y hook que los devuelve tras compactar; ventana de compactación de todos los chats; versión de Claude Code y avisos de versión; aviso de contexto; sacar el Estado del CLAUDE.md de work; partir `pendientes.md`; cerrar los chats viejos; armonizar reglas sustituidas; estructura A.
+- Fuera: el trabajo de fondo de cada chat cerrado (en pendientes) y la limpieza grande del global (29-dic).
 
 ## Aprobado por Carlos (19-dic-2026)
-- Respuestas por bloques y cierre como índice (global, J).
-- En organización, GitHub y documentación: hacer y contarlo, sin pedir OK. Nunca perder información ni historial ni pisar lo de otros; OK antes de eliminar (global, D).
-- OK al piloto «una tarea = un chat = un fichero de tarea».
-- Relevo solo al cambiar de tarea, o si el chat se ha torcido. Sin tope por número de compactaciones.
-- Cerrar ya todos los chats abiertos, bien hecho. OK a que los archive Claude, pero preguntó si es 100 % seguro volver a ellos: contestado el 19-dic por la tarde; falta su «adelante».
-- Contradicción entre instrucciones: preguntar y arreglar, no elegir (global, C).
-- Hacerlo bien va antes que hacerlo rápido (global, D). MVP y largo plazo, «ambas bien hechas, con cuidado, pies de plomo, asegurarse, no dar por hecho, seguir protocolos» (global, Filosofía, viñeta «Las dos, bien hechas»).
-- Estructura del cerebro: **A** (dos niveles limpios: global = cómo trabaja Claude en Z4; `work/CLAUDE.md` = solo agent-hz498, sin Estado). C (partir el global por temas), solo tras el piloto y si siguen los choques entre chats: «ya pensaremos mejor en ese caso».
-- Este chat sigue en Fable 5.2 por decisión de Carlos («máximo esfuerzo y fiabilidad para estas decisiones»): no volver a proponerle bajar de modelo aquí.
-- Lo heredado de los chats que se cierran, después de terminar esto, salvo lo que Claude recomiende hacer antes.
+- Respuestas por bloques (global, J). En organización, GitHub y documentación: hacer y contarlo; nunca perder información ni pisar lo de otros; OK antes de eliminar (global, D).
+- Piloto «una tarea = un chat = un fichero de tarea». Relevo solo al cambiar de tarea o si el chat se tuerce.
+- Contradicciones: preguntar y arreglar (C). Bien antes que rápido (D). Filosofía «Las dos, bien hechas» (global).
+- Estructura A (global = cómo trabaja Claude; work = solo agent-hz498, sin Estado). C, si acaso, tras el piloto.
+- Este chat sigue en Fable 5.2 por decisión suya: no proponerle bajar de modelo.
+- Ventana de 400k para todo: chats de la app y tareas de Telegram. Zentralita (150k) no se ha tocado ni se ha pedido: decírselo.
+- «Hazlo bien, no rápido: plan antes de tocar nada que necesite root o reinicio, y prueba cada cosa antes de darla por hecha.»
 
-## Hecho
-- 15:20: reglas J y D en el global (d52c41f); analítica en `claude-config/agent-hz498/20261219-analitica-sesiones/` (e1f0743).
-- 17:0x: subido a GitHub todo lo que los chats abiertos tenían sin subir (af8b51b). 17:04: reglas C y D en el global; este fichero (ec22153).
-- 18:43: Carlos compactó este chat con `/compact` (de 503k a 145k en la primera llamada siguiente); el fichero volvió al contexto.
-- 18:5x-19:06: segunda pasada a los 11 chats; borradores de sus carpetas temporales copiados a `~/work/borradores-chats-20261219/`; viñeta de la Filosofía en el global; corregido el dato de la compactación (abajo); script `5-compactaciones-por-tipo.py` en la carpeta de analítica.
+## Encargo de las 19:2x: estado de cada punto
+1. **Chats de la app a 400k: hecho y probado (19:32).** `"autoCompactWindow": 400000` en `~/.claude/settings.json` (copia del anterior en el scratchpad). Misma orden antes y después (`<binario> -p "/context"`, entorno limpio, carpeta de prueba): la 2.1.332 pasó de «43k / 1m» a «45,2k / 400k»; la 2.1.352 ya daba «/ 400k». Falta la prueba en vivo: que un chat servido por la app se compacte solo hacia 367k (este iba por 364k a las 19:36). Deshacer: quitar la línea.
+2. **Telegram a 400k: plan, sin hacer.** `VENTANA=400000` en `claude-config/agent-hz498/telegram/z4-tarea` (líneas 26 y 38) y README; commit; Carlos instala con `sudo z4-tg-instalar <commit>` siguiendo la skill `z4-zentralita` (antes, lo que Zentralita tenga sin subir; se instala el último commit que toca `telegram/`). Las `tg-*` abiertas siguen a 275k hasta reabrirse. Probar: `z4-tarea` nueva y mirar `/context` o esperar su primera compactación a unos 367k. Textos con «275k»: Compact instructions de work, global P, skill `z4-recuperar-chat`.
+3. **Compactación en reposo en la app: investigado.** No existe en los chats que sirve `claude remote-control` (doc: solo terminal interactiva, panel de VS Code y Desktop en local o por SSH; medido: 163 chats, 0). Lo que ahorraría: 101 retomadas tras 55 min o más costaron 111 $ en 14 días; 44 tenían más de 200k (66 $); ahorro estimado 15 $ (1 %), y a cambio una compactación más en cada pausa (94 chats terminaron con más de 200k). Opciones: A) abrir los chats como sesiones de terminal con `--rc` (como las `tg-*`), con un lanzador en vez del botón de la app; B) Desktop por SSH desde el Mac; C) no perseguirlo. Recomendación: C. Decide Carlos.
+4. **Reinicio del servidor de sesiones: plan, sin hacer.** Unidad de usuario `claude-rc.service` (tmux `-L claude-rc`, sesión `rc`; `Restart=always`). `systemctl --user restart claude-rc.service` como agent, sin root. Doc oficial: al parar el servidor sus chats dejan de responder; al arrancarlo en la misma carpeta vuelven (hasta unas 4 h después; pasado eso, `claude --resume <id> --rc`). Corta el turno que esté en marcha, también el de este chat: se hace con todos los chats parados; lo lanza Carlos con una orden o un temporizador que yo deje. Antes: chats archivados y fichero de tarea al día. Después: comprobar versión de los hijos y que este chat responde.
+5. **Aviso de versión: diseño, sin hacer.** Script `z4-claude-version-vigia` con temporizador de usuario (sin root, sin IA): compara la versión instalada (`readlink -f ~/.local/bin/claude`) con la del servidor (`/proc/<pid>/exe`) y con la última avisada. Si hay versión nueva: abre un chat nuevo (tmux + `claude --rc --model claude-opus-5-5` con un encargo autónomo: leer el changelog oficial entre las dos versiones, qué nos afecta, recomendaciones de Anthropic, y proponer el reinicio). Cubre también el encargo (b).
+- (a) Documentar en Agentes IA: **no se había hecho**; entrada del 19-dic encargada a un subagente (texto en el scratchpad, `doc/agentes-ia-20261219.md`), como sugerencia, y línea en el doc de agent-hz498. Comprobar su resultado.
+- (c) Archivar los 11: **Claude no puede** (error literal: «elevated_session_untrusted_device… only accepts requests made from one of its owner's trusted devices»; no reintentar). Los archiva Carlos. No archivar este ni «IAP parches…» (78975076). Después: ayudarle con prioridades, a qué chat empezar y con qué primer mensaje.
+- (d) Purga: **hecha por Carlos y comprobada (19:31)**: origen 403 y, por Cloudflare, 403 con `BYPASS` en las 2 URL. somoslievre.com está en la cuenta de tech@. Excepción escrita en la regla H; Estado y pendientes actualizados.
+- (e) IAP: parche ya; chat nuevo de Carlos en Opus 5.5.
+- Pendiente de recibir: lectura del changelog 2.1.333-2.1.352 (subagente) para decir qué cambia con la versión nueva.
 
-## Datos medidos que deciden (corregidos el 19-dic, 19:06)
-- **Error corregido:** las compactaciones «a unos 245k» no eran de los chats de la app. De 54 en 14 días, 49 son de tareas `tg-*` (ventana de 275k menos 33k de búfer = 242k; en reposo, a los 55 min si pasan de 200k) y 5 de chats abiertos en la app: 2 a mano de Carlos (372k y 427k) y 3 automáticas, las tres mientras el chat corría recuperado en terminal.
-- **Los chats de la app, hoy, no se compactan solos.** Los sirve `claude remote-control` (pid 229836, arrancado el 9-dic) con Claude Code 2.1.332; el binario en disco ya es 2.1.352. Antes de la 2.1.334, «Automático» es la ventana entera de 1M: compactaría a unos 967k (captura de Carlos: 337,3k usados + 33k de búfer + 629,7k libres = 1M). La compactación en reposo solo vale en sesiones de terminal. Medido: 30 chats de la app pasaron de 300k y ninguno se compactó solo; el mayor, este, 491k.
-- Desde la 2.1.334, «Automático» es 400k (compacta a unos 367k) en los modelos de 1M. Se fija con `/autocompact <n>` (se guarda por modelo) o con `autoCompactWindow` en `~/.claude/settings.json` (todos los modelos); `CLAUDE_CODE_AUTO_COMPACT_WINDOW` manda sobre todo (así van las `tg-*`). Fuente: code.claude.com/docs/en/model-config (leída en parte resumida, no literal).
-- Arranque de un chat (captura): 107k = CLAUDE.md 36,7k + herramientas del sistema 28,9k + herramientas MCP 27,6k + skills 8,4k + resto 5,9k.
-- Compactar cuesta unos 0,9 $ y un relevo 2,6 $ de mediana. Retomar un chat parado más de 1 h recarga todo el contexto: 1,06 $ de mediana; 337k en Opus, unos 2,7 $.
-- Coste estimado por llamada con la compactación repartida (margen del 20 %): ventana de 275k, 0,054 $; 300k, 0,053 $; 400k, 0,057 $; 500k, 0,064 $. Con 400k, la mitad de compactaciones que con 275k.
-- `z4-aviso-contexto` solo avisa. El instalado salta a 200k y recomienda relevo. Fallo visto: justo después de un `/compact` da la cifra de antes (491k).
-- `cleanupPeriodDays` = 36500: los transcripts no se borran solos. `/tmp` es memoria (tmpfs): las carpetas temporales de los chats se pierden al reiniciar.
+## Datos medidos (corregidos el 19-dic)
+- 54 compactaciones en 14 días: 49 de `tg-*` (ventana 275k − 33k de búfer = 242k; en reposo a los 55 min con más de 200k) y 5 de chats abiertos en la app (2 a mano; 3 automáticas mientras corrían en terminal). Servidos por la app: 0 automáticas; 31 chats pasaron de 300k. Script: `5-compactaciones-por-tipo.py`.
+- La app la sirve `claude remote-control` (pid 229836, desde el 9-dic) con la 2.1.332; antes de la 2.1.334 «Automático» = 1M. En disco, 2.1.352.
+- Arranque de un chat: 107k (CLAUDE.md 36,7k; herramientas 56,5k; skills 8,4k). Compactar, 0,9 $; relevo, 2,6 $; retomar tras 1 h, 1,06 $ de mediana.
+- Coste por llamada estimado: 275k, 0,054 $; 300k, 0,053 $; 400k, 0,057 $; 500k, 0,064 $.
+- `z4-aviso-contexto`: solo avisa; instalado a 200k y dice «relevo»; tras un `/compact` da la cifra vieja.
+- Los transcripts no se borran solos (`cleanupPeriodDays` 36500). `/tmp` es memoria: borradores de los chats viejos copiados en `~/work/borradores-chats-20261219/`.
 
-## Chats sin archivar el 19-dic (11) y lo que dejan vivo
-Cotejados dos veces (última petición y última lista de «Qué necesito de ti» de cada uno, frente a pendientes). Todo está apuntado y subido.
-1. «Autorizar Claude por Telegram con seguridad · a85a7635»: instalar el hook de encargos duplicados (orden con sudo, en pendientes) y lista de 7 decisiones de la «revisión A» (pendientes → «Autorizar a Claude por Telegram con seguridad» → «19-dic, 04:03-04:19»).
-2. «ID de chat en título de sesiones · 15f2ddc9»: nada (este chat lleva el id).
-3. «Limpieza y rotación de copias en Drive» (eba9f5e8): URGENTE, purgar en Cloudflare las 2 URL de la copia de la BD de somoslievre; sugerencias del Historial web de Equipate77 y su entrada; documentar el paso 10 de B (z4stack y WEB - Z4 STUDIOS). Borradores: `borradores-chats-20261219/eba9f5e8/doc/`.
-4. «Z4 Servers propuesta de nombres» (3200e085): documentar `z4-hook-horas` (tarea de Claude, OK ya dado).
-5. «Niveles de acceso y diagnóstico Claude» (88b68170): alta de `agent-diag` en PR con Carlos delante.
-6. «Script z4 aviso contexto · 86f36f30»: nada.
-7. «diazaparicio estático - Fase 0» (99427924): Carlos crea el droplet y pasa la IP; certificado root corto de staging-hz499.
-8. «Alertas seguridad Solid y parches» (971cf3cd): regla de tech@ y correo de prueba; **IAP: ¿parche ya en Dinahosting o esperar a la migración?** (fallos explotables sin login desde, al menos, el 11-dic; la primera pasada no se lo contó a Carlos).
-9. «Sesión tg-anka-baja-hosting colgada» (3ca24a92): nada.
-10. «Migración de IAP a iap-hz512» (5135d32f): la instalación del aviso la sustituye la del piloto. A.4 y A.5 siguen en pendientes.
-11. «necesito una lista de pendientes organizada…» (9bed7f2c): nada.
-
-Volver a uno, archivado o no: skill `z4-recuperar-chat` (tmux + `claude --resume <id> --rc`). Recarga todo su contexto y trae en él las reglas y la estructura de cuando se paró.
+## Los 11 chats por archivar (todo apuntado en pendientes, cotejado dos veces)
+a85a7635 Autorizar Claude por Telegram (hook de encargos duplicados; 7 decisiones de la revisión A) · 15f2ddc9 ID de chat en título · eba9f5e8 Limpieza de copias en Drive (Equipate77; documentar paso 10 de B) · 3200e085 Z4 Servers nombres (documentar `z4-hook-horas`, tarea de Claude) · 88b68170 Niveles de acceso (`agent-diag` en PR) · 86f36f30 Script aviso contexto · 99427924 diazaparicio (droplet e IP) · 971cf3cd Solid (regla de tech@; IAP ya en su chat) · 3ca24a92 tg-anka colgada · 5135d32f Migración de IAP (A.4 y A.5) · 9bed7f2c lista de pendientes. Volver a uno: skill `z4-recuperar-chat`.
 
 ## Siguiente paso exacto
-1. Carlos decide la ventana de compactación de los chats de la app (recomendado: 400k fija en `~/.claude/settings.json`) y da el «adelante» para archivar.
-2. Paquete de instalación único (root; copia congelada): hook `SessionStart` con origen `compact` que imprime el fichero de tarea del chat, y `z4-aviso-contexto` nuevo (avisa de actualizar el fichero de tarea antes de la compactación, umbral ligado a la ventana, sin cifra vieja tras compactar, sin «relevo»). Se prueba compactando un chat de prueba.
-3. Sugerencia en Cultura de empresa → Cómo decidimos con «Las dos, bien hechas» (skill `z4-google-docs`).
-4. Con los chats cerrados: el Estado del CLAUDE.md de work pasa a `.claude/estado.md` y `pendientes.md` se parte por frentes (mover sin borrar, cuadrando recuentos; adaptar `sync.sh`). Con eso queda la estructura A.
-5. Armonizar las reglas sustituidas (L, N, O, P, skills `z4-relevo` y `z4-apuntar-regla`, «Respaldo» de work) y reescribir `z4-relevo`.
-6. Volver a medir a las dos semanas con los scripts de analítica.
-
-## Esperando a Carlos
-- Ventana de compactación: ¿400k fija? «Adelante» para archivar los 11 chats.
-- Antes de seguir con lo demás: purga de Cloudflare (2 URL) y decidir lo de IAP.
+1. Enviar la respuesta [4] con: lo hecho y probado, los planes 2, 4 y 5, las opciones del 3 y la lista de chats que archiva él.
+2. Con sus respuestas: commit de `z4-tarea` a 400k e instalación; reinicio; vigía de versiones; paquete del hook `SessionStart` (`compact`) y aviso de contexto nuevo.
+3. Sugerencia en Cultura de empresa («Las dos, bien hechas»). Estado a `.claude/estado.md` y partir `pendientes.md` (con los chats archivados). Armonizar reglas y reescribir `z4-relevo`.
+4. Lista de prioridades con el primer mensaje de cada chat. Volver a medir a las dos semanas.
 
 ## Aparcado
-- Estructura C (reglas por tema en `~/.claude/rules/`): tras el piloto, si siguen los choques.
-- Ventana de las `tg-*`: con 275k quedan unos 127k de trabajo entre compactaciones (49 en 14 días). Revisar tras el piloto.
-- Reiniciar `claude remote-control` para que la app use la versión nueva: no hace falta si se fija la ventana; como mucho, con la mudanza a agent-hz511.
-- `/doctor prompt-audit`: después de armonizar.
+- Estructura C. `/doctor prompt-audit` tras armonizar. `sync.sh --trozos` lista como «sin subir» commits ya subidos (cuenta por hash, no por contenido): mejorarlo.

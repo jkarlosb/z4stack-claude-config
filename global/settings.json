@@ -1,5 +1,6 @@
 {
   "cleanupPeriodDays": 36500,
+  "autoCompactWindow": 400000,
   "autoUpdatesChannel": "stable",
   "theme": "dark",
   "remoteControlAtStartup": true,
