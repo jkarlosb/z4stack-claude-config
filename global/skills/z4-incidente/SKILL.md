@@ -12,4 +12,4 @@ description: Registro y cierre de un incidente en la web de un cliente (caída, 
   1. Entrada en el historial del cliente (sección N) que **empieza con un resumen sin tecnicismos**: qué pasó, a quién afectó, cuánto duró y qué hicimos, para que lo entienda cualquiera del equipo.
   2. Después, **el detalle técnico**: cronología con horas, causa (lo comprobado separado de lo deducido; p. ej. «se recuperó sola antes de las reglas»), qué se cambió y cómo se deshace, capturas insertadas en la propia entrada (sección N), lo pendiente y el «Resumen» final.
   3. **Aviso al equipo por Telegram** con el enlace a la entrada, en dos o tres líneas sin jerga (`.claude/telegram.md` de agent-hz498).
-  4. **Guardar el estado y relevo** (sección P): el siguiente paso en los pendientes, `sync.sh`, el primer mensaje para la sesión nueva y cerrar esta sesión.
+  4. **Guardar el estado** (sección P): el siguiente paso en los pendientes y `sync.sh`. Chat nuevo, con su primer mensaje, solo si lo que sigue es otra tarea (desde el 19-dic-2026; antes, siempre relevo y cerrar la sesión).
