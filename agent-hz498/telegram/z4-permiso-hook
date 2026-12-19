@@ -4,7 +4,9 @@
 # Diseño (Carlos, 18-dic-2026): solo botón en el privado de Carlos; lo estructural ya lo cubren los certificados cortos
 # (agent-web, agent-root) que firma Carlos con la CA de hardware: un botón nunca da más de lo que permite su firma.
 #
-# PROTOTIPO (18-dic-2026): solo actúa en sesiones del usuario agent cuyo cwd esté en /home/agent/prueba-permiso.
+# Dónde actúa (Carlos, 19-dic-2026: «el objetivo es que funcione ya en Telegram»): sesiones del usuario agent que son
+# tareas de Telegram (tg-*: llevan Z4_TAREA, que pone z4-tarea) y, para pruebas, las que trabajan en /home/agent/prueba-permiso.
+# Del 18 al 19-dic solo en la carpeta de prueba (prototipo). La centralita no entra: es telegram_agent y tiene su propio aviso.
 # En cualquier otro caso sale enseguida sin decir nada (sin decisión = el aviso de permiso de siempre).
 #
 # Cómo funciona: Claude Code enseña el aviso de permiso y a la vez lanza este hook; gana el primero que conteste
@@ -19,6 +21,6 @@ D=/home/agent/prueba-permiso
 [ "$(id -un)" = agent ] || exit 0
 entrada=$(head -c 200000)
 cwd=$(printf '%s' "$entrada" | /usr/bin/jq -r '.cwd // empty' 2>/dev/null)
-case "$cwd" in "$D"|"$D"/*) ;; *) exit 0 ;; esac
+if [ -z "${Z4_TAREA:-}" ]; then case "$cwd" in "$D"|"$D"/*) ;; *) exit 0 ;; esac; fi
 entrada=$(printf '%s' "$entrada" | /usr/bin/jq -c --arg t "${Z4_TAREA:-}" '. + {z4_tarea: $t}' 2>/dev/null) || exit 0
 exec /usr/bin/sudo -n -u tg_puerta /usr/local/bin/z4-permiso <<<"$entrada"

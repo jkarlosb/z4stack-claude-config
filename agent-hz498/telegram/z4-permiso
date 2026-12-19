@@ -55,7 +55,7 @@ texto=$(printf '%s' "$entrada" | jq -r --arg caduca "$caduca" '
     + "\n\nCarpeta: \(.cwd // "?")"
     + "\nTarea: \(if (.z4_tarea // "") != "" then .z4_tarea else "(sin tarea de Telegram)" end)"
     + "\nSesión: \((.session_id // "?")[:8])"
-    + "\n\nCaduca a las \($caduca). Si ya has contestado en la app, estos botones no hacen nada.\n(prototipo, 18-dic-2026)"')
+    + "\n\nCaduca a las \($caduca). Si ya has contestado en la app, estos botones no hacen nada."')
 [ -n "$texto" ] || { rm -f "$pend"; exit 0; }
 botones=$(jq -cn --arg id "$id" '{inline_keyboard: [[{text: "✅ Permitir", callback_data: "z4perm:allow:\($id)"},
                                                       {text: "❌ Denegar",  callback_data: "z4perm:deny:\($id)"}]]}')
