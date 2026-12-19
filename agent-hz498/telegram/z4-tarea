@@ -151,6 +151,17 @@ reconecta() {
   sleep 2
   nota=" (estaba sin app; reconectada)"
 }
+# Enlace de claude.ai de tg-$tarea (Carlos, 19-dic-2026: al reabrir una sesión, su enlace). Espera hasta 15 s a que la
+# sesión arranque y conecte el puente; si no llega, lo dice y no falla.
+enlace() {
+  local b="" _
+  for _ in $(seq 15); do
+    b=$(puente "$tarea") || b=""
+    [ -z "$b" ] || break
+    sleep 1
+  done
+  if [ -n "$b" ]; then echo "Enlace: https://claude.ai/code/$b"; else echo "Enlace: aún no lo tiene (sesión arrancando o sin app); búscala en la app como $(app "${1:-}")"; fi
+}
 cierre() { [ -f "$BANDEJA/$tarea-cierre.md" ]; }
 pausa() { [ -f "$BANDEJA/$tarea.pausa" ]; }
 libres() { awk '/^MemAvailable:/{print int($2/1024)}' /proc/meminfo; }
@@ -240,7 +251,7 @@ case $orden in
     ;;
   reanudar)
     valida
-    if abierta; then reconecta; teclea "$(aviso)"; echo "Ya estaba abierta y avisada: tg-$tarea$nota"; exit 0; fi
+    if abierta; then reconecta; teclea "$(aviso)"; echo "Ya estaba abierta y avisada: tg-$tarea$nota"; enlace; exit 0; fi
     sid=""; ! pausa || sid=$(campo sesion_id "$BANDEJA/$tarea.pausa")
     [ -n "$sid" ] || sid=$(campo sesion_id)
     [ -n "$sid" ] || sid=$(conversacion)
@@ -279,6 +290,7 @@ case $orden in
     cabecera "$lineas" "$sid"
     rm -f "$BANDEJA/$tarea.pausa"
     echo "$que: tg-$tarea ($((n + 1)) de $MAX tareas abiertas)$liberada"
+    enlace "$sid"
     ;;
   ficha)
     nombre_ok
