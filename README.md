@@ -199,6 +199,7 @@ mkdir -p "$PROYECTO"
 # 7. Ajustes gestionados (hooks, sin bypass): ver agent-hz498/sistema/ y el instalador del hook de contexto
 sudo install -D -o root -g root -m 644 "$R/agent-hz498/sistema/managed-settings.json" /etc/claude-code/managed-settings.json
 #    z4-aviso-contexto: agent-hz498/scripts/z4-instala-aviso-contexto.sh
+#    z4-encargo-duplicado: agent-hz498/scripts/z4-instala-encargo-duplicado.sh (pruebas: z4-encargo-duplicado-prueba.sh)
 
 # 8. Confiar en la carpeta del proyecto (pregunta «Trust …?» → sí) y activar Remote Control
 #    («Enable Remote Control?» → y). Sal de cada uno con Ctrl-C o /exit.
