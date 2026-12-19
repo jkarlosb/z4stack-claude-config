@@ -18,14 +18,16 @@
 # Probado el 19-dic-2026: --seco en estado real y en una maqueta (HOME falso); --real abrió «Claude Code 2.1.352 - novedades».
 # Tras esa prueba (Carlos, 19-dic-2026: el informe no recomendaba nada, preguntó algo ya documentado y no pudo poner el
 # título): el título con el id lo pone el vigía, y el encargo pide lo importante primero, en claro y con recomendación.
+# Y antes de activar el temporizador: probado lanzado por systemd (unidad de una pasada, con Z4_VV_SOCK, Z4_VV_ESTADO y
+# Z4_VV_ORDEN): el tmux sobrevive a la pasada gracias al scope; sin él, moría al terminar.
 set -u -o pipefail
 BIN="${Z4_VV_BIN:-$HOME/.local/bin/claude}"
 SOCK_RC=claude-rc
-SOCK=z4-version
+SOCK="${Z4_VV_SOCK:-z4-version}"     # Z4_VV_SOCK, Z4_VV_ESTADO y Z4_VV_ORDEN: solo para pruebas (otro tmux, otra carpeta de estado y otra orden en vez de claude)
 RECORDAR=3
 CERRAR=3          # días tras los que se cierra el proceso de un chat del vigía (la conversación queda en disco)
 MODELO=claude-opus-5-5
-dir="$HOME/.local/state/z4"; mkdir -p "$dir"
+dir="${Z4_VV_ESTADO:-$HOME/.local/state/z4}"; mkdir -p "$dir"
 f_avisada="$dir/claude-version-avisada"; f_recordada="$dir/claude-version-recordada"
 modo="${1:-}"
 case "$modo" in --seco|--real|--apuntar) ;; *) echo "uso: z4-claude-version-vigia --seco | --real | --apuntar" >&2; exit 2 ;; esac
@@ -43,7 +45,7 @@ if [ "$modo" = --apuntar ]; then
 fi
 
 abre_chat() {  # $1 = nombre en la app, $2 = encargo
-  local nombre="$1" encargo="$2" s id
+  local nombre="$1" encargo="$2" s id orden
   s="v$(date +%Y%m%d-%H%M%S)"
   # El id local lo elige el vigía para poder ponerlo en el título (« · <8 primeros>», regla de Z4 del 18-dic-2026):
   # un chat abierto así no tiene la herramienta set_session_title (visto en la prueba del 19-dic).
@@ -52,8 +54,10 @@ abre_chat() {  # $1 = nombre en la app, $2 = encargo
   if [ "$modo" = --seco ]; then
     echo "--- abriría el chat «$nombre» (tmux -L $SOCK, sesión $s, modelo $MODELO) con este encargo:"; echo "$encargo"; return 0
   fi
-  tmux -L "$SOCK" new-session -d -s "$s" -c "$HOME/work" \
-    "claude --session-id $id --model $MODELO --effort high --permission-mode auto --remote-control $(printf %q "$nombre") $(printf %q "$encargo")" \
+  orden="${Z4_VV_ORDEN:-claude --session-id $id --model $MODELO --effort high --permission-mode auto --remote-control $(printf %q "$nombre") $(printf %q "$encargo")}"
+  # El tmux va en su propio scope de systemd: lanzado desde el .service (una pasada), sin esto systemd mata el
+  # servidor de tmux al terminar la pasada, y el chat con él (probado el 19-dic-2026 con una unidad de prueba).
+  systemd-run --user --scope --quiet --collect -- tmux -L "$SOCK" new-session -d -s "$s" -c "$HOME/work" "$orden" \
     || { echo "no pude abrir el chat" >&2; return 1; }
   echo "chat abierto: «$nombre» (tmux -L $SOCK, sesión $s)"
 }
