@@ -2,6 +2,11 @@
 
 Plan completo: `staging-hz499/.claude/pendientes.md` → «Alta de `agent-hz498`…» → «6-dic, 03:40» (vía libre de Carlos, pasos 6-9). Aquí, solo lo abierto (limpieza del 14-dic: lo cerrado está en los historiales que se nombran en cada bloque).
 
+## Control del gasto en subagentes y modelo (Carlos, 19-dic-2026, 23:09) — URGENTE
+19-dic-2026, 23:11 — Carlos (Claude); chat «mira la ultima sesion… · d89d5b5d», https://claude.ai/code/session_01RiKWLjbUnLANFYyFwmYvg3, id local `d89d5b5d-7217-5f23-b31b-7279b1660c16`. Carlos: «¿cómo se te ha ocurrido lanzar 8 agentes en Fable alto sin avisar? Me has gastado casi todos los créditos… dime plan para que podamos controlar eso y no pase más».
+- Hecho: a las 22:53 del chat «Forma de trabajar… · 5f08a294», para «lee todos los pendientes», 8 subagentes `general-purpose` sin modelo indicado → heredaron Fable 5.2 alto del hilo principal. Sin aviso. ≈23 $ a precio de API (en Opus habrían sido ≈12,7 $; en Sonnet, ≈6,3 $). Sesión entera ≈105 $ (hilo principal ≈68 $, todos los subagentes ≈37 $).
+- Estado: plan propuesto en ese chat (capas 1-4); nada cambiado hasta su OK. `z4-coste-claude.py` no tiene la tarifa de Fable.
+
 ## Títulos en Google Docs: color y fuentes del estilo del documento, siempre (Carlos, 19-dic-2026, 22:54)
 19-dic-2026, 22:54 — Carlos (Claude); chat «Forma de trabajar - relevos, formato y autonomía · 5f08a294», https://claude.ai/code/session_01RiKWLjNyU7mPHgVJt32eTh, id local `5f08a294-ec14-5688-a427-abd31a69fa05`. Carlos: «fíjate en el título que has puesto, yo te lo he corregido, para que esté en el color por defecto y con las fuentes predefinidas del documento, ¿lo podrías arreglar para que sea así siempre? Antes de hacerlo dime si lo entiendes bien y cuál es el plan».
 - **Estado: plan contado a Carlos en la lista [12]; nada cambiado hasta su OK.** No sé aún qué título corrigió (candidatos: «Las dos, bien hechas» en Cultura de empresa, 22:01, o un añadido de Agentes IA).
