@@ -1,0 +1,154 @@
+#!/usr/bin/env bash
+# z4-claude-rc-reinicio — reinicia el servidor de sesiones de la app (claude-rc.service, `claude remote-control`)
+# para que sirva la versión de Claude Code instalada, solo cuando no corta nada.
+#
+# Por qué (Carlos, 19-dic-2026): el servidor no se actualiza solo: sirve los chats con el binario con que arrancó
+# (del 9 al 19-dic, la 2.1.332 con la 2.1.352 ya instalada). Reiniciarlo corta el turno en marcha de cada chat que
+# sirve, y su ExecStop (`tmux -L claude-rc kill-server`) mata también las `tg-*` y los chats recuperados de ese tmux.
+#
+# Uso:
+#   z4-claude-rc-reinicio --seco            una pasada: dice si reiniciaría y por qué no; no cambia nada
+#   z4-claude-rc-reinicio --real [--espera <min>] [--calma <s>] [--forzar-version]
+#                                           espera (30 min por defecto) a que se cumpla la guarda y reinicia
+# El modo --real no se lanza desde un chat servido (moriría con él): va con
+#   systemd-run --user --collect --unit=z4-claude-rc-reinicio-<hora> <ruta>/z4-claude-rc-reinicio --real
+#
+# Guarda (todas): 1) en el tmux `claude-rc` solo está la sesión `rc`; 2) cada chat servido está parado: sin procesos
+# hijos, su transcript lleva CALMA segundos sin escribirse y su último registro es un fin de turno (o un comando local);
+# 3) la versión instalada es distinta de la que sirve (salvo --forzar-version). Se exige en dos pasadas seguidas.
+# Registro: ~/.local/state/z4/claude-rc-reinicio-<fecha>-<modo>-<pid>.log (uno por ejecución, nunca se pisa).
+#
+# Después: los chats que servía vuelven solos al arrancar (documentación de Remote Control, «Resume sessions after
+# stopping the server»: unas 4 h de margen). Si uno no responde: chat nuevo y skill `z4-recuperar-chat`.
+# Vuelta atrás si la versión nueva diera problemas (sirve otra vez la anterior; quitar el fichero para deshacerlo):
+#   mkdir -p ~/.config/systemd/user/claude-rc.service.d
+#   printf '[Service]\nExecStart=\nExecStart=/usr/bin/tmux -L claude-rc new-session -d -s rc -c /home/agent/work %s remote-control\n' \
+#     ~/.local/share/claude/versions/<versión anterior> > ~/.config/systemd/user/claude-rc.service.d/version.conf
+#   systemctl --user daemon-reload && systemctl --user restart claude-rc.service
+# Probado el 19-dic-2026 contra una maqueta (otro tmux y otra unidad, con las variables Z4_RC_*).
+set -u -o pipefail
+# Las variables Z4_RC_* solo son para probarlo contra una maqueta (otro tmux y otra unidad); sin ellas, lo real.
+SOCK="${Z4_RC_SOCK:-claude-rc}"
+UNIDAD="${Z4_RC_UNIDAD:-claude-rc.service}"
+BIN="${Z4_RC_BIN:-$HOME/.local/bin/claude}"   # enlace al binario instalado
+CALMA="${Z4_RC_CALMA:-90}"   # segundos sin escribir en el transcript
+PASO="${Z4_RC_PASO:-20}"     # segundos entre pasadas
+ESPERA_MIN=30
+modo=""; forzar=0
+while [ $# -gt 0 ]; do
+  case "$1" in
+    --seco) modo=seco ;;
+    --real) modo=real ;;
+    --espera) shift; ESPERA_MIN="${1:?--espera necesita minutos}" ;;
+    --calma) shift; CALMA="${1:?--calma necesita segundos}" ;;
+    --forzar-version) forzar=1 ;;
+    *) echo "z4-claude-rc-reinicio: opción desconocida: $1" >&2; exit 2 ;;
+  esac
+  shift
+done
+[ -n "$modo" ] || { echo "uso: z4-claude-rc-reinicio --seco | --real [--espera <min>] [--calma <s>] [--forzar-version]" >&2; exit 2; }
+case "$ESPERA_MIN" in ''|*[!0-9]*) echo "--espera: minutos enteros" >&2; exit 2 ;; esac
+case "$CALMA" in ''|*[!0-9]*) echo "--calma: segundos enteros" >&2; exit 2 ;; esac
+
+export XDG_RUNTIME_DIR="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}"
+dir_estado="$HOME/.local/state/z4"; mkdir -p "$dir_estado"
+log="$dir_estado/claude-rc-reinicio-$(date +%Y%m%d-%H%M%S)-$modo-$$.log"
+set -o noclobber; : > "$log" || { echo "no puedo crear $log" >&2; exit 1; }; set +o noclobber
+di() { printf '%s %s\n' "$(date '+%Y-%m-%d %H:%M:%S')" "$*" | tee -a "$log"; }
+
+pid_servidor() { tmux -L "$SOCK" list-panes -t "=rc:" -F '#{pane_pid}' 2>/dev/null | head -1; }
+version_de() { local e; e=$(readlink "/proc/$1/exe" 2>/dev/null) || return 1; basename "$e"; }
+version_instalada() { basename "$(readlink -f "$BIN")"; }
+
+# Último registro de conversación del transcript: «fin» si el chat está esperando a la persona.
+ultimo_registro() {
+  tail -n 60 "$1" 2>/dev/null | jq -rc 'select(.type=="user" or .type=="assistant")
+    | if .type=="assistant" then "assistant:" + (.message.stop_reason // "sin-fin")
+      elif (.message.content|type)=="string" and (.message.content|test("<local-command-(stdout|caveat)>")) then "user:comando-local"
+      else "user:mensaje-o-resultado" end' 2>/dev/null | tail -1
+}
+
+# Devuelve 0 si se puede reiniciar; si no, deja los motivos en $motivos.
+guarda() {
+  motivos=""
+  local otras ps pv pi hijo ficha sid tr cand edad ult hijos n=0
+  otras=$(tmux -L "$SOCK" list-sessions -F '#{session_name}' 2>/dev/null | grep -v -x 'rc' | paste -sd' ' -)
+  [ -z "$otras" ] || motivos+="hay otras sesiones en el tmux $SOCK ($otras); "
+  ps=$(pid_servidor)
+  if [ -z "$ps" ]; then motivos+="no encuentro el panel rc del tmux $SOCK; "; return 1; fi
+  pv=$(version_de "$ps") || pv="?"
+  pi=$(version_instalada)
+  if [ "$pv" = "$pi" ] && [ "$forzar" -eq 0 ]; then motivos+="el servidor ya sirve la versión instalada ($pi); "; fi
+  for hijo in $(pgrep -P "$ps" 2>/dev/null); do
+    n=$((n+1))
+    ficha="$HOME/.claude/sessions/$hijo.json"
+    sid=$(jq -r '.sessionId // empty' "$ficha" 2>/dev/null)
+    if [ -z "$sid" ]; then motivos+="el proceso $hijo no tiene ficha de sesión; "; continue; fi
+    tr=""; for cand in "$HOME"/.claude/projects/*/"$sid".jsonl; do [ -f "$cand" ] && { tr="$cand"; break; }; done
+    if [ -z "$tr" ]; then motivos+="chat ${sid:0:8}: sin transcript; "; continue; fi
+    edad=$(( $(date +%s) - $(stat -c %Y "$tr") ))
+    ult=$(ultimo_registro "$tr")
+    hijos=$(pgrep -P "$hijo" 2>/dev/null | wc -l)
+    [ "$hijos" -eq 0 ] || motivos+="chat ${sid:0:8}: $hijos proceso(s) en marcha; "
+    [ "$edad" -ge "$CALMA" ] || motivos+="chat ${sid:0:8}: escribió hace ${edad}s (< ${CALMA}s); "
+    case "$ult" in
+      assistant:end_turn|user:comando-local) ;;
+      *) motivos+="chat ${sid:0:8}: turno en marcha o a medias (último registro: ${ult:-ninguno}); " ;;
+    esac
+  done
+  estado_guarda="servidor pid $ps versión $pv; instalada $pi; chats servidos: $n"
+  [ -z "$motivos" ]
+}
+
+di "modo $modo; tmux $SOCK; unidad $UNIDAD; calma ${CALMA}s; espera ${ESPERA_MIN} min"
+if [ "$modo" = seco ]; then
+  if guarda; then di "GUARDA OK ($estado_guarda): reiniciaría ahora"; exit 0
+  else di "GUARDA NO (${estado_guarda:-sin datos}): ${motivos}"; exit 3; fi
+fi
+
+# --- modo real ---
+limite=$(( $(date +%s) + ESPERA_MIN*60 )); seguidas=0; ultimo_motivo=""
+while :; do
+  if guarda; then
+    seguidas=$((seguidas+1)); di "guarda OK ($seguidas/2): $estado_guarda"
+    [ "$seguidas" -ge 2 ] && break
+  else
+    seguidas=0
+    [ "$motivos" = "$ultimo_motivo" ] || di "esperando: $motivos"
+    ultimo_motivo="$motivos"
+    case "$motivos" in *"ya sirve la versión instalada"*) di "nada que hacer; salgo"; exit 0 ;; esac
+  fi
+  if [ "$(date +%s)" -ge "$limite" ]; then di "NO REINICIADO: pasaron ${ESPERA_MIN} min sin hueco. Último motivo: $motivos"; exit 4; fi
+  sleep "$PASO"
+done
+
+antes_pid=$(pid_servidor); antes_v=$(version_de "$antes_pid")
+{ echo "--- pantalla del panel rc ANTES"; tmux -L "$SOCK" capture-pane -p -t "=rc:" 2>&1 | sed 's/[[:space:]]*$//' | grep -v '^$' | tail -12; } >>"$log"
+# Parada ordenada, como dice la documentación («When you stop `claude remote-control` with Ctrl+C… Claude Code
+# doesn't archive them… `claude remote-control` brings back every session the server was serving»): Ctrl+C al panel
+# y esperar a que el proceso salga; si a los 30 s sigue vivo, el restart lo cierra igual (kill-server).
+di "PARADA: Ctrl+C al servidor $antes_pid (versión $antes_v)"
+tmux -L "$SOCK" send-keys -t "=rc:" C-c 2>>"$log"
+for i in $(seq 1 30); do
+  [ -d "/proc/$antes_pid" ] || break
+  [ "$i" -eq 8 ] && { di "sigue vivo a los 8 s: segundo Ctrl+C"; tmux -L "$SOCK" send-keys -t "=rc:" C-c 2>>"$log"; }
+  sleep 1
+done
+if [ -d "/proc/$antes_pid" ]; then di "el servidor no salió con Ctrl+C en 30 s: lo cierra el restart"; else di "el servidor salió con Ctrl+C"; fi
+di "REINICIO: systemctl --user restart $UNIDAD"
+if ! systemctl --user restart "$UNIDAD" >>"$log" 2>&1; then di "FALLO: systemctl devolvió error"; fi
+
+ok=0
+for _ in $(seq 1 18); do   # hasta 90 s
+  sleep 5
+  np=$(pid_servidor); [ -n "$np" ] || continue
+  nv=$(version_de "$np") || continue
+  if [ "$np" != "$antes_pid" ] && [ "$nv" = "$(version_instalada)" ]; then ok=1; break; fi
+done
+sleep 15
+{ echo "--- pantalla del panel rc DESPUÉS"; tmux -L "$SOCK" capture-pane -p -t "=rc:" 2>&1 | sed 's/[[:space:]]*$//' | grep -v '^$' | tail -25
+  echo "--- estado de la unidad"; systemctl --user show "$UNIDAD" -p ActiveState -p SubState -p NRestarts -p ExecMainStartTimestamp 2>&1
+  echo "--- procesos que cuelgan del servidor nuevo (pid versión)"
+  for h in $(pgrep -P "${np:-0}" 2>/dev/null); do echo "$h $(version_de "$h" 2>/dev/null)"; done; } >>"$log"
+if [ "$ok" -eq 1 ]; then di "HECHO: servidor nuevo pid $np, versión $nv (antes $antes_pid, $antes_v)"; exit 0
+else di "FALLO: a los 90 s no veo un servidor nuevo con la versión $(version_instalada). Vuelta atrás: en la cabecera de este script"; exit 5; fi
