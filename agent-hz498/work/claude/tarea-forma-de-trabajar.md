@@ -1,6 +1,6 @@
 # Tarea: nueva forma de trabajar (un chat por tarea, compactar en vez de relevo, cerebro ordenado)
 
-Chat: «Forma de trabajar - relevos, formato y autonomía · 5f08a294», https://claude.ai/code/session_01RiKWLjNyU7mPHgVJt32eTh (`claude --resume 5f08a294-ec14-5688-a427-abd31a69fa05`). Actualizado: 19-dic-2026, 21:53. Fichero de tarea del piloto: se relee entero tras cada compactación. Último «Qué necesito de ti» usado: [9].
+Chat: «Forma de trabajar - relevos, formato y autonomía · 5f08a294», https://claude.ai/code/session_01RiKWLjNyU7mPHgVJt32eTh (`claude --resume 5f08a294-ec14-5688-a427-abd31a69fa05`). Actualizado: 19-dic-2026, 21:53. Fichero de tarea del piloto: se relee entero tras cada compactación. Último «Qué necesito de ti» usado: [10].
 
 ## Objetivo
 Que Carlos trabaje con un chat por tarea, sin perder el objetivo ni información, con menos preguntas de organización y con un cerebro (CLAUDE.md, skills, pendientes) más corto y sin contradicciones.
