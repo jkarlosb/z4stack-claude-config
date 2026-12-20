@@ -4,6 +4,7 @@
 
 **Cómo se usa:**
 - Cada punto dice el **problema y el objetivo en una o dos frases** (regla J del global) y lleva el puntero a su bloque, que es donde está el detalle. Aquí no se copia nada del bloque.
+- **Los puntos se citan por su título, no por su número**, porque los números cambian al reordenar.
 - **El orden lo decide Carlos.** Al añadir un punto o si dudo de dónde va, lo pongo al final de su grupo y le pregunto el puesto. No reordeno por mi cuenta.
 - Antes de decir el estado de un punto, leo **entero** su bloque (sin recortar líneas) y su fichero de tarea si lo tiene. Lo cerrado sale de aquí.
 - Las tareas `tg-*` que lleva otra sesión salen con su nombre; su estado lo da esa sesión.
@@ -43,41 +44,51 @@ Base: la lista [12] del 19-dic (chat «Forma de trabajar · 5f08a294»; Carlos, 
    - Objetivo: passkeys y verificación en dos pasos de Telegram.
    - Puntero: pendientes → «Máximo de tareas `tg-*` y seguridad de las cuentas del equipo» (tema [id: 743]).
 
+## Subidos por Carlos el 20-dic (qn4: «sí»; detrás de los puntos con fecha)
+7. **Acceso de Claude a todas las webs** (prioridad de Carlos del 14-dic; sin leer entero, 86 KB).
+    - Problema: Claude aún no entra en todas las webs; las tandas de SiteGround están a medias (18 webs con CA, PR por mirar, 6 webs sin copia en Drive) y la CA de la YubiKey no se usa todavía con `z4-firma`.
+    - Objetivo: terminar las tandas para poder mantener y diagnosticar cualquier web sin depender de Carlos.
+    - Puntero: pendientes → «Acceso de Claude a todos los servidores y documentación» → «14-dic (23:55) — SiteGround por colaborador» → entrada del 17-dic, «Siguiente».
+8. **Caída corta de IAP del 20-dic (09:05-09:10).**
+    - Problema: el hosting dio 503 por capacidad y volvió solo; la causa no está confirmada.
+    - Objetivo: que Carlos decida si se investiga (OK a leer la analítica de Cloudflare con el token; panel de Dinahosting) o se cierra, porque la solución de fondo es la migración.
+    - Puntero: pendientes → «Caída corta de IAP del 20-dic…» (ESPERA A CARLOS).
+
 ## Seguridad de webs VIP
-7. **Avisos de Solid: montar el vigía.**
+9. **Avisos de Solid: montar el vigía.**
    - Problema: Solid avisa de plugins vulnerables a tech@, y nadie los mira. Desde el 20-dic, 04:15, los correos entrantes a tech@ ya llegan a z4agente@: Carlos creó la regla en «Routing»; antes solo estaba en «Compliance», que copiaba los salientes. Lo comprobé con su correo «test 2». Falta ver llegar un aviso real de Solid (escanea a las 11:25 y a las 23:25).
    - Objetivo: montar el vigía `z4-solid-vigia`, que ya tiene OK. Avisa por Telegram de las vulnerabilidades nuevas y pide OK para parchear.
    - Puntero: pendientes → «Avisos de Solid Security…» → «Diseño acordado (11-dic)» y «Siguiente paso».
-8. **nginx 1.21.6 en z4studios.com.**
+10. **nginx 1.21.6 en z4studios.com.**
    - Problema: tiene fallos que DigitalOcean califica de críticos (CVSS 9.2). PR está sin mirar.
    - Objetivo: subir a 1.30.9 en una ventana que fije Carlos.
    - Puntero: pendientes → «Migración de IAP a iap-hz512» (punto de nginx).
-9. **Fallo de nginx que deja descargar copias y logs.**
+11. **Fallo de nginx que deja descargar copias y logs.**
    - Problema: nginx no lee `.htaccess`, así que las copias y los logs dentro de la web se pueden descargar desde fuera. Solo está arreglado en z4studios-com-hz455 y staging-hz499.
    - Objetivo: llevar el snippet a iap-hz512, PR y los droplets de DigitalOcean (Dolibarr incluido).
    - Puntero: pendientes → «Limpieza y rotación de copias en Drive…» (tandas del snippet).
-10. **Caídas dadas por buenas mirando la portada cacheada.**
+12. **Caídas dadas por buenas mirando la portada cacheada.**
     - Problema: el 18-dic se cerró una caída de IAP porque la portada respondía desde la caché de Cloudflare, cuando la web seguía caída. Además, Zerebro y Zentralita se pisan.
     - Objetivo: regla y script para comprobar una página sin caché y la URL del monitor antes de decir «funciona», y un reparto claro entre las dos.
     - Puntero: pendientes → «Caídas: nunca «funciona» sin probar una página sin caché…».
     - **Vía libre de Carlos (20-dic, 04:1x, qn2 punto 3: «OK»):** «regla y script de comprobación de caídas». **En marcha** en un chat nuevo, «Caídas sin caché - regla y script de comprobación», que abrió Carlos el 20-dic.
 
 ## Puntos únicos de fallo
-11. **Todo Claude vive en agent-hz498, sin copia de los chats fuera.**
+13. **Todo Claude vive en agent-hz498, sin copia de los chats fuera.**
     - Problema: si cae ese servidor, se pierden las sesiones y los accesos.
     - Objetivo: copia a Drive y servidor de reserva agent-hz511. Esperan 6 respuestas de Carlos.
     - Puntero: pendientes → «Contingencia y mudanza a agent-hz511» → relevo del 10-dic. Los `agent-*` caducan el 5-ene (hay un aviso el 28-dic). Con esto va el respaldo de `claude-config` frente a un force push desde un hz498 comprometido (pendientes → «Alta de agent-hz498: avance»).
 
 ## Accesos, credenciales y caídas sin urgencia
-12. **gestionarroba.com da 526 desde el 13-dic.**
+14. **gestionarroba.com da 526 desde el 13-dic.**
     - Problema: el certificado del origen ha caducado.
     - Objetivo: renovarlo, o decidir que se queda caída hasta pasarla a estática (Carlos: «ya lo haremos»).
     - Puntero: pendientes → «Desde Telegram», 16-dic.
-13. **staging-hz499: 25 ficheros con secretos legibles por otros y el uid 1002 huérfano.**
+15. **staging-hz499: 25 ficheros con secretos legibles por otros y el uid 1002 huérfano.**
     - Problema: cualquier usuario del servidor puede leer 25 ficheros con secretos, entre ellos una llave SFTP de resources-hz458. Además, la carpeta de scripts que ejecuta root es de un uid sin dueño (1002), y lo heredaría cualquier usuario nuevo.
     - Objetivo: quitar el permiso de lectura (Carlos dio el OK el 8-dic).
     - Puntero: pendientes → «Plan y decisiones del alta» («uid 1002 huérfano en staging») y `staging-hz499/.claude/pendientes.md` (línea de «Seguridad»).
-14. **Restos de Maka y de 2019.**
+16. **Restos de Maka y de 2019.**
     - Problema:
       - llave del git y palabras de Akeeba;
       - una llave SFTP dentro del repo;
@@ -85,44 +96,36 @@ Base: la lista [12] del 19-dic (chat «Forma de trabajar · 5f08a294»; Carlos, 
       - el filtro de Cloudflare sin llevar a PR.
     - Objetivo: rotar y limpiar, con plan de dónde se usa cada cosa.
     - Puntero: pendientes → «Credenciales de z4stack que han estado a la vista»; `z4studios-com-hz455/.claude/pendientes.md` → «Lo que queda del incidente del 2-dic» (filtro de Cloudflare y lista blanca de PHP a PR y al resto: «IMPORTANTE», Carlos, 2-dic) y «21. Token de GitHub».
-15. **resources-hz458: SSH de 2016 abierto a internet.**
+17. **resources-hz458: SSH de 2016 abierto a internet.**
     - Problema: un SSH antiguo escucha abierto a todo internet en un servidor de producción. Es una puerta de entrada que no hace falta.
     - Objetivo: cerrarlo o limitarlo. Está aparcado con el firewall.
     - Puntero: pendientes → «Firewall de SSH con lista de IPs».
 
 ## Clientes o equipo esperando, sin urgencia
-16. **ANKA: eliminar el hosting el 4-ene.**
+18. **ANKA: eliminar el hosting el 4-ene.**
     - Problema: el cliente acabó el 17-dic. La web está apagada y con copia en Drive, pero el hosting sigue existiendo.
     - Objetivo: eliminarlo el 4-ene, la fecha que eligió Nuria, con el OK final de Carlos, como dice la norma aprobada (Carlos retiró la duda el 20-dic: «olvídalo»).
     - La lleva `tg-anka-baja-hosting-20261217-1150`. Puntero: pendientes → «Baja del hosting de ANKA».
-17. **Blog El Cerebro de Aparicio.**
+19. **Blog El Cerebro de Aparicio.**
     - Problema: un Joomla con PHP 5.6 en un servidor propio solo para él. Se cayó el 19-20 dic y vuelve a funcionar desde el 20-dic.
     - Objetivo: pasar lo importante al WordPress y eliminar pr-blogelcerebrodeaparicio-hz438.
     - Puntero: pendientes → «Blog El Cerebro de Aparicio…».
-18. **Otros:**
+20. **Otros:**
     - landing de Agentes IA duplicada para Aida;
     - diazaparicio a estática, sigue hackeada y en pausa por decisión de Carlos, con su lectura `agent-diazaparicio` caducando el 11-ene y la limpieza posterior (todo en `pr-diazaparicio-hz441/.claude/pendientes.md`);
     - Lucas tiene que confirmar lo de clubagencias (pendientes → «Captcha y documento de clubagencias»).
 
-## Añadidos el 20-dic: puesto por decidir con Carlos
+## Añadidos el 20-dic (detrás de los anteriores; Carlos, qn4)
 Estaban en pendientes y no en este índice (Carlos, 20-dic: «todas las pendientes deben estar ahí para poder hacerlas»). Cada uno, con su problema y su objetivo; el estado, en su bloque. Los marcados «sin leer entero» los he resumido por el principio y el final del bloque.
 
-19. **Forma de trabajar: cerrar la tarea.**
+21. **PR, cajas de ACF: cabos menores** (lo grande, resuelto en producción el 17-dic, entre las 12:17 y las 12:20: ACF PRO 6.8.13.1, actualizado por Carlos).
+    - Problema: quedan tres cosas pequeñas: preguntar a Laura si alguna noticia sigue sin ir ni con «Texto», borrar la copia de hz492 (`~/z4-acf-20261217/`) y valorar si se cambia la clave de la licencia (prioridad baja, Carlos).
+    - Objetivo: cerrar la tarea `20261217-0734-correo-pr` y avisar al equipo.
+    - Puntero: `staging-hz499/.claude/pendientes.md` → «PR: cajas meta que no dejan escribir» → «Queda».
+22. **Forma de trabajar: cerrar la tarea.**
     - Problema: está toda hecha y documentada, pero falta ver en real que las compactaciones automáticas funcionan (chats a 367k, `tg-*` a 400k, chats parados).
     - Objetivo: medirlo hacia el 2-ene-2027 y cerrar la tarea. Partir `pendientes.md`: aparcado por Carlos.
     - Puntero: `.claude/tarea-forma-de-trabajar.md` y pendientes → «Nueva forma de trabajar…».
-20. **Acceso de Claude a todas las webs** (prioridad de Carlos del 14-dic; sin leer entero, 86 KB).
-    - Problema: Claude aún no entra en todas las webs; las tandas de SiteGround están a medias (18 webs con CA, PR por mirar, 6 webs sin copia en Drive) y la CA de la YubiKey no se usa todavía con `z4-firma`.
-    - Objetivo: terminar las tandas para poder mantener y diagnosticar cualquier web sin depender de Carlos.
-    - Puntero: pendientes → «Acceso de Claude a todos los servidores y documentación» → «14-dic (23:55) — SiteGround por colaborador» → entrada del 17-dic, «Siguiente».
-21. **PR: las cajas de ACF no dejan escribir** (correo de Laura Bravo con Lucas en copia, 17-dic; sin leer entero).
-    - Problema: en el editor de PR (web VIP) las cajas meta de ACF quedan muertas; es un fallo conocido de ACF, corregido en la 6.8.13, y PR tiene la 6.8.12.
-    - Objetivo: actualizar ACF (staging primero) y que el equipo de PR pueda escribir.
-    - Puntero: `staging-hz499/.claude/pendientes.md` → «PR: cajas meta que no dejan escribir».
-22. **Caída corta de IAP del 20-dic (09:05-09:10).**
-    - Problema: el hosting dio 503 por capacidad y volvió solo; la causa no está confirmada.
-    - Objetivo: que Carlos decida si se investiga (OK a leer la analítica de Cloudflare con el token; panel de Dinahosting) o se cierra, porque la solución de fondo es la migración.
-    - Puntero: pendientes → «Caída corta de IAP del 20-dic…» (ESPERA A CARLOS).
 23. **Avisos que se pierden en Zentralita.**
     - Problema: `z4-tarea` dio por entregados avisos que no llegaron (ANKA, 18-dic: Nuria esperó 4 h) y el vigía no abrió la tarea de la caída de IAP del 18-dic.
     - Objetivo: averiguar por qué y arreglarlo.
