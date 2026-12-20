@@ -2,6 +2,13 @@
 
 Plan completo: `staging-hz499/.claude/pendientes.md` → «Alta de `agent-hz498`…» → «6-dic, 03:40» (vía libre de Carlos, pasos 6-9). Aquí, solo lo abierto (limpieza del 14-dic: lo cerrado está en los historiales que se nombran en cada bloque).
 
+## Permisos de escritura: qué necesita OK de Carlos en el Cerebro de Zerebro y en los documentos (Carlos, 20-dic-2026, 14:5x) — ESPERA A CARLOS
+Sesión de origen: «Permisos de escritura en cerebro y Drive · 6fbeca2a», https://claude.ai/code/session_01RiKWLiy24QEP4Q1URgCrfz (`claude --resume 6fbeca2a-bc64-5e6b-be02-d6f562bf4b4b`).
+- Problema: la sección D del global (19-dic) deja cambiar instrucciones y documentación sin OK; Carlos quiere OK para todo cambio de reglas (global, skills, proyecto) y para modificar, mover o borrar texto ya escrito en documentos, salvo el registro de la tarea en curso.
+- Objetivo: reescribir D, N, O, P, la skill `z4-apuntar-regla` y el CLAUDE.md de `work` con el texto que apruebe Carlos (propuesta en el chat de origen, qn3).
+- También en espera: (a) llevar el `deny` de Gmail y `cleanupPeriodDays` a `/etc/claude-code/managed-settings.json` (root); (b) que `sync.sh` descubra solo los proyectos de `~/work` en vez de depender de `agent-hz498/proyectos.txt`; (c) saber si agent-hz498 tiene copia propia (carpetas de trabajo de `~/work`, 3,5 GB, fuera de GitHub).
+- Hecho (qn2 punto 3, OK): los 44 commits que solo tiene la rama local de `~/claude-config` ya están todos en GitHub con otro hash (`git cherry`: 44 «-», 0 «+»). No se pierde nada; la rama local queda desfasada y no se toca sin que Carlos lo pida.
+
 ## `z4-gdocs-entrada.py`: rechazar horas futuras en el texto (OK de Carlos, 20-dic-2026, qn9 punto 2)
 - **Por qué:** en `tg-caida-blog-el-cerebro-de-aparicio-20261219-1258` titulé un añadido del historial del blog «03:44-03:47» cuando eran las 03:45 (corregido). `z4-hook-horas` solo vigila Edit, Write y MultiEdit en `CLAUDE.md` y `.claude/*.md`; lo que va a Docs no lo vigila nadie, y `z4-gdocs-entrada.py` solo rechaza un `--fecha` futuro.
 - **Qué:** que el script pare si el texto trae una hora de hoy posterior a la actual (reusar `z4_fechas.py`, como el hook), con su prueba. En una sesión normal de Zerebro, no en una `tg-*`. Al terminar, quitar la línea de «Pendiente» de la skill `z4-google-docs`. Que el hook vigile también lo escrito por Bash: **no, por ahora** (Carlos, 20-dic-2026, qn10).
