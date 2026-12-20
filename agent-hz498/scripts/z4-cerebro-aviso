@@ -42,8 +42,11 @@ def fechas(texto):
         if f <= hoy: yield f
 
 def proyectos():
-    for linea in open(PROYECTOS, encoding='utf-8'):
-        if linea.strip() and not linea.startswith('#'):
+    # La misma lista que sync.sh: proyectos.txt más las carpetas que aparecen solas con «* <base>» (20-dic-2026).
+    salida = subprocess.run([sys.executable, '-I', f'{HOME}/claude-config/scripts/z4_proyectos.py', f'{HOME}/claude-config'],
+                            check=True, capture_output=True, text=True).stdout
+    for linea in salida.splitlines():
+        if linea.strip():
             nombre, ruta = linea.split(None, 1)
             yield nombre, ruta.strip()
 
