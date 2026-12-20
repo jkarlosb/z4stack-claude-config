@@ -35,6 +35,7 @@ RECORDATORIO = ("Recordatorio z4-hook-sugerencias: read_file_content y la descar
 
 SIN_PERMISO = re.compile(r"PERMISSION_DENIED|does not have permission|insufficient ?permissions?|"
                          r"\b403\b|NOT_FOUND|File not found|Requested entity was not found", re.I)
+MODO = re.compile(r'\\*"suggestionsViewMode\\*"\s*:\s*\\*"([A-Z_]+)')
 FICHERO = re.compile(r"(/[^\s\"']+/tool-results/[^\s\"']+\.txt)")
 
 
@@ -57,9 +58,12 @@ def aviso(datos):
     s = json.dumps(datos.get("tool_response", ""), ensure_ascii=False)
     if herramienta.endswith("Google_Docs__read_doc"):
         s = texto_completo(s)
-        if "PREVIEW_WITHOUT_SUGGESTIONS" in s:
-            return LECTOR
-        if "SUGGESTIONS_INLINE" not in s and len(s) < 1500 and SIN_PERMISO.search(s):
+        # Solo el campo de la respuesta (va antes del cuerpo), nunca el texto del documento: un doc puede
+        # hablar de PREVIEW_WITHOUT_SUGGESTIONS (20-dic-2026: falso aviso en Agentes IA por su propia entrada).
+        m = MODO.search(s)
+        if m:
+            return LECTOR if m.group(1) == "PREVIEW_WITHOUT_SUGGESTIONS" else None
+        if len(s) < 1500 and SIN_PERMISO.search(s):
             return SIN_ACCESO
         return None
     if herramienta.endswith(("Google_Drive__read_file_content", "Google_Drive__download_file_content")):
