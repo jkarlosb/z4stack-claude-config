@@ -3,7 +3,8 @@
 con las convenciones de Z4 (sección N del CLAUDE.md global):
 
 - Todo el texto en morado oscuro 3 (#20124d); los enlaces, en el azul de Docs y subrayados;
-  los títulos (# a ####), en el color por defecto del documento (Carlos, 14-dic-2026).
+  los títulos (# a ####), sin formato propio: color, fuente, tamaño y negrita del estilo del
+  documento, como uno escrito a mano (Carlos, 14-dic-2026 el color; 20-dic-2026 todo).
 - Un párrafo vacío después de cada párrafo, título y punto de lista.
 - Viñetas de una en una (sangría por defecto de Docs, 36/18 pt).
 - Estilo de párrafo explícito en cada párrafo nuevo y el color DESPUÉS del estilo
@@ -172,12 +173,15 @@ def construye(md, doc, at, revision, tab, sesion, editar=False, imgs=None, fecha
     req.append({"updateTextStyle": {"range": rng(at, fin_total),
                 "textStyle": {"foregroundColor": {"color": {"rgbColor": MORADO}}, "bold": False},
                 "fields": "foregroundColor,bold"}})
-    # 3b) los títulos, sin color propio: vuelven al del estilo del documento (Carlos, 14-dic-2026).
-    #     Campo en «fields» sin valor = se quita; así tampoco heredan el morado del título de al lado.
+    # 3b) los títulos, sin ningún formato propio: color, negrita, fuente y tamaño los pone el
+    #     estilo del documento, como un título escrito a mano (Carlos, 14-dic-2026 el color;
+    #     20-dic-2026 todo: el paso 3 les dejaba «bold: false» y salían sin la negrita del estilo).
+    #     «fields: *» con textStyle vacío = se quita todo, también lo heredado del texto de al lado.
+    #     Los enlaces y negritas del propio título se ponen después (paso 5).
     for a, b, estilo, _ in parrafos:
         if estilo != "NORMAL_TEXT":
             req.append({"updateTextStyle": {"range": rng(a, b), "textStyle": {},
-                        "fields": "foregroundColor"}})
+                        "fields": "*"}})
     # 4) código en monoespaciado
     for a, b in mono:
         req.append({"updateTextStyle": {"range": rng(a, b), "textStyle": {
