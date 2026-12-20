@@ -1,0 +1,227 @@
+#!/bin/bash
+# z4-caida-comprobar — ¿ha vuelto de verdad una web caída? Lo único que vale para decir «funciona» (Carlos, 18-dic-2026).
+#
+# Por qué existe: el 18-dic-2026 se dio por buena la caída de IAP mirando la portada, que salía de la caché de Cloudflare
+# (cf-cache-status: HIT, age 1993). Sin caché tardaba 42 s, y el monitor de Site24x7 vigila otra URL
+# (/secure-login-iap-ss25), que seguía fallando. Una portada en caché no dice nada del servidor.
+#
+# Qué hace (solo lectura, no cambia nada):
+#   1. Busca en Site24x7 los monitores web cuyo nombre o URL contiene <web> (API, ámbito Site24x7.Admin.Read y
+#      Reports.Read; el mismo OAuth que z4-site24x7-vigia) y su estado actual.
+#   2. Pide la URL EXACTA de cada monitor, como él (redirecciones según el monitor), con su tiempo límite y sus
+#      palabras prohibidas (unmatching_keyword).
+#   3. Pide la portada de ese dominio con un parámetro único (?z4nc=…) para saltarse la caché, y mira cf-cache-status
+#      y age: si aun así sale de una caché (HIT, STALE, age > 0), la prueba no vale.
+#   4. Veredicto: «FUNCIONA» solo si Site24x7 la da por buena (UP) y las dos pruebas de aquí van bien y en tiempo.
+#      Cualquier otra cosa: «NO DIGAS QUE FUNCIONA», con el motivo.
+#
+# Uso:
+#   z4-caida-comprobar <web>          <web>: parte del nombre del monitor o del dominio (p. ej. «IAP»,
+#                                     «internationalacademicprograms.es», «Corner»). Si no hay monitor y es un dominio,
+#                                     prueba solo su portada sin caché (y lo dice).
+#   Zentralita (telegram_agent):      sudo -u agent /usr/local/bin/z4-caida-comprobar <web>
+# Salida: texto plano, sin secretos, para pegar en Telegram. Código: 0 = FUNCIONA; 1 = NO DIGAS QUE FUNCIONA;
+#         2 = error de uso, o de la API sin poder concluir.
+# Variables de prueba (sudo las borra; solo para probar como agent): Z4_CAIDA_MONITORES y Z4_CAIDA_ESTADO (ficheros
+# con la respuesta de /monitors y /current_status, sin pedir token), Z4_CAIDA_SIN_PARAM=1 (portada sin el parámetro,
+# para comprobar que detecta la caché).
+#
+# Instalado por telegram/instalar.sh en /usr/local/bin (root:root 755); sudoers deja a telegram_agent ejecutarlo como
+# agent. Token: lee el del vigía (~/.local/state/z4-site24x7/token.json) sin tocarlo; si está caducado, saca uno propio
+# y lo guarda en token-comprobar.json (Zoho deja 10 cada 10 minutos).
+# Fuentes: https://www.site24x7.com/help/api/#retrieve-current-status , #list-of-all-monitors , #status-constants ;
+#          https://developers.cloudflare.com/cache/concepts/cache-responses/ (valores de cf-cache-status).
+set -uo pipefail
+export PATH=/usr/local/bin:/usr/bin:/bin LC_ALL=C.UTF-8
+
+CONF=/home/agent/.config/z4-site24x7
+ESTADO=/home/agent/.local/state/z4-site24x7
+UA='Mozilla/5.0 (compatible; Z4-caida-comprobar/1.0; +https://www.z4studios.com)'
+LIMITE_DEF=10      # segundos, si no hay monitor
+MAX_MONITORES=6
+
+uso() { echo "Uso: z4-caida-comprobar <web>   (parte del nombre del monitor de Site24x7 o del dominio)" >&2; exit 2; }
+[ $# -eq 1 ] || uso
+WEB=$1
+# Lo que llega de Zentralita es texto de fuera: solo letras, números y . @ _ - y espacio.
+[[ $WEB =~ ^[[:alnum:]][[:alnum:].@_\ -]{1,59}$ ]] || { echo "ERROR: <web> no válido (letras, números, . @ _ - y espacio; 2 a 60)" >&2; exit 2; }
+
+umask 077
+TMP=$(mktemp -d) || exit 2
+trap 'rm -rf "$TMP"' EXIT
+
+# --- Site24x7 --------------------------------------------------------------------------------------------------------
+token() {
+  local t=$ESTADO/token.json p=$ESTADO/token-comprobar.json ahora f r
+  ahora=$(date +%s)
+  for f in "$t" "$p"; do
+    if [ -r "$f" ] && [ "$(jq -r '.caduca // 0' "$f" 2>/dev/null || echo 0)" -gt "$((ahora + 60))" ]; then
+      jq -r '.access_token' "$f"; return 0; fi
+  done
+  [ -r "$CONF/zoho-oauth.json" ] || return 1
+  # Secretos por stdin (-K -): no salen en la lista de procesos.
+  r=$(jq -r '"url = \"\(.accounts)/oauth/v2/token\"",
+             "data-urlencode = \"grant_type=refresh_token\"",
+             "data-urlencode = \"client_id=\(.client_id)\"",
+             "data-urlencode = \"client_secret=\(.client_secret)\"",
+             "data-urlencode = \"refresh_token=\(.refresh_token)\""' "$CONF/zoho-oauth.json" \
+      | curl -sS --max-time 20 -K -) || return 1
+  jq -e '.access_token' >/dev/null 2>&1 <<<"$r" || return 1
+  mkdir -p "$ESTADO"
+  jq --argjson ahora "$ahora" '{access_token, caduca: ($ahora + (.expires_in // 3600))}' <<<"$r" > "$p.tmp" && mv -f "$p.tmp" "$p"
+  jq -r '.access_token' "$p"
+}
+api() {   # api <ruta> -> JSON en stdout
+  local api_url tk
+  api_url=$(jq -r '.api' "$CONF/zoho-oauth.json" 2>/dev/null) || return 1
+  tk=$(token) || return 1
+  printf 'header = "Authorization: Zoho-oauthtoken %s"\n' "$tk" | curl -sS --max-time 30 -K - \
+    -H 'Accept: application/json; version=2.0' "$api_url/$1"
+}
+
+API_OK=1
+if [ -n "${Z4_CAIDA_MONITORES:-}" ]; then
+  cp -- "$Z4_CAIDA_MONITORES" "$TMP/monitores.json"; cp -- "${Z4_CAIDA_ESTADO:?falta Z4_CAIDA_ESTADO}" "$TMP/estado.json"
+else
+  api monitors > "$TMP/monitores.json" 2>/dev/null || true
+  api 'current_status?group_required=false&locations_required=false&apm_required=false&suspended_required=true' > "$TMP/estado.json" 2>/dev/null || true
+fi
+jq -e '.code == 0 and (.data | type == "array")' "$TMP/monitores.json" >/dev/null 2>&1 || API_OK=0
+jq -e '.code == 0 and (.data.monitors | type == "array")' "$TMP/estado.json" >/dev/null 2>&1 || API_OK=0
+
+# Monitores web (URL) cuyo nombre o URL contiene <web>, sin distinguir mayúsculas.
+MON='[]'
+if [ "$API_OK" = 1 ]; then
+  MON=$(jq -c --arg w "$WEB" --slurpfile e "$TMP/estado.json" '
+    ($w | ascii_downcase) as $q
+    | ($e[0].data.monitors | map({key: (.monitor_id|tostring), value: .}) | from_entries) as $st
+    | [.data[] | select(.type == "URL")
+       | select((.display_name // "" | ascii_downcase | contains($q)) or (.website // "" | ascii_downcase | contains($q)))
+       | {id: (.monitor_id|tostring), nombre: .display_name, url: .website, limite: (.timeout // 30),
+          redir: (.follow_redirect // true), caso: (.match_case // false),
+          prohibidas: (.unmatching_keyword.value // ""),
+          estado: ($st[(.monitor_id|tostring)].status // -1),
+          mirado: ($st[(.monitor_id|tostring)].last_polled_time // ""),
+          motivo: ($st[(.monitor_id|tostring)].down_reason // "")}]' "$TMP/monitores.json")
+fi
+N=$(jq 'length' <<<"$MON")
+if [ "$N" -gt "$MAX_MONITORES" ]; then
+  echo "«$WEB» casa con $N monitores; sé más concreto. Son: $(jq -r '[.[].nombre] | join("; ")' <<<"$MON")"; exit 2
+fi
+
+nombre_estado() { case $1 in 0) echo 'CAÍDA (DOWN)';; 1) echo 'bien (UP)';; 2) echo 'con problemas (TROUBLE)';; 3) echo 'crítica (CRITICAL)';;
+  5) echo 'suspendido';; 7) echo 'en mantenimiento';; -1) echo 'sin dato';; *) echo "estado $1";; esac; }
+
+# --- Peticiones HTTP -------------------------------------------------------------------------------------------------
+# pide <url> <seguir: true|false> <prefijo>: deja $p.cab (cabeceras de la última respuesta), $p.cuerpo y $p.w (código, tiempo)
+pide() {
+  local L=(); [ "$2" = true ] && L=(-L --max-redirs 10)
+  # Cache-Control: no-cache también hace que Cloudflare se salte la caché en algunas zonas (z4studios.com, 20-dic-2026),
+  # pero no en todas: por eso, además, el parámetro único y la comprobación de cf-cache-status y age.
+  local NC=(-H 'Cache-Control: no-cache' -H 'Pragma: no-cache'); [ "${Z4_CAIDA_SIN_PARAM:-}" = 1 ] && NC=()
+  curl -4 -sS --compressed "${L[@]}" --max-time 60 -A "$UA" "${NC[@]}" \
+    -o "$3.cuerpo" -D "$3.todas" -w '%{http_code} %{time_total} %{url_effective}' -- "$1" > "$3.w" 2> "$3.err"
+  # Solo el último bloque de cabeceras (el de la página final, tras las redirecciones).
+  tr -d '\r' < "$3.todas" | awk 'toupper($0) ~ /^HTTP\//{b=""} {b=b $0 "\n"} END{printf "%s", b}' > "$3.cab"
+}
+cab() { awk -F': *' -v k="$2" 'tolower($1)==k{v=$2} END{print v}' "$1.cab"; }
+desde_cache() {   # ¿la respuesta salió de una caché? (Cloudflare u otra, por la cabecera age)
+  local cf age; cf=$(cab "$1" cf-cache-status | tr '[:lower:]' '[:upper:]'); age=$(cab "$1" age)
+  case $cf in HIT|STALE|UPDATING|REVALIDATED) return 0;; esac
+  [[ $age =~ ^[0-9]+$ ]] && [ "$age" -gt 0 ] && return 0
+  return 1
+}
+segundos() { awk -v t="$1" 'BEGIN{printf "%.1f", t}'; }
+lento() { awk -v t="$1" -v l="$2" 'BEGIN{exit !(t > l)}'; }
+
+MAL=()   # motivos para no decir «funciona»
+BLOQUEO=0; TODOS_UP=1   # para avisar si desde aquí falla (000/52x) y Site24x7 la ve bien: puede ser un bloqueo a nuestra IP
+salida=''
+linea() { salida+="$*"$'\n'; }
+
+origen_de() { [[ $1 =~ ^(https?://[^/?#]+) ]] && echo "${BASH_REMATCH[1]}"; }
+privada() {   # ¿el dominio resuelve a una IP privada o local? (no se prueba: no es una web de cliente)
+  local ip; ip=$(getent ahostsv4 "$1" | awk 'NR==1{print $1}')
+  [ -z "$ip" ] && return 0
+  [[ $ip =~ ^(127\.|10\.|192\.168\.|169\.254\.|0\.|172\.(1[6-9]|2[0-9]|3[01])\.) ]]
+}
+
+# Portada sin caché de un origen (https://dominio), con el límite dado.
+portada() {   # portada <origen> <limite> <prefijo>
+  local url c t
+  if [ "${Z4_CAIDA_SIN_PARAM:-}" = 1 ]; then url="$1/"; else url="$1/?z4nc=$(date +%s)$RANDOM"; fi
+  pide "$url" true "$3"
+  read -r c t _ < "$3.w"
+  [[ $c =~ ^(000|52[0-9])$ ]] && BLOQUEO=1
+  local cf; cf=$(cab "$3" cf-cache-status); local age; age=$(cab "$3" age)
+  linea "  Portada sin caché ($url): $c en $(segundos "$t") s; cf-cache-status: ${cf:-no hay (sin Cloudflare)}${age:+; age: $age}"
+  if [ "$c" = 000 ]; then MAL+=("la portada sin caché no responde ($(head -c 150 "$3.err" | tr '\n' ' '))")
+  elif desde_cache "$3"; then MAL+=("la portada ha salido de una caché aun con el parámetro (${cf:-age $age}): esta prueba no vale, hay que mirar el origen")
+  elif [[ ! $c =~ ^2 ]]; then MAL+=("la portada sin caché da $c")
+  elif lento "$t" "$2"; then MAL+=("la portada sin caché tarda $(segundos "$t") s (límite $2 s)"); fi
+}
+
+linea "Comprobación de «$WEB» ($(date '+%d/%m/%Y %H:%M:%S'), desde agent-hz498):"
+if [ "$API_OK" = 0 ]; then
+  MAL+=("no he podido leer Site24x7 (API), así que no sé qué dice el monitor")
+  linea "- Site24x7: sin respuesta de la API."
+fi
+
+i=0
+while [ "$i" -lt "$N" ]; do
+  m=$(jq -c ".[$i]" <<<"$MON"); i=$((i + 1))
+  nombre=$(jq -r '.nombre' <<<"$m"); url=$(jq -r '.url' <<<"$m"); lim=$(jq -r '.limite' <<<"$m")
+  est=$(jq -r '.estado' <<<"$m"); mirado=$(jq -r '.mirado' <<<"$m"); redir=$(jq -r '.redir' <<<"$m")
+  linea "- Monitor «$nombre»: Site24x7 dice $(nombre_estado "$est")${mirado:+ (última comprobación suya: $mirado)}."
+  [ "$est" = 1 ] || TODOS_UP=0
+  [ "$est" = 1 ] || MAL+=("Site24x7 aún da «$nombre» como $(nombre_estado "$est")")
+  # URL exacta del monitor.
+  p=$TMP/m$i; pide "$url" "$redir" "$p"; read -r c t _ < "$p.w"
+  [[ $c =~ ^(000|52[0-9])$ ]] && BLOQUEO=1
+  cf=$(cab "$p" cf-cache-status)
+  linea "  URL del monitor ($url): $c en $(segundos "$t") s (límite del monitor: $lim s); cf-cache-status: ${cf:-no hay}"
+  if [ "$c" = 000 ]; then MAL+=("la URL del monitor «$nombre» no responde ($(head -c 150 "$p.err" | tr '\n' ' '))")
+  elif [[ ! $c =~ ^[23] ]] || { [ "$redir" = true ] && [[ $c =~ ^3 ]]; }; then MAL+=("la URL del monitor «$nombre» da $c")
+  elif lento "$t" "$lim"; then MAL+=("la URL del monitor «$nombre» tarda $(segundos "$t") s (límite $lim s)")
+  else
+    if desde_cache "$p"; then linea "  Ojo: la URL del monitor ha salido de la caché; cuenta lo que diga la portada sin caché."; fi
+    # Palabras prohibidas del monitor (unmatching_keyword): "frase 1" "frase 2" …
+    caso=$(jq -r '.caso' <<<"$m"); gi=-i; [ "$caso" = true ] && gi=''
+    while IFS= read -r kw; do
+      [ -n "$kw" ] || continue
+      if grep -qF $gi -- "$kw" "$p.cuerpo"; then MAL+=("la URL del monitor «$nombre» contiene «$kw» (palabra prohibida del monitor)"); fi
+    done < <(jq -r '.prohibidas' <<<"$m" | grep -o '"[^"]*"' | tr -d '"')
+  fi
+  # Portada sin caché del mismo dominio (una vez por dominio).
+  o=$(origen_de "$url")
+  if [ -n "$o" ] && [[ " ${HECHOS:-} " != *" $o "* ]]; then HECHOS="${HECHOS:-} $o"; portada "$o" "$lim" "$TMP/p$i"; fi
+done
+
+if [ "$N" = 0 ]; then
+  if [ "$API_OK" = 1 ]; then linea "- Ningún monitor web de Site24x7 casa con «$WEB»."; fi
+  d=$(tr '[:upper:]' '[:lower:]' <<<"$WEB"); d=${d#www.}
+  if [[ $d =~ ^([a-z0-9-]+\.)+[a-z]{2,}$ ]]; then
+    if privada "$d"; then MAL+=("$d no resuelve o resuelve a una IP privada: no lo pruebo")
+    else
+      [ "$API_OK" = 1 ] && MAL+=("no hay monitor en Site24x7 para $d: solo puedo decir cómo va su portada sin caché")
+      for h in "$d" "www.$d"; do
+        if [ -n "$(getent ahostsv4 "$h" | head -1)" ]; then portada "https://$h" "$LIMITE_DEF" "$TMP/d"; break; fi
+      done
+    fi
+  else
+    MAL+=("no hay nada que probar: «$WEB» no casa con ningún monitor y no es un dominio")
+  fi
+fi
+
+printf '%s' "$salida"
+if [ ${#MAL[@]} -eq 0 ]; then
+  echo "VEREDICTO: FUNCIONA (Site24x7 la da por buena y aquí responde bien sin caché)."
+  exit 0
+fi
+echo "VEREDICTO: NO DIGAS QUE FUNCIONA. Motivos:"
+printf -- '- %s\n' "${MAL[@]}"
+if [ "$BLOQUEO" = 1 ] && [ "$TODOS_UP" = 1 ] && [ "$N" -gt 0 ]; then
+  echo "Ojo: Site24x7 la ve bien desde fuera y aquí no responde o da 52x: puede que el servidor o Cloudflare bloqueen la IP de agent-hz498 (54.38.78.60). No es una caída segura: hay que mirarlo."
+fi
+[ "$API_OK" = 0 ] && [ "$N" = 0 ] && exit 2
+exit 1
