@@ -73,12 +73,16 @@ EOF
 chmod 644 /etc/cron.d/z4-backup-cerebro
 
 ls -l "$DIR" /usr/local/sbin/z4-backup-cerebro /etc/cron.d/z4-backup-cerebro
+echo "Instalado. Puedes pegarle a Claude todo lo de ARRIBA de esta línea."
 if [ "$nueva" = 1 ]; then
+  # La contraseña sale aparte y se borra de la pantalla y del historial de la terminal al terminar, para que no
+  # acabe pegada en el chat con el resto de la salida (20-dic-2026: pasó en la primera instalación).
   echo
-  echo "IMPORTANTE: guarda AHORA esta contraseña en tu gestor de contraseñas («restic agent-hz498»). Sin ella no se"
-  echo "puede restaurar ninguna copia. No la pegues en el chat. Después: clear."
-  echo
-  echo "   $(cat "$DIR/restic.pass")"
-  echo
+  echo "Falta guardar la contraseña de restic en tu gestor de contraseñas («restic agent-hz498»): sin ella no se"
+  echo "puede restaurar ninguna copia. Al pulsar Enter se enseña; al volver a pulsarlo, se borra la pantalla."
+  read -r -p "Enter para verla… " _ </dev/tty
+  echo; echo "   $(cat "$DIR/restic.pass")"; echo
+  read -r -p "¿Guardada? Enter para borrar la pantalla… " _ </dev/tty
+  printf '\033[3J\033[H\033[2J'
+  echo "Contraseña borrada de la pantalla. Dile a Claude que siga con la primera copia y las pruebas."
 fi
-echo "Instalado. Dile a Claude que siga con la primera copia y las pruebas."
