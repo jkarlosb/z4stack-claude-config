@@ -1,6 +1,6 @@
 # Tarea: Aprobado sin hacer - 4 cabos del 13 al 18-dic
 - Chat: «Aprobado sin hacer - 4 cabos del 13 al 18-dic · 626fd4a4», https://claude.ai/code/session_01RiKWLk3qK5WKrjf19X2RfU, `claude --resume 626fd4a4-6ddb-5eb6-be99-e5a5cd8dc46b`
-- Actualizado: 2026-12-20 20:16. Último «Qué necesito de ti»: ninguno aún.
+- Actualizado: 2026-12-20 20:2x. Último «Qué necesito de ti»: [1].
 
 ## Objetivo
 Hacer (o volver a pedir el OK de) 4 cosas que Carlos aprobó y nadie hizo, halladas por la «revisión A» del 19-dic (pendientes → «Autorizar a Claude por Telegram con seguridad» → «19-dic, 04:03-04:19», punto (5)). Prioridades → «Lo que Carlos aprobó y no se hizo».
@@ -16,13 +16,16 @@ Hacer (o volver a pedir el OK de) 4 cosas que Carlos aprobó y nadie hizo, halla
 
 - (ii) **Hecho (20-dic, 20:2x):** commit df2cacf en claude-config («fix: vigía de soporte@, un asunto = una tarea»): agrupa por hilo y por asunto (sin RE:/RV:/FW:…, + dominio o dirección si es correo gratuito); tarea abierta **o en pausa** → `z4-tarea mensaje` (antes no veía las pausadas); «sin respuesta» a la tarea del correo; `mensaje` en `systemd-run --scope`. Prueba `z4-soporte-vigia-prueba.py` 33/33; seco con buzón real; instalado 20:20 (anterior en `~/.local/bin/z4-soporte-vigia.antes-20261220`), primera pasada real 20:20:41 rc 0. Falta: verlo con un correo urgente real que repita asunto.
 
-## Siguiente paso
-- (iii)+(iv) con un solo root corto de iap-hz512: (iii) `ssh iap-hz512-root 'sudo -n bash -s -- --privadas SHA256:JAF8epCfi+G4DOPSpbUbI/KjUaFaMCn/ZHNyGlQiR3Y SHA256:U0U25skrNBkm8sKXt3Dz0jx3vy3srIEZovy4Fpp5CDk SHA256:fI0/fsD2UPmPotjExSbhIU4D79ZOrgEJPYSe3bsZ1Vc SHA256:O8gAAxPWoW/WQVbWI8Q3b/1orEfpTrocQB/AbqgjFMg' < ~/claude-config/agent-hz498/scripts/z4-huellas-llaves.sh` → `agent-hz498/20261214-incidente-holaducha/huellas-iap-hz512.tsv`; lo de Maka/Yago que salga se quita después con OK. (iv) lectura (versión, `@@binlog_expire_logs_seconds`, `data/mysqld-auto.cnf`, binlogs, línea del cnf, git), copia del cnf, `binlog_expire_logs_seconds = 604800` (7 días, como staging) en `config/mysql/conf.d/z4stack-mysql.cnf` + `SET GLOBAL` en caliente, commit local en la rama de IAP (push con 493a4db, regla L).
-- Después: documentar en el doc de iap-hz512 (edición directa), pendientes, prioridades («Salido de la lista») y estado.
+- (iii) y (iv) **Hechos (20-dic, 20:27-20:29; root `root-iap 20261220-2026`, firmado por Carlos, qn1):** (iv) binlogs a 7 días (`binlog_expire_logs_seconds=604800` en el cnf + `SET GLOBAL`; antes 2592000; MySQL 8.4.0; sin `mysqld-auto.cnf`); copia `/root/z4-binlogs-20261220/`; commit local e039707 (akuario, sin push). (iii) ninguna de las 4 huellas; salida `huellas-iap-hz512.tsv` (`4090efd1…`).
+
+## Estado: TAREA HECHA (20-dic, 20:3x)
+- Queda fuera de esta tarea: el push de 493a4db y e039707 (pendientes → «Migración de IAP», punto 3) y ver el vigía con el primer correo urgente real que repita asunto (pendientes → «Tareas de Telegram en pausa»).
+- Prioridades: el punto pasó a «Salido de la lista». Estado: línea en HECHO.
 
 ## Espera a Carlos
-- Firma `root-iap` para (iii) y (iv) (pedida el 20-dic, 20:2x; qn1).
+- Nada.
 
 ## Documentación en Drive
 - (ii): [Agentes IA → Historial](https://docs.google.com/document/d/1ZICqQ_DnyNSl8lPTvXpEElSV5Y6vWB9pK7h9sBOA6z4/edit?tab=t.0#heading=h.k3begkzgohid), sugerencia, comprobado.
 - (i): nada que documentar (ya estaba en z4stack → Historial del 18-dic).
+- (iii) y (iv): [doc de iap-hz512 → Historial](https://docs.google.com/document/d/14BUy7s-da1uiTXetAY1Ij_fTndtd8YYmvxYl7L0JQkw/edit?tab=t.0#heading=h.983aq0ep4t9p), edición directa, comprobado.

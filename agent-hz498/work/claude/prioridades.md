@@ -36,13 +36,6 @@ Por qué juntos: todo es en hz492, donde Claude no entra sin Carlos presente; un
   - Objetivo: llevarlo a PR (y después al resto).
   - Puntero: `z4studios-com-hz455/.claude/pendientes.md` → «Lo que queda del incidente del 2-dic».
 
-## 2. Lo que Carlos aprobó y no se hizo (20-dic, 20:0x: prompt dado a Carlos para hacerlo en un chat nuevo, «Aprobado sin hacer»)
-- Problema: hay 4 cosas con OK que nadie ha hecho y que no tenían bloque propio. Quedan 2 (20-dic, 20:2x, chat «Aprobado sin hacer · 626fd4a4»: el snippet en master ya estaba hecho y el vigía de soporte@ está hecho e instalado):
-  - las huellas de llaves de iap-hz512;
-  - la caducidad de los binlogs de iap-hz512.
-- Objetivo: hacerlas o volver a pedir el OK.
-- Puntero: pendientes → «Autorizar a Claude por Telegram con seguridad» → «19-dic, 04:03-04:19», punto (5).
-
 ## 3. Limpieza y rotación de copias en Drive
 - Problema: la unidad «Backups webs» tiene ocupados 11 de 12 TB (dato de Carlos, 20-dic) y todavía no se rota nada. Además, hay webs activas sin copia reciente.
 - Objetivo: aplicar la regla de retención que ya está aprobada, para liberar espacio sin perder la última copia buena de cada web, y que toda web activa suba copia.
@@ -258,6 +251,7 @@ Cada uno con su puntero a pendientes. Se retoman cuando Carlos lo diga.
 - **Limpieza del Cerebro de Zerebro.** En pausa hasta el 29-dic; falta comprobar que el aviso del 21-dic llega al General. → «Limpieza del cerebro y aviso para revisarlo».
 
 ## Salido de la lista
+- Lo que Carlos aprobó y no se hizo (los 4 de la revisión A; pendientes → «Autorizar a Claude por Telegram con seguridad» → «20-dic, 20:1x-20:2x» y «20-dic, 20:2x»): cerrado el 20-dic, 20:2x, en el chat «Aprobado sin hacer · 626fd4a4». El snippet ya estaba en master; vigía de soporte@ instalado; binlogs de iap-hz512 a 7 días; sin llaves de Maka ni Yago en iap-hz512. Queda: el push de 493a4db y e039707 en iap-hz512 (bloque de IAP, punto 3).
 - Caídas dadas por buenas mirando la portada cacheada (pendientes, bloque quitado): hecho el 20-dic, 15:2x; registro en Agentes IA («Caídas: nunca «funciona» sin comprobar sin caché»). Quitado con OK de Carlos (qn3).
 - Sugerencias invisibles en Docs (pendientes → «Sugerencias invisibles en Google Docs…»): cerrada el 20-dic, 03:5x.
 - Renovación de los VPS de OVH y del Cloud de SiteGround: se renuevan solos (Carlos, 20-dic).
