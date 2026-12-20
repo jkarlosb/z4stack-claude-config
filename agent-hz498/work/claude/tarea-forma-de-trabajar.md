@@ -52,12 +52,12 @@ Movidos a pendientes el 20-dic, 02:4x (línea «20-dic, 02:4x, movido aquí…»
 - **Encargo: «Lee todos los pendientes, no te dejes nada y dime lista por orden de prioridad y si no aciertas yo te corrijo».** Cómo: subagentes en paralelo, cada uno lee enteros sus bloques de `~/work/.claude/pendientes.md` (44 bloques `## `, 462 KB) y los `pendientes.md` de las carpetas de servidor, más `estado.md` y los `tarea-*.md`; devuelven por bloque: abierto/cerrado/espera a Carlos, qué falta, quién espera, fechas y riesgo. Yo cuadro recuentos (bloques de cada fuente frente a la lista) y ordeno por: seguridad o caída en web VIP, puntos únicos de fallo, clientes o equipo esperando, lo que Carlos marcó prioridad, resto. Resultados de los subagentes: scratchpad `prioridades/`. Respuesta: lista [12].
 - 23:03-23:1x: lista [12] entregada tras compactar (3 lectores de 8 cortados por coste; cubiertos en vista recortada). Carlos pide gastar menos: Opus 5.5 y sin subagentes salvo que lo pida.
 - **qn12 (20-dic, 02:3x):** (1) corrigió «Las dos, bien hechas»; OK al plan de títulos → HECHO 02:4x: paso 3b con `fields: *`, probado en sugerencia y edición en el doc de prueba 1ui_Iq0c…94-w (borrar con su OK), regla N, subido. (2) OK a la regla en `z4-relevo` → escrita y subida. (3) orden sin cambios. (4) blog: opción 1 → se lleva en su tarea `tg-*` (pausada). (5) iap.z4st.com se deja caer (pendientes, bloque de ANKA).
-- qn13 (20-dic, 02:4x): títulos del 19-dic, no; doc de prueba, a la papelera. «Commits sin subir»: **error mío**, ya estaban en GitHub (`git cherry`); aviso de `sync.sh` arreglado (`z4_trozos.py`, subido). Quedan 2 commits vacíos en GitHub (e6f26dd, 17d3978).
-- qn14-15 (02:5x): regla J y skill `z4-zentralita` cambiadas; blog: «1» en el General. Chat cerrado.
+- qn13-15: movidos a pendientes (bloque «Nueva forma de trabajar», línea «20-dic, 13:3x, movido aquí»).
+- 20-dic, 04:0x: índice `.claude/prioridades.md` creado (chat «Listado de tareas pendientes · 322057bf», https://claude.ai/code/session_01RiKWLnC1Ed5UCLhzgm7pni). Queda: el doc de prueba a la papelera (no consta), el añadido en Agentes IA sobre el Estado movido y las comprobaciones de abajo.
 - Después: medir hacia el 2-ene-2027; ver una compactación automática y la primera `tg-*` a 400k.
 
 ## Documentación en Drive
 - Agentes IA: entrada del 19-dic con 4 añadidos (arriba); agent-hz498: https://docs.google.com/document/d/1bTOruymQKUkge2nZ1WUw-1mAf6yYc1b2fRK2iVbyKa4/edit?tab=t.0#heading=h.9rr9nyjlm4ez. Todo como sugerencia. Falta: añadido con el Estado movido y la armonización, al cerrarlos.
 
 ## Aparcado
-Estructura C; `/doctor prompt-audit` tras armonizar. `sync.sh --trozos` lista como «sin subir» commits ya subidos (cuenta por hash): mejorarlo.
+Estructura C; `/doctor prompt-audit` tras armonizar. (Lo de `sync.sh --trozos` y los commits ya subidos se arregló en qn13.)
