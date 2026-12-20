@@ -35,7 +35,9 @@
 #                    LATIDO (URL de ping del monitor heartbeat), UMBRAL, UMBRAL_VIP y UMBRAL_INMEDIATO (pasadas seguidas,
 #                    de 1 a 99; por defecto 2. Carlos, 20-dic-2026: PR 2, VIP 5 y el resto 10),
 #                    TEMA_NO_URGENTE (thread_id del tema del grupo del equipo para las caídas que no son urgencia;
-#                    vacío = «General», que es lo que quiere Carlos desde el 19-dic-2026)
+#                    vacío = «General», que es lo que quiere Carlos desde el 19-dic-2026),
+#                    SOLO_VIP (1 = solo las VIP avisan en URGENCIAS; lo demás va como no urgente: General, sin menciones
+#                    ni tarea. Carlos, 20-dic-2026, «de momento»; 0 o sin la línea = urgentes en URGENCIAS, como antes)
 #   vip.txt          opcional: una expresión regular por línea; si casa con el nombre del monitor, es cliente VIP
 #   servidores.txt   opcional: servidor, proveedor, dominio y alias SSH de cada monitor (ver su cabecera)
 #   inmediato.txt    opcional, igual: webs que avisan con UMBRAL_INMEDIATO (PR, «al minuto»; Carlos, 20-dic-2026).
@@ -63,7 +65,7 @@ ESTADO=${Z4_VIGIA_ESTADO:-/home/agent/.local/state/z4-site24x7}
 BANDEJA=/srv/z4-bandeja
 GRUPO=-1005910514077                           # grupo del equipo (el mismo que en z4-tarea)
 MENCIONES='@aydoka7 @ndiaz @carlosbernardez'   # siempre a los tres (Carlos, 10-dic-2026)
-UMBRAL=2; UMBRAL_VIP=2; UMBRAL_INMEDIATO=2; TEMA=''; LATIDO=''; GRUPO_AVISO=''; TEMA_NO_URGENTE=''
+UMBRAL=2; UMBRAL_VIP=2; UMBRAL_INMEDIATO=2; TEMA=''; LATIDO=''; GRUPO_AVISO=''; TEMA_NO_URGENTE=''; SOLO_VIP=0
 IGNORA='["SSL_CERT","DOMAINEXPIRY","HEARTBEAT"]' # tipos de monitor que no son una web caída (JSON); HEARTBEAT es su propio latido
 SIMULA=''; SECO=0
 LECTOR=${Z4_VIGIA_LECTOR:-/home/agent/.local/bin/z4-primera-lectura}   # primera lectura del aviso (Carlos, 20-dic-2026)
@@ -89,6 +91,7 @@ if [ -f "$CONF/vigia.conf" ]; then
       UMBRAL) [[ $valor =~ ^[1-9][0-9]?$ ]] && UMBRAL=$valor ;;
       UMBRAL_VIP) [[ $valor =~ ^[1-9][0-9]?$ ]] && UMBRAL_VIP=$valor ;;
       UMBRAL_INMEDIATO) [[ $valor =~ ^[1-9][0-9]?$ ]] && UMBRAL_INMEDIATO=$valor ;;
+      SOLO_VIP) [[ $valor =~ ^[01]$ ]] && SOLO_VIP=$valor ;;
       LATIDO) [[ $valor =~ ^https://[A-Za-z0-9./_?=\&-]+$ ]] && LATIDO=$valor ;;
     esac
   done < "$CONF/vigia.conf"
@@ -207,10 +210,11 @@ nueva_tarea() {
 # llega a su umbral, el aviso de su grupo (URGENCIAS para VIP y urgentes; el del equipo para las no urgentes) se lleva
 # todas las de ese grupo que ya están caídas sin avisar, aunque aún no lleguen al umbral. Umbral de cada web:
 # UMBRAL_INMEDIATO si está en inmediato.txt (PR), UMBRAL_VIP si es VIP, UMBRAL el resto.
+# Con SOLO_VIP=1, lo que no es VIP es «nu» aunque no esté en no-urgente.txt (Carlos, 20-dic-2026).
 nivel_de() {   # nivel_de <nombre> -> «vip <umbral>», «urg <umbral>» o «nu <umbral>»
   local u=$UMBRAL
   if es_vip "$1"; then u=$UMBRAL_VIP; es_inmediato "$1" && u=$UMBRAL_INMEDIATO; echo "vip $u"
-  elif es_no_urgente "$1"; then echo "nu $u"
+  elif [ "$SOLO_VIP" = 1 ] || es_no_urgente "$1"; then echo "nu $u"
   else es_inmediato "$1" && u=$UMBRAL_INMEDIATO; echo "urg $u"; fi
 }
 dato() { jq -r --arg i "$1" --arg c "$2" '.[$i][$c] // ""' <<<"$despues"; }
