@@ -212,12 +212,7 @@ Estaban en pendientes y no en este índice (Carlos, 20-dic: «todas las pendient
     - Acceso de Claude a Airtable y Score (pendientes → «Desde Telegram», 10-dic).
     - Avisos con tiempo de plazos e informes y un sitio oficial para los SEPA, ideas de Aida (pendientes → «Desde Telegram», 17-dic).
 
-43. **Permisos de escritura: qué necesita OK de Carlos** (20-dic, puesto provisional: lo decide Carlos).
-    - Problema: las reglas nuevas (pedir OK para cambiar instrucciones y para tocar texto que no escribió la sesión) están escritas e instaladas desde el 20-dic, 15:28. Lo de que las reglas de la memoria también pidan OK está en prueba «unos días».
-    - Objetivo: hacia el 23-dic, preguntar a Carlos qué tal va esa prueba y cerrar el bloque.
-    - Puntero: pendientes → «Permisos de escritura».
-
-44. **equipate77: venderla o sacarle partido** (Carlos, 20-dic, 20:0x: «no es prioritario, puedes bajarlo a últimos puestos»: siempre el último; los datos los llevan Aida y Nuria desde el martes 22-dic).
+43. **equipate77: venderla o sacarle partido** (Carlos, 20-dic, 20:0x: «no es prioritario, puedes bajarlo a últimos puestos»: siempre el último; los datos los llevan Aida y Nuria desde el martes 22-dic).
     - Problema: equipate77.com es una tienda propia de Z4 que nadie gestiona; tiene stock y solo da gastos. Las falsas caídas por el antibots de SiteGround ya están resueltas: `z4-caida-comprobar` arreglado e instalado el 20-dic a las 19:39, y el tema con SiteGround cerrado.
     - Objetivo: reunir con Aida y Nuria los datos para venderla (stock, ventas, costes) y seguir el plan de [Equipate77 - Cómo venderla o sacarle partido](https://docs.google.com/document/d/1jIDHDIdz4_zJvjxr_ixGKCLamNmArP1ON1ax38yAmUc/edit). El aviso del martes 22-dic se perdió en el reinicio (ver «Copia de seguridad de agent-hz498»).
     - Puntero: pendientes → «equipate77: web propia de Z4, portada en caché 22 días y origen con 520».
