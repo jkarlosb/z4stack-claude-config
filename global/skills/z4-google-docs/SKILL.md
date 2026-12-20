@@ -38,3 +38,6 @@ description: Convenciones de Z4 para leer o escribir en Google Docs (historiales
   - La exportación (`read_file_content`) muestra las sugerencias, las insertadas y las borradas, sin marcarlas: vale para comprobar que una sugerencia ha entrado, no para saber si hay sugerencias sin aceptar. `replaceAllText` en SUGGEST sugiere borrar la frase y volver a escribirla: en la exportación sale dos veces. (18-dic-2026, Manual para dummies)
 - **Imágenes en un Doc (capturas, diagramas, fórmulas): [imagenes.md](imagenes.md), siempre antes de subir una.** (Carlos, 19-dic-2026: el puntero decía solo «diagramas y fórmulas» y con una captura no se veía.)
 - Mover contenido de un documento a otro (o separar un proyecto en su propio documento): [mover-contenido.md](mover-contenido.md).
+
+## Pendiente
+- Que `z4-gdocs-entrada.py` rechace horas futuras en el texto (OK de Carlos, 20-dic-2026): pendientes de agent-hz498 → «`z4-gdocs-entrada.py`: rechazar horas futuras». Se quita al cerrarlo.
