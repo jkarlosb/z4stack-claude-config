@@ -34,6 +34,11 @@ Base: la lista [12] del 19-dic (chat «Forma de trabajar · 5f08a294»; Carlos, 
    - Objetivo: terminar A.4/A.5 (puerto y accesos) y migrar la web, probando después el camino del lead.
    - Puntero: pendientes → «Migración de IAP a iap-hz512» → «Relevo (15-dic)». Al migrar, quitar el permiso WAF Edit del token de Cloudflare de IAP (pendientes → «Token de Cloudflare de IAP con escritura»).
 
+4b. **Copia de seguridad de agent-hz498** (Carlos, 20-dic: «prioridad alta»; puesto provisional al final de este grupo, lo decide Carlos).
+   - Problema: el servidor de Claude no tiene ninguna copia: si se pierde, se van los chats, Zentralita, las carpetas de trabajo y la configuración del sistema.
+   - Objetivo: copia diaria cifrada en Drive con restauración probada y aviso si falla (diseño aprobado el 10-dic, script listo, sin instalar).
+   - Puntero: pendientes → «Copia de seguridad de agent-hz498».
+
 ## Con fecha (lo llevan sus sesiones; puestos 5 y 6 confirmados por Carlos el 20-dic)
 5. **Alavela, subsanación para red.es: la entrega es el martes 22-dic.**
    - Problema: red.es pide el Excel de accesibilidad con resultados reales. Quedan las casillas del vídeo (falta el OK de Carlos a ponerle sonido con controles) y avisar a Nuria.
