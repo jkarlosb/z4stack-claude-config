@@ -7,6 +7,7 @@
 #   z4-backup-cerebro.sh --init          crea el repo de restic en Drive (una sola vez, lo lanza el instalador)
 #   z4-backup-cerebro.sh --prueba        lista lo que se copiaría (restic --dry-run): no sube nada
 #   z4-backup-cerebro.sh --aviso-prueba  lanza el aviso de fallo, para probar el canal
+#   z4-backup-cerebro.sh --comprueba     restaura unos ficheros de la última copia en una carpeta temporal y los compara
 # Configuración en /etc/z4-backup-cerebro/ (root, 700; la escribe z4-instala-backup-cerebro.sh):
 #   restic.pass   contraseña del repo (600); copia en el gestor de contraseñas de Carlos. Sin ella no se restaura nada.
 #   drive.json    llave de la cuenta de servicio propia de esta copia (600)
@@ -51,6 +52,25 @@ avisa() {
 
 rs() { restic --password-file "$DIR/restic.pass" -r rclone:z4cerebro:restic -o rclone.program=rclone "$@"; }
 
+# Prueba de restauración (una copia no cuenta hasta haberla restaurado): saca de la última copia unos ficheros que
+# cambian poco, los compara con los del servidor y borra la carpeta temporal. Un fichero cambiado desde la copia sale
+# como «distinto»: es normal en pendientes o estado, no en /etc/claude-code.
+comprueba() {
+  local f n=0 distintos=0   # d, global: la usa el trap EXIT, que corre al salir del script
+  rs snapshots --latest 3
+  d=$(mktemp -d /var/tmp/z4-restaura.XXXXXX)
+  trap 'rm -rf "$d"' EXIT
+  rs restore latest --target "$d" --include /etc/claude-code --include /home/agent/.claude/CLAUDE.md \
+    --include /home/agent/work/CLAUDE.md --include /home/agent/work/.claude
+  while IFS= read -r -d '' f; do
+    n=$((n + 1))
+    if ! cmp -s "$f" "${f#"$d"}"; then distintos=$((distintos + 1)); echo "  distinto: ${f#"$d"}"; fi
+  done < <(find "$d" -type f -print0)
+  echo "Restaurados $n ficheros; iguales al servidor: $((n - distintos)); distintos: $distintos."
+  [ "$n" -gt 0 ]
+  rs stats --mode raw-data | tail -n 4
+}
+
 principal() {
   local modo=${1:-}
   # shellcheck source=/dev/null
@@ -61,17 +81,18 @@ principal() {
     avisa "PRUEBA de aviso de la copia de seguridad de $(hostname): si lees esto, el canal funciona."
     exit 0
   fi
-  case $modo in ''|--prueba|--init) ;; *) sed -n '5,9p' "$0" | sed 's/^# *//' >&2; exit 2 ;; esac
+  case $modo in ''|--prueba|--init|--comprueba) ;; *) sed -n '5,10p' "$0" | sed 's/^# *//' >&2; exit 2 ;; esac
   [ "$(id -u)" -eq 0 ] || { echo "Hay que lanzarlo como root." >&2; exit 2; }
   [ -s "$DIR/restic.pass" ] && [ -s "$DIR/rclone.conf" ] || { echo "Falta la configuración en $DIR." >&2; exit 2; }
 
   if [ "$modo" = --init ]; then rs init; exit 0; fi
+  if [ "$modo" = --comprueba ]; then comprueba; exit 0; fi
 
   trap 'avisa "FALLO de la copia de seguridad de $(hostname), línea $LINENO. Detalle: journalctl -t z4-backup-cerebro"' ERR
   exec 9>/run/z4-backup-cerebro.lock
   flock -n 9 || { avisa "Copia de seguridad de $(hostname): ya hay otra en marcha."; exit 1; }
 
-  local t
+  # t, global (no local): la usa el trap EXIT, que corre cuando principal ya ha terminado
   t=$(mktemp -d /var/tmp/z4-backup-cerebro.XXXXXX)
   trap 'rm -rf "$t"' EXIT
   # Historial completo de claude-config (también sirve frente a un force push)
