@@ -140,6 +140,13 @@ rm -f "$t"
 rm -rf /home/telegram_agent/.bun
 sed -i '/\.bun\/bin/d' /home/telegram_agent/.profile
 
+echo "== Arranque de la centralita al encender el servidor (z4-centralita.service, 20-dic-2026)"
+# Solo se habilita, no se arranca: si ya está en marcha, z4-centralita no hace nada; tras un reinicio, arranca sola.
+systemd-analyze verify z4-centralita.service >/dev/null
+install -m 644 -o root -g root z4-centralita.service /etc/systemd/system/z4-centralita.service
+systemctl daemon-reload
+systemctl enable z4-centralita.service
+
 echo "== sudo"
 visudo -cf sudoers >/dev/null
 install -m 440 -o root -g root sudoers /etc/sudoers.d/z4-telegram

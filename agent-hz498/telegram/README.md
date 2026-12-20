@@ -45,7 +45,7 @@ El equipo (Aida, Nuria y Carlos) encarga tareas a Claude por Telegram. Fuente de
 - **Lo que se dijo mientras estaba fuera no le llega:** pasárselo a la centralita (Carlos o la sesión de agent, por tmux) para que conteste con coherencia.
 
 ## Arrancar, parar y ver
-- Arrancar: `sudo -u telegram_agent -i /usr/local/bin/z4-centralita`
+- Arrancar: `sudo -u telegram_agent -i /usr/local/bin/z4-centralita`. **Al encender el servidor arranca sola** (`/etc/systemd/system/z4-centralita.service`, habilitado por `instalar.sh`; 20-dic-2026: el reinicio de ese día la dejó parada). Quitar el arranque automático: `systemctl disable z4-centralita.service`.
 - Ver: `sudo -u telegram_agent tmux -L tg attach -t centralita` (o Remote Control: «centralita»).
 - Parar: `sudo -u telegram_agent tmux -L tg kill-session -t centralita`.
 - Tareas abiertas: `sudo -u agent /usr/local/bin/z4-tarea lista`.
@@ -88,4 +88,4 @@ Qué resuelve: cuando una sesión de Claude de `agent` pide permiso (aviso «¿p
 - **Pasarlo a todas las sesiones de agent** (no solo las `tg-*`) sería otra decisión (estructural) de Carlos: quitar el filtro en `z4-permiso-hook`.
 
 ## Deshacer todo
-`tmux` parado y después, como root: `rm -f /etc/sudoers.d/z4-telegram /etc/tmpfiles.d/z4-telegram.conf /etc/claude-code/managed-settings.d/z4-telegram-registro.json /etc/claude-code/managed-settings.d/z4-permiso.json /usr/local/bin/{z4-telegram-puerta,z4-tarea,z4-telegram-enviar,z4-centralita,z4-transcribir,z4-pendientes,z4-tg-accion,z4-tg-registro,z4-permiso,z4-permiso-hook,z4-caida-comprobar}; rm -r /usr/local/lib/z4-telegram /opt/z4-telegram /var/lib/z4-telegram /usr/local/share/z4-whisper; apt purge whisper.cpp opus-tools; userdel -r telegram_agent; userdel tg_puerta; groupdel z4bandeja` (la bandeja `/srv/z4-bandeja` y `/etc/z4`, con copia antes).
+`tmux` parado y después, como root: `systemctl disable z4-centralita.service; rm -f /etc/systemd/system/z4-centralita.service /etc/sudoers.d/z4-telegram /etc/tmpfiles.d/z4-telegram.conf /etc/claude-code/managed-settings.d/z4-telegram-registro.json /etc/claude-code/managed-settings.d/z4-permiso.json /usr/local/bin/{z4-telegram-puerta,z4-tarea,z4-telegram-enviar,z4-centralita,z4-transcribir,z4-pendientes,z4-tg-accion,z4-tg-registro,z4-permiso,z4-permiso-hook,z4-caida-comprobar}; rm -r /usr/local/lib/z4-telegram /opt/z4-telegram /var/lib/z4-telegram /usr/local/share/z4-whisper; apt purge whisper.cpp opus-tools; userdel -r telegram_agent; userdel tg_puerta; groupdel z4bandeja` (la bandeja `/srv/z4-bandeja` y `/etc/z4`, con copia antes).

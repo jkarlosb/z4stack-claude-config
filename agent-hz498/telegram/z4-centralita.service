@@ -1,0 +1,19 @@
+# z4-centralita.service — arranca Zentralita al encender agent-hz498 (Carlos, 20-dic-2026: «es muy importante que todo
+# lo que hagamos sobreviva a un reinicio»; ese día el reinicio la dejó parada hasta que la arrancó él a mano).
+# Lo instala y habilita instalar.sh (sin arrancarlo: si ya está en marcha, z4-centralita no hace nada).
+# El tmux queda dentro de este servicio (oneshot + RemainAfterExit). Reiniciarla sigue igual que antes (README).
+# Quitarlo: systemctl disable z4-centralita.service && rm /etc/systemd/system/z4-centralita.service && systemctl daemon-reload
+[Unit]
+Description=Zentralita, centralita de Telegram de Z4 (tmux -L tg, sesión centralita)
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+User=telegram_agent
+WorkingDirectory=/home/telegram_agent/trabajo
+ExecStart=/usr/local/bin/z4-centralita
+
+[Install]
+WantedBy=multi-user.target
