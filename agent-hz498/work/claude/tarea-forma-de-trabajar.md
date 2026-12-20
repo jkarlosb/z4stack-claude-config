@@ -1,6 +1,6 @@
 # Tarea: nueva forma de trabajar (un chat por tarea, compactar en vez de relevo, cerebro ordenado)
 
-Chat: «Forma de trabajar - relevos, formato y autonomía · 5f08a294», https://claude.ai/code/session_01RiKWLjNyU7mPHgVJt32eTh (`claude --resume 5f08a294-ec14-5688-a427-abd31a69fa05`). Actualizado: 19-dic-2026, 22:49. Fichero de tarea del piloto: se relee entero tras cada compactación. Último «Qué necesito de ti» usado: [12].
+Chat: «Forma de trabajar - relevos, formato y autonomía · 5f08a294», https://claude.ai/code/session_01RiKWLjNyU7mPHgVJt32eTh (`claude --resume 5f08a294-ec14-5688-a427-abd31a69fa05`). Actualizado: 20-dic-2026, 02:4x. Fichero de tarea del piloto: se relee entero tras cada compactación. Último «Qué necesito de ti» usado: [13].
 
 ## Objetivo
 Que Carlos trabaje con un chat por tarea, sin perder el objetivo ni información, con menos preguntas de organización y con un cerebro (CLAUDE.md, skills, pendientes) más corto y sin contradicciones.
@@ -44,16 +44,15 @@ Objetivo leído por mí: terminar lo que queda de esta tarea en agent-hz498. Eli
 - `/usr/local/bin/z4-pendientes` (root; Zentralita: `ver`, `buscar`, `apuntar`) solo lee `pendientes.md` («una sola lista», Carlos, 9-dic). Otros chats escriben en él (21:45, el del vigía).
 - Plan: (1) cambiar `z4-pendientes` (repo `telegram/`) para leer también `.claude/pendientes-*.md`, y `sync.sh --pendientes` para aceptarlos; (2) instalarlo Carlos con `z4-tg-instalar`; (3) después, script que reparte por frentes (ficheros planos `pendientes-<frente>.md`, índice en `pendientes.md` con el título de cada bloque, recuento de bytes cuadrado). Enseñárselo a Carlos antes de repartir.
 
-## Datos medidos (corregidos el 19-dic)
-- 54 compactaciones en 14 días: 49 de `tg-*` (ventana 275k − 33k de búfer = 242k; en reposo a los 55 min con más de 200k) y 5 de chats abiertos en la app (2 a mano; 3 automáticas mientras corrían en terminal). Servidos por la app: 0 automáticas; 31 chats pasaron de 300k. Script: `5-compactaciones-por-tipo.py`.
-- Arranque de un chat: 107k (CLAUDE.md 36,7k; herramientas 56,5k; skills 8,4k). Compactar, 0,9 $; relevo, 2,6 $; retomar tras 1 h, 1,06 $ de mediana.
-- Los transcripts no se borran solos (`cleanupPeriodDays` 36500). `/tmp` es memoria: borradores de los chats viejos, en `~/work/borradores-chats-20261219/`.
-- Chats archivados el 19-dic (ids locales): a85a7635, 15f2ddc9, eba9f5e8, 3200e085, 88b68170, 86f36f30, 99427924, 971cf3cd, 3ca24a92, 5135d32f y 9bed7f2c. Lo vivo de cada uno, en su bloque de pendientes; de Claude queda documentar `z4-hook-horas` (3200e085). Volver a uno: skill `z4-recuperar-chat`.
+## Datos medidos
+Movidos a pendientes el 20-dic, 02:4x (línea «20-dic, 02:4x, movido aquí…», junto a las de las 21:53 y 22:03): compactaciones, coste de arranque, compactar y relevo, transcripts y los 11 chats archivados.
 
 ## Siguiente paso exacto (encargo de Carlos de las 22:49, respuesta a la [11])
 - Carlos, qn11: (1) `pendientes.md`: **B, «tengo dudas, lo decidimos más adelante»** (no partir; no tocar `z4-pendientes`). (2) «Lo de IAP ya se ha hecho, ¿no lo has leído? Si no lo ves será porque algo hemos hecho mal.» **Error mío:** recomendé empezar por «IAP parches» sin leer su fichero de tarea ni su bloque; va lo primero de la respuesta, con el dato de dónde consta (o no) que está hecho.
 - **Encargo: «Lee todos los pendientes, no te dejes nada y dime lista por orden de prioridad y si no aciertas yo te corrijo».** Cómo: subagentes en paralelo, cada uno lee enteros sus bloques de `~/work/.claude/pendientes.md` (44 bloques `## `, 462 KB) y los `pendientes.md` de las carpetas de servidor, más `estado.md` y los `tarea-*.md`; devuelven por bloque: abierto/cerrado/espera a Carlos, qué falta, quién espera, fechas y riesgo. Yo cuadro recuentos (bloques de cada fuente frente a la lista) y ordeno por: seguridad o caída en web VIP, puntos únicos de fallo, clientes o equipo esperando, lo que Carlos marcó prioridad, resto. Resultados de los subagentes: scratchpad `prioridades/`. Respuesta: lista [12].
-- 23:03: lista [12] entregada (lectores en el scratchpad `prioridades/`; 3 de 8 los cortó Carlos por coste, cubiertos por mí en vista recortada). IAP: error contado; línea añadida en `estado.md`. Títulos de Docs: plan en pendientes, espera OK. Carlos pide gastar menos: Opus 5.5 y sin subagentes salvo que lo pida.
+- 23:03-23:1x: lista [12] entregada tras compactar (3 lectores de 8 cortados por coste; cubiertos en vista recortada). Carlos pide gastar menos: Opus 5.5 y sin subagentes salvo que lo pida.
+- **qn12 (20-dic, 02:3x):** (1) corrigió «Las dos, bien hechas»; OK al plan de títulos → HECHO 02:4x: paso 3b con `fields: *`, probado en sugerencia y edición en el doc de prueba 1ui_Iq0c…94-w (borrar con su OK), regla N, subido. (2) OK a la regla en `z4-relevo` → escrita y subida. (3) orden sin cambios. (4) blog: opción 1 → se lleva en su tarea `tg-*` (pausada). (5) iap.z4st.com se deja caer (pendientes, bloque de ANKA).
+- Encontrado: 28 commits de código sin subir a GitHub (23 de otras sesiones, del 18-19 dic; 4 míos dependen de ellos). Preguntado a Carlos.
 - Después: volver a medir hacia el 2-ene-2027; ver una compactación automática en este chat y la primera `tg-*` a 400k.
 
 ## Documentación en Drive
