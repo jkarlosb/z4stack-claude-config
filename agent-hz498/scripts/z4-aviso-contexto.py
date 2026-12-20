@@ -16,10 +16,16 @@ transcript; Claude no ve su propio contexto) y:
 
 Si después de la última respuesta hay una compactación, esa cifra es de antes de
 compactar: no se dice nada (el 19-dic-2026 dijo 427k con el chat recién compactado).
+  3. Coste (Carlos, 20-dic-2026): cuando el coste de la sesión, a precio de API
+     (hilo y subagentes), cruza 20 $, 50 $ y luego cada 50 $, pide a Claude que
+     lo diga en la última línea. Cruzar = antes del último turno estaba por
+     debajo y ahora no; así avisa una vez por escalón sin guardar estado.
+     Zentralita (telegram_agent) no lo lleva (Carlos, 20-dic-2026: «No»).
+
 No guarda estado. Silencioso en las tareas de Telegram (Z4_TAREA).
 Nunca falla la petición: ante cualquier error, sale con 0 sin decir nada.
 """
-import json, os, sys
+import glob, json, os, pwd, sys
 from datetime import datetime, timezone
 
 UMBRAL = int(os.environ.get("Z4_AVISO_UMBRAL", 200_000))  # tokens; la variable, solo para pruebas
@@ -28,6 +34,17 @@ PAUSA = 3600       # s; tras 1 h parado la caché caduca y el contexto se recarg
 GRANDE = 150_000   # a partir de aquí, retomar tras PAUSA merece aviso
 BUFER = 33_000     # Claude Code compacta al llegar a la ventana menos este búfer
 VENTANA = 400_000  # si no se encuentra la del chat
+
+# USD por millón de tokens. Copia de ~/claude-config/scripts/z4-coste-claude.py (Fable: skill claude-api,
+# 19-dic-2026): este hook lo ejecuta una copia de root y no puede importar código que Claude puede cambiar.
+PRECIOS = {
+    "claude-fable-5-2": dict(i=8, o=40, w5=10, w1=16, r=0.20),
+    "claude-fable-5-1": dict(i=10, o=50, w5=12.5, w1=20, r=0.25),
+    "claude-opus-5-5": dict(i=4, o=20, w5=5, w1=8, r=0.20),
+    "claude-sonnet-5-5": dict(i=2, o=10, w5=2.5, w1=4, r=0.10),
+    "claude-haiku-5-5": dict(i=0.10, o=0.50, w5=0.125, w1=0.20, r=0.01),
+}
+ESCALONES = [20, 50] + list(range(100, 5001, 50))  # $
 
 
 def ventana():
@@ -68,6 +85,65 @@ def contexto(ruta):
     return 0, 0
 
 
+def coste_mensaje(m):
+    p = PRECIOS.get(m.get("model") or "")
+    u = m.get("usage") or {}
+    if not p or not u:
+        return 0.0
+    cc = u.get("cache_creation") or {}
+    w1 = cc.get("ephemeral_1h_input_tokens", 0) or 0
+    w5 = cc.get("ephemeral_5m_input_tokens", (u.get("cache_creation_input_tokens", 0) or 0) - w1) or 0
+    return ((u.get("input_tokens", 0) or 0) * p["i"] + (u.get("output_tokens", 0) or 0) * p["o"]
+            + w5 * p["w5"] + w1 * p["w1"] + (u.get("cache_read_input_tokens", 0) or 0) * p["r"]) / 1e6
+
+
+def coste(ruta):
+    """(coste ahora, coste al empezar el último turno) de la sesión en $, hilo y subagentes.
+
+    Cada petición se cuenta una vez (el transcript repite el uso en cada bloque de una respuesta).
+    El «antes» es lo gastado hasta el último mensaje de Carlos que ya tiene respuesta (el que se está
+    enviando puede estar ya escrito en el transcript o no: los dos casos dan el mismo resultado).
+    """
+    vistos, total, antes = set(), 0.0, 0.0
+    sub = ruta[:-len(".jsonl")] if ruta.endswith(".jsonl") else ruta
+    ficheros = [ruta] + sorted(glob.glob(os.path.join(sub, "subagents", "*.jsonl")))
+    eventos = []   # (marca de tiempo, coste) de todo, y las marcas de los mensajes de Carlos
+    usuarios = []
+    for i, f in enumerate(ficheros):
+        with open(f, "rb") as fh:
+            for l in fh:
+                if b'"usage"' not in l and (i or b'"user"' not in l):
+                    continue
+                try:
+                    d = json.loads(l)
+                except ValueError:
+                    continue
+                if not isinstance(d, dict):
+                    continue
+                ts = d.get("timestamp") or ""
+                if i == 0 and d.get("type") == "user" and not d.get("isSidechain") and not d.get("isMeta"):
+                    c = (d.get("message") or {}).get("content")
+                    if isinstance(c, str) or (isinstance(c, list) and any(
+                            isinstance(x, dict) and x.get("type") == "text" for x in c)):
+                        usuarios.append(ts)
+                    continue
+                if d.get("type") != "assistant":
+                    continue
+                m = d.get("message") or {}
+                rid = d.get("requestId") or m.get("id")
+                if not rid or rid in vistos:
+                    continue
+                vistos.add(rid)
+                eventos.append((ts, coste_mensaje(m)))
+    fin = max((ts for ts, _ in eventos), default="")
+    ult_usuario = max((t for t in usuarios if t < fin), default="")
+    for ts, c in eventos:
+        total += c
+        if ts < ult_usuario:
+            antes += c
+    return total, antes
+
+
 def main():
     if os.environ.get("Z4_TAREA"):
         return
@@ -75,6 +151,17 @@ def main():
     ruta = e.get("transcript_path", "")
     if not ruta or not os.path.isfile(ruta):
         return
+    try:
+        if pwd.getpwuid(os.getuid()).pw_name == "telegram_agent":
+            raise LookupError("Zentralita: sin aviso de coste")
+        ahora, antes = coste(ruta)
+        cruzado = [t for t in ESCALONES if antes < t <= ahora]
+        if cruzado:
+            print(f"[z4-aviso-contexto] Esta sesión ha pasado de {cruzado[-1]} $ a precio de API (hilo y subagentes): "
+                  f"lleva ~{ahora:.0f} $. Termina tu respuesta con esta línea (o añádela a la de contexto, si "
+                  f"también la tienes que poner): «Coste de esta sesión: ~{ahora:.0f} $ a precio de API.»")
+    except Exception:
+        pass
     ctx, parado = contexto(ruta)
     k = ctx // 1000
     if ctx >= GRANDE and parado > PAUSA:
