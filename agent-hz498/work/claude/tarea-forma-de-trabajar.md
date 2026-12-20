@@ -1,6 +1,6 @@
 # Tarea: nueva forma de trabajar (un chat por tarea, compactar en vez de relevo, cerebro ordenado)
 
-Chat: «Forma de trabajar - relevos, formato y autonomía · 5f08a294», https://claude.ai/code/session_01RiKWLjNyU7mPHgVJt32eTh (`claude --resume 5f08a294-ec14-5688-a427-abd31a69fa05`). Actualizado: 20-dic-2026, 02:4x. Fichero de tarea del piloto: se relee entero tras cada compactación. Último «Qué necesito de ti» usado: [13].
+Chat: «Forma de trabajar - relevos, formato y autonomía · 5f08a294», https://claude.ai/code/session_01RiKWLjNyU7mPHgVJt32eTh (`claude --resume 5f08a294-ec14-5688-a427-abd31a69fa05`). Actualizado: 20-dic-2026, 02:4x. Fichero de tarea del piloto: se relee entero tras cada compactación. Último «Qué necesito de ti» usado: [14].
 
 ## Objetivo
 Que Carlos trabaje con un chat por tarea, sin perder el objetivo ni información, con menos preguntas de organización y con un cerebro (CLAUDE.md, skills, pendientes) más corto y sin contradicciones.
@@ -52,7 +52,7 @@ Movidos a pendientes el 20-dic, 02:4x (línea «20-dic, 02:4x, movido aquí…»
 - **Encargo: «Lee todos los pendientes, no te dejes nada y dime lista por orden de prioridad y si no aciertas yo te corrijo».** Cómo: subagentes en paralelo, cada uno lee enteros sus bloques de `~/work/.claude/pendientes.md` (44 bloques `## `, 462 KB) y los `pendientes.md` de las carpetas de servidor, más `estado.md` y los `tarea-*.md`; devuelven por bloque: abierto/cerrado/espera a Carlos, qué falta, quién espera, fechas y riesgo. Yo cuadro recuentos (bloques de cada fuente frente a la lista) y ordeno por: seguridad o caída en web VIP, puntos únicos de fallo, clientes o equipo esperando, lo que Carlos marcó prioridad, resto. Resultados de los subagentes: scratchpad `prioridades/`. Respuesta: lista [12].
 - 23:03-23:1x: lista [12] entregada tras compactar (3 lectores de 8 cortados por coste; cubiertos en vista recortada). Carlos pide gastar menos: Opus 5.5 y sin subagentes salvo que lo pida.
 - **qn12 (20-dic, 02:3x):** (1) corrigió «Las dos, bien hechas»; OK al plan de títulos → HECHO 02:4x: paso 3b con `fields: *`, probado en sugerencia y edición en el doc de prueba 1ui_Iq0c…94-w (borrar con su OK), regla N, subido. (2) OK a la regla en `z4-relevo` → escrita y subida. (3) orden sin cambios. (4) blog: opción 1 → se lleva en su tarea `tg-*` (pausada). (5) iap.z4st.com se deja caer (pendientes, bloque de ANKA).
-- Encontrado: 28 commits de código sin subir a GitHub (23 de otras sesiones, del 18-19 dic; 4 míos dependen de ellos). Preguntado a Carlos.
+- qn13 (20-dic, 02:4x): títulos del 19-dic, no; doc de prueba, a la papelera. «Commits sin subir»: **error mío**, ya estaban en GitHub (`git cherry`); aviso de `sync.sh` arreglado (`z4_trozos.py`, subido). Quedan 2 commits vacíos en GitHub (e6f26dd, 17d3978).
 - Después: volver a medir hacia el 2-ene-2027; ver una compactación automática en este chat y la primera `tg-*` a 400k.
 
 ## Documentación en Drive
