@@ -16,7 +16,7 @@ description: Un chat por tarea - fichero de tarea del chat, guardar el estado (.
 ## Guardar el estado
 - Sin esperar OK (global, D): hazlo y cuéntalo en la respuesta.
   - Al cerrar cada paso: el fichero de tarea.
-  - Cuando termine una tarea o pase a otra distinta: además, la línea del frente en el estado del proyecto (`.claude/estado.md` en `~/work`; la sección «Estado» del CLAUDE.md en los demás proyectos), `.claude/hechos.md`, `.claude/pendientes.md` y la memoria. Incluye lo que está a medias y el siguiente paso exacto.
+  - Cuando termine una tarea o pase a otra distinta: además, la línea del frente en el estado del proyecto (`.claude/estado.md` en `~/work`; la sección «Estado» del CLAUDE.md en los demás proyectos), `.claude/hechos.md`, `.claude/pendientes.md` y la memoria. Incluye lo que está a medias y el siguiente paso exacto. En `~/work`, también `.claude/prioridades.md`: un pendiente nuevo entra con su problema, su objetivo y su puntero al final de su grupo, y le preguntas a Carlos el puesto; lo cerrado sale de ahí (Carlos, 20-dic-2026).
   - En cuanto aparezca algo que convenga no perder: un hecho comprobado, un hallazgo tras mucha investigación, una contradicción o algo que no se ve a simple vista, o una conclusión útil para el futuro.
 - **La fecha y la hora de cada entrada, de `date` justo antes de escribirla**, nunca de lo que recuerdas de la conversación (global, I). `sync.sh --pendientes` se para con una hora de hoy posterior a ahora. (19-dic-2026: dos entradas de pendientes salieron como «04:0x» y «04:1x», escritas a las 03:44 y a las 03:53.)
 - Súbelo con `sync.sh --trozos` y `--si` (solo lo tuyo; global, P) y enséñalo; los cambios de instrucciones, con su diff y el porqué del sitio (global, D).
