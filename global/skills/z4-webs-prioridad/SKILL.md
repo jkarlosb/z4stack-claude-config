@@ -9,16 +9,17 @@ description: Webs VIP, urgentes y no urgentes de Z4 - qué web es de cada nivel 
 Protocolo de Drive: aún no hay. Si el tema vuelve, proponer a Carlos crear uno (regla B del global).
 
 ## Los tres niveles
-- **VIP** (urgencia muy grave): aviso en URGENCIAS, mención a los tres, umbral `UMBRAL_VIP`.
-- **Urgente** (lo normal): URGENCIAS, mención a los tres, umbral `UMBRAL`.
-- **No urgente**: General del grupo del equipo, sin menciones y **sin tarea automática**: si el equipo la pide, la abre Zentralita (Carlos, 19-dic-2026; el tema «Caídas (no urgentes) [id: 849]» se usó unas horas y se cerró).
+- **VIP** (urgencia muy grave): aviso en URGENCIAS, mención a los tres, umbral `UMBRAL_VIP` (5 min), salvo las de `inmediato.txt` (PR), con `UMBRAL_INMEDIATO` (2 min) (Carlos, 20-dic-2026).
+- **Urgente** (lo normal): URGENCIAS, mención a los tres, umbral `UMBRAL` (10 min).
+- **No urgente**: General del grupo del equipo, umbral `UMBRAL` (10 min), sin menciones y **sin tarea automática**: si el equipo la pide, la abre Zentralita (Carlos, 19-dic-2026; el tema «Caídas (no urgentes) [id: 849]» se usó unas horas y se cerró).
 
 ## Los sitios, que tienen que decir lo mismo (revisarlos todos, siempre)
 1. **CLAUDE.md global, sección O**: clientes y webs VIP (la regla).
 2. **[Z4 Servers](https://docs.google.com/spreadsheets/d/1HcJSjMk8ttA0_Su0g0HFMiUR6ueIJkV5aAyrGouEA7g/edit?gid=0#gid=0), pestaña «Webs»**: columna C «Prioridad» (número; 1000 = Z4 STUDIOS), B «Hosting» (✓ = la mantenemos) y N «Servidor». No tiene columna de nivel de aviso: el nivel vive en las listas del vigía.
 3. **Vigía de Site24x7** (`~/.config/z4-site24x7/`, en agent-hz498, código en `claude-config/agent-hz498/scripts/z4-site24x7-vigia`):
    - `vip.txt` y `no-urgente.txt`: nombres exactos de monitor (`^Nombre$`); lo que no está en ninguna, urgente. VIP manda sobre no urgente.
-   - `vigia.conf`: `UMBRAL`, `UMBRAL_VIP`, `GRUPO_AVISO` (URGENCIAS) y `TEMA_NO_URGENTE` (vacío = General, lo que quiere Carlos).
+   - `inmediato.txt`: webs que avisan con `UMBRAL_INMEDIATO`; solo cambia el umbral, el nivel sale de las otras listas.
+   - `vigia.conf`: `UMBRAL`, `UMBRAL_VIP`, `UMBRAL_INMEDIATO`, `GRUPO_AVISO` (URGENCIAS) y `TEMA_NO_URGENTE` (vacío = General, lo que quiere Carlos).
    - Antes de cambiar una lista, copia con fecha (`<fichero>.antes-AAAAMMDD-HHMM`); después, comprobar la lista contra los nombres reales (punto 4) y que ninguna no urgente case con VIP.
 4. **Monitores de Site24x7**: cada web con Hosting ✓ en Z4 Servers tiene que tener su monitor, con el nombre que usan las listas. La lista de nombres sale de la API con el token del vigía (`current_status`), **con OK de Carlos** (regla de tokens, sección H). El token es de solo lectura: **los monitores los crea Nuria** (o Carlos); a ella se le dice el nombre exacto que debe poner.
 5. **Zentralita**: `claude-config/agent-hz498/telegram/centralita/CLAUDE.md`, «Caídas que no son urgencia» (General y tarea solo si se pide). **Desde el 20-dic-2026 no lleva lista de webs** (commit bda281b): remite a `no-urgente.txt`, así que un cambio de nivel no se le pasa ni necesita instalación (Carlos: «¿por qué no vale con decírtelo y tú cambias un fichero con la lista y ya está?»). Solo se toca si cambia cómo se avisa (grupo, tema, tarea).
