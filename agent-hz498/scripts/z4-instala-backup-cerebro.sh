@@ -11,42 +11,46 @@
 #   2) Revisar esas copias; para cotejar con Claude: sha256sum /usr/local/sbin/z4/z4*backup-cerebro*
 #   3) Ejecutar la copia, con la llave JSON de la cuenta de servicio que se ha subido desde el Mac:
 #        sudo bash /usr/local/sbin/z4/z4-instala-backup-cerebro.sh ~/llave-cuenta.json
-#      La llave se mueve a /etc/z4-backup-cerebro/drive.json y el original se borra con shred.
+#      La llave se mueve a /etc/z4-backup-cerebro/drive.json y el original se borra con shred. Si ya está ahí
+#      (segunda vuelta, tras un fallo), se lanza sin argumento.
 # Deshacer: sudo rm /etc/cron.d/z4-backup-cerebro /usr/local/sbin/z4-backup-cerebro; sudo rm -r /etc/z4-backup-cerebro
 #   (borra la llave y la contraseña: sin la contraseña, las copias de Drive no se pueden leer); apt remove restic rclone.
 set -euo pipefail
 
-UNIDAD=0AAu0_781KJsAUk9PVA                  # unidad compartida «backups admin»
+# Unidad compartida «backups admin»: 0AAu0_781KJsAUk9PVA (solo de referencia: no va en rclone.conf).
 CARPETA=19cQfDQeEukXMC9Od0IcbPMwa0PdJGg4y   # carpeta de la copia (Carlos, 20-dic-2026)
 VERSIONES=(restic=0.18.1-3ubuntu1 rclone=1.60.1+dfsg-4ubuntu3.2)
 DIR=/etc/z4-backup-cerebro
 AQUI="$(cd "$(dirname "$0")" && pwd)"
 
 [ "$(id -u)" -eq 0 ] || { echo "Hay que ejecutarlo como root (con sudo)." >&2; exit 1; }
-LLAVE=${1:?Falta la ruta de la llave JSON de la cuenta de servicio}
+LLAVE=${1:-}
+if [ -z "$LLAVE" ]; then
+  [ -s "$DIR/drive.json" ] || { echo "Falta la ruta de la llave JSON de la cuenta de servicio." >&2; exit 1; }
+fi
 [ -f "$AQUI/z4-backup-cerebro.sh" ] || { echo "Falta $AQUI/z4-backup-cerebro.sh (copia los dos scripts)." >&2; exit 1; }
 [ -e /etc/cron.d/z4-backup-cerebro ] && { echo "Ya está instalado (/etc/cron.d/z4-backup-cerebro): no se pisa." >&2; exit 1; }
-/usr/bin/python3 -I -c 'import json, sys; d = json.load(open(sys.argv[1])); assert d["type"] == "service_account"; print("Cuenta de servicio:", d["client_email"])' "$LLAVE"
+/usr/bin/python3 -I -c 'import json, sys; d = json.load(open(sys.argv[1])); assert d["type"] == "service_account"; print("Cuenta de servicio:", d["client_email"])' "${LLAVE:-$DIR/drive.json}"
 
 echo "== 1. restic y rclone (${VERSIONES[*]})"
 DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends "${VERSIONES[@]}"
 
 echo "== 2. Configuración en $DIR"
 install -d -m 700 -o root -g root "$DIR"
-install -m 600 -o root -g root "$LLAVE" "$DIR/drive.json"
-shred -u "$LLAVE"
+if [ -n "$LLAVE" ]; then install -m 600 -o root -g root "$LLAVE" "$DIR/drive.json"; shred -u "$LLAVE"; fi
 umask 077
 cat > "$DIR/rclone.conf" <<EOF
 [z4cerebro]
 type = drive
 scope = drive
 service_account_file = $DIR/drive.json
-team_drive = $UNIDAD
 root_folder_id = $CARPETA
 EOF
+# Sin team_drive: la cuenta solo es Gestor de contenido de la carpeta, no miembro de la unidad, y con team_drive
+# rclone pide los datos de la unidad y Drive responde 404 (primera instalación, 20-dic-2026, 17:12).
 nueva=0
 if [ ! -s "$DIR/restic.pass" ]; then
-  openssl rand -base64 33 | tr -d '\n' > "$DIR/restic.pass"; nueva=1
+  openssl rand -base64 33 | tr -d '\n' > "$DIR/restic.pass"
 fi
 chmod 600 "$DIR/rclone.conf" "$DIR/restic.pass"
 
@@ -57,7 +61,7 @@ echo "   sí"
 echo "== 4. Script y repo de restic"
 install -m 755 -o root -g root "$AQUI/z4-backup-cerebro.sh" /usr/local/sbin/z4-backup-cerebro
 if ! RCLONE_CONFIG=$DIR/rclone.conf restic --password-file "$DIR/restic.pass" -r rclone:z4cerebro:restic cat config >/dev/null 2>&1; then
-  /usr/local/sbin/z4-backup-cerebro --init
+  /usr/local/sbin/z4-backup-cerebro --init; nueva=1
 fi
 
 echo "== 5. Cron (03:41 cada día)"
