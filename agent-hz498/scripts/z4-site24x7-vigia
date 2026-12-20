@@ -33,7 +33,7 @@
 #                    toda la caída: aviso, diagnóstico de la tarea y vuelta (chat_id: de la ficha, sin tema). Si un envío
 #                    allí falla, la ficha pasa al grupo del equipo y la caída sigue entera en él),
 #                    LATIDO (URL de ping del monitor heartbeat), UMBRAL, UMBRAL_VIP y UMBRAL_INMEDIATO (pasadas seguidas,
-#                    de 1 a 99; por defecto 2. Carlos, 20-dic-2026: PR 2, VIP 5 y el resto 10),
+#                    de 1 a 99; por defecto 2. Carlos, 20-dic-2026: PR 2, VIP 5 y el resto 15),
 #                    TEMA_NO_URGENTE (thread_id del tema del grupo del equipo para las caídas que no son urgencia;
 #                    vacío = «General», que es lo que quiere Carlos desde el 19-dic-2026),
 #                    SOLO_VIP (1 = solo las VIP avisan en URGENCIAS; lo demás va como no urgente: General, sin menciones
