@@ -31,3 +31,6 @@ Texto final de Carlos, el que se envió:
 > Recarga la página y prueba a entrar de nuevo. Si te da cualquier problema, mándanos una captura y lo miramos enseguida.
 
 Lo que había propuesto Claude y no valía, por dar el detalle técnico: «el sistema antirrobots de la pantalla de acceso no reconocía el nuevo dominio de la web y bloqueaba el botón «Acceder»».
+
+## Pendiente
+- Guardar cada propuesta de Claude junto al texto que al final se envió y medir si se van pareciendo (Carlos, 20-dic-2026: que el agente aprenda de las respuestas del equipo y aconseje): pendientes de agent-hz498 → «Agente comercial: aprende de nuestras respuestas y aconseja». Se quita al cerrarlo.

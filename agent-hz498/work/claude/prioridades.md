@@ -8,7 +8,7 @@
 - **El orden lo decide Carlos.** Al añadir un punto o si dudo de dónde va, lo pongo al final de su grupo y le pregunto el puesto. No reordeno por mi cuenta.
 - Antes de decir el estado de un punto, leo **entero** su bloque (sin recortar líneas) y su fichero de tarea si lo tiene. Lo cerrado sale de aquí.
 - Las tareas `tg-*` que lleva otra sesión salen con su nombre; su estado lo da esa sesión.
-- **Todo pendiente abierto está aquí** (Carlos, 20-dic: «todas las pendientes deben estar ahí para poder hacerlas»): cada bloque de `.claude/pendientes.md`, de los `pendientes.md` de cada servidor y de los ficheros `tarea-*.md`. Recuento del 20-dic, 13:3x: 64 bloques en 6 ficheros, más 2 ficheros de tarea; todos tienen puntero aquí o están en «Salido de la lista».
+- **Todo pendiente abierto está aquí** (Carlos, 20-dic: «todas las pendientes deben estar ahí para poder hacerlas»): cada bloque de `.claude/pendientes.md`, de los `pendientes.md` de cada servidor y de los ficheros `tarea-*.md`. Recuento del 20-dic, 13:3x: 64 bloques en 6 ficheros, más 2 ficheros de tarea; todos tienen puntero aquí o están en «Salido de la lista». El 20-dic, 14:4x, 3 bloques más (SEO y SEM, contable y comercial): 67.
 
 Base: la lista [12] del 19-dic (chat «Forma de trabajar · 5f08a294»; Carlos, qn12: «orden sin cambios»), reordenada por Carlos el 20-dic, 04:0x.
 
@@ -54,41 +54,52 @@ Base: la lista [12] del 19-dic (chat «Forma de trabajar · 5f08a294»; Carlos, 
     - Objetivo: que Carlos decida si se investiga (OK a leer la analítica de Cloudflare con el token; panel de Dinahosting) o se cierra, porque la solución de fondo es la migración.
     - Puntero: pendientes → «Caída corta de IAP del 20-dic…» (ESPERA A CARLOS).
 
+9. **Skills de SEO y SEM para Zerebro** (Carlos, 20-dic, 14:4x: «puesto 8 o 10»; va aquí, al final de lo que subió él ese día).
+    - Problema: en breve habrá tareas de SEO y SEM, y Zerebro no tiene los protocolos de Z4 ni acceso a Search Console, Google Ads o Semrush.
+    - Objetivo: dos skills ligadas a los protocolos de Drive, sin agente nuevo, y Google Ads en solo lectura para auditar. Empieza por pedir a Carlos comentador de 4 documentos.
+    - Puntero: pendientes → «Skills de SEO y SEM para Zerebro».
+
 ## Seguridad de webs VIP
-9. **Avisos de Solid: montar el vigía.**
+10. **Avisos de Solid: montar el vigía.**
    - Problema: Solid avisa de plugins vulnerables a tech@, y nadie los mira. Desde el 20-dic, 04:15, los correos entrantes a tech@ ya llegan a z4agente@: Carlos creó la regla en «Routing»; antes solo estaba en «Compliance», que copiaba los salientes. Lo comprobé con su correo «test 2». Falta ver llegar un aviso real de Solid (escanea a las 11:25 y a las 23:25).
    - Objetivo: montar el vigía `z4-solid-vigia`, que ya tiene OK. Avisa por Telegram de las vulnerabilidades nuevas y pide OK para parchear.
    - Puntero: pendientes → «Avisos de Solid Security…» → «Diseño acordado (11-dic)» y «Siguiente paso».
-10. **nginx 1.21.6 en z4studios.com.**
+11. **nginx 1.21.6 en z4studios.com.**
    - Problema: tiene fallos que DigitalOcean califica de críticos (CVSS 9.2). PR está sin mirar.
    - Objetivo: subir a 1.30.9 en una ventana que fije Carlos.
    - Puntero: pendientes → «Migración de IAP a iap-hz512» (punto de nginx).
-11. **Fallo de nginx que deja descargar copias y logs.**
+12. **Fallo de nginx que deja descargar copias y logs.**
    - Problema: nginx no lee `.htaccess`, así que las copias y los logs dentro de la web se pueden descargar desde fuera. Solo está arreglado en z4studios-com-hz455 y staging-hz499.
    - Objetivo: llevar el snippet a iap-hz512, PR y los droplets de DigitalOcean (Dolibarr incluido).
    - Puntero: pendientes → «Limpieza y rotación de copias en Drive…» (tandas del snippet).
-12. **Caídas dadas por buenas mirando la portada cacheada.**
+13. **Caídas dadas por buenas mirando la portada cacheada.**
     - Problema: el 18-dic se cerró una caída de IAP porque la portada respondía desde la caché de Cloudflare, cuando la web seguía caída. Además, Zerebro y Zentralita se pisan.
     - Objetivo: regla y script para comprobar una página sin caché y la URL del monitor antes de decir «funciona», y un reparto claro entre las dos.
     - Puntero: pendientes → «Caídas: nunca «funciona» sin probar una página sin caché…».
     - **Vía libre de Carlos (20-dic, 04:1x, qn2 punto 3: «OK»):** «regla y script de comprobación de caídas». **En marcha** en un chat nuevo, «Caídas sin caché - regla y script de comprobación», que abrió Carlos el 20-dic.
 
 ## Puntos únicos de fallo
-13. **Todo Claude vive en agent-hz498, sin copia de los chats fuera.**
+14. **Todo Claude vive en agent-hz498, sin copia de los chats fuera.**
     - Problema: si cae ese servidor, se pierden las sesiones y los accesos.
     - Objetivo: copia a Drive y servidor de reserva agent-hz511. Esperan 6 respuestas de Carlos.
     - Puntero: pendientes → «Contingencia y mudanza a agent-hz511» → relevo del 10-dic. Los `agent-*` caducan el 5-ene (hay un aviso el 28-dic). Con esto va el respaldo de `claude-config` frente a un force push desde un hz498 comprometido (pendientes → «Alta de agent-hz498: avance»).
 
+## Agentes por rol (Carlos, 20-dic: «puesto 10-15»)
+15. **Agente contable: facturación mensual, Holded, Airtable y gestoría** (estructural; decide Carlos).
+    - Problema: la gestoría cuesta mucho y la facturación mensual se hace a mano.
+    - Objetivo: un agente aparte, con identidad propia, que prepare el trabajo, y que la gestoría quede para revisar y firmar, por horas o más barata. Empieza por saber qué hace hoy la gestoría y cuánto cuesta.
+    - Puntero: pendientes → «Agente contable: facturación mensual, Holded, Airtable y gestoría».
+
 ## Accesos, credenciales y caídas sin urgencia
-14. **gestionarroba.com da 526 desde el 13-dic.**
+16. **gestionarroba.com da 526 desde el 13-dic.**
     - Problema: el certificado del origen ha caducado.
     - Objetivo: renovarlo, o decidir que se queda caída hasta pasarla a estática (Carlos: «ya lo haremos»).
     - Puntero: pendientes → «Desde Telegram», 16-dic.
-15. **staging-hz499: 25 ficheros con secretos legibles por otros y el uid 1002 huérfano.**
+17. **staging-hz499: 25 ficheros con secretos legibles por otros y el uid 1002 huérfano.**
     - Problema: cualquier usuario del servidor puede leer 25 ficheros con secretos, entre ellos una llave SFTP de resources-hz458. Además, la carpeta de scripts que ejecuta root es de un uid sin dueño (1002), y lo heredaría cualquier usuario nuevo.
     - Objetivo: quitar el permiso de lectura (Carlos dio el OK el 8-dic).
     - Puntero: pendientes → «Plan y decisiones del alta» («uid 1002 huérfano en staging») y `staging-hz499/.claude/pendientes.md` (línea de «Seguridad»).
-16. **Restos de Maka y de 2019.**
+18. **Restos de Maka y de 2019.**
     - Problema:
       - llave del git y palabras de Akeeba;
       - una llave SFTP dentro del repo;
@@ -96,21 +107,21 @@ Base: la lista [12] del 19-dic (chat «Forma de trabajar · 5f08a294»; Carlos, 
       - el filtro de Cloudflare sin llevar a PR.
     - Objetivo: rotar y limpiar, con plan de dónde se usa cada cosa.
     - Puntero: pendientes → «Credenciales de z4stack que han estado a la vista»; `z4studios-com-hz455/.claude/pendientes.md` → «Lo que queda del incidente del 2-dic» (filtro de Cloudflare y lista blanca de PHP a PR y al resto: «IMPORTANTE», Carlos, 2-dic) y «21. Token de GitHub».
-17. **resources-hz458: SSH de 2016 abierto a internet.**
+19. **resources-hz458: SSH de 2016 abierto a internet.**
     - Problema: un SSH antiguo escucha abierto a todo internet en un servidor de producción. Es una puerta de entrada que no hace falta.
     - Objetivo: cerrarlo o limitarlo. Está aparcado con el firewall.
     - Puntero: pendientes → «Firewall de SSH con lista de IPs».
 
 ## Clientes o equipo esperando, sin urgencia
-18. **ANKA: eliminar el hosting el 4-ene.**
+20. **ANKA: eliminar el hosting el 4-ene.**
     - Problema: el cliente acabó el 17-dic. La web está apagada y con copia en Drive, pero el hosting sigue existiendo.
     - Objetivo: eliminarlo el 4-ene, la fecha que eligió Nuria, con el OK final de Carlos, como dice la norma aprobada (Carlos retiró la duda el 20-dic: «olvídalo»).
     - La lleva `tg-anka-baja-hosting-20261217-1150`. Puntero: pendientes → «Baja del hosting de ANKA».
-19. **Blog El Cerebro de Aparicio.**
+21. **Blog El Cerebro de Aparicio.**
     - Problema: un Joomla con PHP 5.6 en un servidor propio solo para él. Se cayó el 19-20 dic y vuelve a funcionar desde el 20-dic.
     - Objetivo: pasar lo importante al WordPress y eliminar pr-blogelcerebrodeaparicio-hz438.
     - Puntero: pendientes → «Blog El Cerebro de Aparicio…».
-20. **Otros:**
+22. **Otros:**
     - landing de Agentes IA duplicada para Aida;
     - diazaparicio a estática, sigue hackeada y en pausa por decisión de Carlos, con su lectura `agent-diazaparicio` caducando el 11-ene y la limpieza posterior (todo en `pr-diazaparicio-hz441/.claude/pendientes.md`);
     - Lucas tiene que confirmar lo de clubagencias (pendientes → «Captcha y documento de clubagencias»).
@@ -118,81 +129,85 @@ Base: la lista [12] del 19-dic (chat «Forma de trabajar · 5f08a294»; Carlos, 
 ## Añadidos el 20-dic (detrás de los anteriores; Carlos, qn4)
 Estaban en pendientes y no en este índice (Carlos, 20-dic: «todas las pendientes deben estar ahí para poder hacerlas»). Cada uno, con su problema y su objetivo; el estado, en su bloque. Los marcados «sin leer entero» los he resumido por el principio y el final del bloque.
 
-21. **PR, cajas de ACF: cabos menores** (lo grande, resuelto en producción el 17-dic, entre las 12:17 y las 12:20: ACF PRO 6.8.13.1, actualizado por Carlos).
+23. **PR, cajas de ACF: cabos menores** (lo grande, resuelto en producción el 17-dic, entre las 12:17 y las 12:20: ACF PRO 6.8.13.1, actualizado por Carlos).
     - Problema: quedan tres cosas pequeñas: preguntar a Laura si alguna noticia sigue sin ir ni con «Texto», borrar la copia de hz492 (`~/z4-acf-20261217/`) y valorar si se cambia la clave de la licencia (prioridad baja, Carlos).
     - Objetivo: cerrar la tarea `20261217-0734-correo-pr` y avisar al equipo.
     - Puntero: `staging-hz499/.claude/pendientes.md` → «PR: cajas meta que no dejan escribir» → «Queda».
-22. **Forma de trabajar: cerrar la tarea.**
+24. **Forma de trabajar: cerrar la tarea.**
     - Problema: está toda hecha y documentada, pero falta ver en real que las compactaciones automáticas funcionan (chats a 367k, `tg-*` a 400k, chats parados).
     - Objetivo: medirlo hacia el 2-ene-2027 y cerrar la tarea. Partir `pendientes.md`: aparcado por Carlos.
     - Puntero: `.claude/tarea-forma-de-trabajar.md` y pendientes → «Nueva forma de trabajar…».
-23. **Avisos que se pierden en Zentralita.**
+25. **Avisos que se pierden en Zentralita.**
     - Problema: `z4-tarea` dio por entregados avisos que no llegaron (ANKA, 18-dic: Nuria esperó 4 h) y el vigía no abrió la tarea de la caída de IAP del 18-dic.
     - Objetivo: averiguar por qué y arreglarlo.
     - Puntero: pendientes → «Desde Telegram» (segundo bloque), 18-dic 13:12 y 14:37.
-24. **Monitores de Site24x7 que faltan por clasificar.**
+26. **Monitores de Site24x7 que faltan por clasificar.**
     - Problema: no se sabe si Windows Foros, Tizen Foros y Club Agencias (y otras 6 webs) son urgentes o no.
     - Objetivo: el lunes 21-dic preguntárselo a Nuria (aviso programado) y comprobar con la API que el vigía los ve.
     - Puntero: pendientes → «Desde Telegram» (segundo bloque), 18-dic 12:40 y siguientes, y 20-dic 02:55.
-25. **IAP, cabos del parche del 19-dic.**
+27. **IAP, cabos del parche del 19-dic.**
     - Problema: falta comprobar que el lead 388 se midió en GA4/GTM (Aida) y que las reseñas se ven bien (Nuria); la copia del parche sigue en el hosting.
     - Objetivo: cerrar esas dos comprobaciones y borrar la copia el 18-ene-2027, con OK de Carlos.
     - Puntero: `.claude/tarea-iap-parches.md` y pendientes → «Copias de antes de un parche…».
-26. **Incidente de PR del 12-dic: lo que queda.**
+28. **Incidente de PR del 12-dic: lo que queda.**
     - Problema: el mu-plugin que frenó la caída por scraper está instalado, pero falta recontar sus filas y los puntos (b-d).
     - Objetivo: comprobar que sigue bien y cerrar el incidente.
     - Puntero: pendientes → «Incidente de PR del 12-dic-2026…».
-27. **Z4 Servers como fuente de la verdad: paso 5** (sin leer entero, 38 KB).
+29. **Z4 Servers como fuente de la verdad: paso 5** (sin leer entero, 38 KB).
     - Problema: la hoja no tiene todavía todas las webs y servidores al día.
     - Objetivo: terminar el paso 5 para que Z4 Servers sea la única lista fiable.
     - Puntero: pendientes → «Z4 Servers como fuente de la verdad…» → «Siguiente paso exacto (18-dic)».
-28. **Llaves SSH de hosting expuestas por el panel de SiteGround de Holaducha** (aparcado: Carlos, «no es prioritario»).
+30. **Llaves SSH de hosting expuestas por el panel de SiteGround de Holaducha** (aparcado: Carlos, «no es prioritario»).
     - Problema: desde el panel se podían descargar las llaves privadas de varias personas, que se usan en varias webs.
     - Objetivo: listar las llaves expuestas, ver dónde se usan y rotarlas.
     - Puntero: pendientes → «Incidente: llaves SSH de hosting expuestas…».
-29. **Pendientes técnicos del relevo del 7-dic.**
+31. **Pendientes técnicos del relevo del 7-dic.**
     - Problema: quedan sin proponer mejoras de acceso: el `mask` de journald en `z4-auditd.sh`, los temporizadores fallidos de `z4-root-sesion`, docker como root y las claves de foros a resources (caducan el 31-dic) y a hz455.
     - Objetivo: proponérselas a Carlos y hacerlas.
     - Puntero: pendientes → «Próxima sesión (relevo del 7-dic-2026, noche)».
-30. **Subir al respaldo lo que solo está en hz498.**
+32. **Subir al respaldo lo que solo está en hz498.**
     - Problema: `sg_tanda.py`, `updraft.sh` y el commit 2f2d348 (horas en `z4_trozos.py`) no tienen copia en GitHub.
     - Objetivo: subirlos (desde el 19-dic, sin esperar OK).
     - Puntero: pendientes → «Cada sesión sube solo lo suyo a `claude-config`».
-31. **Preguntas sueltas de sesiones archivadas.**
+33. **Preguntas sueltas de sesiones archivadas.**
     - Problema: no se sabe si se hicieron el rol en la carpeta de diazaparicio.com de Drive y el cherry-pick de seguridad de z4stack a PR.
     - Objetivo: comprobarlo y cerrarlas o convertirlas en tarea.
     - Puntero: pendientes → «Preguntas sueltas de sesiones archivadas».
-32. **foros-hz470: su propia lista.**
+34. **foros-hz470: su propia lista.**
     - Problema: tiene pendientes con un orden acordado con Carlos el 1-dic: 21 (administradores dormidos y menores), después 10, 11, 17 y 18, y luego 12.
     - Objetivo: seguir ese orden.
     - Puntero: `foros-hz470/.claude/pendientes.md`.
-33. **staging-hz499: generales y `z4-evidencias.sh`.**
+35. **staging-hz499: generales y `z4-evidencias.sh`.**
     - Problema: quedan la alerta de disco y la limpieza de iosxtreme-hz472, Proxmox 7.2 sin soporte en hz447 y los cambios de `z4-evidencias.sh` aprobados el 23-nov.
     - Objetivo: hacerlos cuando haya acceso o hueco.
     - Puntero: `staging-hz499/.claude/pendientes.md` → «Generales» y «`z4-evidencias.sh` y `z4-drive.sh`».
-34. **z4studios.com: campaña de Google Ads y rol de los clientes.**
+36. **z4studios.com: campaña de Google Ads y rol de los clientes.**
     - Problema: la campaña de /agentes-ia/ está sin montar; falta que Nuria confirme el rol de los clientes nuevos del área privada.
     - Objetivo: montar la campaña con el agente que decidan Carlos y Claudina, y cerrar lo del rol.
     - Puntero: `z4studios-com-hz455/.claude/pendientes.md` → «23» y «24».
-35. **resources-hz458: sugerencias por aceptar y clave vieja.**
+37. **resources-hz458: sugerencias por aceptar y clave vieja.**
     - Problema: hay sugerencias del 1-dic sin aceptar en el documento del servidor, y la clave `resources_ed25519` ya no hace falta.
     - Objetivo: recordárselas a Carlos y dejar caducar o quitar la clave (caduca el 31-dic).
     - Puntero: `resources-hz458/.claude/pendientes.md`.
-36. **Vigía de caídas: documentar el cambio de soporte@.**
+38. **Vigía de caídas: documentar el cambio de soporte@.**
     - Objetivo: proponer dónde se documenta el cambio del vigía de soporte@.
     - Puntero: pendientes → «Vigía de webs caídas con Site24x7».
-37. **Filosofía de Z4 frente a Cultura de empresa.**
+39. **Filosofía de Z4 frente a Cultura de empresa.**
     - Objetivo: cuando Carlos acepte las sugerencias, dejar el documento Filosofía solo con el enlace.
     - Puntero: pendientes → «Filosofía de Z4 frente a Cultura de empresa».
-38. **Vigía de menús de las `tg-*`.**
+40. **Vigía de menús de las `tg-*`.**
     - Objetivo: está hecho; falta ver el primer aviso real y comprobar que el título del menú sale bien.
     - Puntero: pendientes → «Sesiones tg-* paradas en un menú…».
-39. **Comprobación automática de las reglas de Zentralita** (estructural; decide Carlos).
+41. **Comprobación automática de las reglas de Zentralita** (estructural; decide Carlos).
     - Problema: antes de instalarla no veo su CLAUDE.md vivo, y un `cmp` me engañó el 18-dic.
     - Objetivo: un script de solo lectura que lo compare, a cambio de abrir una puerta de lectura entre los dos usuarios.
     - Puntero: pendientes → «Zentralita: comprobación automática de sus reglas…».
-40. **Ideas sin decidir.**
-    - Agentes IA por rol (pendientes → «Más adelante: dar de alta otros agentes IA por rol»).
+42. **Agente comercial: que aprenda de nuestras respuestas y aconseje** (Carlos, 20-dic: «posición baja»; no es urgente).
+    - Problema: Claude propone respuestas a clientes solo a veces y no aprende de lo que al final se envía.
+    - Objetivo: guardar cada propuesta junto al texto enviado y medir si se van pareciendo; cuando lo estén, probar con las primeras consultas de leads (chat o WhatsApp), con un agente aparte. Sigue enviando una persona.
+    - Puntero: pendientes → «Agente comercial: aprende de nuestras respuestas y aconseja».
+43. **Ideas sin decidir.**
+    - Agentes IA por rol (pendientes → «Más adelante: dar de alta otros agentes IA por rol»). Criterio aprobado «de momento» por Carlos el 20-dic (separar por público y sensibilidad, no por disciplina); SEO y SEM, el contable y el comercial tienen ya punto propio.
     - Ver los ficheros del servidor desde la app (pendientes → «Idea, sin decidir…»).
     - Acceso de Claude a Airtable y Score (pendientes → «Desde Telegram», 10-dic).
     - Avisos con tiempo de plazos e informes y un sitio oficial para los SEPA, ideas de Aida (pendientes → «Desde Telegram», 17-dic).
