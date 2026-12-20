@@ -108,8 +108,8 @@ Base: la lista [12] del 19-dic (chat «Forma de trabajar · 5f08a294»; Carlos, 
 Estaban en pendientes y no en este índice (Carlos, 20-dic: «todas las pendientes deben estar ahí para poder hacerlas»). Cada uno, con su problema y su objetivo; el estado, en su bloque. Los marcados «sin leer entero» los he resumido por el principio y el final del bloque.
 
 19. **Forma de trabajar: cerrar la tarea.**
-    - Problema: está casi toda hecha, pero falta ver en real que las compactaciones automáticas funcionan (chats a 367k, `tg-*` a 400k, chats parados) y quedan dos cabos.
-    - Objetivo: el añadido en Agentes IA sobre el Estado movido y el doc de prueba a la papelera (OK de Carlos del 20-dic, en curso); medir hacia el 2-ene y cerrarla. Partir `pendientes.md`: aparcado por Carlos.
+    - Problema: está toda hecha y documentada, pero falta ver en real que las compactaciones automáticas funcionan (chats a 367k, `tg-*` a 400k, chats parados).
+    - Objetivo: medirlo hacia el 2-ene-2027 y cerrar la tarea. Partir `pendientes.md`: aparcado por Carlos.
     - Puntero: `.claude/tarea-forma-de-trabajar.md` y pendientes → «Nueva forma de trabajar…».
 20. **Acceso de Claude a todas las webs** (prioridad de Carlos del 14-dic; sin leer entero, 86 KB).
     - Problema: Claude aún no entra en todas las webs; las tandas de SiteGround están a medias (18 webs con CA, PR por mirar, 6 webs sin copia en Drive) y la CA de la YubiKey no se usa todavía con `z4-firma`.

@@ -53,11 +53,11 @@ Movidos a pendientes el 20-dic, 02:4x (línea «20-dic, 02:4x, movido aquí…»
 - 23:03-23:1x: lista [12] entregada tras compactar (3 lectores de 8 cortados por coste; cubiertos en vista recortada). Carlos pide gastar menos: Opus 5.5 y sin subagentes salvo que lo pida.
 - **qn12 (20-dic, 02:3x):** (1) corrigió «Las dos, bien hechas»; OK al plan de títulos → HECHO 02:4x: paso 3b con `fields: *`, probado en sugerencia y edición en el doc de prueba 1ui_Iq0c…94-w (borrar con su OK), regla N, subido. (2) OK a la regla en `z4-relevo` → escrita y subida. (3) orden sin cambios. (4) blog: opción 1 → se lleva en su tarea `tg-*` (pausada). (5) iap.z4st.com se deja caer (pendientes, bloque de ANKA).
 - qn13-15: movidos a pendientes (bloque «Nueva forma de trabajar», línea «20-dic, 13:2x, movido aquí»).
-- 20-dic, 04:0x: índice `.claude/prioridades.md` creado (chat «Listado de tareas pendientes · 322057bf», https://claude.ai/code/session_01RiKWLnC1Ed5UCLhzgm7pni). Queda: el doc de prueba a la papelera (no consta), el añadido en Agentes IA sobre el Estado movido y las comprobaciones de abajo.
+- 20-dic, 04:0x: índice `.claude/prioridades.md` creado (chat «Listado de tareas pendientes · 322057bf», https://claude.ai/code/session_01RiKWLnC1Ed5UCLhzgm7pni). 13:3x: doc de prueba ya en la papelera y Estado movido ya en Agentes IA (comprobado). Queda: lo de abajo.
 - Después: medir hacia el 2-ene-2027; ver una compactación automática y la primera `tg-*` a 400k.
 
 ## Documentación en Drive
-- Agentes IA: entrada del 19-dic con 4 añadidos (arriba); agent-hz498: https://docs.google.com/document/d/1bTOruymQKUkge2nZ1WUw-1mAf6yYc1b2fRK2iVbyKa4/edit?tab=t.0#heading=h.9rr9nyjlm4ez. Todo como sugerencia. Falta: añadido con el Estado movido y la armonización, al cerrarlos.
+- Agentes IA: entrada del 19-dic con 4 añadidos (arriba); agent-hz498: https://docs.google.com/document/d/1bTOruymQKUkge2nZ1WUw-1mAf6yYc1b2fRK2iVbyKa4/edit?tab=t.0#heading=h.9rr9nyjlm4ez. Todo como sugerencia. El Estado movido y la armonización ya están en la entrada del 19-dic (comprobado el 20-dic).
 
 ## Aparcado
 Estructura C; `/doctor prompt-audit` tras armonizar. (Lo de `sync.sh --trozos` y los commits ya subidos se arregló en qn13.)
