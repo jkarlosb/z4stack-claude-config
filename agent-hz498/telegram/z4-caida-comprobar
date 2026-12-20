@@ -14,6 +14,10 @@
 #      y age: si aun así sale de una caché (HIT, STALE, age > 0), la prueba no vale.
 #   4. Veredicto: «FUNCIONA» solo si Site24x7 la da por buena (UP) y las dos pruebas de aquí van bien y en tiempo.
 #      Cualquier otra cosa: «NO DIGAS QUE FUNCIONA», con el motivo.
+#   Antibots (20-dic-2026): si una petición da 000 o 52x, se repite con el User-Agent de curl. Si así responde bien,
+#      es el antibots del servidor cortando a esta IP (SiteGround corta el User-Agent de navegador desde IPs de centros
+#      de datos; confirmado por su soporte en equipate77.com), no una caída: se dice y vale la respuesta repetida.
+#      Antes daba falsas caídas en las ~33 webs de SiteGround.
 #
 # Uso:
 #   z4-caida-comprobar <web>          <web>: parte del nombre del monitor o del dominio (p. ej. «IAP»,
@@ -24,7 +28,7 @@
 #         2 = error de uso, o de la API sin poder concluir.
 # Variables de prueba (sudo las borra; solo para probar como agent): Z4_CAIDA_MONITORES y Z4_CAIDA_ESTADO (ficheros
 # con la respuesta de /monitors y /current_status, sin pedir token), Z4_CAIDA_SIN_PARAM=1 (portada sin el parámetro,
-# para comprobar que detecta la caché).
+# para comprobar que detecta la caché), Z4_CAIDA_UA2 (User-Agent de la repetición, para simular que también falla).
 #
 # Instalado por telegram/instalar.sh en /usr/local/bin (root:root 755); sudoers deja a telegram_agent ejecutarlo como
 # agent. Token: lee el del vigía (~/.local/state/z4-site24x7/token.json) sin tocarlo; si está caducado, saca uno propio
@@ -37,6 +41,8 @@ export PATH=/usr/local/bin:/usr/bin:/bin LC_ALL=C.UTF-8
 CONF=/home/agent/.config/z4-site24x7
 ESTADO=/home/agent/.local/state/z4-site24x7
 UA='Mozilla/5.0 (compatible; Z4-caida-comprobar/1.0; +https://www.z4studios.com)'
+# Repetición si el antibots corta el de arriba: el User-Agent por defecto de curl (curl/<versión>).
+UA2=${Z4_CAIDA_UA2:-curl/$(curl --version | awk 'NR==1{print $2}')}
 LIMITE_DEF=10      # segundos, si no hay monitor
 MAX_MONITORES=6
 
@@ -119,10 +125,27 @@ pide() {
   # Cache-Control: no-cache también hace que Cloudflare se salte la caché en algunas zonas (z4studios.com, 20-dic-2026),
   # pero no en todas: por eso, además, el parámetro único y la comprobación de cf-cache-status y age.
   local NC=(-H 'Cache-Control: no-cache' -H 'Pragma: no-cache'); [ "${Z4_CAIDA_SIN_PARAM:-}" = 1 ] && NC=()
-  curl -4 -sS --compressed "${L[@]}" --max-time 60 -A "$UA" "${NC[@]}" \
+  curl -4 -sS --compressed "${L[@]}" --max-time 60 -A "${4:-$UA}" "${NC[@]}" \
     -o "$3.cuerpo" -D "$3.todas" -w '%{http_code} %{time_total} %{url_effective}' -- "$1" > "$3.w" 2> "$3.err"
   # Solo el último bloque de cabeceras (el de la página final, tras las redirecciones).
   tr -d '\r' < "$3.todas" | awk 'toupper($0) ~ /^HTTP\//{b=""} {b=b $0 "\n"} END{printf "%s", b}' > "$3.cab"
+}
+# pide2: como pide, pero si da 000 o 52x repite con el User-Agent de curl. Si la repetición responde (2xx o 3xx), es
+# el antibots cortando a esta IP: la repetición sustituye a la primera y NOTA_UA lo explica (el llamador la escribe).
+ANTIBOT=0; NOTA_UA=''
+pide2() {
+  local c t c2 t2 x
+  NOTA_UA=''
+  pide "$1" "$2" "$3"; read -r c t _ < "$3.w"
+  [[ $c =~ ^(000|52[0-9])$ ]] || return 0
+  pide "$1" "$2" "$3.b" "$UA2"; read -r c2 t2 _ < "$3.b.w"
+  if [[ $c2 =~ ^[23] ]]; then
+    for x in w err cuerpo todas cab; do mv -f "$3.b.$x" "$3.$x"; done
+    ANTIBOT=1
+    NOTA_UA="  Ojo: con User-Agent de navegador dio $c en $(segundos "$t") s y con el de curl, $c2 en $(segundos "$t2") s: es el antibots del servidor cortando a esta IP, no una caída (lo de arriba es la respuesta con curl)."
+  else
+    NOTA_UA="  Repetida con el User-Agent de curl: $c2 en $(segundos "$t2") s (también falla: no es solo el antibots)."
+  fi
 }
 cab() { awk -F': *' -v k="$2" 'tolower($1)==k{v=$2} END{print v}' "$1.cab"; }
 desde_cache() {   # ¿la respuesta salió de una caché? (Cloudflare u otra, por la cabecera age)
@@ -150,11 +173,12 @@ privada() {   # ¿el dominio resuelve a una IP privada o local? (no se prueba: n
 portada() {   # portada <origen> <limite> <prefijo>
   local url c t
   if [ "${Z4_CAIDA_SIN_PARAM:-}" = 1 ]; then url="$1/"; else url="$1/?z4nc=$(date +%s)$RANDOM"; fi
-  pide "$url" true "$3"
+  pide2 "$url" true "$3"
   read -r c t _ < "$3.w"
   [[ $c =~ ^(000|52[0-9])$ ]] && BLOQUEO=1
   local cf; cf=$(cab "$3" cf-cache-status); local age; age=$(cab "$3" age)
   linea "  Portada sin caché ($url): $c en $(segundos "$t") s; cf-cache-status: ${cf:-no hay (sin Cloudflare)}${age:+; age: $age}"
+  [ -n "$NOTA_UA" ] && linea "$NOTA_UA"
   if [ "$c" = 000 ]; then MAL+=("la portada sin caché no responde ($(head -c 150 "$3.err" | tr '\n' ' '))")
   elif desde_cache "$3"; then MAL+=("la portada ha salido de una caché aun con el parámetro (${cf:-age $age}): esta prueba no vale, hay que mirar el origen")
   elif [[ ! $c =~ ^2 ]]; then MAL+=("la portada sin caché da $c")
@@ -176,10 +200,11 @@ while [ "$i" -lt "$N" ]; do
   [ "$est" = 1 ] || TODOS_UP=0
   [ "$est" = 1 ] || MAL+=("Site24x7 aún da «$nombre» como $(nombre_estado "$est")")
   # URL exacta del monitor.
-  p=$TMP/m$i; pide "$url" "$redir" "$p"; read -r c t _ < "$p.w"
+  p=$TMP/m$i; pide2 "$url" "$redir" "$p"; read -r c t _ < "$p.w"
   [[ $c =~ ^(000|52[0-9])$ ]] && BLOQUEO=1
   cf=$(cab "$p" cf-cache-status)
   linea "  URL del monitor ($url): $c en $(segundos "$t") s (límite del monitor: $lim s); cf-cache-status: ${cf:-no hay}"
+  [ -n "$NOTA_UA" ] && linea "$NOTA_UA"
   if [ "$c" = 000 ]; then MAL+=("la URL del monitor «$nombre» no responde ($(head -c 150 "$p.err" | tr '\n' ' '))")
   elif [[ ! $c =~ ^[23] ]] || { [ "$redir" = true ] && [[ $c =~ ^3 ]]; }; then MAL+=("la URL del monitor «$nombre» da $c")
   elif lento "$t" "$lim"; then MAL+=("la URL del monitor «$nombre» tarda $(segundos "$t") s (límite $lim s)")
@@ -216,6 +241,7 @@ fi
 printf '%s' "$salida"
 if [ ${#MAL[@]} -eq 0 ]; then
   echo "VEREDICTO: FUNCIONA (Site24x7 la da por buena y aquí responde bien sin caché)."
+  [ "$ANTIBOT" = 1 ] && echo "Nota: el antibots del servidor corta a agent-hz498 (54.38.78.60) con User-Agent de navegador; con el de curl responde. A las visitas normales no les afecta."
   exit 0
 fi
 echo "VEREDICTO: NO DIGAS QUE FUNCIONA. Motivos:"
