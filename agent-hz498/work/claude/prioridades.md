@@ -120,6 +120,10 @@ Por qué juntos: los mismos scripts y una sola instalación con `z4-tg-instalar`
   - Problema: antes de instalarla no veo su CLAUDE.md vivo, y un `cmp` me engañó el 18-dic.
   - Objetivo: un script de solo lectura que lo compare, a cambio de abrir una puerta de lectura entre los dos usuarios.
   - Puntero: pendientes → «Zentralita: comprobación automática de sus reglas…».
+- **`z4-caida-comprobar` da un falso «antibots» cuando el servidor solo está lento** (añadido el 20-dic, 21:1x; puesto por confirmar con Carlos).
+  - Problema: en la caída de engineerproyectosenergeticos.com dijo «antibots, no una caída» con PHP colgado 60 s, y salió un error de `mv`. El veredicto final sí fue bien.
+  - Objetivo: que la repetición con el UA de curl solo cuente si responde dentro del límite del monitor, y arreglar el `mv`.
+  - Puntero: pendientes → «Caída de engineerproyectosenergeticos.com del 20-dic…».
 
 ## 10. nginx en todos los servidores
 Por qué juntos: el mismo cambio, servidor a servidor. Lo de PR puede ir en «PR con Carlos delante».
