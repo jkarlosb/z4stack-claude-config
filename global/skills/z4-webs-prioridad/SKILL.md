@@ -21,7 +21,7 @@ Protocolo de Drive: aún no hay. Si el tema vuelve, proponer a Carlos crear uno 
    - `vigia.conf`: `UMBRAL`, `UMBRAL_VIP`, `GRUPO_AVISO` (URGENCIAS) y `TEMA_NO_URGENTE` (vacío = General, lo que quiere Carlos).
    - Antes de cambiar una lista, copia con fecha (`<fichero>.antes-AAAAMMDD-HHMM`); después, comprobar la lista contra los nombres reales (punto 4) y que ninguna no urgente case con VIP.
 4. **Monitores de Site24x7**: cada web con Hosting ✓ en Z4 Servers tiene que tener su monitor, con el nombre que usan las listas. La lista de nombres sale de la API con el token del vigía (`current_status`), **con OK de Carlos** (regla de tokens, sección H). El token es de solo lectura: **los monitores los crea Nuria** (o Carlos); a ella se le dice el nombre exacto que debe poner.
-5. **Zentralita**: `claude-config/agent-hz498/telegram/centralita/CLAUDE.md`, «Caídas que no son urgencia» (General y tarea solo si se pide). Un cambio de nivel se le pasa con `SendMessage` (skill `z4-zentralita`, `z4-apuntar-regla`).
+5. **Zentralita**: `claude-config/agent-hz498/telegram/centralita/CLAUDE.md`, «Caídas que no son urgencia» (General y tarea solo si se pide). **Desde el 20-dic-2026 no lleva lista de webs** (commit bda281b): remite a `no-urgente.txt`, así que un cambio de nivel no se le pasa ni necesita instalación (Carlos: «¿por qué no vale con decírtelo y tú cambias un fichero con la lista y ya está?»). Solo se toca si cambia cómo se avisa (grupo, tema, tarea).
 6. **Vigía de soporte@**: `~/.config/z4-soporte/clientes.txt` (prioridad por cliente: Pedro y Lucas, máxima).
 
 Al terminar: decir a Carlos qué sitio no cuadraba con qué, qué se ha cambiado y cómo se deshace, y apuntar lo que quede en `~/work/.claude/pendientes.md`.
