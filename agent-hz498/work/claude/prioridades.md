@@ -17,7 +17,7 @@ Base: la lista [12] del 19-dic (chat «Forma de trabajar · 5f08a294»; Carlos, 
    - Problema: Claude no puede entrar en PR (la web n.º 1) ni para leer logs. En una caída depende de que Carlos esté. Además, la CA antigua de fichero sigue firmando los certificados de lectura de 4 servidores, y Carlos quiere darla de baja «ya mismo».
    - Objetivo: dar de alta `agent-diag` en PR con Carlos delante (solo lectura con un script fijo; ya está probado en staging-hz499 el 18-dic). Después, volver a firmar los 4 `agent` con la CA del Mac, quitar la CA antigua de cada servidor y mirar si `macconian` sigue con sudo en PR.
    - Puntero: pendientes → «Niveles de acceso de Claude, acceso de diagnóstico a PR y Z4 Servers al día» → «Respuestas de Carlos a [1] (18-dic, 21:4x)».
-2. **Lo que Carlos aprobó y no se hizo.**
+2. **Lo que Carlos aprobó y no se hizo** (20-dic, 20:0x: prompt dado a Carlos para hacerlo en un chat nuevo, «Aprobado sin hacer»).
    - Problema: hay 4 cosas con OK que nadie ha hecho y que no tenían bloque propio:
      - el snippet de nginx en la rama master de z4stack;
      - el vigía de soporte@ con «un asunto = una tarea»;
@@ -34,7 +34,7 @@ Base: la lista [12] del 19-dic (chat «Forma de trabajar · 5f08a294»; Carlos, 
    - Objetivo: terminar A.4/A.5 (puerto y accesos) y migrar la web, probando después el camino del lead.
    - Puntero: pendientes → «Migración de IAP a iap-hz512» → «Relevo (15-dic)». Al migrar, quitar el permiso WAF Edit del token de Cloudflare de IAP (pendientes → «Token de Cloudflare de IAP con escritura»).
 
-4b. **Copia de seguridad de agent-hz498** (Carlos, 20-dic: «prioridad alta»; puesto provisional al final de este grupo, lo decide Carlos).
+4b. **Copia de seguridad de agent-hz498** (Carlos, 20-dic: «prioridad alta»; aquí hasta cerrarla, confirmado por Carlos el 20-dic, 20:0x, qn6). Los 3 avisos perdidos en el reinicio los lleva otra sesión (Carlos, qn6).
    - Problema: el servidor de Claude no tenía ninguna copia. Desde el 20-dic, 19:36, ya la tiene: primera copia en Drive (1,2 GiB), restauración probada, aviso de prueba recibido y cron diario a las 03:41. El reinicio de las 19:50 para el kernel nuevo hizo perder tres avisos programados (los del lunes de Nuria y ANKA y el del martes de equipate77).
    - Objetivo: volver a programar esos tres avisos antes del lunes 21, 09:00; documentarlo en el doc de agent-hz498 y en Agentes IA; vigilar el tamaño de las copias la primera semana y cerrar el bloque.
    - Puntero: pendientes → «Copia de seguridad de agent-hz498».
@@ -217,7 +217,7 @@ Estaban en pendientes y no en este índice (Carlos, 20-dic: «todas las pendient
     - Objetivo: hacia el 23-dic, preguntar a Carlos qué tal va esa prueba y cerrar el bloque.
     - Puntero: pendientes → «Permisos de escritura».
 
-44. **equipate77: venderla o sacarle partido** (Carlos, 20-dic: «está bien, no es prioridad»; los datos los llevan Aida y Nuria desde el martes 22-dic).
+44. **equipate77: venderla o sacarle partido** (Carlos, 20-dic, 20:0x: «no es prioritario, puedes bajarlo a últimos puestos»: siempre el último; los datos los llevan Aida y Nuria desde el martes 22-dic).
     - Problema: equipate77.com es una tienda propia de Z4 que nadie gestiona; tiene stock y solo da gastos. Las falsas caídas por el antibots de SiteGround ya están resueltas: `z4-caida-comprobar` arreglado e instalado el 20-dic a las 19:39, y el tema con SiteGround cerrado.
     - Objetivo: reunir con Aida y Nuria los datos para venderla (stock, ventas, costes) y seguir el plan de [Equipate77 - Cómo venderla o sacarle partido](https://docs.google.com/document/d/1jIDHDIdz4_zJvjxr_ixGKCLamNmArP1ON1ax38yAmUc/edit). El aviso del martes 22-dic se perdió en el reinicio (ver «Copia de seguridad de agent-hz498»).
     - Puntero: pendientes → «equipate77: web propia de Z4, portada en caché 22 días y origen con 520».
