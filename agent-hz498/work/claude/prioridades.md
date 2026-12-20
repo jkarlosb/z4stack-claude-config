@@ -82,6 +82,7 @@ Base: la lista [12] del 19-dic (chat «Forma de trabajar · 5f08a294»; Carlos, 
     - Objetivo: regla y script para comprobar una página sin caché y la URL del monitor antes de decir «funciona», y un reparto claro entre las dos.
     - Puntero: pendientes → «Caídas: nunca «funciona» sin probar una página sin caché…».
     - **Vía libre de Carlos (20-dic, 04:1x, qn2 punto 3: «OK»):** «regla y script de comprobación de caídas». **En marcha** en un chat nuevo, «Caídas sin caché - regla y script de comprobación», que abrió Carlos el 20-dic.
+    - **HECHO (20-dic, 15:2x):** script `z4-caida-comprobar` y reglas (también el reparto) instalados y probados; registro en Agentes IA. Por quitar de esta lista con OK de Carlos.
 
 ## Puntos únicos de fallo
 14. **Todo Claude vive en agent-hz498, sin copia de los chats fuera.**
