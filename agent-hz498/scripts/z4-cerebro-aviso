@@ -1,6 +1,7 @@
 #!/usr/bin/python3 -I
-# z4-cerebro-aviso — cada 15 días mide el «cerebro» de agent-hz498 y, solo si algo pide revisión, avisa en el tema
-# «Cerebro» del grupo del equipo de Telegram (Carlos, 14-dic-2026: «aviso para revisar los pendientes», opción A, cada
+# z4-cerebro-aviso — cada 15 días mide el «Cerebro de Zerebro» (instrucciones y pendientes de agent-hz498) y, solo si algo
+# pide revisión, avisa en el General del grupo del equipo de Telegram, sin abrir tarea (Carlos, 20-dic-2026; antes, en el
+# tema «Cerebro» [id: 308], cerrado) (Carlos, 14-dic-2026: «aviso para revisar los pendientes», opción A, cada
 # 15 días; una tarea programada abriría una sesión de ~93k tokens solo para recordar, esto no gasta nada).
 # Cuándo: el temporizador z4-cerebro-aviso.timer lo lanza cada lunes a las 08:47 (Madrid) y el script solo sigue en
 # semanas alternas, contadas desde el lunes REFERENCIA (no por semana ISO par: 2026 tiene 53 semanas y la paridad se
@@ -20,7 +21,7 @@ HOME = '/home/agent'
 PROYECTOS = f'{HOME}/claude-config/agent-hz498/proyectos.txt'
 GLOBAL = f'{HOME}/.claude/CLAUDE.md'
 BANDEJA = '/srv/z4-bandeja'
-FICHA = os.environ.get('Z4_FICHA', '20261214-1900-cerebro-aviso')   # ficha fija: chat_id del grupo del equipo y thread_id del tema «Cerebro»
+FICHA = os.environ.get('Z4_FICHA', '20261214-1900-cerebro-aviso')   # ficha fija: chat_id del grupo del equipo, sin thread_id (= General)
 REFERENCIA = datetime.date(2026, 12, 21)   # primer lunes con aviso; después, cada 14 días
 UMBRAL_GENERAL, UMBRAL_SERVIDOR, UMBRAL_CLAUDEMD = 40_000, 20_000, 40_000
 DIAS_PARADO = 21
@@ -74,9 +75,9 @@ for nombre, ruta in proyectos():
 
 print(f'z4-cerebro-aviso: {len(avisos)} avisos')
 if not avisos: sys.exit(0)
-texto = ('Revisión quincenal del cerebro: hay cosas que mirar.\n\n' + '\n'.join(avisos[:25]) +
+texto = ('Revisión quincenal del Cerebro de Zerebro: hay cosas que mirar.\n\n' + '\n'.join(avisos[:25]) +
          ('\n…' if len(avisos) > 25 else '') +
-         '\n\nPara revisarlo: abre una sesión en ~/work y dile «revisa los pendientes con el aviso de hoy».')
+         '\n\nNo abro tarea: si queréis que Claudina lo mire, decídselo a Zentralita aquí y abrirá una tarea o lo pasará a una que ya esté abierta.')
 if '--simula' in sys.argv:
     print(texto); sys.exit(0)
 fichero = f'{BANDEJA}/{FICHA}-aviso-{hoy:%Y%m%d}.md'

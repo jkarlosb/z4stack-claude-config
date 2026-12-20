@@ -9,11 +9,11 @@
 # Deshacer: systemctl --user disable --now z4-menu-vigia.timer; rm ~/.local/bin/z4-menu-vigia
 #   ~/.config/systemd/user/z4-menu-vigia.{service,timer}; rm -r ~/.local/state/z4-menu-vigia
 # Uso: z4-menu-vigia [--simula]   (--simula: imprime lo que enviaría y no envía ni guarda estado)
-# Envío: sudo -u tg_puerta /usr/local/bin/z4-telegram-enviar <FICHA> <fichero>, como los vigías (tema «Cerebro»).
+# Envío: sudo -u tg_puerta /usr/local/bin/z4-telegram-enviar <FICHA> <fichero>, como los vigías: General del grupo del equipo (Carlos, 20-dic-2026; antes, tema «Cerebro» [id: 308]).
 import datetime, hashlib, json, os, re, subprocess, sys, time
 
 BANDEJA = '/srv/z4-bandeja'
-FICHA = os.environ.get('Z4_FICHA', '20261214-1900-cerebro-aviso')   # tema «Cerebro» del grupo del equipo
+FICHA = os.environ.get('Z4_FICHA', '20261214-1900-cerebro-aviso')   # ficha del aviso del Cerebro de Zerebro: General del grupo del equipo
 ESTADO = os.path.expanduser('~/.local/state/z4-menu-vigia/estado.json')
 REPITE_MIN = 60
 LINEAS = 30   # se miran las últimas líneas no vacías de la pantalla
@@ -68,7 +68,7 @@ if not avisar:
 hhmm = lambda t: datetime.datetime.fromtimestamp(t).strftime('%H:%M')
 texto = ('Sesión de Telegram parada en un menú de Claude Code (no procesa mensajes hasta que alguien lo cierre):\n\n' +
          '\n'.join(f'• {s}: «{t}» (visto desde las {hhmm(d)})' for s, t, d in avisar) +
-         '\n\nNo he pulsado nada. Para mirarlo: abre una sesión en ~/work y dile «mira el menú de <sesión>».')
+         '\n\nNo he pulsado nada y no abro tarea: si queréis que Claudina lo mire, decídselo a Zentralita aquí y abrirá una tarea o lo pasará a una que ya esté abierta.')
 if SIMULA:
     print(texto); sys.exit(0)
 
