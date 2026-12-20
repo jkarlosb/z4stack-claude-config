@@ -1,0 +1,96 @@
+#!/bin/bash
+# z4-aviso-programado — programa un mensaje de Telegram a una fecha y hora, de forma que sobreviva a un reinicio.
+# Corre como agent en agent-hz498. Crea un temporizador de usuario con sus ficheros en ~/.config/systemd/user/
+# (z4-aviso-<nombre>.timer y .service), habilitado: tras un reinicio, systemd lo vuelve a cargar solo.
+# Nunca con systemd-run: esos temporizadores son transitorios y se pierden al reiniciar
+# (20-dic-2026: el reinicio de agent-hz498 borró tres avisos del 21 y 22-dic).
+#
+# Uso:
+#   z4-aviso-programado crear <nombre> '<AAAA-MM-DD HH:MM>' <ficha> <fichero en /srv/z4-bandeja>
+#   z4-aviso-programado lista
+#   z4-aviso-programado quitar <nombre>
+#
+# Envía con: sudo -n -u tg_puerta /usr/local/bin/z4-telegram-enviar <ficha> <fichero>   (journal: -t z4-tg-enviar)
+# Persistent=true: si el servidor está apagado a esa hora, el mensaje sale al arrancar (tarde, pero sale).
+# Un aviso ya enviado no se repite en reinicios posteriores; «lista» lo marca como enviado y «quitar» lo borra.
+set -euo pipefail
+
+DIR=${Z4_AVISO_DIR:-$HOME/.config/systemd/user}
+BANDEJA=${Z4_AVISO_BANDEJA:-/srv/z4-bandeja}
+ENVIAR=${Z4_AVISO_ENVIAR:-/usr/bin/sudo -n -u tg_puerta /usr/local/bin/z4-telegram-enviar}
+SCTL=${Z4_AVISO_SYSTEMCTL:-systemctl --user}
+
+error() { echo "z4-aviso-programado: $*" >&2; exit 1; }
+
+crear() {
+  [ $# -eq 4 ] || error "uso: crear <nombre> '<AAAA-MM-DD HH:MM>' <ficha> <fichero>"
+  local nombre=$1 cuando=$2 ficha=$3 fichero=$4 unidad seg ahora
+  [[ $nombre =~ ^[a-z0-9][a-z0-9-]{1,60}$ ]] || error "nombre no válido (minúsculas, cifras y guiones): $nombre"
+  [[ $cuando =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}\ [0-9]{2}:[0-9]{2}$ ]] || error "fecha no válida (AAAA-MM-DD HH:MM): $cuando"
+  [[ $ficha =~ ^[A-Za-z0-9._-]+$ ]] || error "ficha no válida: $ficha"
+  [[ $fichero =~ ^[A-Za-z0-9._/-]+$ ]] || error "fichero no válido: $fichero"
+  case $fichero in "$BANDEJA"/*) ;; *) error "el fichero tiene que estar en $BANDEJA: $fichero" ;; esac
+  case $fichero in *..*) error "ruta no válida: $fichero" ;; esac
+  [ -f "$fichero" ] || error "no existe: $fichero"
+  seg=$(date -d "$cuando" +%s 2>/dev/null) || error "fecha no válida: $cuando"
+  ahora=$(date +%s)
+  [ "$seg" -gt $((ahora + 60)) ] || error "la fecha tiene que ser al menos 1 minuto en el futuro: $cuando"
+  unidad=z4-aviso-$nombre
+  if [ -e "$DIR/$unidad.timer" ] || [ -e "$DIR/$unidad.service" ]; then error "ya existe $unidad (quítalo antes con: quitar $nombre)"; fi
+  mkdir -p "$DIR"
+  set -o noclobber
+  cat > "$DIR/$unidad.service" <<EOF
+[Unit]
+Description=Aviso programado de Telegram: $nombre ($ficha)
+
+[Service]
+Type=oneshot
+ExecStart=$ENVIAR $ficha $fichero
+EOF
+  cat > "$DIR/$unidad.timer" <<EOF
+[Unit]
+Description=Aviso programado de Telegram: $nombre, $cuando
+
+[Timer]
+OnCalendar=$cuando:00
+AccuracySec=1min
+Persistent=true
+
+[Install]
+WantedBy=timers.target
+EOF
+  set +o noclobber
+  $SCTL daemon-reload
+  $SCTL enable --now "$unidad.timer"
+  $SCTL list-timers "$unidad.timer" --no-pager
+}
+
+lista() {
+  local t n
+  shopt -s nullglob
+  for t in "$DIR"/z4-aviso-*.timer; do
+    n=$(basename "$t" .timer)
+    printf '%s\t%s\t%s\t%s\n' "${n#z4-aviso-}" \
+      "$(sed -n 's/^OnCalendar=//p' "$t")" \
+      "$($SCTL is-enabled "$n.timer" 2>/dev/null || true)" \
+      "$($SCTL show "$n.timer" -p NextElapseUSecRealtime --value 2>/dev/null | grep -q . && echo pendiente || echo 'enviado o parado')"
+  done
+}
+
+quitar() {
+  [ $# -eq 1 ] || error "uso: quitar <nombre>"
+  local unidad=z4-aviso-$1
+  [[ $1 =~ ^[a-z0-9][a-z0-9-]{1,60}$ ]] || error "nombre no válido: $1"
+  [ -e "$DIR/$unidad.timer" ] || error "no existe $unidad"
+  $SCTL disable --now "$unidad.timer"
+  rm -f "$DIR/$unidad.timer" "$DIR/$unidad.service" "$HOME/.local/share/systemd/timers/stamp-$unidad.timer"
+  $SCTL daemon-reload
+  echo "Quitado: $unidad"
+}
+
+case ${1:-} in
+  crear) shift; crear "$@" ;;
+  lista) lista ;;
+  quitar) shift; quitar "$@" ;;
+  *) sed -n '9,12p' "$0" >&2; exit 2 ;;
+esac
