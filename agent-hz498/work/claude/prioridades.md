@@ -124,6 +124,10 @@ Por qué juntos: los mismos scripts y una sola instalación con `z4-tg-instalar`
   - Problema: en la caída de engineerproyectosenergeticos.com dijo «antibots, no una caída» con PHP colgado 60 s, y salió un error de `mv`. El veredicto final sí fue bien.
   - Objetivo: que la repetición con el UA de curl solo cuente si responde dentro del límite del monitor, y arreglar el `mv`.
   - Puntero: pendientes → «Caída de engineerproyectosenergeticos.com del 20-dic…».
+- **`z4-caida-comprobar --esperar`** (añadido el 20-dic, 22:5x; puesto por confirmar con Carlos).
+  - Problema: en la caída de IAP de las 22:14 un bucle improvisado no vio la vuelta (302) y el aviso salió 14 min tarde.
+  - Objetivo: un modo que repita la comprobación completa hasta «FUNCIONA» y avise.
+  - Puntero: pendientes → «`z4-caida-comprobar --esperar`…».
 
 ## 10. nginx en todos los servidores
 Por qué juntos: el mismo cambio, servidor a servidor. Lo de PR puede ir en «PR con Carlos delante».
