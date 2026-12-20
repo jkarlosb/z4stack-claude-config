@@ -217,6 +217,10 @@ Por qué juntos: todo son ficheros de `~/work` y `claude-config`.
 - **Filosofía de Z4 frente a Cultura de empresa.**
   - Objetivo: cuando Carlos acepte las sugerencias, dejar el documento Filosofía solo con el enlace.
   - Puntero: pendientes → «Filosofía de Z4 frente a Cultura de empresa».
+- **Reducir el consumo de Claude** (20-dic; puesto sin confirmar por Carlos, puesto al final del grupo).
+  - Problema: 1.058 $ a precio de API en 7 días y el límite semanal en aviso.
+  - Objetivo: que Carlos decida qué medidas se aplican (de la A a la F; a Carlos le gusta la A) y documentarlo en el Historial de agentes de IA.
+  - Puntero: pendientes → «Reducir el consumo de Claude: decidir qué medidas se aplican».
 
 ## 16. Agente comercial: que aprenda de nuestras respuestas y aconseje (Carlos, 20-dic: «posición baja»; no es urgente)
 - Problema: Claude propone respuestas a clientes solo a veces y no aprende de lo que al final se envía.
