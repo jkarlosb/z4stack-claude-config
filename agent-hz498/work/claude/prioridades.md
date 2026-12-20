@@ -213,8 +213,8 @@ Estaban en pendientes y no en este índice (Carlos, 20-dic: «todas las pendient
     - Avisos con tiempo de plazos e informes y un sitio oficial para los SEPA, ideas de Aida (pendientes → «Desde Telegram», 17-dic).
 
 43. **Permisos de escritura: qué necesita OK de Carlos** (20-dic, puesto provisional: lo decide Carlos).
-    - Problema: hoy cambio reglas y documentación sin OK (D, 19-dic); Carlos quiere OK para cambiar reglas y para modificar o quitar texto ya escrito.
-    - Objetivo: dejar el texto nuevo en el global, la skill `z4-apuntar-regla` y el CLAUDE.md de `work`, con su OK.
+    - Problema: las reglas nuevas (pedir OK para cambiar instrucciones y para tocar texto que no escribió la sesión) están escritas e instaladas desde el 20-dic, 15:28. Lo de que las reglas de la memoria también pidan OK está en prueba «unos días».
+    - Objetivo: hacia el 23-dic, preguntar a Carlos qué tal va esa prueba y cerrar el bloque.
     - Puntero: pendientes → «Permisos de escritura».
 
 44. **equipate77: venderla o sacarle partido** (Carlos, 20-dic: «está bien, no es prioridad»; los datos los llevan Aida y Nuria desde el martes 22-dic).
