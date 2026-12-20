@@ -1,0 +1,85 @@
+#!/usr/bin/env python3
+"""z4-hook-sugerencias.py — hook PostToolUse: que Claude nunca lea un Google Doc sin sugerencias sin darse cuenta.
+
+Por qué (Aida y Carlos, 18 y 20-dic-2026): con permiso de lector, Google no enseña las sugerencias sin
+aceptar y no avisa. `agent-claudina@` es Cloud Identity Free: en las unidades compartidas, una carpeta o la
+unidad solo le dan lector; ve las sugerencias solo en los archivos que se le comparten uno a uno como
+comentadora. Carlos, 20-dic-2026: «es TAN importante… haz algo para que nunca lo olvides».
+
+- read_doc con `suggestionsViewMode` = PREVIEW_WITHOUT_SUGGESTIONS → aviso: decirlo y pedir a Carlos
+  comentador de ESE archivo.
+- read_doc o read_file_content sin acceso (permiso denegado o no encontrado) → aviso: pedir a Carlos
+  comentador de ese archivo.
+- read_file_content / download_file_content de un Doc → recordatorio: no enseña sugerencias ni avisa;
+  antes de basar algo en él, read_doc y mirar suggestionsViewMode.
+Nunca bloquea: solo añade contexto. Si algo falla, sale con 0 sin decir nada.
+"""
+import json
+import re
+import sys
+from pathlib import Path
+
+RESULTADOS = Path.home() / ".claude" / "projects"
+SKILL = "skill `z4-google-docs`, viñeta «Sugerencias y permiso de lector»"
+
+LECTOR = ("⚠ AVISO z4-hook-sugerencias: este Google Doc lo has leído SIN SUGERENCIAS (permiso de lector, "
+          "suggestionsViewMode = PREVIEW_WITHOUT_SUGGESTIONS). Puede faltar lo último que se ha escrito. Antes "
+          "de basar nada en él: dilo («leído sin sugerencias, puede faltar algo») y pide a Carlos (nunca a Aida) "
+          "que te comparta ESE ARCHIVO como Comentador, no la carpeta: en las unidades compartidas una carpeta "
+          "solo te da lector. " + SKILL + ".")
+SIN_ACCESO = ("⚠ AVISO z4-hook-sugerencias: no tienes acceso a este documento. Pide a Carlos (nunca a Aida) que "
+              "te comparta ESE ARCHIVO como Comentador, no la carpeta ni como lector. " + SKILL + ".")
+RECORDATORIO = ("Recordatorio z4-hook-sugerencias: read_file_content y la descarga no enseñan las sugerencias "
+                "ni avisan si eres lectora. Si es un Google Doc y vas a basar en él una respuesta o una decisión, "
+                "read_doc una vez y mira suggestionsViewMode. " + SKILL + ".")
+
+SIN_PERMISO = re.compile(r"PERMISSION_DENIED|does not have permission|insufficient ?permissions?|"
+                         r"\b403\b|NOT_FOUND|File not found|Requested entity was not found", re.I)
+FICHERO = re.compile(r"(/[^\s\"']+/tool-results/[^\s\"']+\.txt)")
+
+
+def texto_completo(s):
+    """Si la respuesta era demasiado grande, el harness la guarda en un fichero: léelo (solo bajo ~/.claude/projects)."""
+    m = FICHERO.search(s)
+    if not m:
+        return s
+    p = Path(m.group(1))
+    try:
+        if p.resolve().is_relative_to(RESULTADOS.resolve()) and p.is_file():
+            return s + p.read_text(errors="replace")
+    except OSError:
+        pass
+    return s
+
+
+def aviso(datos):
+    herramienta = datos.get("tool_name", "")
+    s = json.dumps(datos.get("tool_response", ""), ensure_ascii=False)
+    if herramienta.endswith("Google_Docs__read_doc"):
+        s = texto_completo(s)
+        if "PREVIEW_WITHOUT_SUGGESTIONS" in s:
+            return LECTOR
+        if "SUGGESTIONS_INLINE" not in s and len(s) < 1500 and SIN_PERMISO.search(s):
+            return SIN_ACCESO
+        return None
+    if herramienta.endswith(("Google_Drive__read_file_content", "Google_Drive__download_file_content")):
+        if len(s) < 1500 and SIN_PERMISO.search(s):  # los errores son cortos; un doc puede hablar de un 403
+            return SIN_ACCESO
+        return RECORDATORIO
+    return None
+
+
+def main():
+    try:
+        datos = json.load(sys.stdin)
+        texto = aviso(datos)
+    except Exception:  # un hook de aviso nunca debe romper la sesión
+        return 0
+    if texto:
+        print(json.dumps({"hookSpecificOutput": {"hookEventName": "PostToolUse", "additionalContext": texto}},
+                         ensure_ascii=False))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
