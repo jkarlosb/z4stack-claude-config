@@ -217,7 +217,7 @@ Estaban en pendientes y no en este índice (Carlos, 20-dic: «todas las pendient
     - Objetivo: dejar el texto nuevo en el global, la skill `z4-apuntar-regla` y el CLAUDE.md de `work`, con su OK.
     - Puntero: pendientes → «Permisos de escritura».
 
-44. **equipate77: venderla o sacarle partido** (20-dic, puesto provisional: lo decide Carlos).
+44. **equipate77: venderla o sacarle partido** (Carlos, 20-dic: «está bien, no es prioridad»; los datos los llevan Aida y Nuria desde el martes 22-dic).
     - Problema: equipate77.com es una tienda propia de Z4 que nadie gestiona; tiene stock y solo da gastos. Además, `z4-caida-comprobar` da falsas caídas en las webs de SiteGround porque su antibots corta nuestra IP.
     - Objetivo: reunir los datos para venderla (stock, ventas, costes) y seguir el plan de [Equipate77 - Cómo venderla o sacarle partido](https://docs.google.com/document/d/1jIDHDIdz4_zJvjxr_ixGKCLamNmArP1ON1ax38yAmUc/edit); arreglar el script y pedir a SiteGround que no bloquee 54.38.78.60.
     - Puntero: pendientes → «equipate77: web propia de Z4, portada en caché 22 días y origen con 520».
@@ -225,6 +225,7 @@ Estaban en pendientes y no en este índice (Carlos, 20-dic: «todas las pendient
 ## Mejoras internas y aparcados
 Cada uno con su puntero a pendientes. Se retoman cuando Carlos lo diga.
 - **Auditoría de `z4-firma`** (Carlos: «ya te diré»). Problema: el script con el que firmas vive en el repo donde escribe Claude. Objetivo: que no pueda cambiar qué se firma. → «IMPORTANTE: auditoría de `z4-firma`».
+- **Documentos de agent-claudina por mover.** Problema: los documentos que crea Claude se quedan en su Mi unidad. Objetivo: avisarte al llegar a 10 y moverlos en lote (van 6). → «Documentos de agent-claudina por mover a la unidad compartida».
 - **Hook de encargos duplicados.** Lo instalas tú; ya está preparado. → «Autorizar a Claude por Telegram con seguridad» → «19-dic, 04:03-04:19».
 - **Horas futuras en `z4-gdocs-entrada.py`.** Problema: nadie vigila las horas de lo que se escribe en Docs. Objetivo: que el script pare con una hora futura. → «`z4-gdocs-entrada.py`: rechazar horas futuras…».
 - **Firewall de SSH con lista de IPs.** → «Firewall de SSH con lista de IPs…» (aparcado el 18-dic).
