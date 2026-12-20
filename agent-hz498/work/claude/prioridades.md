@@ -37,9 +37,7 @@ Por qué juntos: todo es en hz492, donde Claude no entra sin Carlos presente; un
   - Puntero: `z4studios-com-hz455/.claude/pendientes.md` → «Lo que queda del incidente del 2-dic».
 
 ## 2. Lo que Carlos aprobó y no se hizo (20-dic, 20:0x: prompt dado a Carlos para hacerlo en un chat nuevo, «Aprobado sin hacer»)
-- Problema: hay 4 cosas con OK que nadie ha hecho y que no tenían bloque propio:
-  - el snippet de nginx en la rama master de z4stack;
-  - el vigía de soporte@ con «un asunto = una tarea»;
+- Problema: hay 4 cosas con OK que nadie ha hecho y que no tenían bloque propio. Quedan 2 (20-dic, 20:2x, chat «Aprobado sin hacer · 626fd4a4»: el snippet en master ya estaba hecho y el vigía de soporte@ está hecho e instalado):
   - las huellas de llaves de iap-hz512;
   - la caducidad de los binlogs de iap-hz512.
 - Objetivo: hacerlas o volver a pedir el OK.
