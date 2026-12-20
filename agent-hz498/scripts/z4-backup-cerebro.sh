@@ -1,114 +1,108 @@
 #!/bin/bash
-# z4-backup-cerebro.sh — Z4 (10-dic-2026): copia diaria cifrada del cerebro de Claude a Drive, con rotación.
+# z4-backup-cerebro.sh — Z4: copia diaria de agent-hz498 a Drive con restic (Carlos, 20-dic-2026: «una copia completa a
+# la semana y las diarias incrementales»; restic lo hace mejor: cada día sube solo los trozos nuevos y cada copia se
+# restaura sola, sin cadena). Sustituye a la versión de tar + age del 10-dic (historial de git), que nunca se instaló.
 # Uso (como root, por cron):
-#   z4-backup-cerebro.sh                 copia, cifra, sube, comprueba y rota
-#   z4-backup-cerebro.sh --prueba        copia y cifra, pero no sube ni rota; deja el fichero y dice dónde
+#   z4-backup-cerebro.sh                 copia, comprueba, aplica la retención y, los domingos, poda y revisa el repo
+#   z4-backup-cerebro.sh --init          crea el repo de restic en Drive (una sola vez, lo lanza el instalador)
+#   z4-backup-cerebro.sh --prueba        lista lo que se copiaría (restic --dry-run): no sube nada
 #   z4-backup-cerebro.sh --aviso-prueba  lanza el aviso de fallo, para probar el canal
-# Configuración en /etc/z4-backup-cerebro/ (root, 700):
-#   config             variables de abajo que se quieran cambiar (formato bash)
-#   destinatarios.txt  clave pública de age; la privada vive en el Mac de Carlos, no aquí
-#   rclone.conf        remoto de Drive con la cuenta de servicio propia de este backup (600)
-# Guarda 7 diarias, 4 semanales (domingo), 6 mensuales (día 1) y 1 anual (1 de enero).
-# Rota por número de copias, no por fecha: si las copias dejan de hacerse, no se borra ninguna.
-# No guarda llaves SSH, el login de Claude ni tokens: se rehacen en el alta.
-# Restaurar (en el Mac): age -d -i <clave privada> FICHERO | tar --zstd -xf - -C <carpeta vacía>
-# Deshacer: rm /etc/cron.d/z4-backup-cerebro
-set -euo pipefail
+# Configuración en /etc/z4-backup-cerebro/ (root, 700; la escribe z4-instala-backup-cerebro.sh):
+#   restic.pass   contraseña del repo (600); copia en el gestor de contraseñas de Carlos. Sin ella no se restaura nada.
+#   drive.json    llave de la cuenta de servicio propia de esta copia (600)
+#   rclone.conf   remoto z4cerebro: unidad «backups admin», carpeta de la copia (600)
+#   config        opcional: variables de abajo que se quieran cambiar (formato bash)
+# Retención: 7 diarias, 4 semanales, 6 mensuales y 1 anual. restic la aplica por copias que existen: si dejan de
+# hacerse, no se borra ninguna.
+# No guarda llaves privadas (SSH del host, login de Claude, .env, tokens): se rehacen en el alta.
+# Restaurar (en cualquier máquina con restic y rclone, la llave de la cuenta y la contraseña):
+#   restic -r rclone:z4cerebro:restic snapshots ; restic -r rclone:z4cerebro:restic restore latest --target <carpeta vacía>
+# Deshacer: rm /etc/cron.d/z4-backup-cerebro (las copias en Drive se quedan).
+set -Eeuo pipefail
 umask 077
 
 DIR=${Z4_BACKUP_DIR:-/etc/z4-backup-cerebro}
-REMOTO="z4cerebro:"                      # remoto de rclone (su root_folder_id es la carpeta de Drive)
 USUARIO=agent
-REPO=/home/agent/claude-config
-RUTAS=(home/agent/.claude home/agent/work)   # relativas a /
-EXCLUYE=(home/agent/.claude/plugins home/agent/.claude/cache home/agent/.claude/shell-snapshots
-         home/agent/.claude/sessions 'home/agent/.claude/.credentials*')   # sessions: llaves de las sesiones vivas
-GUARDA_DIARIO=7; GUARDA_SEMANAL=4; GUARDA_MENSUAL=6; GUARDA_ANUAL=1
-MINIMO_BYTES=1000000                     # una copia más pequeña que esto es un fallo
-AVISO=""                                 # orden que recibe el texto del aviso como primer argumento
-TMPBASE=/var/tmp
-
-# Imprime, de los nombres que recibe por la entrada (uno por línea), los que sobran si se guardan los $1
-# más nuevos. Los nombres empiezan por la fecha, así que el orden alfabético es el cronológico.
-sobrantes() {
-  local n=$1
-  sort | head -n "-$n"
-}
+REPO_GIT=/home/agent/claude-config
+RUTAS=(/home/agent/.claude /home/agent/work /home/telegram_agent
+       /etc/ssh /etc/sudoers.d /etc/claude-code /etc/systemd/system /etc/cron.d
+       /usr/local/sbin /usr/local/bin /usr/local/lib)
+EXCLUYE=(/home/agent/.claude/plugins /home/agent/.claude/cache /home/agent/.claude/shell-snapshots
+         /home/agent/.claude/sessions    # llaves de las sesiones vivas
+         /home/telegram_agent/.claude/plugins /home/telegram_agent/.claude/cache /home/telegram_agent/.claude/sessions
+         '/home/agent/work/**/copia'     # copias de webs: su sitio es Drive, no esta copia
+         '**/.credentials*' '**/.env' '/etc/ssh/ssh_host_*_key')
+RETENCION=(--keep-daily 7 --keep-weekly 4 --keep-monthly 6 --keep-yearly 1)
+FICHA=20261214-1900-cerebro-aviso        # aviso en el General del grupo del equipo, como z4-cerebro-aviso
+BANDEJA=/srv/z4-bandeja
 
 avisa() {
   logger -t z4-backup-cerebro -p user.err -- "$1" || true
   echo "$1" >&2
-  if [ -n "$AVISO" ]; then "$AVISO" "$1" || logger -t z4-backup-cerebro -p user.err -- "el aviso también ha fallado"; fi
+  local f
+  f="$BANDEJA/$FICHA-backup-$(date +%Y%m%d-%H%M%S).md"
+  if (umask 002; printf '%s\n' "$1" > "$f") && chgrp z4bandeja "$f" && chmod 664 "$f" &&
+     runuser -u tg_puerta -- /usr/local/bin/z4-telegram-enviar "$FICHA" "$f" >/dev/null; then
+    :
+  else
+    logger -t z4-backup-cerebro -p user.err -- "el aviso por Telegram también ha fallado"
+  fi
 }
 
-rc() { rclone --config "$DIR/rclone.conf" "$@"; }
-
-rota() {  # rota <carpeta> <cuántas se guardan>
-  local carpeta=$1 n=$2 f
-  rc lsf --files-only --include '*-cerebro-*.tar.zst.age' "$REMOTO$carpeta" | sobrantes "$n" |
-    while IFS= read -r f; do
-      rc deletefile "$REMOTO$carpeta/$f"
-      logger -t z4-backup-cerebro -- "rotación: borrado $carpeta/$f"
-    done
-}
+rs() { restic --password-file "$DIR/restic.pass" -r rclone:z4cerebro:restic -o rclone.program=rclone "$@"; }
 
 principal() {
   local modo=${1:-}
   # shellcheck source=/dev/null
   [ -f "$DIR/config" ] && . "$DIR/config"
+  export RCLONE_CONFIG=$DIR/rclone.conf
 
   if [ "$modo" = --aviso-prueba ]; then
-    avisa "PRUEBA de aviso de z4-backup-cerebro en $(hostname): si lees esto, el canal funciona."
+    avisa "PRUEBA de aviso de la copia de seguridad de $(hostname): si lees esto, el canal funciona."
     exit 0
   fi
-  case $modo in ''|--prueba) ;; *) sed -n '3,6p' "$0" | sed 's/^# *//' >&2; exit 2 ;; esac
+  case $modo in ''|--prueba|--init) ;; *) sed -n '5,9p' "$0" | sed 's/^# *//' >&2; exit 2 ;; esac
   [ "$(id -u)" -eq 0 ] || { echo "Hay que lanzarlo como root." >&2; exit 2; }
+  [ -s "$DIR/restic.pass" ] && [ -s "$DIR/rclone.conf" ] || { echo "Falta la configuración en $DIR." >&2; exit 2; }
 
-  trap 'avisa "FALLO de z4-backup-cerebro en $(hostname), línea $LINENO. Detalle: journalctl -t z4-backup-cerebro"' ERR
+  if [ "$modo" = --init ]; then rs init; exit 0; fi
+
+  trap 'avisa "FALLO de la copia de seguridad de $(hostname), línea $LINENO. Detalle: journalctl -t z4-backup-cerebro"' ERR
   exec 9>/run/z4-backup-cerebro.lock
-  flock -n 9 || { avisa "z4-backup-cerebro: ya hay otra copia en marcha en $(hostname)"; exit 1; }
+  flock -n 9 || { avisa "Copia de seguridad de $(hostname): ya hay otra en marcha."; exit 1; }
 
-  [ -s "$DIR/destinatarios.txt" ]
-  local t nombre fichero bytes
-  t=$(mktemp -d "$TMPBASE/z4-backup-cerebro.XXXXXX")
-  if [ "$modo" != --prueba ]; then trap 'rm -rf "$t"' EXIT; fi
+  local t
+  t=$(mktemp -d /var/tmp/z4-backup-cerebro.XXXXXX)
+  trap 'rm -rf "$t"' EXIT
+  # Historial completo de claude-config (también sirve frente a un force push)
+  runuser -u "$USUARIO" -- git -C "$REPO_GIT" bundle create - --all > "$t/claude-config.bundle"
+  [ -s "$t/claude-config.bundle" ]
 
-  # 1. Historial completo de claude-config (también sirve frente a un force push)
-  mkdir "$t/extra"
-  runuser -u "$USUARIO" -- git -C "$REPO" bundle create - --all > "$t/extra/claude-config.bundle"
-  [ -s "$t/extra/claude-config.bundle" ]
-
-  # 2. Empaquetar y cifrar. tar devuelve 1 si un fichero cambia mientras lo lee (los chats abiertos): vale.
-  nombre="$(date +%Y%m%d-%H%M)-cerebro-$(hostname).tar.zst.age"
-  fichero="$t/$nombre"
-  local excl=() e
-  for e in "${EXCLUYE[@]}"; do excl+=(--exclude="$e"); done
-  { tar --zstd -cf - "${excl[@]}" -C / "${RUTAS[@]}" -C "$t" extra || [ $? -eq 1 ]; } |
-    age -R "$DIR/destinatarios.txt" -o "$fichero"
-  bytes=$(stat -c %s "$fichero")
-  [ "$bytes" -ge "$MINIMO_BYTES" ]
-
+  local excl=() e rutas=() r
+  for e in "${EXCLUYE[@]}"; do excl+=(--exclude "$e"); done
+  for r in "${RUTAS[@]}"; do [ -e "$r" ] && rutas+=("$r"); done
   if [ "$modo" = --prueba ]; then
-    echo "Prueba: $fichero ($bytes bytes). No se ha subido ni rotado nada. Bórralo al terminar: rm -rf $t"
+    rs backup --dry-run -v "${excl[@]}" "${rutas[@]}" "$t/claude-config.bundle"
     exit 0
   fi
 
-  # 3. Subir y comprobar (rclone check compara el MD5 con el de Drive)
-  rc copyto "$fichero" "${REMOTO}diario/$nombre"
-  rc check "$t" "${REMOTO}diario" --include "$nombre" --one-way
+  # restic devuelve 3 si no pudo leer algún fichero (p. ej. uno que desaparece mientras lee): la copia vale, se avisa.
+  local rc=0
+  rs backup --host "$(hostname)" --tag diaria "${excl[@]}" "${rutas[@]}" "$t/claude-config.bundle" \
+    > "$t/salida" 2>&1 || rc=$?
+  tail -n 5 "$t/salida" | logger -t z4-backup-cerebro
+  if [ "$rc" -eq 3 ]; then
+    avisa "Copia de $(hostname) hecha, pero no pudo leer algún fichero. Detalle: journalctl -t z4-backup-cerebro"
+  elif [ "$rc" -ne 0 ]; then
+    false
+  fi
 
-  # 4. Copias de largo plazo (copia dentro de Drive, sin volver a subir)
-  if [ "$(date +%u)" = 7 ];    then rc copyto "${REMOTO}diario/$nombre" "${REMOTO}semanal/$nombre"; fi
-  if [ "$(date +%d)" = 01 ];   then rc copyto "${REMOTO}diario/$nombre" "${REMOTO}mensual/$nombre"; fi
-  if [ "$(date +%m%d)" = 0101 ]; then rc copyto "${REMOTO}diario/$nombre" "${REMOTO}anual/$nombre"; fi
-
-  # 5. Rotación
-  rota diario "$GUARDA_DIARIO"
-  rota semanal "$GUARDA_SEMANAL"
-  rota mensual "$GUARDA_MENSUAL"
-  rota anual "$GUARDA_ANUAL"
-
-  logger -t z4-backup-cerebro -- "OK $nombre ($bytes bytes)"
+  rs forget --host "$(hostname)" "${RETENCION[@]}" | tail -n 3 | logger -t z4-backup-cerebro
+  if [ "$(date +%u)" = 7 ]; then   # domingo: borrar lo que ya no usa ninguna copia y revisar el 5 % de los datos
+    rs prune | tail -n 3 | logger -t z4-backup-cerebro
+    rs check --read-data-subset=5% | tail -n 3 | logger -t z4-backup-cerebro
+  fi
+  logger -t z4-backup-cerebro -- "OK copia de $(hostname)"
 }
 
 # Solo se ejecuta si se lanza, no si se carga con «source» (para probar las funciones)
