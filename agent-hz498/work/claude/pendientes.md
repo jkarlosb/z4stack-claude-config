@@ -2,6 +2,10 @@
 
 Plan completo: `staging-hz499/.claude/pendientes.md` → «Alta de `agent-hz498`…» → «6-dic, 03:40» (vía libre de Carlos, pasos 6-9). Aquí, solo lo abierto (limpieza del 14-dic: lo cerrado está en los historiales que se nombran en cada bloque).
 
+## `z4-gdocs-entrada.py`: rechazar horas futuras en el texto (OK de Carlos, 20-dic-2026, qn9 punto 2)
+- **Por qué:** en `tg-caida-blog-el-cerebro-de-aparicio-20261219-1258` titulé un añadido del historial del blog «03:44-03:47» cuando eran las 03:45 (corregido). `z4-hook-horas` solo vigila Edit, Write y MultiEdit en `CLAUDE.md` y `.claude/*.md`; lo que va a Docs no lo vigila nadie, y `z4-gdocs-entrada.py` solo rechaza un `--fecha` futuro.
+- **Qué:** que el script pare si el texto trae una hora de hoy posterior a la actual (reusar `z4_fechas.py`, como el hook), con su prueba. En una sesión normal de Zerebro, no en una `tg-*`. Al terminar, quitar la línea de «Pendiente» de la skill `z4-google-docs`.
+
 ## Blog El Cerebro de Aparicio (pr-blogelcerebrodeaparicio-hz438): después de la caída del 19-20 dic (tarea `20261219-1258-caida-blog-el-cerebro-de-aparicio`)
 - Sesión: tg-caida-blog-el-cerebro-de-aparicio-20261219-1258 · https://claude.ai/code/session_01RiKWLntofp3NPt7ctUGvZx · id local `efad84d7-67cc-49ff-a52c-17c9afc91452`.
 - **Hecho (20-dic, 03:17):** acceso de Claude dado de alta (lectura `agent-blogcerebro` hasta el 5-ene-2027 y `agent-root`), causa medida (OOM del contenedor `web`, joomla:php5.6-apache con límite de 1 GB, máquina de 2 GB sin swap, tras un pico de escáneres), `docker restart web` con la vía libre de Carlos y blog de vuelta. Documentado en el [historial del blog](https://docs.google.com/document/d/1_5jaw-zeiYtiYU8cW_Qy6TD007T5Wh0FxjGH_D6sGjQ/edit?tab=t.0#heading=h.ka8sjy5bt755) (sugerencia) y en Z4 Servers (fila 27, «Acceso de Claude»).
