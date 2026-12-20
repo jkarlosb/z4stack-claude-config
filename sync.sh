@@ -59,6 +59,8 @@ if [ "$(cd "$HOME" && pwd -P)" = "$(cd "$HOME_REAL" && pwd -P)" ] && \
   exit 1
 fi
 cd "$R"
+# Pendientes sin puntero en el índice de prioridades (Carlos, 20-dic-2026): solo avisa, en todos los modos.
+python3 -I scripts/z4_prioridades.py || true
 [ "$PEND" = 0 ] || [ "$TROZOS" = 1 ] || { echo "--pendientes va con --trozos a,b." >&2; exit 2; }
 if [ "$TROZOS" = 1 ]; then
   [ -z "$HUELLA" ] || { echo "--trozos y --huella no van juntos." >&2; exit 2; }
