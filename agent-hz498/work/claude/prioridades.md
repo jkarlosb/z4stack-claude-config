@@ -44,7 +44,7 @@ Base: la lista [12] del 19-dic (chat «Forma de trabajar · 5f08a294»; Carlos, 
    - Objetivo: passkeys y verificación en dos pasos de Telegram.
    - Puntero: pendientes → «Máximo de tareas `tg-*` y seguridad de las cuentas del equipo» (tema [id: 743]).
 
-## Subidos por Carlos el 20-dic (qn4: «sí»; detrás de los puntos con fecha)
+## Subidos por Carlos el 20-dic (qn4: «sí»; detrás de los puntos con fecha, confirmado en qn5)
 7. **Acceso de Claude a todas las webs** (prioridad de Carlos del 14-dic; sin leer entero, 86 KB).
     - Problema: Claude aún no entra en todas las webs; las tandas de SiteGround están a medias (18 webs con CA, PR por mirar, 6 webs sin copia en Drive) y la CA de la YubiKey no se usa todavía con `z4-firma`.
     - Objetivo: terminar las tandas para poder mantener y diagnosticar cualquier web sin depender de Carlos.
