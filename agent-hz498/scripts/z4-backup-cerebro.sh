@@ -12,7 +12,7 @@
 #   restic.pass   contraseña del repo (600); copia en el gestor de contraseñas de Carlos. Sin ella no se restaura nada.
 #   drive.json    llave de la cuenta de servicio propia de esta copia (600)
 #   rclone.conf   remoto z4cerebro: unidad «backups admin», carpeta de la copia (600)
-#   config        opcional: variables de abajo que se quieran cambiar (formato bash)
+#   config        opcional: variables de abajo que se quieran cambiar (formato bash), p. ej. MAX_NUEVO y MAX_TOTAL
 # Retención: 7 diarias, 4 semanales, 6 mensuales y 1 anual. restic la aplica por copias que existen: si dejan de
 # hacerse, no se borra ninguna.
 # No guarda llaves privadas (SSH del host, login de Claude, .env, tokens): se rehacen en el alta.
@@ -36,6 +36,10 @@ EXCLUYE=(/home/agent/.claude/plugins /home/agent/.claude/cache /home/agent/.clau
 RETENCION=(--keep-daily 7 --keep-weekly 4 --keep-monthly 6 --keep-yearly 1)
 FICHA=20261214-1900-cerebro-aviso        # aviso en el General del grupo del equipo, como z4-cerebro-aviso
 BANDEJA=/srv/z4-bandeja
+# Tamaño (Carlos, 20-dic-2026, vía A): aviso solo si una copia añade más de MAX_NUEVO o el repo pasa de MAX_TOTAL
+# (bytes guardados en Drive, ya comprimidos). La primera copia, entera, guardó 1,2 GiB.
+MAX_NUEVO=$((500 * 1024 * 1024))
+MAX_TOTAL=$((10 * 1024 * 1024 * 1024))
 
 avisa() {
   logger -t z4-backup-cerebro -p user.err -- "$1" || true
@@ -123,7 +127,25 @@ principal() {
     rs prune | tail -n 3 | logger -t z4-backup-cerebro
     rs check --read-data-subset=5% | tail -n 3 | logger -t z4-backup-cerebro
   fi
+  vigila_tamano
   logger -t z4-backup-cerebro -- "OK copia de $(hostname)"
+}
+
+mib() { echo "$(( $1 / 1024 / 1024 )) MiB"; }
+
+# Mide lo que ha añadido la última copia y lo que ocupa el repo; avisa solo si se sale de lo normal o no puede medir.
+vigila_tamano() {
+  local nuevo total
+  nuevo=$(rs snapshots --latest 1 --host "$(hostname)" --json | jq -r '.[0].summary.data_added_packed // empty') || nuevo=
+  total=$(rs stats --mode raw-data --json | jq -r '.total_size // empty') || total=
+  if ! [[ $nuevo =~ ^[0-9]+$ && $total =~ ^[0-9]+$ ]]; then
+    avisa "Copia de $(hostname) hecha, pero no he podido medir su tamaño. Detalle: journalctl -t z4-backup-cerebro"
+    return 0
+  fi
+  logger -t z4-backup-cerebro -- "Tamaño: esta copia añade $(mib "$nuevo"); el repo ocupa $(mib "$total")"
+  if [ "$nuevo" -gt "$MAX_NUEVO" ] || [ "$total" -gt "$MAX_TOTAL" ]; then
+    avisa "Copia de $(hostname): tamaño fuera de lo normal. Esta copia añade $(mib "$nuevo") (aviso a partir de $(mib "$MAX_NUEVO")) y el repo ocupa $(mib "$total") en Drive (aviso a partir de $(mib "$MAX_TOTAL")). Hay que mirar qué ha crecido."
+  fi
 }
 
 # Solo se ejecuta si se lanza, no si se carga con «source» (para probar las funciones)
