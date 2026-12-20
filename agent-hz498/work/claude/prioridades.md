@@ -59,7 +59,7 @@ Base: la lista [12] del 19-dic (chat «Forma de trabajar · 5f08a294»; Carlos, 
     - Problema: el 18-dic se cerró una caída de IAP porque la portada respondía desde la caché de Cloudflare, cuando la web seguía caída. Además, Zerebro y Zentralita se pisan.
     - Objetivo: regla y script para comprobar una página sin caché y la URL del monitor antes de decir «funciona», y un reparto claro entre las dos.
     - Puntero: pendientes → «Caídas: nunca «funciona» sin probar una página sin caché…».
-    - **Vía libre de Carlos (20-dic, 04:1x, qn2 punto 3: «OK»):** «regla y script de comprobación de caídas», en un chat nuevo.
+    - **Vía libre de Carlos (20-dic, 04:1x, qn2 punto 3: «OK»):** «regla y script de comprobación de caídas». **En marcha** en un chat nuevo, «Caídas sin caché - regla y script de comprobación», que abrió Carlos el 20-dic.
 
 ## Puntos únicos de fallo
 11. **Todo Claude vive en agent-hz498, sin copia de los chats fuera.**
@@ -73,6 +73,7 @@ Base: la lista [12] del 19-dic (chat «Forma de trabajar · 5f08a294»; Carlos, 
     - Objetivo: renovarlo, o decidir que se queda caída hasta pasarla a estática (Carlos: «ya lo haremos»).
     - Puntero: pendientes → «Desde Telegram», 16-dic.
 13. **staging-hz499: 25 ficheros con secretos legibles por otros y el uid 1002 huérfano.**
+    - Problema: cualquier usuario del servidor puede leer 25 ficheros con secretos, entre ellos una llave SFTP de resources-hz458. Además, la carpeta de scripts que ejecuta root es de un uid sin dueño (1002), y lo heredaría cualquier usuario nuevo.
     - Objetivo: quitar el permiso de lectura (Carlos dio el OK el 8-dic).
     - Puntero: pendientes → «Plan y decisiones del alta» («uid 1002 huérfano en staging») y `staging-hz499/.claude/pendientes.md` (línea de «Seguridad»).
 14. **Restos de Maka y de 2019.**
@@ -84,15 +85,17 @@ Base: la lista [12] del 19-dic (chat «Forma de trabajar · 5f08a294»; Carlos, 
     - Objetivo: rotar y limpiar, con plan de dónde se usa cada cosa.
     - Puntero: pendientes → «Credenciales de z4stack que han estado a la vista».
 15. **resources-hz458: SSH de 2016 abierto a internet.**
+    - Problema: un SSH antiguo escucha abierto a todo internet en un servidor de producción. Es una puerta de entrada que no hace falta.
     - Objetivo: cerrarlo o limitarlo. Está aparcado con el firewall.
     - Puntero: pendientes → «Firewall de SSH con lista de IPs».
 
 ## Clientes o equipo esperando, sin urgencia
 16. **ANKA: eliminar el hosting el 4-ene.**
-    - La fecha la eligió Nuria el 18-dic. La sesión pregunta a Carlos si el OK final sigue siendo suyo, como dice la norma aprobada.
+    - Problema: el cliente acabó el 17-dic. La web está apagada y con copia en Drive, pero el hosting sigue existiendo.
+    - Objetivo: eliminarlo el 4-ene, la fecha que eligió Nuria, con el OK final de Carlos, como dice la norma aprobada (Carlos retiró la duda el 20-dic: «olvídalo»).
     - La lleva `tg-anka-baja-hosting-20261217-1150`. Puntero: pendientes → «Baja del hosting de ANKA».
 17. **Blog El Cerebro de Aparicio.**
-    - Ya funciona desde el 20-dic.
+    - Problema: un Joomla con PHP 5.6 en un servidor propio solo para él. Se cayó el 19-20 dic y vuelve a funcionar desde el 20-dic.
     - Objetivo: pasar lo importante al WordPress y eliminar pr-blogelcerebrodeaparicio-hz438.
     - Puntero: pendientes → «Blog El Cerebro de Aparicio…».
 18. **Otros:**
