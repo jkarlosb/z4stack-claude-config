@@ -19,6 +19,7 @@ Protocolo de Drive: aún no hay. Si el tema vuelve, proponer a Carlos crear uno 
 3. **Vigía de Site24x7** (`~/.config/z4-site24x7/`, en agent-hz498, código en `claude-config/agent-hz498/scripts/z4-site24x7-vigia`):
    - `vip.txt` y `no-urgente.txt`: nombres exactos de monitor (`^Nombre$`); lo que no está en ninguna, urgente. VIP manda sobre no urgente.
    - `inmediato.txt`: webs que avisan con `UMBRAL_INMEDIATO`; solo cambia el umbral, el nivel sale de las otras listas.
+   - `servidores.txt`: servidor, proveedor, dominio y alias SSH de cada monitor, para la primera lectura del aviso (Carlos, 20-dic-2026). Cada monitor, su línea; en SiteGround el alias va como «-» hasta confirmar su llave (una conexión fallida puede bloquear la IP de agent-hz498).
    - `vigia.conf`: `UMBRAL`, `UMBRAL_VIP`, `UMBRAL_INMEDIATO`, `GRUPO_AVISO` (URGENCIAS) y `TEMA_NO_URGENTE` (vacío = General, lo que quiere Carlos).
    - Antes de cambiar una lista, copia con fecha (`<fichero>.antes-AAAAMMDD-HHMM`); después, comprobar la lista contra los nombres reales (punto 4) y que ninguna no urgente case con VIP.
 4. **Monitores de Site24x7**: cada web con Hosting ✓ en Z4 Servers tiene que tener su monitor, con el nombre que usan las listas. La lista de nombres sale de la API con el token del vigía (`current_status`), **con OK de Carlos** (regla de tokens, sección H). El token es de solo lectura: **los monitores los crea Nuria** (o Carlos); a ella se le dice el nombre exacto que debe poner.
