@@ -1,0 +1,46 @@
+#!/bin/bash
+# z4-primera-lectura — primera lectura de un servidor y sus webs, para el aviso de caída del vigía (z4-site24x7-vigia).
+# Carlos, 20-dic-2026: «cuando avises, ya lo hagas con una primera lectura de la web». Solo lee; no usa Claude.
+#
+# Uso: z4-primera-lectura <alias SSH o -> <dominio>...
+#   Por cada dominio: si resuelve y qué responde la portada desde agent-hz498 (código HTTP final y tiempo), con un
+#   parámetro para saltar la caché de la CDN. Solo la portada: nunca la ruta del monitor (puede ser un acceso secreto).
+#   Con alias: una sola conexión SSH de lectura (BatchMode, sin reintentos) con órdenes fijas: carga, CPU, disco de /,
+#   memoria usada y si docker está activo. Nada de ficheros de la web ni de configuración: el resultado va al grupo.
+#   Sin alias («-»): no entra (p. ej. SiteGround: una conexión fallida puede bloquear la IP de agent-hz498, 14-dic-2026).
+# Salida: una línea de texto plano, corta. Siempre termina con 0; cada parte dice si ha fallado.
+# Tiempos máximos: 10 s por portada (en paralelo) y 15 s el SSH, en paralelo con las portadas.
+set -u
+export PATH=/usr/local/bin:/usr/bin:/bin LC_ALL=C.UTF-8
+[ $# -ge 2 ] || { echo "Uso: z4-primera-lectura <alias|-> <dominio>..." >&2; exit 1; }
+alias_ssh=$1; shift
+tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
+
+portada() {   # portada <n> <dominio>
+  local d=$2 r
+  [[ $d =~ ^[A-Za-z0-9.-]+$ ]] || { echo "$d: dominio raro, no lo miro" > "$tmp/p$1"; return; }
+  if ! getent ahosts "$d" >/dev/null 2>&1; then echo "$d: el dominio no resuelve" > "$tmp/p$1"; return; fi
+  r=$(curl -s -o /dev/null -L --max-redirs 3 --max-time 10 -w '%{http_code} %{time_total}' "https://$d/?z4vigia=$(date +%s)" 2>/dev/null)
+  case ${r%% *} in
+    000|'') echo "$d: no responde en 10 s" ;;
+    *) echo "$d: HTTP ${r%% *} en $(printf '%.1f' "${r#* }" | tr . ,) s" ;;
+  esac > "$tmp/p$1"
+}
+
+ssh_lee() {
+  local r
+  r=$(timeout 15 ssh -n -o BatchMode=yes -o ConnectTimeout=6 -o ConnectionAttempts=1 -o ServerAliveInterval=5 "$alias_ssh" \
+    'read a b c _ < /proc/loadavg; echo "carga $a $b $c ($(nproc) CPU); $(df -P / | awk "NR==2{print \"disco \" \$5}"); $(free -m | awk "NR==2{printf \"memoria %d %%\", (\$2-\$7)*100/\$2}"); docker $(systemctl is-active docker 2>/dev/null)"' 2>/dev/null)
+  if [ -n "$r" ]; then echo "SSH responde: $(printf '%s' "$r" | tr -d '\000-\037\177' | cut -c1-160)"
+  else echo "SSH no responde (15 s): el servidor puede estar caído o sin red"; fi > "$tmp/ssh"
+}
+
+[ "$alias_ssh" != - ] && ssh_lee &
+n=0; for d in "$@"; do n=$((n + 1)); portada "$n" "$d" & done
+wait
+out=''
+[ -f "$tmp/ssh" ] && out="$(cat "$tmp/ssh"). "
+[ "$alias_ssh" = - ] && out="sin SSH automático. "
+for i in $(seq 1 "$n"); do out+="$(cat "$tmp/p$i" 2>/dev/null || echo '?'); "; done
+printf '%s\n' "${out%; }" | cut -c1-600
+exit 0
