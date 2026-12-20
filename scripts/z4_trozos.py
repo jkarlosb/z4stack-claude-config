@@ -153,7 +153,13 @@ def empareja(quita, pone):
 
 
 def sin_subir(rev):
-    return [x.split(" ", 1) for x in texto("log", "--reverse", "--no-merges", "--format=%H %s", f"{rev}..HEAD").splitlines()]
+    # Solo los que no tienen equivalente en GitHub (git cherry, por patch-id): sync.sh sube cada
+    # commit como uno nuevo (commit-tree) y el original se queda en la rama local, que no se
+    # rebasa. Antes salían aquí como «sin subir» para siempre (20-dic-2026: 29 commits ya subidos
+    # parecían solo en agent-hz498, y volver a subir dos dejó commits vacíos en GitHub).
+    nuevos = {x[2:].strip() for x in texto("cherry", rev, "HEAD").splitlines() if x.startswith("+")}
+    return [x.split(" ", 1) for x in texto("log", "--reverse", "--no-merges", "--format=%H %s", f"{rev}..HEAD").splitlines()
+            if x.split(" ", 1)[0] in nuevos]
 
 
 def fechas(lineas):
