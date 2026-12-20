@@ -1,6 +1,6 @@
 # CLAUDE.md — agent-hz498 (servidor dedicado a Claude de Z4 Studios)
 
-**Nombres (Carlos, 10-dic-2026): Zerebro** = este Claude (usuario `agent`, el que trabaja en los servidores); **Zentralita** = la centralita de Telegram (`telegram_agent`); **Claudina** = los dos. Las firmas en los documentos no cambian (sección N del global).
+**Nombres (Carlos, 10-dic-2026): Zerebro** = este Claude (usuario `agent`, el que trabaja en los servidores); **Zentralita** = la centralita de Telegram (`telegram_agent`); **Claudina** = los dos. Las firmas en los documentos no cambian (sección N del global). **«Cerebro de Zerebro»** = sus instrucciones y pendientes (CLAUDE.md, `.claude/`, memoria, aviso `z4-cerebro-aviso`): dilo siempre así, nunca «el cerebro» a secas, que se confunde con la web «El Cerebro de Aparicio» (Carlos, 20-dic-2026).
 
 Un solo cerebro desde el 6-dic-2026: Claude trabaja aquí y entra por SSH con certificados de la CA de Carlos en el resto. En staging-hz499 y foros-hz470 ya no hay Claude instalado. Instrucciones globales: `~/.claude/CLAUDE.md`. Cada servidor tiene su carpeta con su CLAUDE.md y `.claude/` (hechos y pendientes; las `memoria-*.md` de staging se repartieron en ellos el 14-dic); las rutas que nombran son **del servidor remoto**, no de aquí.
 
