@@ -6,7 +6,7 @@ export GIT_CONFIG_GLOBAL=$T/gc; mkdir -p "$HOME/.claude/skills/z4-a" "$HOME/w/.c
 git config --global user.name p; git config --global user.email p@p; git config --global init.defaultBranch main
 git init -q --bare "$T/remoto.git"; git clone -q "$T/remoto.git" "$HOME/claude-config" 2>/dev/null
 C=$HOME/claude-config; cd "$C" || exit 1
-mkdir -p scripts srv global; cp "$O/sync.sh" .; cp "$O/scripts/z4_trozos.py" "$O/scripts/z4_fechas.py" scripts/
+mkdir -p scripts srv global; cp "$O/sync.sh" .; cp "$O/scripts/z4_trozos.py" "$O/scripts/z4_fechas.py" "$O/scripts/z4_proyectos.py" scripts/
 echo srv > .servidor; echo .servidor > .gitignore; echo "w $HOME/w" > srv/proyectos.txt
 seq -f 'regla %g' 30 > "$HOME/.claude/CLAUDE.md"; echo '{}' > "$HOME/.claude/settings.json"; echo skill > "$HOME/.claude/skills/z4-a/SKILL.md"
 echo pro > "$HOME/w/CLAUDE.md"; seq -f 'pendiente %g' 30 > "$HOME/w/.claude/pendientes.md"
@@ -110,3 +110,11 @@ ok "z4_fechas: «04:1x:» con dos puntos detrás sí cuenta; «22:00:15», no" '
 import sys, datetime as d; sys.path.insert(0, \"scripts\"); import z4_fechas as f
 t = \"**19-dic, 04:1x:** a\\n19-dic 22:00:15 b\"
 r = f.horas_futuras(t, d.datetime(2026, 12, 19, 3, 53)); sys.exit(0 if [x[1] for x in r] == [\"04:1x\"] else 1)"'
+# Servidor nuevo: con «* <base>» en proyectos.txt, su carpeta se respalda sola si tiene cerebro (Carlos, 20-dic-2026)
+echo "* $HOME/w" >> srv/proyectos.txt; mkdir -p "$HOME/w/nuevo-srv" "$HOME/w/trabajo"
+echo "cerebro del nuevo" > "$HOME/w/nuevo-srv/CLAUDE.md"; echo salida > "$HOME/w/trabajo/salida.txt"
+hn=$(hash 'cerebro del nuevo')
+ok "servidor nuevo: sale solo en --trozos" '[ -n "$hn" ]'
+./sync.sh --si "docs: servidor nuevo" --trozos "$hn" >/dev/null 2>&1
+ok "servidor nuevo: se sube" 'rem srv/nuevo-srv/CLAUDE.md | grep -q "cerebro del nuevo"'
+ok "carpeta de trabajo sin cerebro: no entra" '! ./sync.sh --trozos 2>&1 | grep -q "srv/trabajo"'

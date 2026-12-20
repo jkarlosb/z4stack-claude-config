@@ -15,7 +15,7 @@ Listado oficial de todos los servidores de Z4: [Z4 Servers](https://docs.google.
 | `global/CLAUDE.md` | `~/.claude/CLAUDE.md` | Instrucciones personales, comunes a todos los proyectos |
 | `global/settings.json` | `~/.claude/settings.json` | Ajustes de Claude Code, como `cleanupPeriodDays` |
 | `scripts/` | | Scripts comunes (`z4-gdocs-entrada.py`, `z4-coste-claude.py`) |
-| `<servidor>/proyectos.txt` | | Proyectos del servidor: una línea `<carpeta> <ruta>` por proyecto |
+| `<servidor>/proyectos.txt` | | Proyectos del servidor: una línea `<carpeta> <ruta>` por proyecto; con `* <base>`, cada subcarpeta de `<base>` con CLAUDE.md, `.claude/*.md` o memoria entra sola (`scripts/z4_proyectos.py`, 20-dic-2026) |
 | `<servidor>/<carpeta>/CLAUDE.md` | `<ruta>/CLAUDE.md` | Instrucciones del proyecto |
 | `<servidor>/<carpeta>/claude/` | `<ruta>/.claude/*.md` | Estado del proyecto: hechos, pendientes y demás ficheros de trabajo |
 | `<servidor>/<carpeta>/memory/` | `~/.claude/projects/<ruta con / → ->/memory/` | Memoria automática del proyecto (`/home/agent/work` → `-home-agent-work`) |

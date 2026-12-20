@@ -80,9 +80,10 @@ def respaldados(rev):
         suelto(f"global/{f}", CASA / ".claude" / f)
     carpeta("global/skills", CASA / ".claude/skills", lambda n: n.startswith("z4-"))
     s = (R / ".servidor").read_text().strip()
-    for linea in (R / s / "proyectos.txt").read_text().splitlines():
-        if not linea.strip() or linea.startswith("#"):
-            continue
+    # La misma lista que sync.sh (scripts/z4_proyectos.py; Carlos, 20-dic-2026).
+    salida = subprocess.run([sys.executable, "-I", str(R / "scripts/z4_proyectos.py"), str(R)],
+                            check=True, capture_output=True, text=True).stdout
+    for linea in salida.splitlines():
         nombre, ruta = linea.split(None, 1)
         ruta = ruta.strip()
         suelto(f"{s}/{nombre}/CLAUDE.md", Path(ruta) / "CLAUDE.md")

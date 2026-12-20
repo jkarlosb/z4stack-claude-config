@@ -6,3 +6,5 @@ resources-hz458 /home/agent/work/resources-hz458
 z4studios-com-hz455 /home/agent/work/z4studios-com-hz455
 pr-diazaparicio-hz441 /home/agent/work/pr-diazaparicio-hz441
 iap-hz512 /home/agent/work/iap-hz512
+# Y cada carpeta de ~/work con CLAUDE.md, .claude/*.md o memoria, sin añadirla a mano (scripts/z4_proyectos.py; Carlos, 20-dic-2026)
+* /home/agent/work

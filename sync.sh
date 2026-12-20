@@ -87,6 +87,8 @@ fi
 COPIAS=~/.claude/z4-sync-copias
 S=$(cat .servidor 2>/dev/null) || { echo "Falta $R/.servidor (nombre clave del servidor)" >&2; exit 1; }
 [ -f "$S/proyectos.txt" ] || { echo "Falta $R/$S/proyectos.txt" >&2; exit 1; }
+# Proyectos: los de proyectos.txt y, con una línea «* <base>», los que aparecen solos (scripts/z4_proyectos.py; Carlos, 20-dic-2026).
+PROY=$(python3 -I scripts/z4_proyectos.py "$R") || { echo "Falla scripts/z4_proyectos.py" >&2; exit 1; }
 MENSAJE=${MENSAJE:-"chore($S): actualiza configuración de Claude Code"}
 BASE=.git/z4-base
 TMP=$(mktemp -d)
@@ -98,7 +100,7 @@ if [ -d global/skills ]; then P+=(global/skills); fi   # git falla con una ruta 
 while read -r carpeta _; do
   case "$carpeta" in ''|'#'*) continue ;; esac
   P+=("$S/$carpeta/CLAUDE.md" "$S/$carpeta/memory" "$S/$carpeta/claude")
-done < "$S/proyectos.txt"
+done <<< "$PROY"
 if [ -n "$(git status --porcelain -- "${P[@]}")" ]; then
   echo "Hay cambios sin commit en lo que respalda sync.sh (no debería); revísalos antes:" >&2
   git status --short -- "${P[@]}" >&2
@@ -211,7 +213,7 @@ while read -r carpeta ruta; do
       rsync -a "$d/claude/" "$cl/"
     fi
   fi
-done < "$S/proyectos.txt"
+done <<< "$PROY"
 
 git add -A -- "${P[@]}"
 if git diff --cached --quiet; then
