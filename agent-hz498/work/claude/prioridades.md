@@ -32,7 +32,7 @@ Base: la lista [12] del 19-dic (chat «Forma de trabajar · 5f08a294»; Carlos, 
    - Objetivo: terminar A.4/A.5 (puerto y accesos) y migrar la web, probando después el camino del lead.
    - Puntero: pendientes → «Migración de IAP a iap-hz512» → «Relevo (15-dic)».
 
-## Con fecha (lo llevan sus sesiones; puesto por confirmar con Carlos)
+## Con fecha (lo llevan sus sesiones; puestos 5 y 6 confirmados por Carlos el 20-dic)
 5. **Alavela, subsanación para red.es: la entrega es el martes 22-dic.**
    - Problema: red.es pide el Excel de accesibilidad con resultados reales. Quedan las casillas del vídeo (falta el OK de Carlos a ponerle sonido con controles) y avisar a Nuria.
    - Objetivo: entregarle a Nuria el Excel listo el lunes 21.
@@ -43,10 +43,10 @@ Base: la lista [12] del 19-dic (chat «Forma de trabajar · 5f08a294»; Carlos, 
    - Puntero: pendientes → «Máximo de tareas `tg-*` y seguridad de las cuentas del equipo» (tema [id: 743]).
 
 ## Seguridad de webs VIP
-7. **Avisos de Solid: los correos no llegan.**
-   - Problema: Solid avisa de plugins vulnerables a tech@, pero desde el 11-dic no llega ninguno a z4agente@. Comprobado el 20-dic, 04:0x: 0 correos de Solid; de tech@ solo llegó uno saliente, el 18-dic. Lo más probable es que la regla de la consola copie solo los salientes. Mientras, nadie ve las vulnerabilidades del resto de webs.
-   - Objetivo: que lleguen los entrantes de tech@ y montar el vigía `z4-solid-vigia`, que ya tiene OK.
-   - Puntero: pendientes → «Avisos de Solid Security…», punto 3 de «Respuestas de Carlos (18-dic)».
+7. **Avisos de Solid: montar el vigía.**
+   - Problema: Solid avisa de plugins vulnerables a tech@, y nadie los mira. Desde el 20-dic, 04:15, los correos entrantes a tech@ ya llegan a z4agente@: Carlos creó la regla en «Routing»; antes solo estaba en «Compliance», que copiaba los salientes. Lo comprobé con su correo «test 2». Falta ver llegar un aviso real de Solid (escanea a las 11:25 y a las 23:25).
+   - Objetivo: montar el vigía `z4-solid-vigia`, que ya tiene OK. Avisa por Telegram de las vulnerabilidades nuevas y pide OK para parchear.
+   - Puntero: pendientes → «Avisos de Solid Security…» → «Diseño acordado (11-dic)» y «Siguiente paso».
 8. **nginx 1.21.6 en z4studios.com.**
    - Problema: tiene fallos que DigitalOcean califica de críticos (CVSS 9.2). PR está sin mirar.
    - Objetivo: subir a 1.30.9 en una ventana que fije Carlos.
@@ -59,6 +59,7 @@ Base: la lista [12] del 19-dic (chat «Forma de trabajar · 5f08a294»; Carlos, 
     - Problema: el 18-dic se cerró una caída de IAP porque la portada respondía desde la caché de Cloudflare, cuando la web seguía caída. Además, Zerebro y Zentralita se pisan.
     - Objetivo: regla y script para comprobar una página sin caché y la URL del monitor antes de decir «funciona», y un reparto claro entre las dos.
     - Puntero: pendientes → «Caídas: nunca «funciona» sin probar una página sin caché…».
+    - **Vía libre de Carlos (20-dic, 04:1x, qn2 punto 3: «OK»):** «regla y script de comprobación de caídas», en un chat nuevo.
 
 ## Puntos únicos de fallo
 11. **Todo Claude vive en agent-hz498, sin copia de los chats fuera.**
