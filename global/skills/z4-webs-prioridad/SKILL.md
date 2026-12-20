@@ -12,6 +12,7 @@ Protocolo de Drive: aún no hay. Si el tema vuelve, proponer a Carlos crear uno 
 - **VIP** (urgencia muy grave): aviso en URGENCIAS, mención a los tres, umbral `UMBRAL_VIP` (5 min), salvo las de `inmediato.txt` (PR), con `UMBRAL_INMEDIATO` (2 min) (Carlos, 20-dic-2026).
 - **Urgente** (lo normal): URGENCIAS, mención a los tres, umbral `UMBRAL` (10 min).
 - **No urgente**: General del grupo del equipo, umbral `UMBRAL` (10 min), sin menciones y **sin tarea automática**: si el equipo la pide, la abre Zentralita (Carlos, 19-dic-2026; el tema «Caídas (no urgentes) [id: 849]» se usó unas horas y se cerró).
+- **De momento, solo las VIP en URGENCIAS (Carlos, 20-dic-2026):** `SOLO_VIP=1` en `vigia.conf` hace que las urgentes avisen como no urgentes (General, sin menciones ni tarea) y `UMBRAL` pasa a 15 min «para que no avisen si se caen y vuelven solas». Las listas no cambian: quitando la línea `SOLO_VIP=1` (y `UMBRAL=10`) vuelven los tres niveles.
 
 ## Los sitios, que tienen que decir lo mismo (revisarlos todos, siempre)
 1. **CLAUDE.md global, sección O**: clientes y webs VIP (la regla).
