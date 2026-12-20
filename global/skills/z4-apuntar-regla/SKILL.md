@@ -4,7 +4,7 @@ description: Decidir dónde se apunta una regla o instrucción nueva de Z4 (CLAU
 ---
 
 # Antes de apuntar una regla
-**Decido el sitio, digo cuál y por qué, escribo la regla y enseño el diff** (Carlos, 17-dic-2026: «siempre tienes que reflexionar dónde apuntarlo… y decírmelo para que te dé el OK»; pedí el OK a una regla de Aida sin decir bien dónde iba). Desde el 19-dic-2026 no espero ese OK (global, D: un cambio en las instrucciones «se enseña siempre con su diff… y con el porqué del sitio elegido»). Si la regla es idea mía y no de Carlos, Aida o Nuria, la propongo y espero (global, P).
+**Decido el sitio, enseño en una frase qué cambia, el diff y el porqué del sitio, y escribo la regla solo con el OK de Carlos**, la proponga quien la proponga (Carlos, Aida, Nuria o yo; global, D, 20-dic-2026). (Carlos, 17-dic-2026: «siempre tienes que reflexionar dónde apuntarlo… y decírmelo para que te dé el OK»; pedí el OK a una regla de Aida sin decir bien dónde iba. Del 19 al 20-dic-2026 se escribía sin esperar el OK.) La sección «Pendiente» de una skill no es una regla: se apunta sin OK.
 
 1. **Sitios, repásalos todos:**
    - CLAUDE.md global: lo leen todas las sesiones de Zerebro, también las `tg-*`, en cada mensaje. Solo lo que no tiene un momento claro que lo active.
