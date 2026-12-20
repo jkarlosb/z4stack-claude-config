@@ -36,12 +36,12 @@ Por qué juntos: todo es en hz492, donde Claude no entra sin Carlos presente; un
   - Objetivo: llevarlo a PR (y después al resto).
   - Puntero: `z4studios-com-hz455/.claude/pendientes.md` → «Lo que queda del incidente del 2-dic».
 
-## 3. Limpieza y rotación de copias en Drive
+## 2. Limpieza y rotación de copias en Drive
 - Problema: la unidad «Backups webs» tiene ocupados 11 de 12 TB (dato de Carlos, 20-dic) y todavía no se rota nada. Además, hay webs activas sin copia reciente.
 - Objetivo: aplicar la regla de retención que ya está aprobada, para liberar espacio sin perder la última copia buena de cada web, y que toda web activa suba copia.
 - Puntero: pendientes → «Limpieza y rotación de copias en Drive, unidad «Backups webs»» → «Siguiente (sesión nueva, relevo del 19-dic 04:3x)».
 
-## 4. IAP
+## 3. IAP
 Por qué juntos: es la misma web; la caída y los cabos se cierran de paso al migrar.
 - **Caída corta de IAP del 20-dic (09:05-09:10)** (primero: decide Carlos).
   - Problema: el hosting dio 503 por capacidad y volvió solo; la causa no está confirmada.
@@ -56,7 +56,7 @@ Por qué juntos: es la misma web; la caída y los cabos se cierran de paso al mi
   - Objetivo: cerrar esas dos comprobaciones y borrar la copia el 18-ene-2027, con OK de Carlos.
   - Puntero: `.claude/tarea-iap-parches.md` y pendientes → «Copias de antes de un parche…».
 
-## 5. Continuidad de agent-hz498
+## 4. Continuidad de agent-hz498
 Por qué juntos: es el mismo riesgo (si cae el servidor de Claude, se pierde todo); los `agent-*` caducan el 5-ene.
 - **Contingencia: servidor de reserva agent-hz511.**
   - Problema: todo Claude vive en agent-hz498; si cae, se pierden las sesiones y los accesos aunque haya copia.
@@ -64,17 +64,17 @@ Por qué juntos: es el mismo riesgo (si cae el servidor de Claude, se pierde tod
   - Puntero: pendientes → «Contingencia y mudanza a agent-hz511» → relevo del 10-dic. Los `agent-*` caducan el 5-ene (hay un aviso el 28-dic). Con esto va el respaldo de `claude-config` frente a un force push desde un hz498 comprometido (pendientes → «Alta de agent-hz498: avance»).
 
 ## Con fecha (lo llevan sus sesiones; puestos confirmados por Carlos el 20-dic)
-### 6. Alavela, subsanación para red.es: la entrega es el martes 22-dic
+### 5. Alavela, subsanación para red.es: la entrega es el martes 22-dic
 - Problema: red.es pide el Excel de accesibilidad con resultados reales. Quedan las casillas del vídeo (falta el OK de Carlos a ponerle sonido con controles) y avisar a Nuria.
 - Objetivo: entregarle a Nuria el Excel listo el lunes 21.
 - La lleva `tg-alavelayachting-accesibilidad-20261217-1803`. Puntero: pendientes → «alavelayachting.com: subsanación de accesibilidad para red.es».
 
-### 7. Cuentas de Aida y Nuria: la fecha tope es el 24-dic
+### 6. Cuentas de Aida y Nuria: la fecha tope es el 24-dic
 - Problema: siguen con el SMS como segundo paso, y ahora sus cuentas dan órdenes a Claude.
 - Objetivo: passkeys y verificación en dos pasos de Telegram.
 - Puntero: pendientes → «Máximo de tareas `tg-*` y seguridad de las cuentas del equipo» (tema [id: 743]).
 
-## 8. Acceso de Claude a todas las webs (subido por Carlos el 20-dic, qn4 y qn5)
+## 7. Acceso de Claude a todas las webs (subido por Carlos el 20-dic, qn4 y qn5)
 Por qué juntos: Z4 Servers es la lista de webs que hay que recorrer.
 - **Acceso de Claude a todas las webs** (prioridad de Carlos del 14-dic; sin leer entero, 86 KB).
   - Problema: Claude aún no entra en todas las webs; las tandas de SiteGround están a medias (18 webs con CA, PR por mirar, 6 webs sin copia en Drive) y la CA de la YubiKey no se usa todavía con `z4-firma`.
@@ -85,7 +85,7 @@ Por qué juntos: Z4 Servers es la lista de webs que hay que recorrer.
   - Objetivo: terminar el paso 5 para que Z4 Servers sea la única lista fiable.
   - Puntero: pendientes → «Z4 Servers como fuente de la verdad…» → «Siguiente paso exacto (18-dic)».
 
-## 9. Agentes nuevos
+## 8. Agentes nuevos
 Por qué juntos: el mismo patrón (skill ligada a un protocolo de Drive y accesos en solo lectura). Primero SEO y SEM (Carlos, 20-dic, 14:4x: «puesto 8 o 10»; «OK, como lo has puesto»), después el contable (Carlos: «puesto 10-15»).
 - **Skills de SEO y SEM para Zerebro.**
   - Problema: en breve habrá tareas de SEO y SEM, y Zerebro no tiene los protocolos de Z4 ni acceso a Search Console, Google Ads o Semrush.
@@ -96,7 +96,7 @@ Por qué juntos: el mismo patrón (skill ligada a un protocolo de Drive y acceso
   - Objetivo: un agente aparte, con identidad propia, que prepare el trabajo, y que la gestoría quede para revisar y firmar, por horas o más barata. Empieza por saber qué hace hoy la gestoría y cuánto cuesta.
   - Puntero: pendientes → «Agente contable: facturación mensual, Holded, Airtable y gestoría».
 
-## 10. Vigías y Zentralita
+## 9. Vigías y Zentralita
 Por qué juntos: los mismos scripts y una sola instalación con `z4-tg-instalar`.
 - **Avisos de Solid: montar el vigía** (seguridad de webs VIP).
   - Problema: Solid avisa de plugins vulnerables a tech@, y nadie los mira. Desde el 20-dic, 04:15, los correos entrantes a tech@ ya llegan a z4agente@: Carlos creó la regla en «Routing»; antes solo estaba en «Compliance», que copiaba los salientes. Lo comprobé con su correo «test 2». Desde entonces llegan avisos reales a z4agente@ (comprobado el 20-dic, 20:0x: resúmenes diarios de cornersalud.com, que es VIP, equipate77 y somoslievre, y escaneos de issapsicologia). Pero nadie los lee todavía.
@@ -121,7 +121,7 @@ Por qué juntos: los mismos scripts y una sola instalación con `z4-tg-instalar`
   - Objetivo: un script de solo lectura que lo compare, a cambio de abrir una puerta de lectura entre los dos usuarios.
   - Puntero: pendientes → «Zentralita: comprobación automática de sus reglas…».
 
-## 11. nginx en todos los servidores
+## 10. nginx en todos los servidores
 Por qué juntos: el mismo cambio, servidor a servidor. Lo de PR puede ir en «PR con Carlos delante».
 - **nginx 1.21.6 en z4studios.com.**
   - Problema: tiene fallos que DigitalOcean califica de críticos (CVSS 9.2). PR está sin mirar.
@@ -132,7 +132,7 @@ Por qué juntos: el mismo cambio, servidor a servidor. Lo de PR puede ir en «PR
   - Objetivo: llevar el snippet a iap-hz512, PR y los droplets de DigitalOcean (Dolibarr incluido).
   - Puntero: pendientes → «Limpieza y rotación de copias en Drive…» (tandas del snippet).
 
-## 12. Accesos y credenciales
+## 11. Accesos y credenciales
 Por qué juntos: el mismo trabajo (averiguar dónde se usa cada cosa, rotar o cerrar y probar).
 - **staging-hz499: 25 ficheros con secretos legibles por otros y el uid 1002 huérfano.**
   - Problema: cualquier usuario del servidor puede leer 25 ficheros con secretos, entre ellos una llave SFTP de resources-hz458. Además, la carpeta de scripts que ejecuta root es de un uid sin dueño (1002), y lo heredaría cualquier usuario nuevo.
@@ -159,7 +159,7 @@ Por qué juntos: el mismo trabajo (averiguar dónde se usa cada cosa, rotar o ce
   - Objetivo: listar las llaves expuestas, ver dónde se usan y rotarlas.
   - Puntero: pendientes → «Incidente: llaves SSH de hosting expuestas…».
 
-## 13. Webs a retirar o simplificar
+## 12. Webs a retirar o simplificar
 Por qué juntos: el mismo método, una web detrás de otra (Carlos, 20-dic: «varias webs que hay que pasar a estáticas… se hacen a la vez de forma consecutiva»).
 - **diazaparicio.com a estática.**
   - Problema: sigue hackeada y en pausa por decisión de Carlos; su lectura `agent-diazaparicio` caduca el 11-ene.
@@ -178,11 +178,11 @@ Por qué juntos: el mismo método, una web detrás de otra (Carlos, 20-dic: «va
   - Objetivo: eliminarlo el 4-ene, la fecha que eligió Nuria, con el OK final de Carlos, como dice la norma aprobada (Carlos retiró la duda el 20-dic: «olvídalo»).
   - La lleva `tg-anka-baja-hosting-20261217-1150`. Su aviso del lunes 21-dic, 09:30, se perdió en el reinicio del 20-dic. Puntero: pendientes → «Baja del hosting de ANKA».
 
-## 14. Otros
+## 13. Otros
 - Landing de Agentes IA duplicada para Aida.
 - Lucas tiene que confirmar lo de clubagencias (pendientes → «Captcha y documento de clubagencias»).
 
-## 15. Listas de cada servidor
+## 14. Listas de cada servidor
 Por qué juntos: cada servidor tiene su lista y su orden; una sesión por servidor.
 - **foros-hz470.**
   - Problema: tiene pendientes con un orden acordado con Carlos el 1-dic: 21 (administradores dormidos y menores), después 10, 11, 17 y 18, y luego 12.
@@ -197,7 +197,7 @@ Por qué juntos: cada servidor tiene su lista y su orden; una sesión por servid
   - Objetivo: montar la campaña con el agente que decidan Carlos y Claudina, y cerrar lo del rol.
   - Puntero: `z4studios-com-hz455/.claude/pendientes.md` → «23» y «24».
 
-## 16. Mantenimiento del Cerebro de Zerebro
+## 15. Mantenimiento del Cerebro de Zerebro
 Por qué juntos: todo son ficheros de `~/work` y `claude-config`.
 - **Forma de trabajar: cerrar la tarea.**
   - Problema: está toda hecha y documentada, pero falta ver en real que las compactaciones automáticas funcionan (chats a 367k, `tg-*` a 400k, chats parados).
@@ -218,18 +218,18 @@ Por qué juntos: todo son ficheros de `~/work` y `claude-config`.
   - Objetivo: cuando Carlos acepte las sugerencias, dejar el documento Filosofía solo con el enlace.
   - Puntero: pendientes → «Filosofía de Z4 frente a Cultura de empresa».
 
-## 17. Agente comercial: que aprenda de nuestras respuestas y aconseje (Carlos, 20-dic: «posición baja»; no es urgente)
+## 16. Agente comercial: que aprenda de nuestras respuestas y aconseje (Carlos, 20-dic: «posición baja»; no es urgente)
 - Problema: Claude propone respuestas a clientes solo a veces y no aprende de lo que al final se envía.
 - Objetivo: guardar cada propuesta junto al texto enviado y medir si se van pareciendo; cuando lo estén, probar con las primeras consultas de leads (chat o WhatsApp), con un agente aparte. Sigue enviando una persona.
 - Puntero: pendientes → «Agente comercial: aprende de nuestras respuestas y aconseja».
 
-## 18. Ideas sin decidir
+## 17. Ideas sin decidir
 - Agentes IA por rol (pendientes → «Más adelante: dar de alta otros agentes IA por rol»). Criterio aprobado «de momento» por Carlos el 20-dic (separar por público y sensibilidad, no por disciplina); SEO y SEM, el contable y el comercial tienen ya punto propio.
 - Ver los ficheros del servidor desde la app (pendientes → «Idea, sin decidir…»).
 - Acceso de Claude a Airtable y Score (pendientes → «Desde Telegram», 10-dic).
 - Avisos con tiempo de plazos e informes y un sitio oficial para los SEPA, ideas de Aida (pendientes → «Desde Telegram», 17-dic).
 
-## 19. equipate77: venderla o sacarle partido (Carlos, 20-dic, 20:0x: «no es prioritario, puedes bajarlo a últimos puestos»: siempre el último; los datos los llevan Aida y Nuria desde el martes 22-dic)
+## 18. equipate77: venderla o sacarle partido (Carlos, 20-dic, 20:0x: «no es prioritario, puedes bajarlo a últimos puestos»: siempre el último; los datos los llevan Aida y Nuria desde el martes 22-dic)
 - Problema: equipate77.com es una tienda propia de Z4 que nadie gestiona; tiene stock y solo da gastos. Las falsas caídas por el antibots de SiteGround ya están resueltas: `z4-caida-comprobar` arreglado e instalado el 20-dic a las 19:39, y el tema con SiteGround cerrado.
 - Objetivo: reunir con Aida y Nuria los datos para venderla (stock, ventas, costes) y seguir el plan de [Equipate77 - Cómo venderla o sacarle partido](https://docs.google.com/document/d/1jIDHDIdz4_zJvjxr_ixGKCLamNmArP1ON1ax38yAmUc/edit). El aviso del martes 22-dic se perdió en el reinicio (ver «Copia de seguridad de agent-hz498»).
 - Puntero: pendientes → «equipate77: web propia de Z4, portada en caché 22 días y origen con 520».
