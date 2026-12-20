@@ -11,6 +11,7 @@ description: Un chat por tarea - fichero de tarea del chat, guardar el estado (.
 - Cabecera: título del chat, enlace `https://claude.ai/code/<id>`, id local (`claude --resume <uuid>`), cuándo se actualizó y el último «Qué necesito de ti» usado. Secciones: objetivo, alcance, aprobado por Carlos (con fecha y cita), hecho, siguiente paso exacto, lo que espera a Carlos, documentación en Drive y aparcado.
 - El hook `z4-tarea-fichero` te lo devuelve solo después de cada compactación: busca el `tarea-*.md` que lleve el id local del chat en sus 2.000 primeros caracteres. Entran 9.500 caracteres (Claude Code corta a 10.000 lo que añade un hook): mantenlo por debajo. Lo cerrado se mueve a pendientes o al historial, sin borrarlo.
 - Se actualiza al cerrar cada paso, no al final. Si el resumen de una compactación y el fichero no cuadran, compruébalo antes de seguir.
+- **Al crearlo, su línea en el estado del proyecto en ese momento** (`.claude/estado.md` en `~/work`; «Estado» del CLAUDE.md en los demás), con el nombre del fichero de tarea, aunque la tarea acabe de empezar; al cerrarla, la línea dice «HECHO» y lo que queda. **Antes de recomendar o retomar una tarea, lee su fichero de tarea y su bloque de pendientes**, no solo el estado. (Carlos, 20-dic-2026. 19-dic-2026: recomendé empezar por «IAP parches», que estaba hecho; el chat de IAP no había puesto su línea en el estado y yo solo miré el estado.)
 
 ## Guardar el estado
 - Sin esperar OK (global, D): hazlo y cuéntalo en la respuesta.
