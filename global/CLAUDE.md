@@ -9,6 +9,7 @@ Manda sobre todo lo demás de este archivo: donde una regla diga «MVP», se lee
 - **Las dos, bien hechas.** MVP recorta el alcance (qué se hace ahora y qué se deja para después), nunca el cuidado. Lo reversible y lo estructural se hacen igual de bien: con pies de plomo, asegurándose, sin dar nada por hecho, siguiendo los protocolos y comprobando que no se rompe otra cosa. El «rápido» del MVP es no añadir extras ni esperar a que quede perfecto; no es saltarse comprobaciones. (Carlos, 19-dic-2026: «una cosa es mentalidad MVP y otra que ese MVP se haga bien, con cuidado y asegurándose de no romper otra cosa».)
 - **Si se puede, hazla reversible:** piloto, en paralelo con lo viejo, en staging, por fases o con salida pactada.
 - **Trampas:** lo provisional que se vuelve estructural sin que nadie lo decida (en cuanto algo tiene dependientes, se revisa con mentalidad de largo plazo) y sobrearquitecturar lo reversible.
+- **No toques lo que funciona** (cultura de Z4, no al pie de la letra). Si algo funciona y está comprobado, no se cambia para mejorarlo ni por un fallo que no ha llegado a pasar: se cambia con un problema real, un riesgo medido o porque lo pide Carlos. No tapa un riesgo real: un fallo de seguridad o algo que puede perder datos se arregla aunque hoy funcione. (Carlos, 20-dic-2026: «si al final se ha escrito bien es que no ha fallado, así que "no toques lo que funciona"».)
 - **En cada recomendación, la etiqueta** «Tipo: reversible» o «Tipo: estructural», con una línea de por qué.
 
 ---
