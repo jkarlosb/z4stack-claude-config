@@ -54,7 +54,7 @@ Base: la lista [12] del 19-dic (chat «Forma de trabajar · 5f08a294»; Carlos, 
     - Objetivo: que Carlos decida si se investiga (OK a leer la analítica de Cloudflare con el token; panel de Dinahosting) o se cierra, porque la solución de fondo es la migración.
     - Puntero: pendientes → «Caída corta de IAP del 20-dic…» (ESPERA A CARLOS).
 
-9. **Skills de SEO y SEM para Zerebro** (Carlos, 20-dic, 14:4x: «puesto 8 o 10»; va aquí, al final de lo que subió él ese día).
+9. **Skills de SEO y SEM para Zerebro** (Carlos, 20-dic, 14:4x: «puesto 8 o 10»; va aquí, al final de lo que subió él ese día; confirmado por Carlos el 20-dic: «OK, como lo has puesto»).
     - Problema: en breve habrá tareas de SEO y SEM, y Zerebro no tiene los protocolos de Z4 ni acceso a Search Console, Google Ads o Semrush.
     - Objetivo: dos skills ligadas a los protocolos de Drive, sin agente nuevo, y Google Ads en solo lectura para auditar. Empieza por pedir a Carlos comentador de 4 documentos.
     - Puntero: pendientes → «Skills de SEO y SEM para Zerebro».
@@ -211,6 +211,11 @@ Estaban en pendientes y no en este índice (Carlos, 20-dic: «todas las pendient
     - Ver los ficheros del servidor desde la app (pendientes → «Idea, sin decidir…»).
     - Acceso de Claude a Airtable y Score (pendientes → «Desde Telegram», 10-dic).
     - Avisos con tiempo de plazos e informes y un sitio oficial para los SEPA, ideas de Aida (pendientes → «Desde Telegram», 17-dic).
+
+44. **Permisos de escritura: qué necesita OK de Carlos** (20-dic, puesto provisional: lo decide Carlos).
+    - Problema: hoy cambio reglas y documentación sin OK (D, 19-dic); Carlos quiere OK para cambiar reglas y para modificar o quitar texto ya escrito.
+    - Objetivo: dejar el texto nuevo en el global, la skill `z4-apuntar-regla` y el CLAUDE.md de `work`, con su OK.
+    - Puntero: pendientes → «Permisos de escritura».
 
 ## Mejoras internas y aparcados
 Cada uno con su puntero a pendientes. Se retoman cuando Carlos lo diga.
