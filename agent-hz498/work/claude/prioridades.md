@@ -35,8 +35,8 @@ Base: la lista [12] del 19-dic (chat «Forma de trabajar · 5f08a294»; Carlos, 
    - Puntero: pendientes → «Migración de IAP a iap-hz512» → «Relevo (15-dic)». Al migrar, quitar el permiso WAF Edit del token de Cloudflare de IAP (pendientes → «Token de Cloudflare de IAP con escritura»).
 
 4b. **Copia de seguridad de agent-hz498** (Carlos, 20-dic: «prioridad alta»; puesto provisional al final de este grupo, lo decide Carlos).
-   - Problema: el servidor de Claude no tiene ninguna copia: si se pierde, se van los chats, Zentralita, las carpetas de trabajo y la configuración del sistema.
-   - Objetivo: copia diaria cifrada en Drive con restauración probada y aviso si falla (diseño aprobado el 10-dic, script listo, sin instalar).
+   - Problema: el servidor de Claude no tenía ninguna copia. Desde el 20-dic, 19:36, ya la tiene: primera copia en Drive (1,2 GiB), restauración probada, aviso de prueba recibido y cron diario a las 03:41. El reinicio de las 19:50 para el kernel nuevo hizo perder tres avisos programados (los del lunes de Nuria y ANKA y el del martes de equipate77).
+   - Objetivo: volver a programar esos tres avisos antes del lunes 21, 09:00; documentarlo en el doc de agent-hz498 y en Agentes IA; vigilar el tamaño de las copias la primera semana y cerrar el bloque.
    - Puntero: pendientes → «Copia de seguridad de agent-hz498».
 
 ## Con fecha (lo llevan sus sesiones; puestos 5 y 6 confirmados por Carlos el 20-dic)
@@ -66,7 +66,7 @@ Base: la lista [12] del 19-dic (chat «Forma de trabajar · 5f08a294»; Carlos, 
 
 ## Seguridad de webs VIP
 10. **Avisos de Solid: montar el vigía.**
-   - Problema: Solid avisa de plugins vulnerables a tech@, y nadie los mira. Desde el 20-dic, 04:15, los correos entrantes a tech@ ya llegan a z4agente@: Carlos creó la regla en «Routing»; antes solo estaba en «Compliance», que copiaba los salientes. Lo comprobé con su correo «test 2». Falta ver llegar un aviso real de Solid (escanea a las 11:25 y a las 23:25).
+   - Problema: Solid avisa de plugins vulnerables a tech@, y nadie los mira. Desde el 20-dic, 04:15, los correos entrantes a tech@ ya llegan a z4agente@: Carlos creó la regla en «Routing»; antes solo estaba en «Compliance», que copiaba los salientes. Lo comprobé con su correo «test 2». Desde entonces llegan avisos reales a z4agente@ (comprobado el 20-dic, 20:0x: resúmenes diarios de cornersalud.com, que es VIP, equipate77 y somoslievre, y escaneos de issapsicologia). Pero nadie los lee todavía.
    - Objetivo: montar el vigía `z4-solid-vigia`, que ya tiene OK. Avisa por Telegram de las vulnerabilidades nuevas y pide OK para parchear.
    - Puntero: pendientes → «Avisos de Solid Security…» → «Diseño acordado (11-dic)» y «Siguiente paso».
 11. **nginx 1.21.6 en z4studios.com.**
@@ -116,7 +116,7 @@ Base: la lista [12] del 19-dic (chat «Forma de trabajar · 5f08a294»; Carlos, 
 19. **ANKA: eliminar el hosting el 4-ene.**
     - Problema: el cliente acabó el 17-dic. La web está apagada y con copia en Drive, pero el hosting sigue existiendo.
     - Objetivo: eliminarlo el 4-ene, la fecha que eligió Nuria, con el OK final de Carlos, como dice la norma aprobada (Carlos retiró la duda el 20-dic: «olvídalo»).
-    - La lleva `tg-anka-baja-hosting-20261217-1150`. Puntero: pendientes → «Baja del hosting de ANKA».
+    - La lleva `tg-anka-baja-hosting-20261217-1150`. Su aviso del lunes 21-dic, 09:30, se perdió en el reinicio del 20-dic. Puntero: pendientes → «Baja del hosting de ANKA».
 20. **Blog El Cerebro de Aparicio.**
     - Problema: un Joomla con PHP 5.6 en un servidor propio solo para él. Se cayó el 19-20 dic y vuelve a funcionar desde el 20-dic.
     - Objetivo: pasar lo importante al WordPress y eliminar pr-blogelcerebrodeaparicio-hz438.
@@ -143,7 +143,7 @@ Estaban en pendientes y no en este índice (Carlos, 20-dic: «todas las pendient
     - Puntero: pendientes → «Desde Telegram» (segundo bloque), 18-dic 13:12 y 14:37.
 25. **Monitores de Site24x7 que faltan por clasificar.**
     - Problema: no se sabe si Windows Foros, Tizen Foros y Club Agencias (y otras 6 webs) son urgentes o no.
-    - Objetivo: el lunes 21-dic preguntárselo a Nuria (aviso programado) y comprobar con la API que el vigía los ve.
+    - Objetivo: el lunes 21-dic preguntárselo a Nuria (el aviso programado se perdió en el reinicio del 20-dic: hay que volver a programarlo) y comprobar con la API que el vigía los ve.
     - Puntero: pendientes → «Desde Telegram» (segundo bloque), 18-dic 12:40 y siguientes, y 20-dic 02:55.
 26. **IAP, cabos del parche del 19-dic.**
     - Problema: falta comprobar que el lead 388 se midió en GA4/GTM (Aida) y que las reseñas se ven bien (Nuria); la copia del parche sigue en el hosting.
@@ -218,8 +218,8 @@ Estaban en pendientes y no en este índice (Carlos, 20-dic: «todas las pendient
     - Puntero: pendientes → «Permisos de escritura».
 
 44. **equipate77: venderla o sacarle partido** (Carlos, 20-dic: «está bien, no es prioridad»; los datos los llevan Aida y Nuria desde el martes 22-dic).
-    - Problema: equipate77.com es una tienda propia de Z4 que nadie gestiona; tiene stock y solo da gastos. Además, `z4-caida-comprobar` da falsas caídas en las webs de SiteGround porque su antibots corta nuestra IP.
-    - Objetivo: reunir los datos para venderla (stock, ventas, costes) y seguir el plan de [Equipate77 - Cómo venderla o sacarle partido](https://docs.google.com/document/d/1jIDHDIdz4_zJvjxr_ixGKCLamNmArP1ON1ax38yAmUc/edit); arreglar el script y pedir a SiteGround que no bloquee 54.38.78.60.
+    - Problema: equipate77.com es una tienda propia de Z4 que nadie gestiona; tiene stock y solo da gastos. Las falsas caídas por el antibots de SiteGround ya están resueltas: `z4-caida-comprobar` arreglado e instalado el 20-dic a las 19:39, y el tema con SiteGround cerrado.
+    - Objetivo: reunir con Aida y Nuria los datos para venderla (stock, ventas, costes) y seguir el plan de [Equipate77 - Cómo venderla o sacarle partido](https://docs.google.com/document/d/1jIDHDIdz4_zJvjxr_ixGKCLamNmArP1ON1ax38yAmUc/edit). El aviso del martes 22-dic se perdió en el reinicio (ver «Copia de seguridad de agent-hz498»).
     - Puntero: pendientes → «equipate77: web propia de Z4, portada en caché 22 días y origen con 520».
 
 ## Mejoras internas y aparcados
