@@ -65,10 +65,6 @@ Por qué juntos: es la misma web; la caída y los cabos se cierran de paso al mi
 
 ## 5. Continuidad de agent-hz498
 Por qué juntos: es el mismo riesgo (si cae el servidor de Claude, se pierde todo); los `agent-*` caducan el 5-ene.
-- **Copia de seguridad de agent-hz498** (Carlos, 20-dic: «prioridad alta»; aquí hasta cerrarla, confirmado por Carlos el 20-dic, 20:0x, qn6). Los 3 avisos perdidos en el reinicio los lleva otra sesión (Carlos, qn6). **Al día (20:26):** avisos rehechos, documentado en Drive; solo falta que Carlos instale el aviso de tamaño (vía A) y comprobarlo con la copia siguiente.
-  - Problema: el servidor de Claude no tenía ninguna copia. Desde el 20-dic, 19:36, ya la tiene: primera copia en Drive (1,2 GiB), restauración probada, aviso de prueba recibido y cron diario a las 03:41. El reinicio de las 19:50 para el kernel nuevo hizo perder tres avisos programados (los del lunes de Nuria y ANKA y el del martes de equipate77).
-  - Objetivo: volver a programar esos tres avisos antes del lunes 21, 09:00; documentarlo en el doc de agent-hz498 y en Agentes IA; vigilar el tamaño de las copias la primera semana y cerrar el bloque.
-  - Puntero: pendientes → «Copia de seguridad de agent-hz498».
 - **Contingencia: servidor de reserva agent-hz511.**
   - Problema: todo Claude vive en agent-hz498; si cae, se pierden las sesiones y los accesos aunque haya copia.
   - Objetivo: servidor de reserva agent-hz511. Esperan 6 respuestas de Carlos.
