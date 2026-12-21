@@ -37,13 +37,15 @@ Por qué juntos: todo es en hz492, donde Claude no entra sin Carlos presente; un
   - Puntero: `z4studios-com-hz455/.claude/pendientes.md` → «Lo que queda del incidente del 2-dic».
 
 ## 2. Limpieza y rotación de copias en Drive
-- Problema: la unidad «Backups webs» tiene ocupados 11 de 12 TB (dato de Carlos, 20-dic) y todavía no se rota nada. Además, hay webs activas sin copia reciente.
-- Objetivo: aplicar la regla de retención que ya está aprobada, para liberar espacio sin perder la última copia buena de cada web, y que toda web activa suba copia.
-- Puntero: pendientes → «Limpieza y rotación de copias en Drive, unidad «Backups webs»» → «Siguiente (sesión nueva, relevo del 19-dic 04:3x)».
-- **Copias de las webs a Drive: que una web infectada no pueda tocarlas** (Carlos, 21-dic).
+Por qué juntos: la misma unidad y las mismas cuentas.
+- **Copias de las webs a Drive: que una web infectada no pueda tocarlas** (primero: Carlos, 21-dic, qn12; el inventario y la estrategia van antes que la limpieza, porque la rotación depende de qué cuenta pueda borrar).
   - Problema: las credenciales que suben las copias están en las webs y en sus servidores, y valen para toda la unidad: una web infectada podría leer o borrar las copias de todas.
   - Objetivo: una estrategia para que ninguna web pueda leer ni borrar copias, y decidir si staging-hz499 es el sitio desde el que subirlas.
   - Puntero: pendientes → «Copias de las webs a Drive: que una web infectada no pueda tocarlas».
+- **Limpieza y rotación.**
+  - Problema: la unidad «Backups webs» tiene ocupados 11 de 12 TB (dato de Carlos, 20-dic) y todavía no se rota nada. Además, hay webs activas sin copia reciente.
+  - Objetivo: aplicar la regla de retención que ya está aprobada, para liberar espacio sin perder la última copia buena de cada web, y que toda web activa suba copia.
+  - Puntero: pendientes → «Limpieza y rotación de copias en Drive, unidad «Backups webs»» → «Siguiente (sesión nueva, relevo del 19-dic 04:3x)».
 
 ## 3. IAP
 Por qué juntos: es la misma web; la caída y los cabos se cierran de paso al migrar.
@@ -172,9 +174,13 @@ Por qué juntos: el mismo trabajo (averiguar dónde se usa cada cosa, rotar o ce
   - Problema: llave del git y palabras de Akeeba; una llave SFTP dentro del repo; un token de GitHub en claro en z4studios-com-hz455.
   - Objetivo: rotar y limpiar, con plan de dónde se usa cada cosa.
   - Puntero: pendientes → «Credenciales de z4stack que han estado a la vista»; `z4studios-com-hz455/.claude/pendientes.md` → «21. Token de GitHub» (el filtro de Cloudflare a PR, en «PR con Carlos delante»).
+- **VPN o restringir por IP + proxy: firewall de SSH con lista de IPs** (desaparcada por Carlos, 21-dic, qn12; se hace después de «Continuidad de agent-hz498»).
+  - Problema: el SSH de los servidores está abierto a cualquier IP.
+  - Objetivo: decidir el método (propuesto: solo entran agent-hz498 y el servidor de reserva, y Carlos pasa a través de ellos) y aplicarlo servidor a servidor.
+  - Puntero: pendientes → «Firewall de SSH con lista de IPs (en vez de VPN)…».
 - **resources-hz458: SSH de 2016 abierto a internet.**
   - Problema: un SSH antiguo escucha abierto a todo internet en un servidor de producción. Es una puerta de entrada que no hace falta.
-  - Objetivo: cerrarlo o limitarlo. Está aparcado con el firewall.
+  - Objetivo: cerrarlo o limitarlo. Va con el firewall (punto anterior).
   - Puntero: pendientes → «Firewall de SSH con lista de IPs».
 - **Pendientes técnicos del relevo del 7-dic.**
   - Problema: quedan sin proponer mejoras de acceso: el `mask` de journald en `z4-auditd.sh`, los temporizadores fallidos de `z4-root-sesion`, docker como root y las claves de foros a resources (caducan el 31-dic) y a hz455.
@@ -275,7 +281,6 @@ Cada uno con su puntero a pendientes. Se retoman cuando Carlos lo diga.
 - **Documentos de agent-claudina por mover.** Problema: los documentos que crea Claude se quedan en su Mi unidad. Objetivo: avisarte al llegar a 10 y moverlos en lote (van 6). → «Documentos de agent-claudina por mover a la unidad compartida».
 - **Hook de encargos duplicados.** Lo instalas tú; ya está preparado. → «Autorizar a Claude por Telegram con seguridad» → «19-dic, 04:03-04:19».
 - **Horas futuras en `z4-gdocs-entrada.py`.** Problema: nadie vigila las horas de lo que se escribe en Docs. Objetivo: que el script pare con una hora futura. → «`z4-gdocs-entrada.py`: rechazar horas futuras…».
-- **Firewall de SSH con lista de IPs.** → «Firewall de SSH con lista de IPs…» (aparcado el 18-dic).
 - **Navegador para Claude.** Problema: el reCAPTCHA impide a Claude entrar en paneles. La VM la descartaste el 15-dic. → «Navegador para Claude».
 - **Correo de clientes y prioridades con Claude.** El plan tiene tu OK y está sin montar. → «Correo de clientes y prioridades con Claude».
 - **Plataforma de hosting para todas las webs.** Una web por máquina, con copias cada hora y recuperación. Nada contratado. → «Plataforma de hosting…».
