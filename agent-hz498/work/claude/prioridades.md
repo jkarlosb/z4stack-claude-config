@@ -58,7 +58,7 @@ Por qué juntos: es la misma web; la caída y los cabos se cierran de paso al mi
   - Objetivo: terminar A.4/A.5 (puerto y accesos) y migrar la web, probando después el camino del lead.
   - Puntero: pendientes → «Migración de IAP a iap-hz512» → «Relevo (15-dic)». Al migrar, quitar el permiso WAF Edit del token de Cloudflare de IAP (pendientes → «Token de Cloudflare de IAP con escritura»).
 - **IAP, cabos del parche del 19-dic.**
-  - Problema: falta confirmar desde dentro de Google Ads y GA4 que se miden los formularios (lo comprueba Aida, con acceso desde el 21-dic; desde fuera, bien) y que las reseñas se ven bien (Nuria); la copia del parche sigue en el hosting.
+  - Problema: Google Ads no apunta los envíos del formulario de contacto («Configuración errónea», 0 en 30 días; visto por Aida el 21-dic), falta saber por qué, y que las reseñas se ven bien (Nuria); la copia del parche sigue en el hosting.
   - Objetivo: cerrar esas dos comprobaciones y borrar la copia el 18-ene-2027, con OK de Carlos.
   - Puntero: `.claude/tarea-iap-parches.md` y pendientes → «Copias de antes de un parche…».
 

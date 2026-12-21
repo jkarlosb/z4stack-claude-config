@@ -1,6 +1,6 @@
 # Tarea: IAP parches - fallos explotables sin login (parchear ya en Dinahosting)
 
-Chat: «IAP parches - fallos explotables sin login · 78975076» (`claude --resume 78975076-50ab-5c75-8764-bbe0cbac0f4a`). Desde el 21-dic-2026, 17:04, reabierto por la centralita como `tg-20261219-2117-iap-parche-seguridad`, https://claude.ai/code/session_01RiKWLiY1tzK6WEEqq9cagY (antes, https://claude.ai/code/session_01RiKWLkhjMcnV8wsNVnAtNF). Creado: 19-dic-2026, 19:25. Último «Qué necesito de ti» usado: [12].
+Chat: «IAP parches - fallos explotables sin login · 78975076» (`claude --resume 78975076-50ab-5c75-8764-bbe0cbac0f4a`). Desde el 21-dic-2026, 17:04, reabierto por la centralita como `tg-20261219-2117-iap-parche-seguridad`, https://claude.ai/code/session_01RiKWLiY1tzK6WEEqq9cagY (antes, https://claude.ai/code/session_01RiKWLkhjMcnV8wsNVnAtNF). Creado: 19-dic-2026, 19:25. Último «Qué necesito de ti» usado: [13].
 Detalle completo del 19-dic (fase 1, lotes, decisiones una a una): `~/work/iap-hz512/20261219-1925-iap-parches-solid/tarea-iap-parches-completo-20261219.md`. Resumido aquí el 21-dic para bajar de 9.500 caracteres.
 
 ## Objetivo y alcance
@@ -31,8 +31,14 @@ Detalle completo del 19-dic (fase 1, lotes, decisiones una a una): `~/work/iap-h
 - No comprobado: que lleguen los datos dentro de Ads y GA4; la conversión sin aceptar cookies; qué cuenta tiene GTM-53LSLNGL. La documentación interna se leyó sin saber si tiene sugerencias (`read_doc` dio 502 dos veces).
 - [Historial de IAP, entrada del 21-dic](https://docs.google.com/document/d/1QVyMo3SV0oLZHTrMxLWB7Hg_LO2zFD-v0-dpEAYMCxw/edit?tab=t.0#heading=h.si1kzy98e59f) (sugerencia). Respuesta a Aida en el tema 871 (`-respuesta-2.md`).
 
+## Respuesta de Aida (21-dic, 18:45)
+- GA4 bien (ve su visita en tiempo real). GTM: sigue viendo solo el contenedor antiguo. **Google Ads, 21-nov a 20-dic: 37 conversiones, todas de clics en teléfono y correo; formulario de contacto, WhatsApp y página de gracias, 0 y «Configuración errónea»** (Google: «Conversions have stopped recording entirely due to a setup error or a broken tag»).
+- WhatsApp (plugin quitado) y `/gracias/` (404), explicados. El formulario (`Fn7_CLffpX4QjpSuiAM`, el id correcto según la documentación), no. Casi todo el periodo es anterior al parche.
+- 18:46: simulado sin aceptar cookies (`lead-sin-cookies.py`), la conversión también se dispara. **Sin probar: un envío real.** Mi prueba lanza a mano el evento de Forminator.
+- Pedido a Aida (`-respuesta-5.md`, 18:46): motivo del error (ratón encima) y conversiones de todo 2026; «Invitaciones» en GTM. Entrada del 21-dic ampliada en el historial.
+
 ## Siguiente paso exacto
-1. Cuando conteste Aida: mirar en la captura el estado de la conversión del formulario de contacto, apuntar el resultado en el historial (entrada del 21-dic si es el mismo día; si no, entrada nueva) y contárselo a Carlos.
+1. Con las capturas de Aida, saber desde cuándo no cuenta el formulario y por qué. Si no se aclara, proponer a Carlos un envío real de prueba mirando lo que sale hacia Google (le llega a Borja: necesita su OK).
 2. Nuria: respuesta sobre las reseñas (tema 871, sin contestar desde el 19-dic; recordatorio urgente de parte de Carlos el 21-dic a las 18:04, `-respuesta-4.md`). **Ojo:** Borja pidió el 27-oct-2025 que en las páginas de país no salieran en el pie, sino más arriba; el 21-dic, en `/pais/eeuu/internados/` y `/pais/canada/internados/` la plantilla 73338 sale una sola vez y dentro del pie (HTML, solo lectura). Sin saber si se cambió después a propósito: preguntado a Nuria. Corregirlo es un cambio en la web: OK de Carlos.
 3. 18-ene-2027: borrar `~/z4-parches-20261219/`, con OK de Carlos, SSH del panel y certificado `web-iap-dinahosting`.
 4. Vigilar: leads (el 19-dic, sin uno real desde el 5-dic), `swiper.js` de Jetpack 503 en Hawái y New Hampshire, licencia de Elementor Pro (28-ene-2027).
@@ -40,4 +46,4 @@ Detalle completo del 19-dic (fase 1, lotes, decisiones una a una): `~/work/iap-h
 ## Esperando a Carlos
 - **Decidido (21-dic, qn11, 20.a):** él mira Google Ads y da acceso a Aida, **solo de lectura** («me gustaría solo acceso lectura»): GTM, cuenta «Usuario» y contenedor GTM-53LSLNGL «Lectura»; GA4, propiedad G-JYR54W37YN, «Lector». Comprobado en la ayuda de Google: con esos permisos no se puede cambiar la configuración.
 - **Hecho (Carlos, 21-dic, qn12):** 21, accesos de lectura dados en GTM y GA4 (falta que Aida confirme que entra); 22, la captura de Google Ads la saca Aida, que tiene ahí acceso de **editora**: «id con cuidado» (solo mirar).
-- Nada pendiente de Carlos. **Esperando a Aida** (tema 871, `-respuesta-3.md`, enviado a las 17:51): si ve GTM-53LSLNGL, si sale su visita en Tiempo real de GA4 y captura de las conversiones de Google Ads. **Esperando a Nuria:** reseñas.
+- [13] (21-dic): 23, que mire en GTM-53LSLNGL → Gestión de usuarios si está Aida. **Esperando a Aida** (capturas de Google Ads) y **a Nuria** (reseñas).
