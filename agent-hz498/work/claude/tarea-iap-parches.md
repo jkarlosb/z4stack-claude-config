@@ -33,7 +33,7 @@ Detalle completo del 19-dic (fase 1, lotes, decisiones una a una): `~/work/iap-h
 
 ## Siguiente paso exacto
 1. Cuando conteste Aida: mirar en la captura el estado de la conversión del formulario de contacto, apuntar el resultado en el historial (entrada del 21-dic si es el mismo día; si no, entrada nueva) y contárselo a Carlos.
-2. Nuria: respuesta sobre las reseñas (tema 871, sin contestar desde el 19-dic).
+2. Nuria: respuesta sobre las reseñas (tema 871, sin contestar desde el 19-dic; recordatorio urgente de parte de Carlos el 21-dic a las 18:04, `-respuesta-4.md`). **Ojo:** Borja pidió el 27-oct-2025 que en las páginas de país no salieran en el pie, sino más arriba; el 21-dic, en `/pais/eeuu/internados/` y `/pais/canada/internados/` la plantilla 73338 sale una sola vez y dentro del pie (HTML, solo lectura). Sin saber si se cambió después a propósito: preguntado a Nuria. Corregirlo es un cambio en la web: OK de Carlos.
 3. 18-ene-2027: borrar `~/z4-parches-20261219/`, con OK de Carlos, SSH del panel y certificado `web-iap-dinahosting`.
 4. Vigilar: leads (el 19-dic, sin uno real desde el 5-dic), `swiper.js` de Jetpack 503 en Hawái y New Hampshire, licencia de Elementor Pro (28-ene-2027).
 
