@@ -13,7 +13,22 @@
 
 Base: la lista [12] del 19-dic (chat «Forma de trabajar · 5f08a294»; Carlos, qn12: «orden sin cambios»), reordenada por Carlos el 20-dic, 04:0x, y agrupada en tareas el 20-dic, 20:2x (Carlos, qn7: «está genial, puedes aplicar»). Al agrupar subieron con su tarea, con OK de Carlos: los cabos de ACF y el incidente del 12-dic (a «PR con Carlos delante»), agent-hz511 (a «Continuidad de agent-hz498») y Z4 Servers, paso 5 (a «Acceso de Claude a todas las webs»). El agente comercial se quedó abajo.
 
-## 1. PR con Carlos delante
+## 1. IAP (subida al primer puesto el 21-dic: Carlos, «ponlo en prioridades arriba»; el puesto exacto lo he elegido yo: es VIP y se está cayendo ahora)
+Por qué juntos: es la misma web; las caídas y los cabos se cierran de paso al migrar. La migración la pone en marcha Carlos («ya lo haré», 21-dic): no volver a preguntarle la fecha.
+- **Migración de IAP a iap-hz512.**
+  - Problema: IAP (la web n.º 2) sigue en el hosting compartido de Dinahosting, sin z4stack, sin copias propias y con pocos accesos de Claude. El servidor nuevo está listo y vacío desde el 14-dic.
+  - Objetivo: terminar A.4/A.5 (puerto y accesos) y migrar la web, probando después el camino del lead.
+  - Puntero: pendientes → «Migración de IAP a iap-hz512» → «Relevo (15-dic)». Al migrar, quitar el permiso WAF Edit del token de Cloudflare de IAP (pendientes → «Token de Cloudflare de IAP con escritura»).
+- **Caídas de IAP del 18 al 21-dic: respuesta de Dinahosting.**
+  - Problema: el servidor compartido de Dinahosting se satura y tumba la web; la del 21-dic (20:45-21:04) fue la más fuerte. Vuelve sola, pero puede repetirse.
+  - Objetivo: leer lo que conteste Dinahosting (lo lleva Carlos) y contrastarlo con los registros; se cierra al migrar.
+  - Puntero: pendientes → «Caída corta de IAP del 20-dic…».
+- **IAP, cabos del parche del 19-dic.**
+  - Problema: Google Ads no apunta los envíos del formulario de contacto («Configuración errónea», 0 en 30 días; visto por Aida el 21-dic), falta saber por qué, y que las reseñas se ven bien (Nuria); la copia del parche sigue en el hosting.
+  - Objetivo: cerrar esas dos comprobaciones y borrar la copia el 18-ene-2027, con OK de Carlos.
+  - Puntero: `.claude/tarea-iap-parches.md` y pendientes → «Copias de antes de un parche…».
+
+## 2. PR con Carlos delante
 Por qué juntos: todo es en hz492, donde Claude no entra sin Carlos presente; una sola sesión con él en vez de cinco. Lo de PR de «nginx en todos los servidores» puede ir aquí si Carlos quiere.
 - **PR: acceso de diagnóstico de Claude y baja de la CA antigua.**
   - Problema: Claude no puede entrar en PR (la web n.º 1) ni para leer logs. En una caída depende de que Carlos esté. Además, la CA antigua de fichero sigue firmando los certificados de lectura de 4 servidores, y Carlos quiere darla de baja «ya mismo».
@@ -36,7 +51,7 @@ Por qué juntos: todo es en hz492, donde Claude no entra sin Carlos presente; un
   - Objetivo: llevarlo a PR (y después al resto).
   - Puntero: `z4studios-com-hz455/.claude/pendientes.md` → «Lo que queda del incidente del 2-dic».
 
-## 2. Limpieza y rotación de copias en Drive
+## 3. Limpieza y rotación de copias en Drive
 Por qué juntos: la misma unidad y las mismas cuentas.
 - **Copias de las webs a Drive: que una web infectada no pueda tocarlas** (primero: Carlos, 21-dic, qn12; el inventario y la estrategia van antes que la limpieza, porque la rotación depende de qué cuenta pueda borrar).
   - Problema: las credenciales que suben las copias están en las webs y en sus servidores, y valen para toda la unidad: una web infectada podría leer o borrar las copias de todas.
@@ -46,21 +61,6 @@ Por qué juntos: la misma unidad y las mismas cuentas.
   - Problema: la unidad «Backups webs» tiene ocupados 11 de 12 TB (dato de Carlos, 20-dic) y todavía no se rota nada. Además, hay webs activas sin copia reciente.
   - Objetivo: aplicar la regla de retención que ya está aprobada, para liberar espacio sin perder la última copia buena de cada web, y que toda web activa suba copia.
   - Puntero: pendientes → «Limpieza y rotación de copias en Drive, unidad «Backups webs»» → «Siguiente (sesión nueva, relevo del 19-dic 04:3x)».
-
-## 3. IAP
-Por qué juntos: es la misma web; la caída y los cabos se cierran de paso al migrar.
-- **Caída corta de IAP del 20-dic (09:05-09:10)** (primero: decide Carlos).
-  - Problema: el hosting dio 503 por capacidad y volvió solo; la causa no está confirmada.
-  - Objetivo: que Carlos decida si se investiga (OK a leer la analítica de Cloudflare con el token; panel de Dinahosting) o se cierra, porque la solución de fondo es la migración.
-  - Puntero: pendientes → «Caída corta de IAP del 20-dic…» (ESPERA A CARLOS).
-- **Migración de IAP a iap-hz512.**
-  - Problema: IAP (la web n.º 2) sigue en el hosting compartido de Dinahosting, sin z4stack, sin copias propias y con pocos accesos de Claude. El servidor nuevo está listo y vacío desde el 14-dic.
-  - Objetivo: terminar A.4/A.5 (puerto y accesos) y migrar la web, probando después el camino del lead.
-  - Puntero: pendientes → «Migración de IAP a iap-hz512» → «Relevo (15-dic)». Al migrar, quitar el permiso WAF Edit del token de Cloudflare de IAP (pendientes → «Token de Cloudflare de IAP con escritura»).
-- **IAP, cabos del parche del 19-dic.**
-  - Problema: Google Ads no apunta los envíos del formulario de contacto («Configuración errónea», 0 en 30 días; visto por Aida el 21-dic), falta saber por qué, y que las reseñas se ven bien (Nuria); la copia del parche sigue en el hosting.
-  - Objetivo: cerrar esas dos comprobaciones y borrar la copia el 18-ene-2027, con OK de Carlos.
-  - Puntero: `.claude/tarea-iap-parches.md` y pendientes → «Copias de antes de un parche…».
 
 ## 4. Continuidad de agent-hz498
 Por qué juntos: es el mismo riesgo (si cae el servidor de Claude, se pierde todo); los `agent-*` caducan el 5-ene.
