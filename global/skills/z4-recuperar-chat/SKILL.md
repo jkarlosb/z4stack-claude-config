@@ -1,11 +1,12 @@
 ---
 name: z4-recuperar-chat
-description: Abrir, recuperar, retomar o desarchivar una conversación (sesión) de Claude Code para usarla por Remote Control desde la web o el móvil, y dudas sobre rewind o Fork en esas sesiones. Úsala siempre antes de recuperar un chat: nunca unarchive_session.
+description: Abrir un chat nuevo por terminal, o recuperar, retomar o desarchivar una conversación (sesión) de Claude Code, para usarla por Remote Control desde la web o el móvil, y dudas sobre rewind o Fork en esas sesiones. Úsala siempre antes de abrir o recuperar un chat: nunca unarchive_session.
 ---
 
 # Recuperar conversaciones de Claude Code (archivadas o no) para usarlas por Remote Control
 (Sección M del CLAUDE.md global, movida aquí tal cual el 14-dic-2026.)
 
+- **Abrir un chat nuevo por terminal: siempre con `~/claude-config/agent-hz498/scripts/z4-abre-chat.sh "<título>" <fichero con el primer mensaje>`**, nunca con `claude --rc` a mano: pone el id en el título y da el enlace. (Carlos, 21-dic-2026: el chat de la migración de IAP salió sin id.)
 - Cuando te pida abrir, recuperar o desarchivar una conversación, NO uses unarchive_session (desarchiva, pero queda sin conectar). Usa siempre:
   `tmux -L claude-rc new -d -s <nombre-corto> "cd <carpeta-del-proyecto> && claude --resume <id-local> --rc"`
   (`-L claude-rc` añadido el 15-dic-2026: sin él solo acaba en ese socket si la orden se lanza desde dentro de él.)
