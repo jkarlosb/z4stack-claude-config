@@ -30,11 +30,14 @@ for c in "$@"; do
 done
 
 # 0) Secretos en los logs: solo nombre del fichero y número de líneas, nunca el contenido
-SOSP=$(grep -rIilE 'pass(word|wd)?[=:" ]|--password|MYSQL_PWD|-p[^ ]{6,}' "$L" 2>/dev/null || true)
+# (21-dic-2026, OK de Carlos: solo contraseñas en órdenes; el filtro anterior saltaba con cualquier
+# URL con «-p…» o «password=» de los logs de nginx. No avisa de una contraseña dentro de una URL.)
+PAT='MYSQL_PWD|--password[= ][^ ]|mysql(dump|admin)?[^|]* -p[^ ]'
+SOSP=$(grep -rIlE -e "$PAT" "$L" 2>/dev/null || true)
 if [ -n "$SOSP" ]; then
   echo "Ficheros de $L que pueden llevar contraseñas (revisar antes de dar la ACL):"
   while read -r f; do
-    printf '  %s: %s líneas\n' "$f" "$(grep -IciE 'pass(word|wd)?[=:" ]|--password|MYSQL_PWD|-p[^ ]{6,}' "$f")"
+    printf '  %s: %s líneas\n' "$f" "$(grep -IcE -e "$PAT" "$f")"
   done <<< "$SOSP"
   exit 16
 fi
