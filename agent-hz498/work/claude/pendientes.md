@@ -2,6 +2,12 @@
 
 Plan completo: `staging-hz499/.claude/pendientes.md` → «Alta de `agent-hz498`…» → «6-dic, 03:40» (vía libre de Carlos, pasos 6-9). Aquí, solo lo abierto (limpieza del 14-dic: lo cerrado está en los historiales que se nombran en cada bloque).
 
+## Vigía de OVH Email Pro: cerrar la prueba y los flecos (Carlos, 21-dic-2026)
+Sesión de origen: «Emails de incidentes OVH · 80ae6a12», https://claude.ai/code/session_01RiKWLispGmwP2kc6KhvpLG (`claude --resume 80ae6a12-cdc8-5ee5-8b7b-79e275760744`).
+- **Problema:** los formularios de IAP, Corner Salud, Holaducha, Reformado Hogar y Z4 salen por OVH Email Pro (servicio `emailpro-z4`); si falla, se pierden leads de clientes con SEM. **Objetivo:** que el equipo se entere solo cuando pueda perjudicar a Z4, y que el aviso aprenda del feedback. MX Plan no interesa (Carlos).
+- **Hecho (21-dic, 17:07):** `z4-ovh-vigia` instalado, cada 10 min (commit f8f0dbe). Feedback: mensajes de Telegram que empiezan por «OVH:», en `~/.local/state/z4-ovh/aprendido.md`. Deshacer: cabecera del script.
+- **Falta:** (1) prueba real con Telegram: que Carlos escriba un «OVH: …» en el General y vea la confirmación; (2) su decisión sobre una línea en las reglas de Zentralita para que no conteste ni abra tarea con los «OVH:»; (3) latido en Site24x7, si lo quiere (sin él, si el vigía se para no avisa nadie).
+
 ## Reducir el consumo de Claude: decidir qué medidas se aplican (Carlos, 20-dic-2026, 20:4x: «prefiero decidir en otro día… ya lo miraremos»)
 Sesión de origen: «Consumo Claude - qué cuesta más en 7 días · fd7064a8», https://claude.ai/code/session_01RiKWLjouuTKLWGXr77Dp3b (`claude --resume fd7064a8-88a1-528f-98e3-6ce1d505520c`). Scripts del análisis: `~/work/agent-hz498/20261220-consumo-claude/coste7d*.py` (`python3 -I coste7d.py 7`).
 - **Problema:** del 13 al 20-dic, 1.058 $ a precio de API (unas 4 veces la semana de Pro medida el 2-dic) y el límite de 7 días en aviso (`allowed_warning`, reinicio el 22-dic a las 02:00). Cada llamada cuesta unos 0,10 $ porque relee todo el contexto: arranque de 98k tokens (mediana) y unos 200k de mediana por llamada. En sesiones de 4 $ o más, unos dos tercios fueron para el propio sistema de Claude (reglas, accesos, Telegram, copias en Drive, Z4 Servers) y un tercio para trabajo de clientes.
