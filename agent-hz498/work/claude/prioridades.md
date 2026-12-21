@@ -237,6 +237,7 @@ Por qué juntos: todo son ficheros de `~/work` y `claude-config`.
 
 ## 17. Ideas sin decidir
 - Agentes IA por rol (pendientes → «Más adelante: dar de alta otros agentes IA por rol»). Criterio aprobado «de momento» por Carlos el 20-dic (separar por público y sensibilidad, no por disciplina); SEO y SEM, el contable y el comercial tienen ya punto propio.
+- Asana con agentes y visión global de la arquitectura (21-dic; puesto sin confirmar por Carlos). Problema: Carlos quiere organizarse con Asana (empresa y personal, hoy en la misma cuenta) y cerrar el croquis global de los agentes. Objetivo: croquis «a dónde vamos» y Asana con agentes sin mezclar lo personal con la empresa. Puntero: pendientes → «Asana con agentes y visión global de la arquitectura».
 - Ver los ficheros del servidor desde la app (pendientes → «Idea, sin decidir…»).
 - Acceso de Claude a Airtable y Score (pendientes → «Desde Telegram», 10-dic).
 - Avisos con tiempo de plazos e informes y un sitio oficial para los SEPA, ideas de Aida (pendientes → «Desde Telegram», 17-dic).
