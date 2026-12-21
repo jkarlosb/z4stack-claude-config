@@ -860,6 +860,24 @@ Sesión «Acceso y permisos diagnósticos», https://claude.ai/code/session_01Ri
 - **No mirado:** IA propia de Asana (AI Studio, AI Teammates) a fondo; si un conector de claude.ai se puede limitar por sesión; plan y tipo de espacio de Asana de Z4 (organización o workspace); condiciones actuales de los invitados en ese plan.
 - **Siguiente paso exacto:** con las respuestas de Carlos a la lista [1], croquis «A dónde vamos» en Agentes IA (debajo del croquis actual) y plan de la fase 1 (alta de la cuenta, proyecto, dónde se guarda el token y script).
 
+## Copia de seguridad automática de la documentación de Drive (Carlos, 21-dic-2026)
+Apuntado el 21-dic, 16:46; sesión «Listado de tareas pendientes · 322057bf», https://claude.ai/code/session_01RiKWLnC1Ed5UCLhzgm7pni, `claude --resume 322057bf-4783-501e-9443-c3ebf2704706`.
+- **Pide Carlos:** «Automatizar backup de la docu de drive».
+- **Problema:** toda la documentación de Z4 (protocolos, historiales, fichas, Z4 Servers) vive solo en Google Drive. No he encontrado ninguna copia fuera: ni en pendientes ni en el documento [Backups](https://docs.google.com/document/d/1pxCY5h-yhZM8Sbgv2SA2cNXP7QdQSPup20KHnD6vC-g/edit), que solo habla de webs y servidores (búsqueda por palabras, 21-dic).
+- **Objetivo:** una copia automática y periódica, fuera de esa cuenta de Google, que se pueda restaurar y avise si falla.
+- **Tipo: estructural** (continuidad). Por decidir con Carlos: qué unidades entran, cada cuánto, dónde se guarda y qué pasa con las sugerencias sin aceptar, los comentarios y los enlaces al exportar.
+- **Ojo:** esos documentos llevan datos de clientes y puede que credenciales: la copia, cifrada. Va ligado a «Gestor de contraseñas para Z4».
+- **Siguiente:** en su propio chat, mapa de opciones con datos (tamaño, número de documentos, coste) antes de recomendar.
+
+## Gestor de contraseñas para Z4: decidir si se usa y cuál (Carlos, 21-dic-2026)
+Apuntado el 21-dic, 16:46; sesión «Listado de tareas pendientes · 322057bf», https://claude.ai/code/session_01RiKWLnC1Ed5UCLhzgm7pni, `claude --resume 322057bf-4783-501e-9443-c3ebf2704706`.
+- **Pide Carlos:** «Usar gestor de contraseñas nuevo, decidir cual etc».
+- **Problema:** las credenciales de los clientes se guardan en hojas de Google (una por cliente), y ahora Claude también lee documentos de Drive.
+- **Objetivo:** decidir si se pasa a un gestor, cuál, y cómo se migra sin perder ningún acceso.
+- **Cambia una decisión anterior de Carlos:** [Seguridad informática → Gestión de contraseñas](https://docs.google.com/document/d/1-RSGJEKb-DHgs4X5OCDCtHsD6mcft2HlqFgjA0xGTTs/edit?tab=t.0#heading=h.6k1icdurl9eb), 6-dic-2025: credenciales en Google Sheets con 2FA y accesos mínimos; gestores descartados por «engorrosos» y Bitwarden probado («nada eficiente»). Leer entero ese apartado antes de comparar. Si se cambia, hay que actualizar también el protocolo de pedir y enviar contraseñas y el texto de las condiciones para clientes.
+- **Tipo: estructural.** Por preguntar a Carlos: qué ha cambiado desde entonces, quién lo usaría (Carlos, Aida, Nuria, ¿Claude?) y qué gestor usa él hoy (guarda ahí la clave de restic de agent-hz498).
+- **Siguiente:** en su propio chat, preguntas a Carlos y después comparativa con datos.
+
 ## Idea, sin decidir: ver los ficheros del servidor desde la app de claude.ai (Carlos, 17-dic-2026)
 - **Sesión:** «Herramienta para Claude Code en servidor», https://claude.ai/code/session_01RiKWLijPWvw7oAwRH5KMqV (local `4ce09a8f-a89e-576f-ad3c-77dffa84b516`).
 - **Estado:** solo idea; **no está decidido hacerla**. Carlos: «de momento lo dejamos así hasta que no haya algo mejor». Hoy usa claude.ai (Remote Control con tmux) más `ssh` por CLI.

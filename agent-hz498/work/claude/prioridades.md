@@ -238,6 +238,14 @@ Por qué juntos: todo son ficheros de `~/work` y `claude-config`.
 ## 17. Ideas sin decidir
 - Agentes IA por rol (pendientes → «Más adelante: dar de alta otros agentes IA por rol»). Criterio aprobado «de momento» por Carlos el 20-dic (separar por público y sensibilidad, no por disciplina); SEO y SEM, el contable y el comercial tienen ya punto propio.
 - Asana con agentes y visión global de la arquitectura (21-dic; puesto sin confirmar por Carlos). Problema: Carlos quiere organizarse con Asana (empresa y personal, hoy en la misma cuenta) y cerrar el croquis global de los agentes. Objetivo: croquis «a dónde vamos» y Asana con agentes sin mezclar lo personal con la empresa. Puntero: pendientes → «Asana con agentes y visión global de la arquitectura».
+- **Copia de seguridad automática de la documentación de Drive** (Carlos, 21-dic; puesto sin confirmar).
+  - Problema: toda la documentación de Z4 vive solo en Google Drive; si se pierde o se borra, no hay otra copia que conozcamos.
+  - Objetivo: copia automática, cifrada y fuera de esa cuenta, que se pueda restaurar y avise si falla.
+  - Puntero: pendientes → «Copia de seguridad automática de la documentación de Drive».
+- **Gestor de contraseñas para Z4** (Carlos, 21-dic; puesto sin confirmar).
+  - Problema: las credenciales de los clientes están en hojas de Google; el 6-dic-2025 Carlos descartó los gestores y ahora quiere volver a mirarlo.
+  - Objetivo: decidir si se usa uno, cuál, y migrar sin perder ningún acceso.
+  - Puntero: pendientes → «Gestor de contraseñas para Z4: decidir si se usa y cuál».
 - Ver los ficheros del servidor desde la app (pendientes → «Idea, sin decidir…»).
 - Acceso de Claude a Airtable y Score (pendientes → «Desde Telegram», 10-dic).
 - Avisos con tiempo de plazos e informes y un sitio oficial para los SEPA, ideas de Aida (pendientes → «Desde Telegram», 17-dic).
