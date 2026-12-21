@@ -184,7 +184,7 @@ Por qué juntos: el mismo método, una web detrás de otra (Carlos, 20-dic: «va
 - **ANKA: eliminar el hosting el 4-ene** (con fecha; lo lleva su sesión).
   - Problema: el cliente acabó el 17-dic. La web está apagada y con copia en Drive, pero el hosting sigue existiendo.
   - Objetivo: eliminarlo el 4-ene, la fecha que eligió Nuria, con el OK final de Carlos, como dice la norma aprobada (Carlos retiró la duda el 20-dic: «olvídalo»).
-  - La lleva `tg-anka-baja-hosting-20261217-1150`. Su aviso del lunes 21-dic, 09:30, se perdió en el reinicio del 20-dic. Puntero: pendientes → «Baja del hosting de ANKA».
+  - La lleva `tg-anka-baja-hosting-20261217-1150`. Aviso programado para el 4-ene, 09:30 (`z4-aviso-programado`, `anka-20270104`). Puntero: pendientes → «Baja del hosting de ANKA».
 
 ## 13. Otros
 - Landing de Agentes IA duplicada para Aida.
@@ -258,6 +258,7 @@ Cada uno con su puntero a pendientes. Se retoman cuando Carlos lo diga.
 - **Plataforma de hosting para todas las webs.** Una web por máquina, con copias cada hora y recuperación. Nada contratado. → «Plataforma de hosting…».
 - **Claude Code 2.1.352.** Revisar más a fondo lo que salió del vigía de versiones. → «Claude Code 2.1.352: revisar más a fondo…».
 - **Acceso de Claude a GA4 y GTM de IAP.** → «Acceso de Claude a GA4 y GTM de IAP».
+- **Copia de cada web dada de baja, sin datos personales** (Carlos, 21-dic: «prioridad baja»). Problema: las copias de las bajas llevan datos personales y contraseñas, y solo hace falta nuestro trabajo. Objetivo: decidir qué se queda y qué se elimina, igual para todas; de momento, copia completa como siempre. → «Copia de cada web dada de baja, sin datos personales».
 - **Tareas de Telegram en pausa y tareas hermanas.** → «Tareas de Telegram en pausa y tareas hermanas».
 - **Id en el título de las sesiones.** Falta ver que una sesión nueva sale con « · id», y que `z4-titulo-id` no lo pida en los chats de terminal. → «Id de la sesión a la derecha del título».
 - **Limpieza del Cerebro de Zerebro.** En pausa hasta el 29-dic; falta comprobar que el aviso del 21-dic llega al General. → «Limpieza del cerebro y aviso para revisarlo».
