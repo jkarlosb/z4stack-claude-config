@@ -1,6 +1,6 @@
 # Tarea: IAP parches - fallos explotables sin login (parchear ya en Dinahosting)
 
-Chat: «IAP parches - fallos explotables sin login · 78975076» (`claude --resume 78975076-50ab-5c75-8764-bbe0cbac0f4a`). Desde el 21-dic-2026, 17:04, reabierto por la centralita como `tg-20261219-2117-iap-parche-seguridad`, https://claude.ai/code/session_01RiKWLiY1tzK6WEEqq9cagY (antes, https://claude.ai/code/session_01RiKWLkhjMcnV8wsNVnAtNF). Creado: 19-dic-2026, 19:25. Último «Qué necesito de ti» usado: [11].
+Chat: «IAP parches - fallos explotables sin login · 78975076» (`claude --resume 78975076-50ab-5c75-8764-bbe0cbac0f4a`). Desde el 21-dic-2026, 17:04, reabierto por la centralita como `tg-20261219-2117-iap-parche-seguridad`, https://claude.ai/code/session_01RiKWLiY1tzK6WEEqq9cagY (antes, https://claude.ai/code/session_01RiKWLkhjMcnV8wsNVnAtNF). Creado: 19-dic-2026, 19:25. Último «Qué necesito de ti» usado: [12].
 Detalle completo del 19-dic (fase 1, lotes, decisiones una a una): `~/work/iap-hz512/20261219-1925-iap-parches-solid/tarea-iap-parches-completo-20261219.md`. Resumido aquí el 21-dic para bajar de 9.500 caracteres.
 
 ## Objetivo y alcance
@@ -38,4 +38,5 @@ Detalle completo del 19-dic (fase 1, lotes, decisiones una a una): `~/work/iap-h
 4. Vigilar: leads (el 19-dic, sin uno real desde el 5-dic), `swiper.js` de Jetpack 503 en Hawái y New Hampshire, licencia de Elementor Pro (28-ene-2027).
 
 ## Esperando a Carlos
-- [11] (21-dic): 20, quién mira Google Ads y GA4 de IAP, y si se da acceso a Aida.
+- **Decidido (21-dic, qn11, 20.a):** él mira Google Ads y da acceso a Aida, **solo de lectura** («me gustaría solo acceso lectura»): GTM, cuenta «Usuario» y contenedor GTM-53LSLNGL «Lectura»; GA4, propiedad G-JYR54W37YN, «Lector». Comprobado en la ayuda de Google: con esos permisos no se puede cambiar la configuración.
+- [12] (21-dic): 21, que me diga cuando haya dado los dos accesos (entonces aviso yo a Aida en el tema 871 con qué mirar); 22, captura de la conversión del formulario en Google Ads.
