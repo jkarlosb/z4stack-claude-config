@@ -142,6 +142,10 @@ Por qué juntos: los mismos scripts y una sola instalación con `z4-tg-instalar`
   - Problema: en la caída de IAP de las 22:14 un bucle improvisado no vio la vuelta (302) y el aviso salió 14 min tarde.
   - Objetivo: un modo que repita la comprobación completa hasta «FUNCIONA» y avise.
   - Puntero: pendientes → «`z4-caida-comprobar --esperar`…».
+- **Vigía de OVH Email Pro: cerrar la prueba y los flecos** (añadido el 21-dic al final del grupo; lo lleva «Emails de incidentes OVH · 80ae6a12»).
+  - Problema: los formularios de IAP, Corner Salud, Holaducha, Reformado Hogar y Z4 salen por OVH Email Pro; si falla, se pierden leads. El vigía ya está instalado, pero falta probarlo de verdad con Telegram.
+  - Objetivo: cerrar esa prueba y que Carlos decida la regla para Zentralita y el latido en Site24x7.
+  - Puntero: pendientes → «Vigía de OVH Email Pro: cerrar la prueba y los flecos».
 
 ## 11. nginx en todos los servidores
 Por qué juntos: el mismo cambio, servidor a servidor. Lo de PR puede ir en «PR con Carlos delante».
