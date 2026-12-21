@@ -1,0 +1,8 @@
+# Una pasada del vigía de OVH Email Pro. Ver la cabecera de z4-ovh-vigia.
+[Unit]
+Description=Z4: vigía de OVH Email Pro (una pasada)
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/bin/z4-ovh-vigia
+TimeoutStartSec=20min

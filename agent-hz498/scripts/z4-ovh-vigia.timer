@@ -1,0 +1,10 @@
+# Lanza el vigía de OVH Email Pro cada 10 minutos (minuto 3, segundo 50, para no coincidir con los otros vigías).
+[Unit]
+Description=Z4: vigía de OVH Email Pro, cada 10 minutos
+
+[Timer]
+OnCalendar=*:3/10:50
+AccuracySec=5s
+
+[Install]
+WantedBy=timers.target
