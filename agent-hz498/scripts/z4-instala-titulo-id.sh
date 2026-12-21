@@ -1,7 +1,7 @@
 #!/bin/bash
 # z4-instala-titulo-id.sh — instala en agent-hz498 el hook z4-titulo-id (Carlos, 18-dic-2026).
-# Al arrancar o retomar una sesión de la app (bridge, sin Z4_TAREA), pide a Claude que ponga a la derecha
-# del título « · » y los 8 primeros del id local de la sesión (CLAUDE_CODE_SESSION_ID).
+# Al arrancar y en cada mensaje (salvo en las tareas de Telegram), pone a la derecha del título « · » y los
+# 8 primeros del id local de la sesión. Desde el 21-dic-2026 lo pone el hook; antes solo se lo pedía a Claude.
 # Va en la política gestionada porque /etc/claude-code/managed-settings.json tiene allowManagedHooksOnly:
 # los hooks del settings.json de usuario no se ejecutan (11-dic-2026 con el aviso de contexto; 18-dic-2026,
 # «Test» y «Test 2» sin id con el hook en ~/.claude/settings.json).
@@ -32,7 +32,8 @@ trap 'rm -f "$TMP"' EXIT
 cat > "$TMP" <<EOF
 {
   "hooks": {
-    "SessionStart": [{"matcher": "startup|resume", "hooks": [{"type": "command", "command": "/usr/bin/python3 -I $BIN", "timeout": 5}]}]
+    "SessionStart": [{"matcher": "startup|resume|fork", "hooks": [{"type": "command", "command": "/usr/bin/python3 -I $BIN", "timeout": 5}]}],
+    "UserPromptSubmit": [{"hooks": [{"type": "command", "command": "/usr/bin/python3 -I $BIN", "timeout": 5}]}]
   }
 }
 EOF
