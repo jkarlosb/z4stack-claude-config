@@ -1,6 +1,6 @@
 # Tarea: IAP parches - fallos explotables sin login (parchear ya en Dinahosting)
 
-Chat: «IAP parches - fallos explotables sin login · 78975076» (`claude --resume 78975076-50ab-5c75-8764-bbe0cbac0f4a`). Desde el 21-dic-2026, 17:04, reabierto por la centralita como `tg-20261219-2117-iap-parche-seguridad`, https://claude.ai/code/session_01RiKWLiY1tzK6WEEqq9cagY (antes, https://claude.ai/code/session_01RiKWLkhjMcnV8wsNVnAtNF). Creado: 19-dic-2026, 19:25. Último «Qué necesito de ti» usado: [13].
+Chat: «IAP parches - fallos explotables sin login · 78975076» (`claude --resume 78975076-50ab-5c75-8764-bbe0cbac0f4a`). Desde el 21-dic-2026, 17:04, reabierto por la centralita como `tg-20261219-2117-iap-parche-seguridad`, https://claude.ai/code/session_01RiKWLiY1tzK6WEEqq9cagY (antes, https://claude.ai/code/session_01RiKWLkhjMcnV8wsNVnAtNF). Creado: 19-dic-2026, 19:25. Último «Qué necesito de ti» usado: [14].
 Detalle completo del 19-dic (fase 1, lotes, decisiones una a una): `~/work/iap-hz512/20261219-1925-iap-parches-solid/tarea-iap-parches-completo-20261219.md`. Resumido aquí el 21-dic para bajar de 9.500 caracteres.
 
 ## Objetivo y alcance
@@ -46,4 +46,5 @@ Detalle completo del 19-dic (fase 1, lotes, decisiones una a una): `~/work/iap-h
 ## Esperando a Carlos
 - **Decidido (21-dic, qn11, 20.a):** él mira Google Ads y da acceso a Aida, **solo de lectura** («me gustaría solo acceso lectura»): GTM, cuenta «Usuario» y contenedor GTM-53LSLNGL «Lectura»; GA4, propiedad G-JYR54W37YN, «Lector». Comprobado en la ayuda de Google: con esos permisos no se puede cambiar la configuración.
 - **Hecho (Carlos, 21-dic, qn12):** 21, accesos de lectura dados en GTM y GA4 (falta que Aida confirme que entra); 22, la captura de Google Ads la saca Aida, que tiene ahí acceso de **editora**: «id con cuidado» (solo mirar).
-- [13] (21-dic): 23, que mire en GTM-53LSLNGL → Gestión de usuarios si está Aida. **Esperando a Aida** (capturas de Google Ads) y **a Nuria** (reseñas).
+- **23, hecho (Carlos, 21-dic, captura):** Aida está en el contenedor bueno (cuenta de GTM «International Academic Programs», distinta de la antigua «IAP») con «Lectura» e **invitación pendiente**; carlos.b@ tiene «Publicación». La tabla dice 3 filas y en la captura se ven 2. Avisada Aida de aceptar (`-respuesta-6.md`).
+- [14] (21-dic): 24, quién es la tercera persona con acceso. **Esperando a Aida** (aceptar la invitación y capturas de Google Ads) y **a Nuria** (reseñas).
