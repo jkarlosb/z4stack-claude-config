@@ -145,7 +145,7 @@ Por qué juntos: los mismos scripts y una sola instalación con `z4-tg-instalar`
   - Problema: antes de instalarla no veo su CLAUDE.md vivo, y un `cmp` me engañó el 18-dic.
   - Objetivo: un script de solo lectura que lo compare, a cambio de abrir una puerta de lectura entre los dos usuarios.
   - Puntero: pendientes → «Zentralita: comprobación automática de sus reglas…».
-- **`z4-caida-comprobar` da un falso «antibots» cuando el servidor solo está lento** (añadido el 20-dic, 21:1x; puesto por confirmar con Carlos).
+- **`z4-caida-comprobar` da un falso «antibots» cuando el servidor solo está lento** (añadido el 20-dic, 21:1x; puesto confirmado por Carlos el 21-dic).
   - Problema: en la caída de engineerproyectosenergeticos.com dijo «antibots, no una caída» con PHP colgado 60 s, y salió un error de `mv`. El veredicto final sí fue bien.
   - Objetivo: que la repetición con el UA de curl solo cuente si responde dentro del límite del monitor, y arreglar el `mv`.
   - Puntero: pendientes → «Caída de engineerproyectosenergeticos.com del 20-dic…».
@@ -262,7 +262,7 @@ Por qué juntos: todo son ficheros de `~/work` y `claude-config`.
 - **Filosofía de Z4 frente a Cultura de empresa.**
   - Objetivo: cuando Carlos acepte las sugerencias, dejar el documento Filosofía solo con el enlace.
   - Puntero: pendientes → «Filosofía de Z4 frente a Cultura de empresa».
-- **Reducir el consumo de Claude** (20-dic; puesto sin confirmar por Carlos, puesto al final del grupo).
+- **Reducir el consumo de Claude** (20-dic; puesto confirmado por Carlos el 21-dic).
   - Problema: 1.058 $ a precio de API en 7 días y el límite semanal en aviso.
   - Objetivo: que Carlos decida qué medidas se aplican (de la A a la F; a Carlos le gusta la A) y documentarlo en el Historial de agentes de IA.
   - Puntero: pendientes → «Reducir el consumo de Claude: decidir qué medidas se aplican».
@@ -296,7 +296,7 @@ Cada uno con su puntero a pendientes. Se retoman cuando Carlos lo diga.
 - **Acceso de Claude a GA4 y GTM de IAP.** → «Acceso de Claude a GA4 y GTM de IAP».
 - **Copia de cada web dada de baja, sin datos personales** (Carlos, 21-dic: «prioridad baja»). Problema: las copias de las bajas llevan datos personales y contraseñas, y solo hace falta nuestro trabajo. Objetivo: decidir qué se queda y qué se elimina, igual para todas; de momento, copia completa como siempre. → «Copia de cada web dada de baja, sin datos personales».
 - **Tareas de Telegram en pausa y tareas hermanas.** → «Tareas de Telegram en pausa y tareas hermanas».
-- **Id en el título de las sesiones.** Falta ver que una sesión nueva sale con « · id», y que `z4-titulo-id` no lo pida en los chats de terminal. → «Id de la sesión a la derecha del título».
+- **Id en el título de las sesiones.** Rehecho el 21-dic: falta que Carlos instale el hook y verlo en un chat nuevo. → «Id de la sesión a la derecha del título».
 - **Limpieza del Cerebro de Zerebro.** En pausa hasta el 29-dic; falta comprobar que el aviso del 21-dic llega al General. → «Limpieza del cerebro y aviso para revisarlo».
 
 ## Salido de la lista
