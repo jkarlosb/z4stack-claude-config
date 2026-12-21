@@ -3,12 +3,16 @@
 # título y el id puestos desde el principio: «<título> · <8 primeros del id local>» (Carlos, 21-dic-2026).
 # En los chats de terminal no existe set_session_title: si no se pone al abrir, el id se queda sin poner.
 # Uso: z4-abre-chat.sh "<título>" <fichero con el primer mensaje> [opciones de claude, p. ej. --model haiku]
+# Modelo y esfuerzo si no se dicen: Opus y alto, lo habitual hoy (Carlos, 21-dic-2026: no es una regla fija; se
+# cambia aquí cuando cambie, o en cada llamada). Sin decirlo, Claude Code abre con esfuerzo medio.
 # Para retomar uno que ya existe: skill z4-recuperar-chat. Tareas de Telegram: z4-tarea.
 # Deshacer: tmux -L claude-rc kill-session -t chat-<8 primeros del id>
 set -euo pipefail
 titulo=${1:-}; fich=${2:-}
 if [ -z "$titulo" ] || [ ! -s "$fich" ]; then echo 'Uso: z4-abre-chat.sh "<título>" <fichero con el primer mensaje> [opciones de claude]' >&2; exit 1; fi
 shift 2
+case " $* " in *" --model"*) ;; *) set -- "$@" --model opus ;; esac
+case " $* " in *" --effort"*) ;; *) set -- "$@" --effort high ;; esac
 id=$(cat /proc/sys/kernel/random/uuid); corto=${id:0:8}
 nombre="$titulo · $corto"
 orden=$(printf '%q ' claude --session-id "$id" --name "$nombre" --remote-control "$nombre" "$@" "$(cat "$fich")")
