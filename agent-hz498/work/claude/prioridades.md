@@ -90,6 +90,11 @@ Por qué juntos: Z4 Servers es la lista de webs que hay que recorrer.
   - Objetivo: terminar el paso 5 para que Z4 Servers sea la única lista fiable.
   - Puntero: pendientes → «Z4 Servers como fuente de la verdad…» → «Siguiente paso exacto (18-dic)».
 
+- **Caída del Cloud 1 de SiteGround del 21-dic: encontrar la causa** (puesto por confirmar con Carlos).
+  - Problema: Corner Salud (VIP) y al menos otras 8 webs cayeron 28 minutos por falta de CPU y memoria, y no se sabe qué lo provocó; puede repetirse.
+  - Objetivo: leer los registros de visitas del 21-dic (disponibles el 22-dic desde las 05:35) y bloquear el origen si es un bot.
+  - Puntero: pendientes → «Caída del Cloud 1 de SiteGround del 21-dic (16:56-17:24)…».
+
 ## 9. Agentes nuevos
 Por qué juntos: el mismo patrón (skill ligada a un protocolo de Drive y accesos en solo lectura). Primero SEO y SEM (Carlos, 20-dic, 14:4x: «puesto 8 o 10»; «OK, como lo has puesto»), después el contable (Carlos: «puesto 10-15»).
 - **Skills de SEO y SEM para Zerebro.**

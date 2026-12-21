@@ -2,6 +2,14 @@
 
 Plan completo: `staging-hz499/.claude/pendientes.md` → «Alta de `agent-hz498`…» → «6-dic, 03:40» (vía libre de Carlos, pasos 6-9). Aquí, solo lo abierto (limpieza del 14-dic: lo cerrado está en los historiales que se nombran en cada bloque).
 
+## Caída del Cloud 1 de SiteGround del 21-dic (16:56-17:24), Corner Salud (VIP) y otras: causa sin confirmar (tarea `20261221-1703-caida-corner-salud`)
+Sesión de origen: tg-caida-corner-salud-20261221-1703, https://claude.ai/code/session_01RiKWLnzVU6jLy5TyEPtEnZ, `claude --resume 0be2b5be-48d0-4184-aa5b-4f4330a0002a`.
+- **Problema:** el Cloud 1 (`c121554`) se quedó sin CPU ni memoria y al menos 9 webs dejaron de responder 28 min. Volvió solo, sin cambios; puede repetirse.
+- **Objetivo:** saber qué lo cargó y cortarlo. Parecido al 19-oct-2026 (bots de Meta en doncopion.es, bloqueados por Carlos en Sucuri y `.htaccess`), sin confirmar.
+- **Documentado (sugerencia):** [historial de Corner Salud](https://docs.google.com/document/d/1Nbblg1buw6fbs2vwQQaQq10bfSStGzyFDeP20XPy0KI/edit?tab=t.0#heading=h.93p14bwwgtw3). Medidas en `agent-hz498/20261221-caida-cloud1-sg/` (salidas `.raw`, scripts `diag*.sh`, capturas del panel sin insertar en el Doc).
+- **Siguiente (desde el 22-dic, 05:35):** con un certificado `web-sg-todas` corto (probado el 21-dic: entra en 12 webs), leer `~/www/<web>/logs/<web>-2026-12-22.gz` de 16:20 a 17:30 (IP, agente y rutas) en doncopion.es, artesaniaarabar.es (errores de PHP al alza desde las 16:20) y cornersalud.com. reformadohogar.com aún no tiene la CA.
+- **Por confirmar:** qué reescribió `wp-config.php` y `.htaccess` en cadena (Corner Salud 16:46:09, decoflormadrid 16:53, afnaturdevise 16:55, doncopion 16:57, viraliza369 16:58, swaspain 17:07, somoslievre 17:12, artesaniaarabar 17:36). Probable: Solid Security. Contenido sin revisar (`wp-config.php` lleva secretos: pedir OK antes de abrirlo).
+
 ## Vigía de OVH Email Pro: cerrar la prueba y los flecos (Carlos, 21-dic-2026)
 Sesión de origen: «Emails de incidentes OVH · 80ae6a12», https://claude.ai/code/session_01RiKWLispGmwP2kc6KhvpLG (`claude --resume 80ae6a12-cdc8-5ee5-8b7b-79e275760744`).
 - **Problema:** los formularios de IAP, Corner Salud, Holaducha, Reformado Hogar y Z4 salen por OVH Email Pro (servicio `emailpro-z4`); si falla, se pierden leads de clientes con SEM. **Objetivo:** que el equipo se entere solo cuando pueda perjudicar a Z4, y que el aviso aprenda del feedback. MX Plan no interesa (Carlos).
