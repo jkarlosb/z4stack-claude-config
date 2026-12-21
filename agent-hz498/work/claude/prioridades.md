@@ -65,8 +65,8 @@ Por qué juntos: es el mismo riesgo (si cae el servidor de Claude, se pierde tod
 
 ## Con fecha (lo llevan sus sesiones; puestos confirmados por Carlos el 20-dic)
 ### 5. Alavela, subsanación para red.es: la entrega es el martes 22-dic
-- Problema: red.es pide el Excel de accesibilidad con resultados reales. Quedan las casillas del vídeo (falta el OK de Carlos a ponerle sonido con controles) y avisar a Nuria.
-- Objetivo: entregarle a Nuria el Excel listo el lunes 21.
+- Problema: red.es pide el Excel de accesibilidad con resultados reales. El Excel está terminado y Nuria lo sabe (lunes 21-dic, 13:51, mensaje 954).
+- Objetivo: que Nuria lo entregue como tarde el martes 22 y lo confirme.
 - La lleva `tg-alavelayachting-accesibilidad-20261217-1803`. Puntero: pendientes → «alavelayachting.com: subsanación de accesibilidad para red.es».
 
 ### 6. Cuentas de Aida y Nuria: la fecha tope es el 24-dic
