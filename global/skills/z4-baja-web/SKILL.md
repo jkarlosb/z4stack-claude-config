@@ -29,7 +29,7 @@ Uno para el plan y **otro, final, justo antes de eliminar**: no tiene vuelta atr
 ## Lo aprendido (todavía no está en el protocolo)
 - **Apagar no es eliminar.** Si la fecha del cliente es anterior a la eliminación, se propone apagar la web ese día con un 503 que se pueda deshacer. No está en el protocolo: dilo y pide el OK.
 - **Orden:** copia comprobada → suspender el monitor → apagar. Al revés salta la alarma de caída.
-- **Copia:** comparar el md5 de cada fichero con el original y contar las tablas. Antes de subirla, `mantenimientos@backups-automaticos-38732.iam.gserviceaccount.com` tiene que poder escribir en la unidad (`z4-drive.sh -c`). Lleva datos personales: no se comparte.
+- **Copia:** comparar el md5 de cada fichero con el original y contar las tablas. Dónde y cómo se sube: skill `z4-copia-drive`. Lleva datos personales: no se comparte.
 - **Correo y DNS:** mirar dónde están el dominio, los DNS y los buzones antes de tocar nada. Si el dominio es del cliente, sus DNS y su correo no se tocan.
 - **Documentar cada paso al cerrarlo**, con el dominio en el título y una captura que pruebe el resultado, y pasar enseguida los enlaces a quien pidió la baja (Aida, 17-dic-2026). Fechas y pagos, con la skill `z4-servicios-contratados`.
 - **Al final:** quitar mi llave del hosting y pedir que desactiven el SSH; actualizar Z4 Servers (pestañas «Servers» y «Webs»).
