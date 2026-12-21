@@ -15,6 +15,7 @@ description: Entregar una tarea terminada, o una parte, a quien la pidió en Z4 
    - **Con su mención** (`@ndiaz`, `@aydoka7`, `@carlosbernardez`): sin ella no le salta el aviso. Quien pidió la tarea siempre tiene que enterarse de que está hecha.
    - Primero, qué está hecho y cómo ha quedado, sin jerga. Después, el **enlace directo a la entrada** (`…#heading=<headingId>`) y a lo que se entrega.
    - Si falta algo, qué falta y qué necesito de esa persona, numerado y con fecha.
+   - **Como hecho, solo lo comprobado, diciendo qué cubre la comprobación; nunca atribuir a una persona un cambio sin un dato.** (OK de Carlos, 21-dic-2026: en alavelayachting.com di por seguro que red.es usa PageSpeed, sin haberlo comprobado, y dije que unos enlaces los había puesto Aida, sin ningún dato.)
 5. **Alguna captura en el propio Telegram**, la que más contexto dé. `z4-telegram-enviar` solo manda texto: se deja el PNG en `/srv/z4-bandeja/<tarea>-captura-N.png` y se le pide a Zentralita por `SendMessage` (skill `z4-zentralita`), con el tema, el número del mensaje al que responde y el pie de foto.
 
 **Antes de enviar, repaso:** ¿mención?, ¿enlace a la entrada?, ¿capturas en el documento?, ¿captura para Telegram?, ¿lo que falta está dicho? Si algo no se puede cumplir, se dice a Carlos antes de entregar.
