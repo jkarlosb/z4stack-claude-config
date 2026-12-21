@@ -40,6 +40,10 @@ Por qué juntos: todo es en hz492, donde Claude no entra sin Carlos presente; un
 - Problema: la unidad «Backups webs» tiene ocupados 11 de 12 TB (dato de Carlos, 20-dic) y todavía no se rota nada. Además, hay webs activas sin copia reciente.
 - Objetivo: aplicar la regla de retención que ya está aprobada, para liberar espacio sin perder la última copia buena de cada web, y que toda web activa suba copia.
 - Puntero: pendientes → «Limpieza y rotación de copias en Drive, unidad «Backups webs»» → «Siguiente (sesión nueva, relevo del 19-dic 04:3x)».
+- **Copias de las webs a Drive: que una web infectada no pueda tocarlas** (Carlos, 21-dic).
+  - Problema: las credenciales que suben las copias están en las webs y en sus servidores, y valen para toda la unidad: una web infectada podría leer o borrar las copias de todas.
+  - Objetivo: una estrategia para que ninguna web pueda leer ni borrar copias, y decidir si staging-hz499 es el sitio desde el que subirlas.
+  - Puntero: pendientes → «Copias de las webs a Drive: que una web infectada no pueda tocarlas».
 
 ## 3. IAP
 Por qué juntos: es la misma web; la caída y los cabos se cierran de paso al migrar.
