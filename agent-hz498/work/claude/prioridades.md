@@ -94,7 +94,7 @@ Por qué juntos: Z4 Servers es la lista de webs que hay que recorrer.
   - Objetivo: terminar el paso 5 para que Z4 Servers sea la única lista fiable.
   - Puntero: pendientes → «Z4 Servers como fuente de la verdad…» → «Siguiente paso exacto (18-dic)».
 
-- **Caída del Cloud 1 de SiteGround del 21-dic: encontrar la causa** (puesto por confirmar con Carlos).
+- **Caída del Cloud 1 de SiteGround del 21-dic: encontrar la causa** (Carlos, 21-dic: «avísame mañana y te firmo»; aviso puesto el 22-dic a las 09:30).
   - Problema: Corner Salud (VIP) y al menos otras 8 webs cayeron 28 minutos por falta de CPU y memoria, y no se sabe qué lo provocó; puede repetirse.
   - Objetivo: leer los registros de visitas del 21-dic (disponibles el 22-dic desde las 05:35) y bloquear el origen si es un bot.
   - Puntero: pendientes → «Caída del Cloud 1 de SiteGround del 21-dic (16:56-17:24)…».
@@ -271,7 +271,7 @@ Por qué juntos: todo son ficheros de `~/work` y `claude-config`.
 
 ## Mejoras internas y aparcados
 Cada uno con su puntero a pendientes. Se retoman cuando Carlos lo diga.
-- **Auditoría de `z4-firma`** (Carlos: «ya te diré»). Problema: el script con el que firmas vive en el repo donde escribe Claude. Objetivo: que no pueda cambiar qué se firma. → «IMPORTANTE: auditoría de `z4-firma`».
+- **Auditoría de `z4-firma`** (Carlos: «ya te diré»). Problema: el script con el que firmas vive en el repo donde escribe Claude. Objetivo: que no pueda cambiar qué se firma y, además, poder firmar un acceso que empiece a una hora determinada (Carlos, 21-dic). → «IMPORTANTE: auditoría de `z4-firma`».
 - **Documentos de agent-claudina por mover.** Problema: los documentos que crea Claude se quedan en su Mi unidad. Objetivo: avisarte al llegar a 10 y moverlos en lote (van 6). → «Documentos de agent-claudina por mover a la unidad compartida».
 - **Hook de encargos duplicados.** Lo instalas tú; ya está preparado. → «Autorizar a Claude por Telegram con seguridad» → «19-dic, 04:03-04:19».
 - **Horas futuras en `z4-gdocs-entrada.py`.** Problema: nadie vigila las horas de lo que se escribe en Docs. Objetivo: que el script pare con una hora futura. → «`z4-gdocs-entrada.py`: rechazar horas futuras…».
