@@ -32,11 +32,12 @@ Detalle completo del 19-dic (fase 1, lotes, decisiones una a una): `~/work/iap-h
 - [Historial de IAP, entrada del 21-dic](https://docs.google.com/document/d/1QVyMo3SV0oLZHTrMxLWB7Hg_LO2zFD-v0-dpEAYMCxw/edit?tab=t.0#heading=h.si1kzy98e59f) (sugerencia). Respuesta a Aida en el tema 871 (`-respuesta-2.md`).
 
 ## Siguiente paso exacto
-1. Con la respuesta de Carlos a qn11: si da acceso a Aida, decirle qué mirar (en Google Ads, la acción de conversión del formulario y su última conversión; en GA4, visitas en tiempo real); si lo mira él, apuntar el resultado en el historial.
+1. Cuando conteste Aida: mirar en la captura el estado de la conversión del formulario de contacto, apuntar el resultado en el historial (entrada del 21-dic si es el mismo día; si no, entrada nueva) y contárselo a Carlos.
 2. Nuria: respuesta sobre las reseñas (tema 871, sin contestar desde el 19-dic).
 3. 18-ene-2027: borrar `~/z4-parches-20261219/`, con OK de Carlos, SSH del panel y certificado `web-iap-dinahosting`.
 4. Vigilar: leads (el 19-dic, sin uno real desde el 5-dic), `swiper.js` de Jetpack 503 en Hawái y New Hampshire, licencia de Elementor Pro (28-ene-2027).
 
 ## Esperando a Carlos
 - **Decidido (21-dic, qn11, 20.a):** él mira Google Ads y da acceso a Aida, **solo de lectura** («me gustaría solo acceso lectura»): GTM, cuenta «Usuario» y contenedor GTM-53LSLNGL «Lectura»; GA4, propiedad G-JYR54W37YN, «Lector». Comprobado en la ayuda de Google: con esos permisos no se puede cambiar la configuración.
-- [12] (21-dic): 21, que me diga cuando haya dado los dos accesos (entonces aviso yo a Aida en el tema 871 con qué mirar); 22, captura de la conversión del formulario en Google Ads.
+- **Hecho (Carlos, 21-dic, qn12):** 21, accesos de lectura dados en GTM y GA4 (falta que Aida confirme que entra); 22, la captura de Google Ads la saca Aida, que tiene ahí acceso de **editora**: «id con cuidado» (solo mirar).
+- Nada pendiente de Carlos. **Esperando a Aida** (tema 871, `-respuesta-3.md`, enviado a las 17:51): si ve GTM-53LSLNGL, si sale su visita en Tiempo real de GA4 y captura de las conversiones de Google Ads. **Esperando a Nuria:** reseñas.
