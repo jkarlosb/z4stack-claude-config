@@ -156,11 +156,41 @@ m['Subject'] = 'RV: RE: Protección de datos'; m['Message-ID'] = '<z@prnoticias.
 crudo = base64.urlsafe_b64encode(bytes(m)).decode()
 v.token = lambda: 'tk'
 v.pide = lambda url, datos=None, token=None: ({'messages': [{'id': 'g1', 'threadId': 'hg'}]} if '/messages?' in url
-                                              else {'raw': crudo, 'internalDate': '1797843600000'})
+                                              else {'raw': crudo, 'internalDate': str(int(v.time.time() * 1000))})   # ahora: con hora fija vencía
 LLAMADAS.clear(); sys.argv = ['z4-soporte-vigia']; minuto(40); v.main()
 g = json.load(open(vf))
 comprueba('algo viejo|x.es' not in g['_asuntos'] and 'hv' not in g['_hilos'], 'olvida hilo y asunto de una tarea del 1-dic')
 comprueba(g['_hilos'].get('hg') == t3 and len(ordenes('mensaje')) == 1 and not ordenes('nueva'), 'el correo nuevo va a ' + t3)
+
+print('12. Contesta a un correo que envió Carlos desde soporte@: solo se menciona a Carlos')
+SOLO, TRES = '@carlosbernardez\n', '@aydoka7 @ndiaz @carlosbernardez\n'
+def aviso_de(t, n=1): return open(f'{B}/{t}-aviso-{n}.md').read()
+def sale(mid, hilo, sobre, t, msgid):
+    v.saliente(mid, hilo, dict(correo('soporte@z4studios.com', 'x', msgid), sobre=sobre, recibido=t), w)
+w = {}; T = 1797843600.0; CLAS.clear(); VIVAS.clear()
+sale('s1', 'c1', 'carlos.b@z4studios.com', T - 900, '<s1@z4>'); sale('s2', 'c2', 'nuria.d@z4studios.com', T - 900, '<s2@z4>')
+minuto(41); v.procesa('r1', 'c1', correo('soporte@prov.com', 'RE: caida uno'), w)
+a = aviso_de('20261221-1041-correo-prov-com')
+comprueba(a.startswith(SOLO) and 'enviaste tú' in a, 'mismo hilo que uno de Carlos: solo a Carlos')
+comprueba('menciona solo a @carlosbernardez' in open(f'{B}/20261221-1041-correo-prov-com.md').read(), 'la ficha se lo dice a la sesión')
+minuto(42); v.procesa('r2', 'c2', correo('ana@cliente.es', 'RE: caida dos'), w)
+comprueba(aviso_de('20261221-1042-correo-cliente-es').startswith(TRES), 'contesta a uno de Nuria: a los tres')
+minuto(43); v.procesa('r3', 'c3', correo('ana@nuevo.es', 'caida tres'), w)
+comprueba(aviso_de('20261221-1043-correo-nuevo-es').startswith(TRES), 'correo nuevo: a los tres')
+minuto(44); v.procesa('r4', 'c4', dict(correo('luis@otro.es', 'RE: caida cuatro'), refs='<s1@z4>'), w)
+comprueba(aviso_de('20261221-1044-correo-otro-es').startswith(SOLO), 'otro hilo que cita el de Carlos: solo a Carlos')
+sale('s3', 'c5', 'carlos.b@z4studios.com', T - 900, '<s3@z4>'); sale('s4', 'c5', 'aida.s@z4studios.com', T - 60, '<s4@z4>')
+minuto(45); v.procesa('r5', 'c5', correo('eva@cinco.es', 'RE: caida cinco'), w)
+comprueba(aviso_de('20261221-1045-correo-cinco-es').startswith(TRES), 'el último del hilo es de Aida: a los tres')
+w['_salientes']['s0'] = {'hilo': 'c6', 'refs': '', 't': T - 900}     # estado de antes del cambio, sin «por» ni «msgid»
+minuto(46); v.procesa('r6', 'c6', correo('eva@seis.es', 'RE: caida seis'), w)
+comprueba(aviso_de('20261221-1046-correo-seis-es').startswith(TRES), 'saliente del estado antiguo: a los tres, sin fallar')
+P = {'a': dict(w['_pendientes']['r1'], a_carlos=True), 'b': dict(w['_pendientes']['r3'])}; P['c'] = {k: x for k, x in P['b'].items() if k != 'a_carlos'}
+comprueba(v.texto_sin_respuesta(P, ['a'], T + 3600).startswith(SOLO), '«sin respuesta» solo con lo de Carlos: solo a Carlos')
+comprueba(v.texto_sin_respuesta(P, ['a', 'b'], T + 3600).startswith(TRES), '«sin respuesta» mezclado: a los tres')
+comprueba(v.texto_sin_respuesta(P, ['c'], T + 3600).startswith(TRES), 'pendiente del estado antiguo: a los tres')
+m = email.message.EmailMessage(); m['Return-Path'] = '<Carlos.B@z4studios.com>'; m['From'] = 'soporte@z4studios.com'; m.set_content('x')
+comprueba(v.lee_correo(bytes(m))['sobre'] == 'carlos.b@z4studios.com', 'lee_correo saca la cuenta del Return-Path')
 
 shutil.rmtree(TMP)
 print(f'\n{"TODO BIEN" if not fallos else str(len(fallos)) + " FALLO(S)"}')
