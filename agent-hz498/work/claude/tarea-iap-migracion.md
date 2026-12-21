@@ -1,6 +1,6 @@
 # Tarea: IAP migración - de Dinahosting a iap-hz512
 
-Chat: «IAP migración - A.4/A.5 y camino al corte» · https://claude.ai/code/session_01RiKWLj9FD2AaQyWfEdUCg6 · `claude --resume 89990c12-1a1a-4ded-abb9-d52fc586d98d`. Creado: 21-dic-2026, 21:3x. Último «Qué necesito de ti» usado: [1].
+Chat: «IAP migración - A.4/A.5 y camino al corte» · https://claude.ai/code/session_01RiKWLj9FD2AaQyWfEdUCg6 · `claude --resume 89990c12-1a1a-4ded-abb9-d52fc586d98d`. Creado: 21-dic-2026, 21:3x. Último «Qué necesito de ti» usado: [2].
 
 ## Objetivo y alcance
 - Llevar www.internationalacademicprograms.es (IAP, VIP n.º 2) de Dinahosting a iap-hz512 con z4stack, sin perder leads. Este chat sigue hasta que esté migrada.
@@ -28,11 +28,26 @@ Chat: «IAP migración - A.4/A.5 y camino al corte» · https://claude.ai/code/s
 5. **Corte:** fecha de Carlos y aviso a Borja, Aida y Nuria. Congelar la edición, última copia (BD con los leads), IP en Cloudflare (tech@), certificado real, `FILTER_CLOUDFLARE_IPS=true`, camino del lead. Vuelta atrás: IP anterior en Cloudflare; los leads entrados después se pasan a mano.
 6. **Después:** Dinahosting intacto un par de semanas, Site24x7 VIP, quitar WAF Edit del token, revisión y mantenimiento, documentación.
 
-## Siguiente paso exacto
-Con el OK de Carlos al plan y su certificado `root-iap` (1 h), ejecutar el plan desde el paso 0. Antes, si da el OK, afinar el filtro de `z4-alta-logs.sh`.
+## Decisiones de Carlos (21-dic, 21:5x, qn1)
+- **100 GB valen**: basta con que quede sitio para copiar los 33 GB. **Aviso por correo si la web se acerca a 45 GB** (tope contratado); solo avisar, nunca limitar. Hacerlo antes de cerrar esta tarea.
+- Filtro de `z4-alta-logs.sh`: OK, hecho y con commit en claude-config; sin instalar.
+- «Ciclo de vida web»: lo lleva él, no volver a preguntarlo.
+- **Aún sin OK al plan.** Quiere verlo a alto nivel, con el protocolo que se usa y si se modifica o se crea uno. Piensa dar «vía libre reglas Z4»; **la IP en Cloudflare la cambia él**, y en ese momento la copia tiene que ser exactamente igual que la original.
+- Ha dado acceso al original (SSH del panel abierto) y root en el nuevo (certificado hasta las 22:48 del 21-dic).
 
-## Esperando a Carlos ([1], 21-dic)
-1. OK al plan de A.4/A.5/A.9 y firma, cuando esté delante. 2. OK a afinar el filtro de `z4-alta-logs.sh`. 3. Disco: seguir con 100 GB o ampliar. 4. Las 19 sugerencias de «Ciclo de vida web» (del 15-dic).
+## Plan presentado (21-dic, espera OK)
+`~/work/iap-hz512/20261210-1233-iap-migracion-z4stack/plan-migracion-iap-20261221.md` (bloques A a F); el detalle de SSH y firewall, en `plan-a4-a5-20261221.md`.
+Protocolo base: z4stack → «[Proto] deployment» → Opción 1 + Migraciones web → «Mover una web… con acceso SSH». Propuesta: apartado nuevo ahí («De un hosting compartido a z4stack»), sin documento nuevo; y una skill después.
+
+## Comprobado como root el 21-dic, 21:52-21:55 (solo lectura)
+- Reglas de DOCKER-USER válidas (`iptables-restore --test`). 2087 por IPv6: es docker-proxy. PHP 8.3.37, nginx 1.30.9, MySQL 8.4.0; subida máxima 16 MB en PHP y 20 MB en nginx. iap-hz512 llega al SSH de Dinahosting.
+- Origen: el certificado del 21-dic 20:55 caducó a las 21:54; hace falta otro. `authorized_keys` de Dinahosting solo admite agent-hz498 y agent-hz511.
+
+## Siguiente paso exacto
+1. Con el certificado `web-iap-dinahosting`: bloque A (inventario del original, solo lectura). 2. Con la «vía libre»: bloques B, C y D. El corte, cuando Carlos diga que está listo.
+
+## Esperando a Carlos ([2], 21-dic)
+1. OK al plan. 2. OK al apartado nuevo del protocolo. 3. Certificado de Dinahosting. 4. Skill, después de la migración.
 
 ## Documentación en Drive
 Nada nuevo todavía: no se ha cambiado nada. Al ejecutar: iap-hz512, historial de IAP y Z4 Servers.
