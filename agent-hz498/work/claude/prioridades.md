@@ -107,8 +107,8 @@ Por qué juntos: los mismos scripts y una sola instalación con `z4-tg-instalar`
   - Objetivo: averiguar por qué y arreglarlo.
   - Puntero: pendientes → «Desde Telegram» (segundo bloque), 18-dic 13:12 y 14:37.
 - **Monitores de Site24x7 que faltan por clasificar.**
-  - Problema: no se sabe si Windows Foros, Tizen Foros y Club Agencias (y otras 6 webs) son urgentes o no.
-  - Objetivo: el lunes 21-dic preguntárselo a Nuria (el aviso programado se perdió en el reinicio del 20-dic: hay que volver a programarlo) y comprobar con la API que el vigía los ve.
+  - Problema: Windows Foros, Tizen Foros y Club Agencias no tienen monitor de caída, y falta decidir si lo necesitan Z4 Cubicaje, xthelastuniverse.com y Beagle.
+  - Objetivo: que Nuria cree los tres y decida los otros (pedido el 21-dic, 09:08, tema [id: 945]; espera su respuesta) y comprobar con la API que el vigía los ve.
   - Puntero: pendientes → «Desde Telegram» (segundo bloque), 18-dic 12:40 y siguientes, y 20-dic 02:55.
 - **Vigía de caídas: documentar el cambio de soporte@.**
   - Objetivo: proponer dónde se documenta el cambio del vigía de soporte@.
