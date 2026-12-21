@@ -12,12 +12,6 @@ Sesión de origen: tg-caida-corner-salud-20261221-1703, https://claude.ai/code/s
 - **Autoescalado del Cloud 1 (captura de Carlos, 21-dic):** CPU y RAM inactivos; 8 €/mes por núcleo o por GB (sin impuestos), salta al 75 % y lo añadido dura un mes. Los límites que salen por defecto son 40 núcleos y 130 GB: si se activa, bajarlos antes. Decidir con la causa.
 - **Aviso a Carlos el 22-dic a las 09:30** para que firme (qn2 punto 4: «avisame mañana y te firmo»): `z4-aviso-programado`, nombre `corner-salud-20261222`.
 
-## Vigía de OVH Email Pro: cerrar la prueba y los flecos (Carlos, 21-dic-2026)
-Sesión de origen: «Emails de incidentes OVH · 80ae6a12», https://claude.ai/code/session_01RiKWLispGmwP2kc6KhvpLG (`claude --resume 80ae6a12-cdc8-5ee5-8b7b-79e275760744`).
-- **Problema:** los formularios de IAP, Corner Salud, Holaducha, Reformado Hogar y Z4 salen por OVH Email Pro (servicio `emailpro-z4`); si falla, se pierden leads de clientes con SEM. **Objetivo:** que el equipo se entere solo cuando pueda perjudicar a Z4, y que el aviso aprenda del feedback. MX Plan no interesa (Carlos).
-- **Hecho (21-dic, 17:07):** `z4-ovh-vigia` instalado, cada 10 min (commit f8f0dbe). Feedback: mensajes de Telegram que empiezan por «OVH:», en `~/.local/state/z4-ovh/aprendido.md`. Deshacer: cabecera del script.
-- **Falta:** (1) prueba real con Telegram: que Carlos escriba un «OVH: …» en el General y vea la confirmación; (2) su decisión sobre una línea en las reglas de Zentralita para que no conteste ni abra tarea con los «OVH:»; (3) latido en Site24x7, si lo quiere (sin él, si el vigía se para no avisa nadie).
-
 ## Reducir el consumo de Claude: decidir qué medidas se aplican (Carlos, 20-dic-2026, 20:4x: «prefiero decidir en otro día… ya lo miraremos»)
 Sesión de origen: «Consumo Claude - qué cuesta más en 7 días · fd7064a8», https://claude.ai/code/session_01RiKWLjouuTKLWGXr77Dp3b (`claude --resume fd7064a8-88a1-528f-98e3-6ce1d505520c`). Scripts del análisis: `~/work/agent-hz498/20261220-consumo-claude/coste7d*.py` (`python3 -I coste7d.py 7`).
 - **Problema:** del 13 al 20-dic, 1.058 $ a precio de API (unas 4 veces la semana de Pro medida el 2-dic) y el límite de 7 días en aviso (`allowed_warning`, reinicio el 22-dic a las 02:00). Cada llamada cuesta unos 0,10 $ porque relee todo el contexto: arranque de 98k tokens (mediana) y unos 200k de mediana por llamada. En sesiones de 4 $ o más, unos dos tercios fueron para el propio sistema de Claude (reglas, accesos, Telegram, copias en Drive, Z4 Servers) y un tercio para trabajo de clientes.
