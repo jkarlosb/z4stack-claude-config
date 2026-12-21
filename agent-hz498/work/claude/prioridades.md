@@ -119,7 +119,7 @@ Por qué juntos: los mismos scripts y una sola instalación con `z4-tg-instalar`
   - Objetivo: proponer dónde se documenta el cambio del vigía de soporte@.
   - Puntero: pendientes → «Vigía de webs caídas con Site24x7».
 - **Vigía de menús de las `tg-*`.**
-  - Objetivo: está hecho; falta ver el primer aviso real y comprobar que el título del menú sale bien.
+  - Objetivo: resuelto el 21-dic (diálogo apagado, título corregido y mención a Carlos); solo queda ver que no vuelve a salir.
   - Puntero: pendientes → «Sesiones tg-* paradas en un menú…».
 - **Comprobación automática de las reglas de Zentralita** (estructural; decide Carlos).
   - Problema: antes de instalarla no veo su CLAUDE.md vivo, y un `cmp` me engañó el 18-dic.
