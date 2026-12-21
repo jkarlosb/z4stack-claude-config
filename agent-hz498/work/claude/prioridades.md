@@ -74,6 +74,11 @@ Por qué juntos: es el mismo riesgo (si cae el servidor de Claude, se pierde tod
 - Objetivo: copia automática, cifrada y fuera de esa cuenta, que se pueda restaurar y avise si falla.
 - Puntero: pendientes → «Copia de seguridad automática de la documentación de Drive».
 
+## 5 bis. Zecretario y Asana (Carlos, 21-dic: «Ponlo por las de arriba, creo que es prioritario»; el puesto exacto lo he elegido yo, por confirmar)
+- Problema: Carlos tiene una lista interminable de tareas en Asana, de empresa y personales, y ningún agente trabaja para él. En pausa hasta que tenga un hueco.
+- Objetivo: ordenar primero su Asana sin agentes y después probar dos semanas a Zecretario, su asistente privado, que solo propone.
+- Puntero: pendientes → «Zecretario, Asana y visión global de los agentes».
+
 ## Con fecha (lo llevan sus sesiones; puestos confirmados por Carlos el 20-dic)
 ### 6. Alavela, subsanación para red.es: la entrega es el martes 22-dic
 - Problema: red.es pide el Excel de accesibilidad con resultados reales. El Excel está terminado y Nuria lo sabe (lunes 21-dic, 13:51, mensaje 954).
@@ -111,6 +116,10 @@ Por qué juntos: el mismo patrón (skill ligada a un protocolo de Drive y acceso
   - Problema: la gestoría cuesta mucho y la facturación mensual se hace a mano.
   - Objetivo: un agente aparte, con identidad propia, que prepare el trabajo, y que la gestoría quede para revisar y firmar, por horas o más barata. Empieza por saber qué hace hoy la gestoría y cuánto cuesta.
   - Puntero: pendientes → «Agente contable: facturación mensual, Holded, Airtable y gestoría».
+- **Zeguridad** (Carlos, 21-dic: tarea aparte, cuando Zecretario funcione, Zerebro haga SEO y SEM y haya agente contable).
+  - Problema: nadie vigila a los agentes en conjunto, y cada uno nuevo suma riesgo.
+  - Objetivo: cubrirlo con scripts y vigías (permisos, registros y corte de acceso), no con otro agente permanente.
+  - Puntero: pendientes → «Zeguridad: funciones de seguridad de los agentes».
 
 ## 10. Vigías y Zentralita
 Por qué juntos: los mismos scripts y una sola instalación con `z4-tg-instalar`.
@@ -265,7 +274,6 @@ Por qué juntos: todo son ficheros de `~/work` y `claude-config`.
 
 ## 18. Ideas sin decidir
 - Agentes IA por rol (pendientes → «Más adelante: dar de alta otros agentes IA por rol»). Criterio aprobado «de momento» por Carlos el 20-dic (separar por público y sensibilidad, no por disciplina); SEO y SEM, el contable y el comercial tienen ya punto propio.
-- Asana con agentes y visión global de la arquitectura (21-dic; puesto sin confirmar por Carlos). Problema: Carlos quiere organizarse con Asana (empresa y personal, hoy en la misma cuenta) y cerrar el croquis global de los agentes. Objetivo: croquis «a dónde vamos» y Asana con agentes sin mezclar lo personal con la empresa. Puntero: pendientes → «Asana con agentes y visión global de la arquitectura».
 - Ver los ficheros del servidor desde la app (pendientes → «Idea, sin decidir…»).
 - Acceso de Claude a Airtable y Score (pendientes → «Desde Telegram», 10-dic).
 - Avisos con tiempo de plazos e informes y un sitio oficial para los SEPA, ideas de Aida (pendientes → «Desde Telegram», 17-dic).
