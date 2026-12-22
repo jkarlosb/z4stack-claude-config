@@ -1,5 +1,5 @@
 # Tarea: doncopion.es - que un cliente pueda comprar siempre, y qué hacer con el bot que coincidió con la caída del 21-dic
-Chat: «doncopion compra y bot - que un cliente compre bien y qué solución aplicar», https://claude.ai/code/session_01RiKWLmvjiaTJQyVemeR5eu, `claude --resume 9b42a8b9-8c46-571a-a36d-6d8d7086dd0d` (desde el 22-dic-2026, 14:37). Chat anterior: tg-caida-corner-salud-20261221-1703, https://claude.ai/code/session_01RiKWLnzVU6jLy5TyEPtEnZ, `claude --resume 0be2b5be-48d0-4184-aa5b-4f4330a0002a`. Actualizado: 22-dic-2026, 16:16. Último «Qué necesito de ti» del chat anterior: [9].
+Chat: «doncopion compra y bot - que un cliente compre bien y qué solución aplicar», https://claude.ai/code/session_01RiKWLmvjiaTJQyVemeR5eu, `claude --resume 9b42a8b9-8c46-571a-a36d-6d8d7086dd0d` (desde el 22-dic-2026, 14:37). Chat anterior: tg-caida-corner-salud-20261221-1703, https://claude.ai/code/session_01RiKWLnzVU6jLy5TyEPtEnZ, `claude --resume 0be2b5be-48d0-4184-aa5b-4f4330a0002a`. Actualizado: 22-dic-2026, 17:55. Último «Qué necesito de ti» del chat anterior: [9].
 
 ## Objetivo (Carlos, 22-dic, relevo)
 Literal: «Lo que quiero es que me expliques POR QUÉ decides aplicar esa solución y no otra. No me convence para nada todo lo que has hecho, demasiados errores y decisiones equivocadas que no me convencen, porque no las explicas bien y sobre todo me hace dudar que Doncopion funcione perfecto para un cliente humano que es lo principal».
@@ -41,15 +41,15 @@ Literal: «Lo que quiero es que me expliques POR QUÉ decides aplicar esa soluci
 - Qué ofrecen de verdad los planes de Cloudflare y Sucuri de esta web (límite por ritmo, reto a bots, bloqueo por red), y el límite de peticiones propio de WooCommerce.
 
 ## Siguiente paso exacto
-1. Respuesta de Carlos a la lista [2]: ticket a Sucuri (por qué dejó pasar al bot), cerrar la entrada directa y cuándo, y compra de prueba.
-2. Con la respuesta de Sucuri, decidir el filtro. Ningún cambio en producción sin plan y OK.
+1. **Respuestas de Carlos a la lista [2] (22-dic, 17:55):** (1) NO cerrar la entrada directa en SiteGround («no quiero depender de ellos»); se queda así hasta migrar a un sitio con z4stack; preguntó si es mejor dejarlo en SG. (2) Ticket a Sucuri: ENVIADO. (3) Compra de prueba: «no lo veo necesario de momento».
+2. **Preguntar «¿Qué ha respondido Sucuri?»** y, con eso, decidir el filtro. Ningún cambio en producción sin plan y OK.
 3. Registros: firma nueva `web-sg-todas` (la del 22-dic acaba a las 16:34:31); SiteGround guarda 30 días.
 4. Aviso del certificado: `z4-aviso-programado`, `doncopion-cert-sucuri-20270107`, 7-ene-2027 09:36, General, solo a Carlos.
 
 ## Errores del chat anterior, para no repetirlos
 - «950 en 9 minutos» (eran 512), «ninguna otra add-item en 30 días» (miré 20 ficheros), «ya no está en Sucuri» (lo está), «el navegador creíble se saltaría el bloqueo» (no lo llevaba ningún `add-item`), «todas las IP del bot» (consulté 7). En Telegram siguen mal; en los Docs, corregidos.
 - El de fondo: recomendar un bloqueo en una tienda sin probar antes la compra de un cliente.
-- Mío (22-dic, 14:48): di por probable que el bot entró directo y elegí cerrar esa entrada como solución. Los registros lo desmienten.
+- Mío (22-dic, 14:48): di por probable que el bot entró directo y elegí cerrar esa entrada como solución. Los registros lo desmienten. **Orden desde ahora: primero los registros (por dónde entró y qué hizo), después cómo compra un cliente y solo entonces la solución.** (Le dije a Carlos que este orden ya estaba escrito aquí y no lo estaba: añadido el 22-dic, 17:55.)
 
 ## Pendiente de respuesta de Carlos (lo pregunta el chat nuevo, cuando toque)
 - Añadir a la skill `z4-incidente` la medida contra estos errores (tres líneas; y una más: ningún bloqueo en una tienda sin probar antes la compra).
