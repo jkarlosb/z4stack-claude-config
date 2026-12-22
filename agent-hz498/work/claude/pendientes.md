@@ -5,7 +5,8 @@ Plan completo: `staging-hz499/.claude/pendientes.md` → «Alta de `agent-hz498`
 ## Comentador para `agent-claudina@` en los archivos de otra carpeta de Drive (Carlos, 22-dic-2026)
 Sesión de origen: Drive comentador - acceso de Claudina a los archivos de una carpeta · 726589e4, https://claude.ai/code/session_01RiKWLixfy5gArmrXDXYs8w, `claude --resume 726589e4-ba78-5608-acb7-31c89ced9204`.
 - **Problema:** `agent-claudina@` no ve la carpeta `1O2yv2zzCL-QhGyAToUbFxcyOyO6yLb9p` («Item not found», 22-dic, 19:24). **Objetivo:** comentador en todos sus archivos con `~/claude-config/scripts/z4-drive-comentador.gs`, como en 📘 Tecnología el 20-dic.
-- **Espera a Carlos:** lo ejecuta él en script.google.com con `CARPETA_ID` = esa carpeta y primero `PRUEBA = true` (su copia pudo quedarse en `false`); que pase el resumen y diga qué carpeta es (el 20-dic dijo que la de clientes no se pasaba). Última lista: [1].
+- **Espera a Carlos:** lo ejecuta él en script.google.com con `CARPETA_ID` = esa carpeta y primero `PRUEBA = true` (su copia pudo quedarse en `false`); que pase el resumen. **22-dic, 19:3x (qn1):** la carpeta es la de Marketing y Claude puede ver todo; «OK» a ejecutarlo, sin resultado todavía (la carpeta sigue en «Item not found»). Última lista: [2].
+- **Documentado (sugerencia, 22-dic):** Agentes IA → Historial → «Comentador en la carpeta de Marketing: cómo pasar el script por otra carpeta». Falta añadirle el resultado.
 - **Después:** comprobar con `read_doc` → `SUGGESTIONS_INLINE` en un Doc de la carpeta y documentarlo en Agentes IA.
 
 ## Caída del Cloud 1 de SiteGround del 21-dic (16:56-17:24), Corner Salud (VIP) y otras: causa probable, un bot de carrito en doncopion.es; solución por decidir (tarea `20261221-1703-caida-corner-salud`)
