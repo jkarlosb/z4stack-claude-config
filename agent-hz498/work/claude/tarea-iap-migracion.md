@@ -1,6 +1,6 @@
 # Tarea: IAP migración - de Dinahosting a iap-hz512
 
-Chat: «IAP migración - A.4/A.5 y camino al corte» · https://claude.ai/code/session_01RiKWLj9FD2AaQyWfEdUCg6 · `claude --resume 89990c12-1a1a-4ded-abb9-d52fc586d98d`. Creado: 21-dic-2026, 21:3x. Último «Qué necesito de ti» usado: [3].
+Chat: «IAP migración - A.4/A.5 y camino al corte» · https://claude.ai/code/session_01RiKWLj9FD2AaQyWfEdUCg6 · `claude --resume 89990c12-1a1a-4ded-abb9-d52fc586d98d`. Creado: 21-dic-2026, 21:3x. Último «Qué necesito de ti» usado: [7].
 
 ## Objetivo y alcance
 - Llevar www.internationalacademicprograms.es (IAP, VIP n.º 2) de Dinahosting a iap-hz512 con z4stack, sin perder leads. Este chat sigue hasta que esté migrada.
@@ -14,11 +14,6 @@ Chat: «IAP migración - A.4/A.5 y camino al corte» · https://claude.ai/code/s
 
 ## Hecho
 - 21-dic, 21:34-21:36: estado real de iap-hz512 comprobado en solo lectura; plan de A.4/A.5/A.9 escrito en `~/work/iap-hz512/20261210-1233-iap-migracion-z4stack/plan-a4-a5-20261221.md`. Nada cambiado en el servidor.
-
-## Hallazgos del 21-dic
-- 2087 (phpMyAdmin, apagado) acepta conexiones por IPv6 y no por IPv4. Lo cierra ufw; el Edge Firewall de OVH no cubre IPv6.
-- `z4-alta-logs.sh` se pararía aquí: su filtro de contraseñas salta con los logs de nginx y MySQL. La ACL de logs ya existe desde el 14-dic.
-- Disco: 88 GB libres; la cuenta de Dinahosting ocupa 33 GB (19-dic). Tras copiar quedarían unos 55 GB, menos del doble (66) que pide la regla de Carlos del 13-dic.
 
 ## Camino hasta el corte
 1. **Cerrar el servidor** (A.4, A.5, logs, A.9, bloquear ubuntu). Carlos delante; root 1 h.
@@ -45,15 +40,37 @@ Protocolo (22-dic): uno solo, z4stack → «[Proto] deployment» → Opción 1; 
 - Bloque A hecho (14:36-14:39, solo lectura): WordPress 7.2, núcleo intacto, PHP 8.3.38, 33 GB (32 de uploads), 174.183 ficheros, BD 1,6 GB en 80 tablas. Certificado `web-iap-dinahosting` hasta las 16:35 del 22-dic: `web-dina-cert.pub` y `ssh_dina` en la carpeta de la tarea.
 - Leads: diciembre, 4 envíos, 3 con datos de Z4 (3, 18 y 19-dic); el último sin ellos, el 5-dic. Mismo periodo de 2025: 8.
 
-## Comprobado como root el 21-dic, 21:52-21:55 (solo lectura)
-- Reglas de DOCKER-USER válidas (`iptables-restore --test`). 2087 por IPv6: es docker-proxy. PHP 8.3.37, nginx 1.30.9, MySQL 8.4.0; subida máxima 16 MB en PHP y 20 MB en nginx. iap-hz512 llega al SSH de Dinahosting.
-- Origen: el certificado del 21-dic 20:55 caducó a las 21:54; hace falta otro. `authorized_keys` de Dinahosting solo admite agent-hz498 y agent-hz511.
+## 22-dic, 14:4x-14:50 (qn3 y qn4 de Carlos)
+- **Vía libre reglas Z4** al plan [3] (14:4x); la paró con «para» para recordar los puertos; la retoma al confirmar KVM y sesión.
+- Certificado `root-iap` hasta las 17:42 del 22-dic. Alias de Carlos (akuario): `iap-hz512`. Su sesión SSH, abierta a las 14:47:44 (comprobado en el journal). KVM: hoy sin entrada en el journal.
+- Hecho: `z4-logs` instalado y probado (deshacer: `rm /usr/local/sbin/z4-logs /etc/sudoers.d/z4-agent-logs`). Red sin tocar. En Dinahosting solo lectura; `rrsync` existe allí.
+- Skill global de migraciones: la pide Carlos; enseñarle el texto antes de crearla.
+- Contraseña de UpdraftPlus en Migraciones web: borrarla yo como sugerencia y pasarle el enlace para aceptarla.
+- Google Ads de IAP: mirarlo ahora en otro chat, solo lectura; los arreglos en la web, después de la migración (OK de Carlos).
+
+## 22-dic, 14:50-14:53: A.4/A.5 aplicado (Carlos: «lo hacemos sin eso», sin KVM; «cierra ya el 22 y probamos y me voy y te dejo vía libre»)
+- SSH solo en 22512, ufw y DOCKER-USER activos, 2087 cerrado también en IPv6. Carlos entró por el 22512 a las 14:51:45. Copia y `vuelta.sh`/`vuelta-22.sh` en `/root/z4-copias/20261222-migracion/a4a5/`. Vuelta atrás automática cancelada a las 14:54 (Carlos confirmó: por el 22 no, por el 22512 sí).
+- Alias de agent-hz498 en 22512 (copia `~/.ssh/config.bck-20261222-iap22512`).
+- PHP: subidas a 20 MB. Rama de IAP: ad5cc7e, bc108a1 y b5399a0 (los tres cherry-picks), sin push.
+- Migraciones web: la 1.ª contraseña, sugerencia enviada (`#heading=h.3t3vssk0jh75`); la 2.ª (`#heading=h.tdze495pvmx6`), dentro de una sugerencia ajena sin aceptar, falta.
+- Firewall de OVH: lo pone Carlos al final (22512, 80 y 443 SYN; 19 denegar SYN).
+- No bloquear `ubuntu` hasta que Carlos pruebe la KVM.
+
+## 22-dic, 14:54-14:58: VÍA LIBRE (Carlos: «via libre reglas z4!»; «las sugerencias al final») y A.9
+- Límites: no congelar el original, no tocar Cloudflare, no bloquear `ubuntu` (espera a la KVM), no push. Certificados `root-iap` y `web-iap-dinahosting` hasta las 06:53 del 23-dic.
+- Reiniciado dos veces. La 1.ª, nginx (`server`) no volvió: no atiende la parada, Docker lo mata (137) y lo marca parado a mano; con `unless-stopped` no arranca. Arreglado con `restart: always` (84cf88c); la 2.ª, los cuatro contenedores vuelven solos y puertos bien. **Puede pasar en los demás z4stack (PR incluida): decírselo a Carlos; no tocar.**
+
+## 22-dic, 15:00-15:04: copia preparada y redirecciones
+- **Error mío:** al reiniciar `web` a las 14:52, la imagen de WordPress puso su núcleo en `httpdocs` y su instalador quedó abierto a internet hasta las 15:01. Nadie entró (registro de nginx; BD con 0 tablas). Cerrado: 80 y 443 solo desde agent-hz498 y la IP de Carlos (143.131.253.12). **En el corte, reabrir:** copias `*.web-publica` en `/root/z4-copias/20261222-migracion/`.
+- Llave temporal en Dinahosting (solo lectura, solo `www`, solo desde iap-hz512): quitarla al acabar = restaurar `~/.ssh/authorized_keys.z4-20261222`. Privada en iap-hz512, `/root/.ssh/z4-iap-origen`.
+- Programado: ficheros a las 00:30 (iap-hz512, `z4-iap-copia.timer`, log `copia.log`, límite 06:30); BD a las 02:00, tras los ficheros (agent-hz498, `systemctl --user` `z4-iap-bd.timer`, `copia-bd.sh`, log `copia-bd.log`). La estructura (80 tablas) ya entra en MySQL 8.4.
+- Redirecciones: `redirecciones/` (script, map y comparación). Puestas en `conf.d/z4-iap-redirecciones.conf` y `z4custom.d/main_server.location_root.conf` de iap-hz512; ninguna de las dos va en git. Ojo: el original tiene `/pt-br/` hacia el dominio sin barra final, redirección rota de origen.
 
 ## Siguiente paso exacto
-Con la «vía libre»: bloque B (pedir `root-iap` y a Carlos delante para SSH y firewall), C y D. El corte, cuando Carlos diga que está listo.
+1. Comparar `redirecciones/original-20261222.tsv` con `nuevo-20261222.tsv`. 2. Por la mañana: logs de las dos copias; comparar ficheros y BD; wp-config; pruebas; ensayo. 3. Aviso de 45 GB y copias a Drive. 4. Drive: iap-hz512, historial de IAP, Z4 Servers; CLAUDE.md (puerto 22512). 5. Skill de migraciones y mensaje de Google Ads.
 
-## Esperando a Carlos ([3], 22-dic)
-1. Vía libre al plan mejorado. 2. Contraseña de UpdraftPlus escrita en Migraciones web: quitarla. 3. Pocos leads en diciembre: ¿se mira en su propio chat?
+## Esperando a Carlos ([7], 22-dic; se ha ido, vía libre)
+1. Firewall de OVH (22512, 80 y 443 SYN; 19 denegar SYN). 2. KVM y luego bloquear `ubuntu`. 3. TXT del certificado HTTPS. 4. Clave SMTP de avisos en el servidor. 5. Aceptar sugerencias de Migraciones web (falta enviar la 2.ª). 6. OK al texto de la skill. 7. `restart` de nginx en los demás servidores.
 
 ## Documentación en Drive
 Nada nuevo todavía: no se ha cambiado nada. Al ejecutar: iap-hz512, historial de IAP y Z4 Servers.
