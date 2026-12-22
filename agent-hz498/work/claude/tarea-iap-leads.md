@@ -1,6 +1,6 @@
 # Tarea: IAP leads - Google Ads y formularios de diciembre
 
-Chat: «IAP leads - Google Ads y formularios de diciembre · be175fa3» · https://claude.ai/code/session_01RiKWLjuXyvXEYSxD1pe6Q6 · `claude --resume be175fa3-7d03-5c7f-bc22-f0a6f948c36c`. Creado: 22-dic-2026, 15:56. Último «Qué necesito de ti» usado: [5]. **Protocolo:** [Protocolo SEM](https://docs.google.com/document/d/1kGrWKOr2qMDRtQveDK12uNXS2I5FEGmsQ04NUsYhAMs/edit) y [Captcha](https://docs.google.com/document/d/1XK67CBNJz3u3coSVn9xIdDaz10s0nRtHWCnv5v4O0Ro/edit). **Skill:** `z4-sem` (instalada el 22-dic).
+Chat: «IAP leads - Google Ads y formularios de diciembre · be175fa3» · https://claude.ai/code/session_01RiKWLjuXyvXEYSxD1pe6Q6 · `claude --resume be175fa3-7d03-5c7f-bc22-f0a6f948c36c`. Creado: 22-dic-2026, 15:56. Último «Qué necesito de ti» usado: [6]. **Protocolo:** [Protocolo SEM](https://docs.google.com/document/d/1kGrWKOr2qMDRtQveDK12uNXS2I5FEGmsQ04NUsYhAMs/edit) y [Captcha](https://docs.google.com/document/d/1XK67CBNJz3u3coSVn9xIdDaz10s0nRtHWCnv5v4O0Ro/edit). **Skill:** `z4-sem` (instalada el 22-dic).
 
 ## Objetivo y alcance
 - Saber por qué IAP (VIP) recibe menos formularios: ¿llega menos gente o llega igual y no se registra?
@@ -22,14 +22,14 @@ Chat: «IAP leads - Google Ads y formularios de diciembre · be175fa3» · https
 - No explican el hueco: las caídas del 18 al 21-dic (el último real es del 5) ni «Configuración errónea» de Ads (es medición).
 - Precedente (doc SEM, 23-sep-2025): 10 días sin leads por el captcha tras un mantenimiento.
 
-## Medido después (22-dic, 18:21): documentado en Drive (historial de IAP y doc SEM, sugerencias)
+## Medido después (22-dic, 18:21): documentado en Drive (doc SEM, sugerencias)
 - 716 en diciembre: 14 (2024), 9 (2025), 1 (2026); del 6 al 22: 8, 4 y 0. Diciembre es temporada alta (clientes, dic-jun; inversión, sep-jun; baja, jul-ago).
 - Cloudflare, 30 días: 0 envíos bloqueados; ningún 406 ni 429 desde España. La gente de España sigue entrando en las páginas con formulario (muestra).
 - Search Console, 1 al 19-dic: 96 clics frente a 132 en 2025.
 - Ads: **el cambio del 4-dic no parece la causa.** Búsqueda Canadá, 90 clics y 0 formularios en diciembre (se esperaban 1,5; 23 % de que salga 0 por azar). Display: 2.704 € desde sep-2025 y 2 formularios.
 - **Quedan dos explicaciones:** el captcha rechaza a personas, o llega gente menos interesada (con azar).
 
-## Medido con Analytics (22-dic, 19:45): documentado en los dos docs (sugerencias)
+## Medido con Analytics (22-dic, 19:45): documentado en el doc SEM (sugerencias)
 - **La gente llega igual, pero casi nadie empieza el formulario:** del 6 al 21-dic, 15 (2024), 3 (2025) y 2 (2026); media por 16 días, 7,2; con 2 o menos, 9 % de los periodos. Visitas de España a esas páginas: 113, 111, 134. Diciembre de 2025 también se paró desde el día 7 (matiz a «no es mes flojo» de [3]).
 - El captcha no explica que no empiecen; con 2 que empiezan, 0 envíos sale por azar un 17 %.
 - 1 al 21-dic frente a nov: buscador 16/31, Display 75/49, búsqueda de pago 54/60 con la mitad de atención.
@@ -37,7 +37,7 @@ Chat: «IAP leads - Google Ads y formularios de diciembre · be175fa3» · https
 - **Display sale en apps y webs dudosas** (X 1.011 clics; taboolanews.com 893, 134 €; Tinder, Badoo; `lsmagazineimg.com`, 43, no abrirla). Sin exclusiones propias. Datos: `20261222-1556-iap-leads/ads-4.txt`.
 
 ## Siguiente paso exacto
-1. Con las respuestas a [5]: cambiar la clave del captcha con la migración (OK pendiente), rol de lectura en «reCaptchas» y si la investigación se mueve al documento SEM (recomendado). Las sugerencias del historial, las mira Carlos «luego» (no volver a pedirlo). Display: a la lista viva (pendientes → «SEM de IAP: mejoras por hacer»), sin tocar nada.
+1. **Respuestas a [5] (22-dic, 20:2x):** OK a cambiar la clave del captcha con la migración (apuntado en pendientes → «Migración de IAP…»); OK a mover la investigación a SEM: **hecho y cotejado** (45 de 45 párrafos; en el historial web quedan un resumen con enlace y la clave). Lectura en «reCaptchas»: Carlos puso el rol «Lector»; no se ha podido probar porque falta activar la API de reCAPTCHA Enterprise en `backups-automaticos-38732` y saber el ID del proyecto «reCaptchas» (pedido en [6]; recomendado el rol «reCAPTCHA Enterprise Viewer»). Prueba: `lectura-google/recaptcha.py`. Las sugerencias del historial, las mira Carlos «luego» (no volver a pedirlo). Display: a la lista viva (pendientes → «SEM de IAP: mejoras por hacer»), sin tocar nada.
 2. Envío de prueba real: lo hace Carlos con la migración (22-dic: hasta entonces, nada que le llegue a Borja).
 3. Nonce de portada y Canadá móvil después de la 01:00 del 23-dic (viejos: 716 `3d3aaf9233`, 9 `d298509d5e`).
 4. Después de la migración: decidir qué se hace con Display (presupuesto) y volver a mirar cuánta gente empieza el formulario a mediados de enero.
