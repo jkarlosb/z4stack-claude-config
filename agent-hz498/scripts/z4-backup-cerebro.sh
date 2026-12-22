@@ -34,6 +34,10 @@ EXCLUYE=(/home/agent/.claude/plugins /home/agent/.claude/cache /home/agent/.clau
          '/home/agent/work/**/copia'     # copias de webs: su sitio es Drive, no esta copia
          '**/.credentials*' '**/.env' '/etc/ssh/ssh_host_*_key')
 RETENCION=(--keep-daily 7 --keep-weekly 4 --keep-monthly 6 --keep-yearly 1)
+# Agrupar las copias solo por host (22-dic-2026): restic agrupa por defecto por host y rutas, y la ruta del bundle de
+# claude-config (mktemp) cambia cada día, así que cada copia era un grupo distinto: no encontraba la anterior (releía
+# todo), la retención no borraba ninguna y la medida de tamaño leía la primera copia, no la última.
+GRUPO=(--group-by host)
 FICHA=20261214-1900-cerebro-aviso        # aviso en el General del grupo del equipo, como z4-cerebro-aviso
 BANDEJA=/srv/z4-bandeja
 # Tamaño (Carlos, 20-dic-2026, vía A): aviso solo si una copia añade más de MAX_NUEVO o el repo pasa de MAX_TOTAL
@@ -113,7 +117,7 @@ principal() {
 
   # restic devuelve 3 si no pudo leer algún fichero (p. ej. uno que desaparece mientras lee): la copia vale, se avisa.
   local rc=0
-  rs backup --host "$(hostname)" --tag diaria "${excl[@]}" "${rutas[@]}" "$t/claude-config.bundle" \
+  rs backup "${GRUPO[@]}" --host "$(hostname)" --tag diaria "${excl[@]}" "${rutas[@]}" "$t/claude-config.bundle" \
     > "$t/salida" 2>&1 || rc=$?
   tail -n 5 "$t/salida" | logger -t z4-backup-cerebro
   if [ "$rc" -eq 3 ]; then
@@ -122,7 +126,7 @@ principal() {
     false
   fi
 
-  rs forget --host "$(hostname)" "${RETENCION[@]}" | tail -n 3 | logger -t z4-backup-cerebro
+  rs forget "${GRUPO[@]}" --host "$(hostname)" "${RETENCION[@]}" | tail -n 3 | logger -t z4-backup-cerebro
   if [ "$(date +%u)" = 7 ]; then   # domingo: borrar lo que ya no usa ninguna copia y revisar el 5 % de los datos
     rs prune | tail -n 3 | logger -t z4-backup-cerebro
     rs check --read-data-subset=5% | tail -n 3 | logger -t z4-backup-cerebro
@@ -136,7 +140,7 @@ mib() { echo "$(( $1 / 1024 / 1024 )) MiB"; }
 # Mide lo que ha añadido la última copia y lo que ocupa el repo; avisa solo si se sale de lo normal o no puede medir.
 vigila_tamano() {
   local nuevo total
-  nuevo=$(rs snapshots --latest 1 --host "$(hostname)" --json | jq -r '.[0].summary.data_added_packed // empty') || nuevo=
+  nuevo=$(rs snapshots --host "$(hostname)" --json | jq -r 'max_by(.time).summary.data_added_packed // empty') || nuevo=
   total=$(rs stats --mode raw-data --json | jq -r '.total_size // empty') || total=
   if ! [[ $nuevo =~ ^[0-9]+$ && $total =~ ^[0-9]+$ ]]; then
     avisa "Copia de $(hostname) hecha, pero no he podido medir su tamaño. Detalle: journalctl -t z4-backup-cerebro"
