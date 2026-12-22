@@ -165,10 +165,6 @@ Por qué juntos: los mismos scripts y una sola instalación con `z4-tg-instalar`
   - Problema: los formularios de IAP, Corner Salud, Holaducha, Reformado Hogar y Z4 salen por OVH Email Pro; si falla, se pierden leads. El vigía ya está instalado, pero falta probarlo de verdad con Telegram.
   - Objetivo: cerrar esa prueba y que Carlos decida la regla para Zentralita y el latido en Site24x7.
   - Puntero: pendientes → «Vigía de OVH Email Pro: cerrar la prueba y los flecos».
-- **URGENCIAS, solo como sirena** (añadido el 22-dic al final del grupo; lo lleva «Uso del grupo de urgencias · 59f4c3b8»; puesto por confirmar).
-  - Problema: cada caída VIP se habla entera en URGENCIAS y el equipo deja de hacerle caso (21 de 31 mensajes nuestros eran de diagnóstico, del 20 al 22-dic).
-  - Objetivo: allí solo el aviso y la vuelta; lo demás, en un tema del grupo de Claudina. Está preparado y espera el OK de Carlos.
-  - Puntero: pendientes → «URGENCIAS, solo como sirena…».
 
 ## 11. nginx en todos los servidores
 Por qué juntos: el mismo cambio, servidor a servidor. Lo de PR puede ir en «PR con Carlos delante».
