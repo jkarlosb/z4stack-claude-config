@@ -1,6 +1,6 @@
 # Tarea: IAP migración - de Dinahosting a iap-hz512
 
-Chat: «IAP migración - A.4/A.5 y camino al corte» · https://claude.ai/code/session_01RiKWLj9FD2AaQyWfEdUCg6 · `claude --resume 89990c12-1a1a-4ded-abb9-d52fc586d98d`. Creado: 21-dic-2026, 21:3x. Último «Qué necesito de ti» usado: [8].
+Chat: «IAP migración - A.4/A.5 y camino al corte» · https://claude.ai/code/session_01RiKWLj9FD2AaQyWfEdUCg6 · `claude --resume 89990c12-1a1a-4ded-abb9-d52fc586d98d`. Creado: 21-dic-2026, 21:3x. Último «Qué necesito de ti» usado: [9].
 
 ## Objetivo y alcance
 - Llevar www.internationalacademicprograms.es (IAP, VIP n.º 2) de Dinahosting a iap-hz512 con z4stack, sin perder leads. Este chat sigue hasta que esté migrada.
@@ -59,13 +59,13 @@ Protocolo (22-dic): uno solo, z4stack → «[Proto] deployment» → Opción 1; 
 - Redirecciones: `redirecciones/` (script, map y comparación). Puestas en `conf.d/z4-iap-redirecciones.conf` y `z4custom.d/main_server.location_root.conf` de iap-hz512; ninguna de las dos va en git. Ojo: el original tiene `/pt-br/` hacia el dominio sin barra final, redirección rota de origen.
 
 ## 22-dic, 15:05-15:11
-- Redirecciones: 169 de 169 iguales al original; Dinahosting dio 429 y se paró. El resto (314), en `original-resto-20261222.tsv`, una cada 6 s desde las 15:26; se compara con `nuevo-20261222.tsv`.
+- Redirecciones: las 479 rutas distintas (483 reglas, 4 repetidas), iguales al original. Terminado a las 15:59.
 - Avisos de disco y de 40/45 GB instalados (`/etc/cron.d/z4-alertas`), probados; sin credencial no envían.
 - Copias automáticas: servicio `backups` con `--profile backups`; se prueba con la BD real y se activa en el corte. Carpeta de Drive `1wxEmmucJgfyQG6U0FeLZoLhmsAYVdwOo`.
 - **Error mío:** al leer `send-email.sh` salió en el chat, en base64, la clave de servidor@z4studios.es (está escrita en el repo de z4stack). No reproducirla; proponer cambiarla con plan.
 
 ## Siguiente paso exacto
-1. Comparar el resto de redirecciones. 2. Al acabar las copias (aviso en este chat hacia las 02:30; certificados hasta las 06:53): comparar ficheros y BD; wp-config sin mostrarlo; pruebas; formulario; ensayo cronometrado; probar copia a Drive y su restauración. 3. Parar antes del corte.
+1. Al acabar las copias (aviso en este chat hacia las 02:30; certificados hasta las 06:53): comparar ficheros y BD; wp-config sin mostrarlo; pruebas; formulario; ensayo cronometrado; probar copia a Drive y su restauración. 2. Parar antes del corte.
 
 ## 22-dic, 15:56: respuestas de Carlos a [8]
 - **NO** a cambiar la clave de `servidor@z4studios.es` y **NO** a mirar si nginx vuelve en los demás z4stack: no volver a preguntarlo.
