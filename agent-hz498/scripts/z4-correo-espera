@@ -1,0 +1,106 @@
+#!/usr/bin/python3 -I
+# z4-correo-espera — avisa por Telegram cuando llega un correo que se espera (p. ej. la respuesta a un ticket).
+# Pedido por Carlos el 22-dic-2026: «envíame un Telegram cuando llegue, revísalo tú, no al revés» (ticket a Sucuri).
+#
+# Lee z4agente@gmail.com, que recibe copia de lo que entra en tech@ y soporte@, con la llave de SOLO LECTURA del vigía
+# de soporte@ (~/.config/z4-soporte; no escribe en su configuración ni en su estado). Mira también spam y papelera.
+# No responde ni envía correos, y en el Telegram solo pone remitente, asunto y hora: nunca el texto del correo.
+#
+# Uso: z4-correo-espera <nombre> [--seco]      (--seco: dice lo que haría; no envía, no guarda, no para nada)
+# Espera: ~/.config/z4-correo-espera/<nombre>.json con
+#   consulta (búsqueda de Gmail), desde y hasta («AAAA-MM-DD HH:MM», hora de Madrid), ficha (de /srv/z4-bandeja: decide
+#   el grupo), llega y nada (texto del aviso al llegar, y si pasa «hasta» sin que llegue nada).
+# Avisa una vez por correo. Pasado «hasta», avisa si no llegó ninguno y desactiva su temporizador.
+# Si falla Gmail o Telegram: queda en el registro, sale con error y lo reintenta en la pasada siguiente. Si lo que falla
+# es la llave, avisa el vigía de soporte@, que usa la misma.
+# Lo lanza z4-correo-espera@<nombre>.timer (systemd --user de agent), cada 10 minutos de 8:00 a 23:50.
+# Estado: ~/.local/state/z4-correo-espera/<nombre>.json. Registro: journalctl -t z4-correo-espera
+# Instalar: install -m 755 z4-correo-espera ~/.local/bin/ ; install -m 644 z4-correo-espera@.* ~/.config/systemd/user/ ;
+#   systemctl --user daemon-reload && systemctl --user enable --now z4-correo-espera@<nombre>.timer
+# Quitar: systemctl --user disable --now z4-correo-espera@<nombre>.timer y borrar su .json
+import datetime, email.header, json, os, re, subprocess, sys, syslog, urllib.parse, urllib.request
+from zoneinfo import ZoneInfo
+
+CASA = os.path.expanduser('~')
+LLAVE = os.environ.get('Z4_ESPERA_LLAVE', f'{CASA}/.config/z4-soporte')
+CONF = os.environ.get('Z4_ESPERA_CONF', f'{CASA}/.config/z4-correo-espera')
+ESTADO = os.environ.get('Z4_ESPERA_ESTADO', f'{CASA}/.local/state/z4-correo-espera')
+BANDEJA = '/srv/z4-bandeja'
+API = 'https://gmail.googleapis.com/gmail/v1/users/me'
+ALCANCE = 'https://www.googleapis.com/auth/gmail.readonly'
+MADRID = ZoneInfo('Europe/Madrid')
+SECO = '--seco' in sys.argv
+
+def apunta(texto):
+    if SECO: print(f'[registro] {texto}')
+    else: syslog.openlog('z4-correo-espera'); syslog.syslog(texto)
+
+def linea(t, n=150):
+    return re.sub(r'\s+', ' ', re.sub(r'[\x00-\x1f\x7f]', ' ', t or '')).strip()[:n]
+
+def pide(url, datos=None, token=None):
+    cab = {'Authorization': f'Bearer {token}'} if token else {}
+    if datos is not None: datos = urllib.parse.urlencode(datos).encode()
+    with urllib.request.urlopen(urllib.request.Request(url, data=datos, headers=cab), timeout=30) as r:
+        return json.load(r)
+
+def token():
+    c = json.load(open(f'{LLAVE}/cliente.json')); c = c.get('installed') or c
+    o = json.load(open(f'{LLAVE}/oauth.json'))
+    r = pide(c.get('token_uri', 'https://oauth2.googleapis.com/token'), {'client_id': c['client_id'],
+             'client_secret': c['client_secret'], 'refresh_token': o['refresh_token'], 'grant_type': 'refresh_token'})
+    if r.get('scope', ALCANCE).split() != [ALCANCE]: raise RuntimeError('la llave no es de solo lectura')
+    return r['access_token']
+
+def correos(consulta, desde):
+    """Correos de la búsqueda llegados después de «desde», del más antiguo al más nuevo."""
+    t = token()
+    q = urllib.parse.urlencode({'q': f'{consulta} after:{int(desde.timestamp())}', 'includeSpamTrash': 'true', 'maxResults': 20})
+    res = []
+    for m in pide(f'{API}/messages?{q}', token=t).get('messages', []):
+        d = pide(f'{API}/messages/{m["id"]}?format=metadata&metadataHeaders=From&metadataHeaders=Subject', token=t)
+        cab = {h['name'].lower(): str(email.header.make_header(email.header.decode_header(h['value']))) for h in d['payload'].get('headers', [])}
+        res.append({'id': m['id'], 't': int(d['internalDate']) / 1000, 'de': linea(cab.get('from'), 100),
+                    'asunto': linea(cab.get('subject') or '(sin asunto)'), 'spam': 'SPAM' in d.get('labelIds', [])})
+    return sorted(res, key=lambda c: c['t'])
+
+def telegram(nombre, ficha, texto):
+    if SECO: print(f'[telegram → {ficha}]\n{texto}'); return
+    f = f'{BANDEJA}/{datetime.datetime.now(MADRID):%Y%m%d-%H%M%S-%f}-{nombre}-correo-espera.md'
+    with open(f, 'x', encoding='utf-8') as s: s.write(texto + '\n')
+    os.chmod(f, 0o664)
+    r = subprocess.run(['sudo', '-n', '-u', 'tg_puerta', '/usr/local/bin/z4-telegram-enviar', ficha, f],
+                       capture_output=True, text=True, timeout=60)
+    if r.returncode != 0: raise RuntimeError(f'z4-telegram-enviar: {linea(r.stderr, 300)}')
+
+def guarda(ruta, obj):
+    if SECO: return
+    os.makedirs(os.path.dirname(ruta), mode=0o700, exist_ok=True)
+    with open(ruta + '.tmp', 'w', encoding='utf-8') as s: json.dump(obj, s)
+    os.replace(ruta + '.tmp', ruta)
+
+def principal(nombre, ahora=None):
+    ahora = ahora or datetime.datetime.now(MADRID)
+    c = json.load(open(f'{CONF}/{nombre}.json', encoding='utf-8'))
+    desde, hasta = (datetime.datetime.strptime(c[k], '%Y-%m-%d %H:%M').replace(tzinfo=MADRID) for k in ('desde', 'hasta'))
+    ruta = f'{ESTADO}/{nombre}.json'
+    avisados = json.load(open(ruta))['avisados'] if os.path.exists(ruta) else []
+    nuevos = [m for m in correos(c['consulta'], desde) if m['id'] not in avisados]
+    if nuevos:
+        lista = '\n'.join(f'• {datetime.datetime.fromtimestamp(m["t"], MADRID):%d/%m %H:%M} · {m["de"]} · «{m["asunto"]}»'
+                          + (' (estaba en spam)' if m['spam'] else '') for m in nuevos)
+        telegram(nombre, c['ficha'], f'@carlosbernardez\n{c["llega"]}\n\n{lista}')
+        avisados += [m['id'] for m in nuevos]
+        guarda(ruta, {'avisados': avisados})
+        apunta(f'{nombre}: avisado de {len(nuevos)} correo(s)')
+    if ahora > hasta:
+        if not avisados: telegram(nombre, c['ficha'], f'@carlosbernardez\n{c["nada"]}')
+        apunta(f'{nombre}: fin de la espera ({len(avisados)} correos); desactivo el temporizador')
+        if not SECO: subprocess.run(['systemctl', '--user', 'disable', '--now', f'z4-correo-espera@{nombre}.timer'], check=True, timeout=30)
+
+if __name__ == '__main__':
+    args = [a for a in sys.argv[1:] if a != '--seco']
+    if len(args) != 1 or not re.fullmatch(r'[a-z0-9][a-z0-9-]{1,60}', args[0]): sys.exit('uso: z4-correo-espera <nombre> [--seco]')
+    try: principal(args[0])
+    except Exception as e:
+        apunta(f'ERROR: {args[0]}: {type(e).__name__}: {linea(str(e), 300)}'); sys.exit(1)

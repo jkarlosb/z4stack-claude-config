@@ -1,0 +1,8 @@
+# Una pasada de z4-correo-espera para la espera %i. Ver la cabecera del script.
+[Unit]
+Description=Z4: ¿ha llegado el correo que se espera? (%i)
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/bin/z4-correo-espera %i
+TimeoutStartSec=5min

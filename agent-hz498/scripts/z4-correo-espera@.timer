@@ -1,0 +1,11 @@
+# Cada 10 minutos de 8:00 a 23:50, hora del servidor (Madrid). Persistent: si estaba apagado, mira al arrancar.
+[Unit]
+Description=Z4: espera de correo %i, cada 10 minutos
+
+[Timer]
+OnCalendar=*-*-* 08..23:0/10:30
+AccuracySec=5s
+Persistent=true
+
+[Install]
+WantedBy=timers.target
