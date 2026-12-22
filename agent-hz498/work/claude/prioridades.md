@@ -109,6 +109,10 @@ Por qué juntos: Z4 Servers es la lista de webs que hay que recorrer.
   - Problema: Corner Salud (VIP) y al menos otras 8 webs cayeron 28 minutos por falta de CPU y memoria, y no se sabe qué lo provocó; puede repetirse.
   - Objetivo: leer los registros de visitas del 21-dic (disponibles el 22-dic desde las 05:35) y bloquear el origen si es un bot.
   - Puntero: pendientes → «Caída del Cloud 1 de SiteGround del 21-dic (16:56-17:24)…».
+- **Migrar Corner Salud fuera del Cloud 1 de SiteGround** (Carlos, 22-dic, 14:11; estructural; puesto confirmado por Carlos el 22-dic, 14:16, en URGENCIAS).
+  - Problema: Corner Salud (VIP) comparte CPU con doncopion.es, que ya ha tumbado el Cloud entero dos veces; bloquear cada bot es un parche.
+  - Objetivo: un destino donde ninguna otra web la pueda tumbar (¿VPS de OVH?), decidido con un mapa de opciones y migrado sin perder leads, mejor después de IAP.
+  - Puntero: pendientes → «Migrar Corner Salud (VIP) fuera del Cloud 1 de SiteGround…».
 
 ## 9. Agentes nuevos
 Por qué juntos: el mismo patrón (skill ligada a un protocolo de Drive y accesos en solo lectura). Primero SEO y SEM (Carlos, 20-dic, 14:4x: «puesto 8 o 10»; «OK, como lo has puesto»), después el contable (Carlos: «puesto 10-15»).
@@ -307,7 +311,7 @@ Cada uno con su puntero a pendientes. Se retoman cuando Carlos lo diga.
 - **Limpieza del Cerebro de Zerebro.** En pausa hasta el 29-dic; falta comprobar que el aviso del 21-dic llega al General. → «Limpieza del cerebro y aviso para revisarlo».
 
 ## Salido de la lista
-- Id en el título de las sesiones (pendientes → «Id de la sesión a la derecha del título»): cerrado el 22-dic, 14:1x; Carlos lo ha visto en un chat nuevo de la app. Registro en Agentes IA, 22-dic.
+- Id en el título de las sesiones (pendientes, bloque quitado con OK de Carlos, 22-dic): cerrado el 22-dic, 14:1x; Carlos lo ha visto en un chat nuevo de la app. Registro en Agentes IA, 19 y 22-dic.
 - Lo que Carlos aprobó y no se hizo (los 4 de la revisión A; pendientes → «Autorizar a Claude por Telegram con seguridad» → «20-dic, 20:1x-20:2x» y «20-dic, 20:2x»): cerrado el 20-dic, 20:2x, en el chat «Aprobado sin hacer · 626fd4a4». El snippet ya estaba en master; vigía de soporte@ instalado; binlogs de iap-hz512 a 7 días; sin llaves de Maka ni Yago en iap-hz512. Queda: el push de 493a4db y e039707 en iap-hz512 (bloque de IAP, punto 3).
 - Caídas dadas por buenas mirando la portada cacheada (pendientes, bloque quitado): hecho el 20-dic, 15:2x; registro en Agentes IA («Caídas: nunca «funciona» sin comprobar sin caché»). Quitado con OK de Carlos (qn3).
 - Sugerencias invisibles en Docs (pendientes → «Sugerencias invisibles en Google Docs…»): cerrada el 20-dic, 03:5x.

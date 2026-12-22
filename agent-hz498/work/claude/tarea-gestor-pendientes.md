@@ -7,6 +7,7 @@ Llevar la lista de pendientes y su orden (`.claude/prioridades.md`), apuntar lo 
 
 ## Cómo se trabaja aquí (dicho por Carlos)
 - El orden lo decide Carlos; ante la duda, se le pregunta el puesto. Todo pendiente tiene que estar en la lista (20-dic).
+- Lo obvio no se pregunta (22-dic): un bloque ya cerrado y con su registro en Drive se quita y se cuenta; si el puesto le da igual, lo elijo yo.
 - Cada punto empieza por el problema y el objetivo, en una o dos frases (20-dic). Las tareas van agrupadas; ninguna se queda fuera (20-dic).
 - «Ábreme la tarea X»: skill `z4-recuperar-chat`. Chat nuevo, con `z4-abre-chat.sh` (pone el id en el título; última versión de Opus en alto por defecto). Tareas `tg-*`: leer antes el último mensaje de su ficha.
 - Al cambiar la lista: `python3 ~/claude-config/scripts/z4_prioridades.py` (0 sin puntero) y `sync.sh --trozos`, solo lo mío.
