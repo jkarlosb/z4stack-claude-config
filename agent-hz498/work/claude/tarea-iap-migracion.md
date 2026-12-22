@@ -1,6 +1,6 @@
 # Tarea: IAP migración - de Dinahosting a iap-hz512
 
-Chat: «IAP migración - A.4/A.5 y camino al corte» · https://claude.ai/code/session_01RiKWLj9FD2AaQyWfEdUCg6 · `claude --resume 89990c12-1a1a-4ded-abb9-d52fc586d98d`. Creado: 21-dic-2026, 21:3x. Último «Qué necesito de ti» usado: [2].
+Chat: «IAP migración - A.4/A.5 y camino al corte» · https://claude.ai/code/session_01RiKWLj9FD2AaQyWfEdUCg6 · `claude --resume 89990c12-1a1a-4ded-abb9-d52fc586d98d`. Creado: 21-dic-2026, 21:3x. Último «Qué necesito de ti» usado: [3].
 
 ## Objetivo y alcance
 - Llevar www.internationalacademicprograms.es (IAP, VIP n.º 2) de Dinahosting a iap-hz512 con z4stack, sin perder leads. Este chat sigue hasta que esté migrada.
@@ -37,17 +37,23 @@ Chat: «IAP migración - A.4/A.5 y camino al corte» · https://claude.ai/code/s
 
 ## Plan presentado (21-dic, espera OK)
 `~/work/iap-hz512/20261210-1233-iap-migracion-z4stack/plan-migracion-iap-20261221.md` (bloques A a F); el detalle de SSH y firewall, en `plan-a4-a5-20261221.md`.
-Protocolo base: z4stack → «[Proto] deployment» → Opción 1 + Migraciones web → «Mover una web… con acceso SSH». Propuesta: apartado nuevo ahí («De un hosting compartido a z4stack»), sin documento nuevo; y una skill después.
+Protocolo (22-dic): uno solo, z4stack → «[Proto] deployment» → Opción 1; el cambio de IP, con Migraciones web → «Mover una web… con acceso SSH» → Producción. Carlos no quiere documento ni apartado específico.
+
+## 22-dic (qn2 de Carlos)
+- Protocolo nuevo: **NO** («quiero algo más genérico»). Plan: «Tiene buena pinta, de momento OK a la espera de que hagas un análisis nuevo por si hay mejoras». La frase de vía libre, aún no.
+- Análisis hecho: apartado «Mejoras del 22-dic» del plan. Lo principal: el original es MariaDB 11.4.13 (el stack, MySQL 8.4.0); 483 redirecciones en `.htaccess`; certificado por DNS (TXT de Carlos); subidas a 20 MB; ensayo general cronometrado.
+- Bloque A hecho (14:36-14:39, solo lectura): WordPress 7.2, núcleo intacto, PHP 8.3.38, 33 GB (32 de uploads), 174.183 ficheros, BD 1,6 GB en 80 tablas. Certificado `web-iap-dinahosting` hasta las 16:35 del 22-dic: `web-dina-cert.pub` y `ssh_dina` en la carpeta de la tarea.
+- Leads: diciembre, 4 envíos, 3 con datos de Z4 (3, 18 y 19-dic); el último sin ellos, el 5-dic. Mismo periodo de 2025: 8.
 
 ## Comprobado como root el 21-dic, 21:52-21:55 (solo lectura)
 - Reglas de DOCKER-USER válidas (`iptables-restore --test`). 2087 por IPv6: es docker-proxy. PHP 8.3.37, nginx 1.30.9, MySQL 8.4.0; subida máxima 16 MB en PHP y 20 MB en nginx. iap-hz512 llega al SSH de Dinahosting.
 - Origen: el certificado del 21-dic 20:55 caducó a las 21:54; hace falta otro. `authorized_keys` de Dinahosting solo admite agent-hz498 y agent-hz511.
 
 ## Siguiente paso exacto
-1. Con el certificado `web-iap-dinahosting`: bloque A (inventario del original, solo lectura). 2. Con la «vía libre»: bloques B, C y D. El corte, cuando Carlos diga que está listo.
+Con la «vía libre»: bloque B (pedir `root-iap` y a Carlos delante para SSH y firewall), C y D. El corte, cuando Carlos diga que está listo.
 
-## Esperando a Carlos ([2], 21-dic)
-1. OK al plan. 2. OK al apartado nuevo del protocolo. 3. Certificado de Dinahosting. 4. Skill, después de la migración.
+## Esperando a Carlos ([3], 22-dic)
+1. Vía libre al plan mejorado. 2. Contraseña de UpdraftPlus escrita en Migraciones web: quitarla. 3. Pocos leads en diciembre: ¿se mira en su propio chat?
 
 ## Documentación en Drive
 Nada nuevo todavía: no se ha cambiado nada. Al ejecutar: iap-hz512, historial de IAP y Z4 Servers.
