@@ -18,3 +18,5 @@ description: Subir a Google Drive una copia de una web de Z4 (antes de un cambio
 **No vale para una web hackeada o sospechosa:** su copia no entra en agent-hz498 ni en staging (global, sección H).
 
 **Antes de dar la copia por buena:** los md5 iguales dicen que se subió entera, no que se pueda restaurar. Si no se ha probado a restaurarla, se dice.
+
+**Leer una copia grande para comprobarla:** primero con un fichero pequeño y mirando `df -h` mientras corre. Si es con `docker run`, siempre `--log-driver none`: Docker guarda en disco todo lo que sale por pantalla. (22-dic-2026: 54 GB de registro llenaron iap-hz512.)
