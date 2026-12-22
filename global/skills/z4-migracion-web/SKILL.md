@@ -1,0 +1,23 @@
+---
+name: z4-migracion-web
+description: Migrar o mover una web de Z4 de un servidor u hosting a otro (también a z4stack, un cambio de proveedor o de IP) - qué protocolos de Drive leer, qué comprobar antes, la copia, las pruebas, el corte y la vuelta atrás. Úsala siempre que se hable de migrar, mover, trasladar o cambiar de servidor una web, antes de proponer el plan, y al retomar una migración a medias.
+---
+
+# Migrar una web
+**Los pasos viven en Drive; se leen enteros, con sus enlaces, antes del plan:**
+1. Destino con z4stack: [z4stack](https://docs.google.com/document/d/1zjYVqCUAz22FmiwzTeQGCyF6rxnRgGojYRnCgbSCmUs) → «[Proto] Cómo hacer el deployment de z4stack» → «Opción 1» (stack vacío para una web ya creada).
+2. Copia y cambio de IP: [Migraciones web](https://docs.google.com/document/d/1nTrFYUfn0PGmAVBxnqNR_J7pSmQ5MigSsD1-cvWYsRk) → «Mover una web de un server a otro (migración) con acceso SSH» → «Pasos finales» → «Producción».
+3. Servidor nuevo: [Protocolo de alta](https://docs.google.com/document/d/1D6YHZltvRB799abeK1seFcOSpnzEvn4syi4x-4xlu-0/edit). Base de datos grande: [MySQL](https://docs.google.com/document/d/1XEy_IF3A_aNlavZvAsXsYu_TnPc315Ybaq1liWMWFeM).
+
+**Lo que se olvida (IAP, dic-2026):**
+- Antes de cada fase, decir a Carlos sus pasos: sesión SSH abierta, KVM, firewall del proveedor, firmas.
+- Destino cerrado al público (80 y 443) hasta el corte: un WordPress vacío deja su instalador abierto.
+- Inventario del original en solo lectura: tamaño, versiones de PHP y de la base de datos, límite de subida, cron, redirecciones.
+- nginx no lee `.htaccess`: traducir redirecciones y protecciones, y comparar cada URL con la original, despacio.
+- MariaDB a MySQL: quitar la primera línea del volcado y probar antes solo la estructura.
+- Reiniciar el servidor y ver que vuelven todos los contenedores.
+- La copia, de noche y con límite de velocidad; vigilar que la web original no se ralentiza.
+
+**Corte:** fecha de Carlos; ensayo cronometrado antes; congelar la edición; última copia; comparar; IP en Cloudflare, la cambia Carlos; certificado; formulario, correo y Analytics (no perder ningún lead). La vuelta atrás, escrita antes de empezar.
+
+**Después:** copias automáticas, Site24x7, `z4-servicios-contratados`, documentación, quitar las llaves temporales; el hosting antiguo, intacto un par de semanas y luego `z4-baja-web`.

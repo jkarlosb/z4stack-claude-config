@@ -14,7 +14,7 @@ Listado oficial de todos los servidores de Z4: [Z4 Servers](https://docs.google.
 | `resources-hz458` | `resources-hz458/` | `resources-hz458` | `resources-hz458-root` |
 | `z4studios-com-hz455` | `z4studios-com-hz455/` | `z4studios-com-hz455` | `z4studios-com-hz455-root` |
 | `pr-diazaparicio-hz441` | `pr-diazaparicio-hz441/` | `pr-diazaparicio-hz441` (certificado hasta el 11-ene-2027) | `pr-diazaparicio-hz441-root` (solo CA de fichero) |
-| `iap-hz512` | `iap-hz512/` | `iap-hz512` (puerto 22 hasta A.4; luego 22512) | `iap-hz512-root`; `agent-web`: `iap-hz512-web` |
+| `iap-hz512` | `iap-hz512/` | `iap-hz512` (puerto 22512) | `iap-hz512-root`; `agent-web`: `iap-hz512-web` |
 | `pr-blogelcerebrodeaparicio-hz438` (blog Joomla, DO) | `pr-blogelcerebrodeaparicio-hz438/` | `pr-blogelcerebrodeaparicio-hz438` (`agent-blogcerebro` hasta el 5-ene-2027; alta del 20-dic-2026) | `pr-blogelcerebrodeaparicio-hz438-root` (`root-blogcerebro`) |
 
 - Certificados en `~/.ssh/*-cert.pub` (`ssh-keygen -Lf` para ver la caducidad); solo valen desde 54.38.78.60. `agent-*`: hasta el 5-ene-2027. `root-*`: Carlos los firma por tarea, con la duración que decida (yo la propongo).

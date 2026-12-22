@@ -67,8 +67,13 @@ Protocolo (22-dic): uno solo, z4stack → «[Proto] deployment» → Opción 1; 
 ## Siguiente paso exacto
 1. Comparar el resto de redirecciones. 2. Al acabar las copias (aviso en este chat hacia las 02:30; certificados hasta las 06:53): comparar ficheros y BD; wp-config sin mostrarlo; pruebas; formulario; ensayo cronometrado; probar copia a Drive y su restauración. 3. Parar antes del corte.
 
-## Esperando a Carlos ([8], 22-dic; vía libre)
-1. Firewall de OVH. 2. KVM (luego, bloquear `ubuntu`). 3. Aceptar sugerencias de Migraciones web. 4. Texto de la skill (`docs/borrador-skill-z4-migracion-web.md`). 5. Credencial de avisos y clave expuesta. 6. nginx que no vuelve en los demás z4stack. 7. CLAUDE.md (puerto 22512) y celdas de Z4 Servers. 8. Abrir el chat de Google Ads (`docs/mensaje-chat-google-ads.md`). 9. TXT del certificado, más adelante. 10. Push de la rama de IAP.
+## 22-dic, 15:56: respuestas de Carlos a [8]
+- **NO** a cambiar la clave de `servidor@z4studios.es` y **NO** a mirar si nginx vuelve en los demás z4stack: no volver a preguntarlo.
+- Hecho: credencial de avisos en iap-hz512 (prueba enviada a tech@, aceptada por el servidor de correo); skill `z4-migracion-web` creada y probada en una sesión nueva; puerto 22512 en Z4 Servers y en los CLAUDE.md. Las sugerencias de UpdraftPlus, aceptadas por Carlos.
+- Mantener los datos al día (puertos, celdas de Z4 Servers) no se pregunta: «debemos tener tood bien actualizado».
+
+## Tareas de Carlos (ya dichas; no volver a pedirlas hasta que hagan falta)
+Firewall de OVH; probar la KVM (luego bloqueo `ubuntu`); abrir el chat de Google Ads; más adelante, TXT del certificado y push de la rama de IAP.
 
 ## Documentación en Drive
-22-dic: iap-hz512 (entrada `#heading=h.nf5wzgtezi29` y línea «Red» en Configuración) e historial de IAP (sugerencia, arriba del todo). Falta Z4 Servers (OK de Carlos).
+22-dic: iap-hz512 (entrada `#heading=h.nf5wzgtezi29` y línea «Red» en Configuración) e historial de IAP (sugerencia, arriba del todo). Z4 Servers, al día (C37, Q37 y R37).
