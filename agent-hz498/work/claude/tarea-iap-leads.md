@@ -1,6 +1,6 @@
 # Tarea: IAP leads - Google Ads y formularios de diciembre
 
-Chat: «IAP leads - Google Ads y formularios de diciembre · be175fa3» · https://claude.ai/code/session_01RiKWLjuXyvXEYSxD1pe6Q6 · `claude --resume be175fa3-7d03-5c7f-bc22-f0a6f948c36c`. Creado: 22-dic-2026, 15:56. Último «Qué necesito de ti» usado: [2].
+Chat: «IAP leads - Google Ads y formularios de diciembre · be175fa3» · https://claude.ai/code/session_01RiKWLjuXyvXEYSxD1pe6Q6 · `claude --resume be175fa3-7d03-5c7f-bc22-f0a6f948c36c`. Creado: 22-dic-2026, 15:56. Último «Qué necesito de ti» usado: [3]. **Protocolo:** los de SEM, sin acceso (pedidos en [3]). **Skill:** no hay; propuesta en `~/work/iap-hz512/20261222-1556-iap-leads/propuesta-skill-z4-sem.md`.
 
 ## Objetivo y alcance
 - Saber por qué IAP (VIP) recibe menos formularios: ¿llega menos gente o llega igual y no se registra?
@@ -8,7 +8,7 @@ Chat: «IAP leads - Google Ads y formularios de diciembre · be175fa3» · https
 
 ## Medido (22-dic, hasta las 16:18)
 - **Error corregido:** «noviembre 40 frente a 12» no era comparable (22 de los 40 eran del 9, entonces boletín). Bajón claro: diciembre.
-- **716 sin pruebas de Z4.** 2025: oct 21, nov 15, dic 9 (8 hasta el 22). 2026: ene 21, feb 9, mar 18, abr 8, may 5, jun 5, jul 7, ago 11, sep 12, oct 20, nov 11, **dic 1 (5-dic)**. 17 días sin ninguno; hueco mayor desde el 1-oct, 8 días (31-oct a 8-nov). Pruebas de Z4: 3, 18 y 19-dic, entraron.
+- **716 sin pruebas de Z4.** 2025: oct 21, nov 15, dic 9 (8 hasta el 22). 2026: ene 21, feb 9, mar 18, abr 8, may 5, jun 5, jul 7, ago 11, sep 12, oct 20, nov 11, **dic 1 (5-dic)**. 17 días sin ninguno; hueco mayor desde el 1-oct, 8 días; **desde 2024 los hay de 35, 26, 22, 18 y 15 (error mío en [2]: «no parece casualidad» solo miraba desde octubre)**. Pruebas de Z4: 3, 18 y 19-dic, entraron.
 - **Formulario 9** (portada y 4 páginas de país): 41 en total, último el 16-sep; solo 3 con todos los campos. Casi no se usa.
 - País: opciones guardadas iguales al HTML en los dos. Descartado.
 - Vistas del 716 (contador, puede incluir robots): nov 72/día, dic 85/día.
@@ -22,18 +22,25 @@ Chat: «IAP leads - Google Ads y formularios de diciembre · be175fa3» · https
 - No explican el hueco: las caídas del 18 al 21-dic (el último real es del 5) ni «Configuración errónea» de Ads (es medición).
 - Precedente (doc SEM, 23-sep-2025): 10 días sin leads por el captcha tras un mantenimiento.
 
-## Siguiente paso exacto
-1. Con OK: token `~/.config/z4/cloudflare-iap-lectura` para ver visitas por día y bloqueos de Cloudflare (hasta donde llegue el plan).
-2. Con acceso de lectura (GA4, Search Console, Ads): sesiones y clics por campaña, página y dispositivo, 1-oct a 22-dic, 2026 frente a 2025; clics en teléfono y correo por día.
-3. Con OK: un envío de prueba de verdad, desde un móvil y entrando como un visitante de anuncio.
-4. Nonce de portada y Canadá móvil después de la 01:00 del 23-dic (viejos: 716 `3d3aaf9233`, 9 `d298509d5e`).
+## Medido después (22-dic, 18:21): documentado en Drive (historial de IAP y doc SEM, sugerencias)
+- 716 en diciembre: 14 (2024), 9 (2025), 1 (2026); del 6 al 22: 8, 4 y 0. Diciembre es temporada alta (clientes, dic-jun; inversión, sep-jun; baja, jul-ago).
+- Cloudflare, 30 días: 0 envíos bloqueados; ningún 406 ni 429 desde España. La gente de España sigue entrando en las páginas con formulario (muestra).
+- Search Console, 1 al 19-dic: 96 clics frente a 132 en 2025.
+- Ads: **el cambio del 4-dic no parece la causa.** Búsqueda Canadá, 90 clics y 0 formularios en diciembre (se esperaban 1,5; 23 % de que salga 0 por azar). Display: 2.704 € desde sep-2025 y 2 formularios.
+- **Quedan dos explicaciones:** el captcha rechaza a personas, o llega gente menos interesada (con azar).
 
-## Accesos (documentación oficial, 22-dic)
-- La API de Ads ya no pide developer token (desde el 9-sep-2026): va por proyecto de Google Cloud, nivel Explorer para cuentas reales; admite cuenta de servicio como usuario. Si vale «solo lectura», sin confirmar.
-- Search Console: basta «Restringido»; solo un propietario añade usuarios. Hay avisos de usuarios (último, 14-sep-2026) de que GA4 y Search Console rechazan cuentas de servicio nuevas.
+## Siguiente paso exacto
+1. Con las respuestas a [3]: puntuaciones de reCAPTCHA (nov y dic), número de propiedad de GA4, comentador en los protocolos de SEM y OK a la skill.
+2. Envío de prueba real: lo hace Carlos con la migración (22-dic: hasta entonces, nada que le llegue a Borja).
+3. Nonce de portada y Canadá móvil después de la 01:00 del 23-dic (viejos: 716 `3d3aaf9233`, 9 `d298509d5e`).
+4. Después de la migración: decidir qué se hace con Display.
+
+## Accesos (probados el 22-dic, solo lectura; scripts en `20261222-1556-iap-leads/lectura-google/`)
+- Search Console, Ads y Cloudflare funcionan. Ads está dado en la gestora de Z4: se ven las 20 cuentas; solo se lee IAP (8152899780). GA4 responde, falta el número de propiedad.
 - Docs SEM (con sugerencias) y Consultoría (historial vacío), leídos el 22-dic. La documentación interna de IAP (34 MB), por partes y sin saber si tiene sugerencias.
 
 ## Aprobado por Carlos (22-dic, respuesta a [1])
 - 1: OK a leer en Dinahosting con el certificado de la migración (hasta las 06:53 del 23-dic): envíos sin datos personales, configuración de los formularios y registros. Solo lectura.
 - 2: en vez de pedir capturas a Aida, prefiere acceso de solo lectura para Claude en Search Console, Google Ads y GA4. El mensaje a Aida no se ha enviado.
 - 3: dado acceso de comentador a los documentos pedidos (SEM y Consultoría). Leídos.
+- Respuesta a [2]: OK a usar la clave de la cuenta de servicio (GA4, Search Console y Ads de IAP) y la de Cloudflare de IAP, solo para visitas y bloqueos. La prueba de envío la hace Carlos, no antes de la migración si se puede.
