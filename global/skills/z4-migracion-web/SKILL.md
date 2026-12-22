@@ -18,6 +18,8 @@ description: Migrar o mover una web de Z4 de un servidor u hosting a otro (tambi
 - Reiniciar el servidor y ver que vuelven todos los contenedores.
 - La copia, de noche y con límite de velocidad; vigilar que la web original no se ralentiza.
 
+**El plan lleva una tabla «Fuera del protocolo»** (qué dice, qué se propone y por qué), y Carlos la aprueba antes de empezar.
+
 **Corte:** fecha de Carlos; ensayo cronometrado antes; congelar la edición; última copia; comparar; IP en Cloudflare, la cambia Carlos; certificado; formulario, correo y Analytics (no perder ningún lead). La vuelta atrás, escrita antes de empezar.
 
 **Después:** copias automáticas, Site24x7, `z4-servicios-contratados`, documentación, quitar las llaves temporales; el hosting antiguo, intacto un par de semanas y luego `z4-baja-web`.

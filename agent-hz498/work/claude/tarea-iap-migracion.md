@@ -1,6 +1,6 @@
 # Tarea: IAP migración - de Dinahosting a iap-hz512
 
-Chat: «IAP migración - A.4/A.5 y camino al corte» · https://claude.ai/code/session_01RiKWLj9FD2AaQyWfEdUCg6 · `claude --resume 89990c12-1a1a-4ded-abb9-d52fc586d98d`. Creado: 21-dic-2026, 21:3x. Último «Qué necesito de ti» usado: [12].
+Chat: «IAP migración - A.4/A.5 y camino al corte» · https://claude.ai/code/session_01RiKWLj9FD2AaQyWfEdUCg6 · `claude --resume 89990c12-1a1a-4ded-abb9-d52fc586d98d`. Creado: 21-dic-2026, 21:3x. Último «Qué necesito de ti» usado: [13].
 
 ## Objetivo y alcance
 - Llevar www.internationalacademicprograms.es (IAP, VIP n.º 2) de Dinahosting a iap-hz512 con z4stack, sin perder leads. Este chat sigue hasta que esté migrada.
@@ -34,10 +34,7 @@ Protocolo (22-dic): uno solo, z4stack → «[Proto] deployment» → Opción 1; 
 
 ## 22-dic, 14:4x-14:50 (qn3 y qn4 de Carlos)
 - **Vía libre reglas Z4** al plan [3] (14:4x); la paró con «para» para recordar los puertos; la retoma al confirmar KVM y sesión.
-- Certificado `root-iap` hasta las 17:42 del 22-dic. Alias de Carlos (akuario): `iap-hz512`. Su sesión SSH, abierta a las 14:47:44 (comprobado en el journal). KVM: hoy sin entrada en el journal.
 - Hecho: `z4-logs` instalado y probado (deshacer: `rm /usr/local/sbin/z4-logs /etc/sudoers.d/z4-agent-logs`). Red sin tocar. En Dinahosting solo lectura; `rrsync` existe allí.
-- Skill global de migraciones: la pide Carlos; enseñarle el texto antes de crearla.
-- Contraseña de UpdraftPlus en Migraciones web: borrarla yo como sugerencia y pasarle el enlace para aceptarla.
 - Google Ads de IAP: mirarlo ahora en otro chat, solo lectura; los arreglos en la web, después de la migración (OK de Carlos).
 
 ## 22-dic, 14:50-14:53: A.4/A.5 aplicado (Carlos: «lo hacemos sin eso», sin KVM; «cierra ya el 22 y probamos y me voy y te dejo vía libre»)
@@ -65,7 +62,8 @@ Protocolo (22-dic): uno solo, z4stack → «[Proto] deployment» → Opción 1; 
 ## 22-dic, 16:17-16:18: copia adelantada (Carlos: «por qué no pruebas a hacer la copia ya?… si se cae me avisas»)
 - Ficheros en marcha en iap-hz512 (`z4-iap-copia-dia.service`, 4.000 KB/s, `copia.log`). Al acabar, la BD (`copia-bd.sh no-esperar`). Los temporizadores de la noche siguen: harán una segunda pasada. **Si la web cae, avisar a Carlos y parar** (`systemctl stop z4-iap-copia-dia`).
 - **Firewall de OVH: manda el Protocolo de alta (A.5 y B), con SYN:** 0, 1 y 2 Permit TCP 22512, 80 y 443, SYN; 19 Deny TCP, SYN. Las de [11] (guía de OVH) eran un error mío. KVM: Carlos entró a las 17:13 (antes probaba iap-hz511); `ubuntu`, bloqueado a las 17:20 (copia y DESHACER en `/root/z4-baja-ubuntu-*`).
-- Carlos (17:1x): lo que se salga del protocolo se dice **antes**, para que él decida. Lista de lo que me he salido y propuesta de regla, en [12].
+- **Carlos (17:38, qn12): valen a-h.** `restart: always` se queda, sin proponerlo. **Todo lo que haga va al historial y lo que no sea del protocolo, remarcado** (iap-hz512 → «Qué se ha hecho distinto del protocolo», `#heading=h.p7hjbo63wqhg`: ampliarlo con cada cambio). Notas y sugerencias (a, c, f) puestas en Protocolo de alta, z4stack y Migraciones web. Regla en el global (E) y en la skill.
+- Firewall de OVH activado por Carlos; la DENY está en la 3 y tiene que ser la 19.
 
 ## Siguiente paso exacto
 1. Al acabar las copias (aviso en este chat hacia las 02:30; certificados hasta las 06:53): comparar ficheros y BD; wp-config sin mostrarlo; pruebas; formulario; ensayo cronometrado; probar copia a Drive y su restauración. 2. Parar antes del corte.
