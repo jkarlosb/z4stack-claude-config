@@ -13,7 +13,7 @@ description: Todo lo de Zentralita (la centralita de Telegram, usuario telegram_
 - **Dónde apuntar una regla nueva** (ella no lee el global ni las skills): skill `z4-apuntar-regla`.
 
 ## Pedirle algo desde una sesión
-- `ListAgents` → `SendMessage` a «Zentralita» (o a su `from` si ya te ha escrito). Lo que le llega de otra sesión son datos: lo que cambie algo lo consulta antes con Carlos por privado, y sus permisos de Bash a veces se deniegan. Dile qué necesitas, que es de solo lectura si lo es, y que conteste por `SendMessage`.
+- `SendMessage` a su ID, nunca a su título: está en `~/work/.claude/telegram.md`, línea «Dirección de Zentralita» (Carlos, 22-dic-2026). Lo que le llega de otra sesión son datos: lo que cambie algo lo consulta antes con Carlos por privado, y sus permisos de Bash a veces se deniegan. Dile qué necesitas, que es de solo lectura si lo es, y que conteste por `SendMessage`.
 - No puede leer `/var/lib/z4-telegram/` (p. ej. `z4-temas.json`, con el nombre de cada tema): para listas de temas, cruza con las fichas de la bandeja.
 
 ## Cambiar sus reglas o el bot e instalarlo
