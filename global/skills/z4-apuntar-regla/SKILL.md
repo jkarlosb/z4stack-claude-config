@@ -1,6 +1,6 @@
 ---
 name: z4-apuntar-regla
-description: Decidir dónde se apunta una regla o instrucción nueva de Z4 (CLAUDE.md global, Zentralita, skill, work, servidor, telegram.md, hechos, pendientes o memoria) y enseñar el cambio con su diff y el porqué del sitio. Úsala siempre antes de escribir, mover o proponer una regla - cuando Carlos, Aida o Nuria digan «apunta que…», «a partir de ahora…», «es una regla», o cuando la regla sea idea tuya.
+description: Decidir dónde se apunta una regla o instrucción nueva de Z4 (CLAUDE.md global, Zentralita, skill, work, servidor, telegram.md, hechos, pendientes o memoria) y enseñar el cambio con su diff y el porqué del sitio. Úsala siempre antes de escribir, mover o proponer una regla - cuando Carlos, Aida o Nuria digan «apunta que…», «a partir de ahora…», «es una regla», o cuando la regla sea idea tuya, también la medida que propones tras un error tuyo.
 ---
 
 # Antes de apuntar una regla
@@ -11,5 +11,10 @@ description: Decidir dónde se apunta una regla o instrucción nueva de Z4 (CLAU
    - Skill `z4-*`: lo que sí tiene un disparador claro. Es la opción por defecto: el global ya es demasiado largo (Carlos, 17-dic-2026).
    - CLAUDE.md de Zentralita (`claude-config/agent-hz498/telegram/centralita/`): ella no lee el global ni estas skills.
    - `work/CLAUDE.md` o el de un servidor; `work/.claude/telegram.md` (solo tareas de Telegram); hechos o pendientes; la memoria.
-2. **Al enseñarla:** el diff, quién tiene que cumplirla (Zerebro, Zentralita o los dos), el sitio elegido y por qué no los otros que encajaban.
-3. **Después:** `sync.sh` (sección P del global). Si es una skill, probar en una sesión nueva que se activa.
+2. **Si el sitio es el global (o el CLAUDE.md de un proyecto), antes de proponerlo, mide si ya está sobrecargado** (Carlos, 22-dic-2026: «que cada vez que metas algo en el global pienses primero si no está ya muy sobrecargado respecto a las guidelines que haya en cada momento»):
+   - `wc -lm ~/.claude/CLAUDE.md` frente a lo que diga **ese día** la [guía de Anthropic](https://code.claude.com/docs/en/memory#write-effective-instructions): se lee, no se cita de memoria. El 22-dic-2026: menos de 200 líneas por fichero («Longer files consume more context and reduce adherence») y aviso a partir de 40.000 caracteres; el global tenía 260 líneas y 75.866.
+   - Si se pasa: el texto va a una skill (una que ya exista, si encaja) y en el global queda, como mucho, una frase que la dispara. Si no tiene un disparador claro y de verdad hace falta en cada mensaje, entra igual, lo más corta posible, y lo digo.
+   - Busca en el global qué dice ya sobre lo mismo y júntalo, para que el cambio no lo haga crecer. Sin perder nada: manda «Recortar o mover lo que ya está en las instrucciones» (global, sección P).
+   - Al enseñar el diff, las cifras: líneas y caracteres, antes y después.
+3. **Al enseñarla:** el diff, quién tiene que cumplirla (Zerebro, Zentralita o los dos), el sitio elegido y por qué no los otros que encajaban.
+4. **Después:** `sync.sh` (sección P del global). Si es una skill, probar en una sesión nueva que se activa.
