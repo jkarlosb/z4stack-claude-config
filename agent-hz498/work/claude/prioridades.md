@@ -68,9 +68,9 @@ Por qué juntos: es el mismo riesgo (si cae el servidor de Claude, se pierde tod
   - Problema: todo Claude vive en agent-hz498; si cae, se pierden las sesiones y los accesos aunque haya copia.
   - Objetivo: servidor de reserva agent-hz511. Esperan 6 respuestas de Carlos.
   - Puntero: pendientes → «Contingencia y mudanza a agent-hz511» → relevo del 10-dic. Los `agent-*` caducan el 5-ene (hay un aviso el 28-dic). Con esto va el respaldo de `claude-config` frente a un force push desde un hz498 comprometido (pendientes → «Alta de agent-hz498: avance»).
-- **Copia de agent-hz498: corrección del script (falso aviso de tamaño y retención que no borra)** (22-dic; puesto por confirmar con Carlos).
-  - Problema: la copia diaria avisa de «1224 MiB» cada noche cuando añade ~26 MiB, no encuentra la copia anterior y su retención nunca borra nada (el repo crecería sin límite). Error del script de Claude.
-  - Objetivo: que Carlos instale la corrección ya probada y comprobar la copia siguiente.
+- **Copia de agent-hz498: comprobar la corrección del script** (22-dic; puesto elegido por Claude: Carlos, «Decide tú»).
+  - Problema: la copia avisaba cada noche de «1224 MiB» que no eran reales y su retención no borraba nada. La corrección está instalada desde el 22-dic, pero falta verla en una copia real.
+  - Objetivo: ver que la copia de las 03:41 del 23-dic no avisa y cerrar.
   - Puntero: pendientes → «Copia de agent-hz498: falso aviso de tamaño y retención que no borra».
 
 ## 5. Copia de seguridad automática de la documentación de Drive (puesto de Carlos, 21-dic, qn11)
