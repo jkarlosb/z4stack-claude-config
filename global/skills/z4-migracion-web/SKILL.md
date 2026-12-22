@@ -17,6 +17,8 @@ description: Migrar o mover una web de Z4 de un servidor u hosting a otro (tambi
 - MariaDB a MySQL: quitar la primera línea del volcado y probar antes solo la estructura.
 - Reiniciar el servidor y ver que vuelven todos los contenedores.
 - La copia, de noche y con límite de velocidad; vigilar que la web original no se ralentiza.
+- Antes de bloquear la web original: avisar a quien la edita y comprobar qué URL mira el monitor; si el bloqueo la afecta, cambiarla o pausarlo. En el historial de Site24x7 no pueden quedar caídas que no son reales (Carlos, 22-dic-2026: el corte de IAP bloqueó la página de acceso, que es la que mira el monitor, y saltó una falsa urgencia).
+- Para probar la web nueva desde el Mac: Chrome con `--host-resolver-rules`, no `/etc/hosts` (Carlos, 22-dic-2026).
 
 **El plan lleva una tabla «Fuera del protocolo»** (qué dice, qué se propone y por qué), y Carlos la aprueba antes de empezar.
 
