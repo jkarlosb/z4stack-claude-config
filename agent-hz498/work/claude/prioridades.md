@@ -113,6 +113,10 @@ Por qué juntos: Z4 Servers es la lista de webs que hay que recorrer.
   - Problema: Corner Salud (VIP) comparte CPU con doncopion.es, que ya ha tumbado el Cloud entero dos veces; bloquear cada bot es un parche.
   - Objetivo: un destino donde ninguna otra web la pueda tumbar (¿VPS de OVH?), decidido con un mapa de opciones y migrado sin perder leads, mejor después de IAP.
   - Puntero: pendientes → «Migrar Corner Salud (VIP) fuera del Cloud 1 de SiteGround…».
+- **Migrar doncopion.es fuera del Cloud 1 de SiteGround, a z4stack** (Carlos, 22-dic, 18:03: «sacamos las dos, pero sin prisa»; estructural; el puesto lo he elegido yo, junto a Corner Salud).
+  - Problema: su tráfico de bots ya ha tumbado dos veces el Cloud donde están otras 20 webs, y allí no controlamos el filtro de Sucuri.
+  - Objetivo: servidor propio con z4stack, sin perder pedidos en el cambio, después de IAP.
+  - Puntero: pendientes → «Migrar doncopion.es fuera del Cloud 1 de SiteGround…».
 
 ## 9. Agentes nuevos
 Por qué juntos: el mismo patrón (skill ligada a un protocolo de Drive y accesos en solo lectura). Primero SEO y SEM (Carlos, 20-dic, 14:4x: «puesto 8 o 10»; «OK, como lo has puesto»), después el contable (Carlos: «puesto 10-15»).

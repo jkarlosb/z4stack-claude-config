@@ -42,9 +42,10 @@ Literal: «Lo que quiero es que me expliques POR QUÉ decides aplicar esa soluci
 
 ## Siguiente paso exacto
 1. **Respuestas de Carlos a la lista [2] (22-dic, 17:55):** (1) NO cerrar la entrada directa en SiteGround («no quiero depender de ellos»); se queda así hasta migrar a un sitio con z4stack; preguntó si es mejor dejarlo en SG. (2) Ticket a Sucuri: ENVIADO. (3) Compra de prueba: «no lo veo necesario de momento».
-2. **Preguntar «¿Qué ha respondido Sucuri?»** y, con eso, decidir el filtro. Ningún cambio en producción sin plan y OK.
-3. Registros: firma nueva `web-sg-todas` (la del 22-dic acaba a las 16:34:31); SiteGround guarda 30 días.
-4. Aviso del certificado: `z4-aviso-programado`, `doncopion-cert-sucuri-20270107`, 7-ene-2027 09:36, General, solo a Carlos.
+2. Migrar doncopion y Corner Salud: sus bloques en pendientes, sin prisa (Carlos, 22-dic, 18:03).
+3. **Sucuri aún no ha contestado (22-dic, 18:03); Carlos espera un correo. Preguntar «¿Qué ha respondido Sucuri?»** y, con eso, decidir el filtro. Ningún cambio en producción sin plan y OK.
+4. Registros: firma nueva `web-sg-todas` (la del 22-dic acaba a las 16:34:31); SiteGround guarda 30 días.
+5. Aviso del certificado: `z4-aviso-programado`, `doncopion-cert-sucuri-20270107`, 7-ene-2027 09:36, General, solo a Carlos.
 
 ## Errores del chat anterior, para no repetirlos
 - «950 en 9 minutos» (eran 512), «ninguna otra add-item en 30 días» (miré 20 ficheros), «ya no está en Sucuri» (lo está), «el navegador creíble se saltaría el bloqueo» (no lo llevaba ningún `add-item`), «todas las IP del bot» (consulté 7). En Telegram siguen mal; en los Docs, corregidos.
@@ -52,7 +53,7 @@ Literal: «Lo que quiero es que me expliques POR QUÉ decides aplicar esa soluci
 - Mío (22-dic, 14:48): di por probable que el bot entró directo y elegí cerrar esa entrada como solución. Los registros lo desmienten. **Orden desde ahora: primero los registros (por dónde entró y qué hizo), después cómo compra un cliente y solo entonces la solución.** (Le dije a Carlos que este orden ya estaba escrito aquí y no lo estaba: añadido el 22-dic, 17:55.)
 
 ## Pendiente de respuesta de Carlos (lo pregunta el chat nuevo, cuando toque)
-- Añadir a la skill `z4-incidente` la medida contra estos errores (tres líneas; y una más: ningún bloqueo en una tienda sin probar antes la compra).
+- Medida en `z4-incidente`: hecha el 22-dic, 18:03 (OK de Carlos a [3].1).
 - Acceso a reformadohogar.com para leer sus registros.
 - Purgas de caché de artesaniaarabar.es: ahora o en su mantenimiento.
 - La tarea de Telegram sigue abierta: falta su `-cierre.md`.
