@@ -1,6 +1,6 @@
 # Tarea: IAP leads - Google Ads y formularios de diciembre
 
-Chat: «IAP leads - Google Ads y formularios de diciembre · be175fa3» · https://claude.ai/code/session_01RiKWLjuXyvXEYSxD1pe6Q6 · `claude --resume be175fa3-7d03-5c7f-bc22-f0a6f948c36c`. Creado: 22-dic-2026, 15:56. Último «Qué necesito de ti» usado: [3]. **Protocolo:** los de SEM, sin acceso (pedidos en [3]). **Skill:** no hay; propuesta en `~/work/iap-hz512/20261222-1556-iap-leads/propuesta-skill-z4-sem.md`.
+Chat: «IAP leads - Google Ads y formularios de diciembre · be175fa3» · https://claude.ai/code/session_01RiKWLjuXyvXEYSxD1pe6Q6 · `claude --resume be175fa3-7d03-5c7f-bc22-f0a6f948c36c`. Creado: 22-dic-2026, 15:56. Último «Qué necesito de ti» usado: [4]. **Protocolo:** [Protocolo SEM](https://docs.google.com/document/d/1kGrWKOr2qMDRtQveDK12uNXS2I5FEGmsQ04NUsYhAMs/edit) y [Captcha](https://docs.google.com/document/d/1XK67CBNJz3u3coSVn9xIdDaz10s0nRtHWCnv5v4O0Ro/edit). **Skill:** `z4-sem` (instalada el 22-dic).
 
 ## Objetivo y alcance
 - Saber por qué IAP (VIP) recibe menos formularios: ¿llega menos gente o llega igual y no se registra?
@@ -29,14 +29,21 @@ Chat: «IAP leads - Google Ads y formularios de diciembre · be175fa3» · https
 - Ads: **el cambio del 4-dic no parece la causa.** Búsqueda Canadá, 90 clics y 0 formularios en diciembre (se esperaban 1,5; 23 % de que salga 0 por azar). Display: 2.704 € desde sep-2025 y 2 formularios.
 - **Quedan dos explicaciones:** el captcha rechaza a personas, o llega gente menos interesada (con azar).
 
+## Medido con Analytics (22-dic, 19:45): documentado en los dos docs (sugerencias)
+- **La gente llega igual, pero casi nadie empieza el formulario:** del 6 al 21-dic, 15 (2024), 3 (2025) y 2 (2026); media por 16 días, 7,2; con 2 o menos, 9 % de los periodos. Visitas de España a esas páginas: 113, 111, 134. Diciembre de 2025 también se paró desde el día 7 (matiz a «no es mes flojo» de [3]).
+- El captcha no explica que no empiecen; con 2 que empiezan, 0 envíos sale por azar un 17 %.
+- 1 al 21-dic frente a nov: buscador 16/31, Display 75/49, búsqueda de pago 54/60 con la mitad de atención.
+- Captcha: una sola clave (acaba en `YE1f`). El panel clásico da 0 en 90 días (Carlos); los datos estarán en Google Cloud (claves migradas el 19-nov-2025), sin confirmar.
+- **Display sale en apps y webs dudosas** (X 1.011 clics; taboolanews.com 893, 134 €; Tinder, Badoo; `lsmagazineimg.com`, 43, no abrirla). Sin exclusiones propias. Datos: `20261222-1556-iap-leads/ads-4.txt`.
+
 ## Siguiente paso exacto
-1. Con las respuestas a [3]: puntuaciones de reCAPTCHA (nov y dic), número de propiedad de GA4, comentador en los protocolos de SEM y OK a la skill.
+1. Con las respuestas a [4]: puntuaciones de la clave `YE1f` en Google Cloud (nov y dic); si OK, lista de exclusiones de Display para quien las ponga (mi acceso es de solo lectura); mirar si las sugerencias del historial de IAP ya están aceptadas.
 2. Envío de prueba real: lo hace Carlos con la migración (22-dic: hasta entonces, nada que le llegue a Borja).
 3. Nonce de portada y Canadá móvil después de la 01:00 del 23-dic (viejos: 716 `3d3aaf9233`, 9 `d298509d5e`).
-4. Después de la migración: decidir qué se hace con Display.
+4. Después de la migración: decidir qué se hace con Display (presupuesto) y volver a mirar cuánta gente empieza el formulario a mediados de enero.
 
 ## Accesos (probados el 22-dic, solo lectura; scripts en `20261222-1556-iap-leads/lectura-google/`)
-- Search Console, Ads y Cloudflare funcionan. Ads está dado en la gestora de Z4: se ven las 20 cuentas; solo se lee IAP (8152899780). GA4 responde, falta el número de propiedad.
+- Search Console, Ads y Cloudflare funcionan. Ads está dado en la gestora de Z4: se ven las 20 cuentas (Carlos lo deja así, 22-dic); aquí solo se lee IAP (8152899780). GA4: propiedad 356048641. Lectura: `~/claude-config/scripts/z4-google-leer.py`.
 - Docs SEM (con sugerencias) y Consultoría (historial vacío), leídos el 22-dic. La documentación interna de IAP (34 MB), por partes y sin saber si tiene sugerencias.
 
 ## Aprobado por Carlos (22-dic, respuesta a [1])
@@ -44,3 +51,4 @@ Chat: «IAP leads - Google Ads y formularios de diciembre · be175fa3» · https
 - 2: en vez de pedir capturas a Aida, prefiere acceso de solo lectura para Claude en Search Console, Google Ads y GA4. El mensaje a Aida no se ha enviado.
 - 3: dado acceso de comentador a los documentos pedidos (SEM y Consultoría). Leídos.
 - Respuesta a [2]: OK a usar la clave de la cuenta de servicio (GA4, Search Console y Ads de IAP) y la de Cloudflare de IAP, solo para visitas y bloqueos. La prueba de envío la hace Carlos, no antes de la migración si se puede.
+- Respuesta a [3] (19:37): OK a la skill `z4-sem` (con los documentos de Z4 por delante) y a la línea de `z4-relevo`; acceso de Ads a toda la gestora, se queda, con medidas para que la clave no se filtre.

@@ -124,9 +124,9 @@ Por qué juntos: Z4 Servers es la lista de webs que hay que recorrer.
 
 ## 9. Agentes nuevos
 Por qué juntos: el mismo patrón (skill ligada a un protocolo de Drive y accesos en solo lectura). Primero SEO y SEM (Carlos, 20-dic, 14:4x: «puesto 8 o 10»; «OK, como lo has puesto»), después el contable (Carlos: «puesto 10-15»).
-- **Skills de SEO y SEM para Zerebro.**
-  - Problema: en breve habrá tareas de SEO y SEM, y Zerebro no tiene los protocolos de Z4 ni acceso a Search Console, Google Ads o Semrush.
-  - Objetivo: dos skills ligadas a los protocolos de Drive, sin agente nuevo, y Google Ads en solo lectura para auditar. Empieza por pedir a Carlos comentador de 4 documentos.
+- **Skill de SEO para Zerebro** (la de SEM, hecha el 22-dic: `z4-sem`).
+  - Problema: en breve habrá tareas de SEO, y Zerebro no tiene skill ni acceso a Semrush; Search Console, solo el de IAP.
+  - Objetivo: una skill ligada a los protocolos de Drive, sin agente nuevo. Empieza por leer Protocolo SEO y SEO, que ya abren.
   - Puntero: pendientes → «Skills de SEO y SEM para Zerebro».
 - **Agente contable: facturación mensual, Holded, Airtable y gestoría** (estructural; decide Carlos).
   - Problema: la gestoría cuesta mucho y la facturación mensual se hace a mano.
