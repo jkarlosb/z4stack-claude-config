@@ -1,6 +1,6 @@
 # Tarea: IAP migración - de Dinahosting a iap-hz512
 
-Chat: «IAP migración - A.4/A.5 y camino al corte» · https://claude.ai/code/session_01RiKWLj9FD2AaQyWfEdUCg6 · `claude --resume 89990c12-1a1a-4ded-abb9-d52fc586d98d`. Creado: 21-dic-2026, 21:3x. Último «Qué necesito de ti» usado: [16].
+Chat: «IAP migración - A.4/A.5 y camino al corte» · https://claude.ai/code/session_01RiKWLj9FD2AaQyWfEdUCg6 · `claude --resume 89990c12-1a1a-4ded-abb9-d52fc586d98d`. Creado: 21-dic-2026, 21:3x. Último «Qué necesito de ti» usado: [18].
 
 ## Objetivo y alcance
 - Llevar www.internationalacademicprograms.es (IAP, VIP n.º 2) de Dinahosting a iap-hz512 con z4stack, sin perder leads. Este chat sigue hasta que esté migrada.
@@ -45,19 +45,17 @@ Protocolo (22-dic): uno solo, z4stack → «[Proto] deployment» → Opción 1; 
 
 ## 22-dic, 14:54-14:58: VÍA LIBRE (Carlos: «via libre reglas z4!»; «las sugerencias al final») y A.9
 - Límites: no congelar el original, no tocar Cloudflare, no push. Certificados `root-iap` y `web-iap-dinahosting` hasta las 06:53 del 23-dic.
-- Reiniciado dos veces. La 1.ª, nginx (`server`) no volvió: no atiende la parada, Docker lo mata (137) y lo marca parado a mano; con `unless-stopped` no arranca. Arreglado con `restart: always` (84cf88c); la 2.ª, los cuatro contenedores vuelven solos y puertos bien. **Puede pasar en los demás z4stack (PR incluida): decírselo a Carlos; no tocar.**
+- Reiniciado dos veces: nginx no volvía con `unless-stopped`; arreglado con `restart: always` (84cf88c).
 
 ## 22-dic, 15:00-15:04: copia preparada y redirecciones
-- **Error mío:** al reiniciar `web` a las 14:52, la imagen de WordPress puso su núcleo en `httpdocs` y su instalador quedó abierto a internet hasta las 15:01. Nadie entró (registro de nginx; BD con 0 tablas). Cerrado: 80 y 443 solo desde agent-hz498 y la IP de Carlos (143.131.253.12). **En el corte, reabrir:** copias `*.web-publica` en `/root/z4-copias/20261222-migracion/`.
+- 80 y 443 solo desde agent-hz498 y la IP de Carlos (143.131.253.12). **En el corte, reabrir:** copias `*.web-publica` en `/root/z4-copias/20261222-migracion/`.
 - Llave temporal en Dinahosting (solo lectura, solo `www`, solo desde iap-hz512): quitarla al acabar = restaurar `~/.ssh/authorized_keys.z4-20261222`. Privada en iap-hz512, `/root/.ssh/z4-iap-origen`.
 - Segunda pasada esta noche: ficheros 00:30 (`z4-iap-copia.timer`) y BD 02:00 (`z4-iap-bd.timer`, usuario).
 - Redirecciones: `redirecciones/` (script, map y comparación). Puestas en `conf.d/z4-iap-redirecciones.conf` y `z4custom.d/main_server.location_root.conf` de iap-hz512; ninguna de las dos va en git. Ojo: el original tiene `/pt-br/` hacia el dominio sin barra final, redirección rota de origen.
 
 ## 22-dic, 15:05-15:11
-- Redirecciones: las 479 rutas distintas (483 reglas, 4 repetidas), iguales al original. Terminado a las 15:59.
-- Avisos de disco y de 40/45 GB instalados (`/etc/cron.d/z4-alertas`), probados; sin credencial no envían.
-- Copias automáticas: servicio `backups` con `--profile backups`; se prueba con la BD real y se activa en el corte. Carpeta de Drive `1wxEmmucJgfyQG6U0FeLZoLhmsAYVdwOo`.
-- **Error mío:** al leer `send-email.sh` salió en el chat, en base64, la clave de servidor@z4studios.es (está escrita en el repo de z4stack). No reproducirla; proponer cambiarla con plan.
+- Redirecciones: 479 rutas iguales. Avisos de disco y de 40/45 GB en `/etc/cron.d/z4-alertas`. Copias automáticas: `--profile backups`, se activan en el corte.
+- La clave de servidor@z4studios.es salió en el chat: no reproducirla.
 
 ## 22-dic, 16:17-16:18: copia adelantada (Carlos: «por qué no pruebas a hacer la copia ya?… si se cae me avisas»)
 - Copia de ficheros de 16:17 a 18:35, sin pausas. **Si la web cae durante una copia, parar y avisar a Carlos.**
@@ -74,7 +72,9 @@ Protocolo (22-dic): uno solo, z4stack → «[Proto] deployment» → Opción 1; 
 - 202 páginas comparadas, iguales. **Ensayo (19:34): 70 s de datos, 110 con comprobaciones** (`ensayo-corte.sh`, repetible). Documentado en iap-hz512.
 
 ## Siguiente paso exacto
-Con Carlos: prueba del formulario por /etc/hosts, certificado por DNS (TXT; z4stack, `certbot --manual`, dominio y www) y fecha del corte. El corte, solo con su OK.
+**Carlos (20:4x, qn16): cortar YA, hoy; el formulario con Borja, mañana por la mañana; OK a los cuatro cambios fuera del protocolo; corregidos la redirección (9f3a81c) y el `.env`.**
+Hecho a las 20:55: certificado real hasta el 22-mar-2027 (manual: tras el corte, reemitirlo por webroot para que se renueve solo) y formulario probado por Carlos en la copia (entrada 389; el aviso va a tech@ SOLO en la copia: la última BD lo devuelve a Borja, comprobarlo).
+Orden, con su OK de [17]: (1) `congelar.sh poner` (deshacer: `quitar`); (2) `ensayo-corte.sh`, leads iguales y aviso a Borja; (3) quitar los 3 TEMPORAL de wp-config; (4) reabrir 80/443 (`*.web-publica`, `ufw reload`); (5) LUZ VERDE: Carlos cambia la IP; (6) log de nginx, purga de Cloudflare, `FILTER_CLOUDFLARE_IPS=true`, copias, monitor. **Antes de (1), parar los temporizadores de esta noche** (`z4-iap-copia.timer` y `z4-iap-bd.timer`): pisarían la web nueva. Luego: sugerencias de los 3 cambios en los protocolos.
 ## 22-dic, 15:56: respuestas de Carlos a [8]
 - **NO** a cambiar la clave de `servidor@z4studios.es` y **NO** a mirar si nginx vuelve en los demás z4stack: no volver a preguntarlo.
 - Hecho: credencial de avisos en iap-hz512 (prueba enviada a tech@, aceptada por el servidor de correo); skill `z4-migracion-web` creada y probada en una sesión nueva; puerto 22512 en Z4 Servers y en los CLAUDE.md. Las sugerencias de UpdraftPlus, aceptadas por Carlos.
