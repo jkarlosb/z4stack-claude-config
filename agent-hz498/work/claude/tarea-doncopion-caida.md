@@ -52,10 +52,10 @@ Literal: «Lo que quiero es que me expliques POR QUÉ decides aplicar esa soluci
 - El de fondo: recomendar un bloqueo en una tienda sin probar antes la compra de un cliente.
 - Mío (22-dic, 14:48): di por probable que el bot entró directo y elegí cerrar esa entrada como solución. Los registros lo desmienten. **Orden desde ahora: primero los registros (por dónde entró y qué hizo), después cómo compra un cliente y solo entonces la solución.** (Le dije a Carlos que este orden ya estaba escrito aquí y no lo estaba: añadido el 22-dic, 17:55.)
 
-## Pendiente de respuesta de Carlos (lo pregunta el chat nuevo, cuando toque)
-- Acceso a reformadohogar.com para leer sus registros.
-- Purgas de caché de artesaniaarabar.es: ahora o en su mantenimiento.
-- La tarea de Telegram sigue abierta: falta su `-cierre.md`.
+## Decidido por Carlos (22-dic, 19:17)
+- reformadohogar.com: sin leer; pedir acceso solo si hay otra caída.
+- Purgas de artesaniaarabar.es: en su próximo mantenimiento.
+- `-cierre.md` de la tarea de Telegram: cuando conteste Sucuri.
 
 ## Documentación en Drive (sugerencias)
 - [Historial de Corner Salud, 22-dic](https://docs.google.com/document/d/1Nbblg1buw6fbs2vwQQaQq10bfSStGzyFDeP20XPy0KI/edit?tab=t.0#heading=h.20uvy9vrutwc) y [Doncopion.es - Documentación Interna](https://docs.google.com/document/d/15VAMor-7NqLy4tViTuPJFId1Xr6u6mkZL_TukdygzxE/edit).
