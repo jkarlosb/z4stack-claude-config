@@ -300,7 +300,7 @@ Cada uno con su puntero a pendientes. Se retoman cuando Carlos lo diga.
 - **Acceso de Claude a GA4 y GTM de IAP.** → «Acceso de Claude a GA4 y GTM de IAP».
 - **Copia de cada web dada de baja, sin datos personales** (Carlos, 21-dic: «prioridad baja»). Problema: las copias de las bajas llevan datos personales y contraseñas, y solo hace falta nuestro trabajo. Objetivo: decidir qué se queda y qué se elimina, igual para todas; de momento, copia completa como siempre. → «Copia de cada web dada de baja, sin datos personales».
 - **Tareas de Telegram en pausa y tareas hermanas.** → «Tareas de Telegram en pausa y tareas hermanas».
-- **Id en el título de las sesiones.** Rehecho el 21-dic: falta que Carlos instale el hook y verlo en un chat nuevo. → «Id de la sesión a la derecha del título».
+- **Id en el título de las sesiones.** Rehecho e instalado (22-dic): solo falta verlo en un chat nuevo de la app. → «Id de la sesión a la derecha del título».
 - **Limpieza del Cerebro de Zerebro.** En pausa hasta el 29-dic; falta comprobar que el aviso del 21-dic llega al General. → «Limpieza del cerebro y aviso para revisarlo».
 
 ## Salido de la lista

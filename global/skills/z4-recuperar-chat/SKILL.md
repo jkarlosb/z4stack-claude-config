@@ -7,6 +7,7 @@ description: Abrir un chat nuevo por terminal, o recuperar, retomar o desarchiva
 (Sección M del CLAUDE.md global, movida aquí tal cual el 14-dic-2026.)
 
 - **Abrir un chat nuevo por terminal: siempre con `~/claude-config/agent-hz498/scripts/z4-abre-chat.sh "<título>" <fichero con el primer mensaje>`**, nunca con `claude --rc` a mano: pone el id en el título y da el enlace. (Carlos, 21-dic-2026: el chat de la migración de IAP salió sin id.)
+- **Modelo y esfuerzo al abrir o retomar una tarea: hoy, la última versión de Opus en alto como mínimo.** Es lo que usamos habitualmente, no una regla estricta: si la tarea pide otra cosa o salen modelos mejores, se cambia y se dice. `z4-abre-chat.sh` ya lo pone; al retomar con `claude --resume`, añadir `--model opus --effort high`, porque sin indicarlo puede abrir en medio. (Carlos, 21 y 22-dic-2026: el chat de la migración de IAP se abrió en medio.)
 - Cuando te pida abrir, recuperar o desarchivar una conversación, NO uses unarchive_session (desarchiva, pero queda sin conectar). Usa siempre:
   `tmux -L claude-rc new -d -s <nombre-corto> "cd <carpeta-del-proyecto> && claude --resume <id-local> --rc"`
   (`-L claude-rc` añadido el 15-dic-2026: sin él solo acaba en ese socket si la orden se lanza desde dentro de él.)

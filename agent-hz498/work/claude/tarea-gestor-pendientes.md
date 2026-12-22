@@ -1,0 +1,29 @@
+# Tarea: gestor de tareas pendientes (lista y prioridades)
+
+Chat: «Gestor de tareas pendientes · 322057bf», https://claude.ai/code/session_01RiKWLnC1Ed5UCLhzgm7pni (`claude --resume 322057bf-4783-501e-9443-c3ebf2704706`). Creado el 22-dic-2026, 13:5x (hasta entonces este chat no tenía fichero de tarea). Último «Qué necesito de ti»: **[17]**.
+
+## Objetivo
+Llevar la lista de pendientes y su orden (`.claude/prioridades.md`), apuntar lo que Carlos pide y abrir cada tarea en su propio chat. Aquí no se hacen las tareas de la lista.
+
+## Cómo se trabaja aquí (dicho por Carlos)
+- El orden lo decide Carlos; ante la duda, se le pregunta el puesto. Todo pendiente tiene que estar en la lista (20-dic).
+- Cada punto empieza por el problema y el objetivo, en una o dos frases (20-dic). Las tareas van agrupadas; ninguna se queda fuera (20-dic).
+- «Ábreme la tarea X»: skill `z4-recuperar-chat`. Chat nuevo, con `z4-abre-chat.sh` (pone el id en el título; última versión de Opus en alto por defecto). Tareas `tg-*`: leer antes el último mensaje de su ficha.
+- Al cambiar la lista: `python3 ~/claude-config/scripts/z4_prioridades.py` (0 sin puntero) y `sync.sh --trozos`, solo lo mío.
+
+## Aprobado y hecho
+- 20-dic: índice `prioridades.md` y agrupación por tareas.
+- 21-dic: menciones de Telegram (regla en `telegram.md` y Zentralita; vigía de soporte@); documentado en Agentes IA. Falta verlo con una respuesta real a un correo de Carlos.
+- 21-dic: puestos de la copia de la documentación de Drive (5), gestor de contraseñas (primero de «Accesos y credenciales»), copias de las webs a Drive a salvo de una web infectada (primero de la 2) y VPN o lista de IPs (desaparcado, después de «Continuidad de agent-hz498»).
+- 21-dic: abierto el chat «IAP migración · 89990c12». Carlos no quiere subirle el esfuerzo a alto (22-dic).
+- 21 y 22-dic: id en el título: `z4-abre-chat.sh` y hook `z4-titulo-id` nuevo, instalado por Carlos el 22-dic a las 13:47 (igual al repo, 14 de 14).
+- 22-dic: línea de modelo y esfuerzo en `z4-recuperar-chat` («la última versión de Opus», no estricta).
+
+## Siguiente paso
+Ninguno en marcha: esperar lo que pida Carlos.
+
+## Falta por ver
+- Que un chat nuevo de la app salga con « · id» (pendientes → «Id de la sesión a la derecha del título»).
+
+## Documentación en Drive
+[Agentes IA](https://docs.google.com/document/d/1ZICqQ_DnyNSl8lPTvXpEElSV5Y6vWB9pK7h9sBOA6z4/edit), Historial: entradas del 21-dic (menciones) y del 22-dic (id en el título).
