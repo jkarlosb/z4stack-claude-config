@@ -2,6 +2,13 @@
 
 Plan completo: `staging-hz499/.claude/pendientes.md` → «Alta de `agent-hz498`…» → «6-dic, 03:40» (vía libre de Carlos, pasos 6-9). Aquí, solo lo abierto (limpieza del 14-dic: lo cerrado está en los historiales que se nombran en cada bloque).
 
+## URGENCIAS, solo como sirena: aviso y vuelta; el diagnóstico, en un tema del grupo de Claudina (Carlos, 22-dic-2026, 14:09)
+Sesión de origen: «Uso del grupo de urgencias», https://claude.ai/code/session_01RiKWLkzDJ8BuyPA6AycL8q (`claude --resume 59f4c3b8-844e-5244-9f43-1194481b43bc`).
+- **Problema y objetivo:** desde el 13-dic la caída entera se habla en URGENCIAS y el equipo deja de hacerle caso («como Pedro y el lobo»). Allí, lo mínimo; en cuanto nos ponemos con ello, a un hilo del grupo de Claudina. Medido del 20 al 22-dic (`enviados.tsv`, 5 caídas VIP): 31 mensajes nuestros, 10 del vigía y 21 de las tareas; en Corner, 8 (2 y 6).
+- **Preparado, sin aplicar (22-dic, 14:1x)** en `~/work/agent-hz498/20261222-urgencias-minimo/`: vigía cambiado (`aviso_chat_id:` en la ficha y `--aviso`, que ya existe en `z4-telegram-enviar`), probado con Telegram y tareas simulados, y `reglas.md` con los textos para Zentralita (2) y `telegram.md`.
+- **Espera OK de Carlos:** (1) aplicar el cambio (vigía, `telegram.md`, Zentralita por `SendMessage` y repo, README); (2) si la vuelta va a URGENCIAS y sin menciones; (3) pasar ya la tarea de Corner a su tema.
+- **Después:** documentar en el historial de Agentes IA y quitar la línea de «Pendiente» de la skill `z4-zentralita`.
+
 ## Caída del Cloud 1 de SiteGround del 21-dic (16:56-17:24), Corner Salud (VIP) y otras: causa encontrada (bot de carrito en doncopion.es), falta bloquearlo (tarea `20261221-1703-caida-corner-salud`)
 Sesión de origen: tg-caida-corner-salud-20261221-1703, https://claude.ai/code/session_01RiKWLnzVU6jLy5TyEPtEnZ, `claude --resume 0be2b5be-48d0-4184-aa5b-4f4330a0002a`.
 - **Problema:** el Cloud 1 (`c121554`) se quedó sin CPU ni memoria y al menos 9 webs dejaron de responder 28 min. Volvió solo, sin cambios; puede repetirse.
