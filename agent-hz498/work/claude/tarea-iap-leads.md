@@ -1,6 +1,6 @@
 # Tarea: IAP leads - Google Ads y formularios de diciembre
 
-Chat: «IAP leads - Google Ads y formularios de diciembre · be175fa3» · https://claude.ai/code/session_01RiKWLjuXyvXEYSxD1pe6Q6 · `claude --resume be175fa3-7d03-5c7f-bc22-f0a6f948c36c`. Creado: 22-dic-2026, 15:56. Último «Qué necesito de ti» usado: [4]. **Protocolo:** [Protocolo SEM](https://docs.google.com/document/d/1kGrWKOr2qMDRtQveDK12uNXS2I5FEGmsQ04NUsYhAMs/edit) y [Captcha](https://docs.google.com/document/d/1XK67CBNJz3u3coSVn9xIdDaz10s0nRtHWCnv5v4O0Ro/edit). **Skill:** `z4-sem` (instalada el 22-dic).
+Chat: «IAP leads - Google Ads y formularios de diciembre · be175fa3» · https://claude.ai/code/session_01RiKWLjuXyvXEYSxD1pe6Q6 · `claude --resume be175fa3-7d03-5c7f-bc22-f0a6f948c36c`. Creado: 22-dic-2026, 15:56. Último «Qué necesito de ti» usado: [5]. **Protocolo:** [Protocolo SEM](https://docs.google.com/document/d/1kGrWKOr2qMDRtQveDK12uNXS2I5FEGmsQ04NUsYhAMs/edit) y [Captcha](https://docs.google.com/document/d/1XK67CBNJz3u3coSVn9xIdDaz10s0nRtHWCnv5v4O0Ro/edit). **Skill:** `z4-sem` (instalada el 22-dic).
 
 ## Objetivo y alcance
 - Saber por qué IAP (VIP) recibe menos formularios: ¿llega menos gente o llega igual y no se registra?
@@ -33,11 +33,11 @@ Chat: «IAP leads - Google Ads y formularios de diciembre · be175fa3» · https
 - **La gente llega igual, pero casi nadie empieza el formulario:** del 6 al 21-dic, 15 (2024), 3 (2025) y 2 (2026); media por 16 días, 7,2; con 2 o menos, 9 % de los periodos. Visitas de España a esas páginas: 113, 111, 134. Diciembre de 2025 también se paró desde el día 7 (matiz a «no es mes flojo» de [3]).
 - El captcha no explica que no empiecen; con 2 que empiezan, 0 envíos sale por azar un 17 %.
 - 1 al 21-dic frente a nov: buscador 16/31, Display 75/49, búsqueda de pago 54/60 con la mitad de atención.
-- Captcha: una sola clave (acaba en `YE1f`). El panel clásico da 0 en 90 días (Carlos); los datos estarán en Google Cloud (claves migradas el 19-nov-2025), sin confirmar.
+- Captcha: una sola clave (acaba en `YE1f`). **Corregido (20:10): no es la del panel de Carlos** (`2CTg`, la de la web antigua de Z4, 2024; por eso da 0). La de Dobuss era `R915` (hasta el 18-sep-2025). La actual aparece entre el 18-sep y el 3-oct-2025: la puso Z4 en el arreglo del 23-sep; cuenta de Google sin localizar.
 - **Display sale en apps y webs dudosas** (X 1.011 clics; taboolanews.com 893, 134 €; Tinder, Badoo; `lsmagazineimg.com`, 43, no abrirla). Sin exclusiones propias. Datos: `20261222-1556-iap-leads/ads-4.txt`.
 
 ## Siguiente paso exacto
-1. Con las respuestas a [4]: puntuaciones de la clave `YE1f` en Google Cloud (nov y dic); si OK, lista de exclusiones de Display para quien las ponga (mi acceso es de solo lectura); mirar si las sugerencias del historial de IAP ya están aceptadas.
+1. Con las respuestas a [5]: cambiar la clave del captcha con la migración (OK pendiente), rol de lectura en «reCaptchas» y si la investigación se mueve al documento SEM (recomendado). Las sugerencias del historial, las mira Carlos «luego» (no volver a pedirlo). Display: a la lista viva (pendientes → «SEM de IAP: mejoras por hacer»), sin tocar nada.
 2. Envío de prueba real: lo hace Carlos con la migración (22-dic: hasta entonces, nada que le llegue a Borja).
 3. Nonce de portada y Canadá móvil después de la 01:00 del 23-dic (viejos: 716 `3d3aaf9233`, 9 `d298509d5e`).
 4. Después de la migración: decidir qué se hace con Display (presupuesto) y volver a mirar cuánta gente empieza el formulario a mediados de enero.

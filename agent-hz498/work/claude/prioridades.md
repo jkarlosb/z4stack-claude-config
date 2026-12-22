@@ -27,6 +27,10 @@ Por qué juntos: es la misma web; las caídas y los cabos se cierran de paso al 
   - Problema: Google Ads no apunta los envíos del formulario de contacto («Configuración errónea», 0 en 30 días; visto por Aida el 21-dic), falta saber por qué, y que las reseñas se ven bien (Nuria); la copia del parche sigue en el hosting.
   - Objetivo: cerrar esas dos comprobaciones y borrar la copia el 18-ene-2027, con OK de Carlos.
   - Puntero: `.claude/tarea-iap-parches.md` y pendientes → «Copias de antes de un parche…».
+- **SEM de IAP: mejoras por hacer** (añadido el 22-dic; el puesto lo he elegido yo, al final del grupo).
+  - Problema: los anuncios de Display gastan sin traer formularios y salen en aplicaciones de citas y webs dudosas.
+  - Objetivo: juntar lo que se vaya viendo, hacer un plan y decidir entonces cuándo y quién lo ejecuta (Carlos, 22-dic).
+  - Puntero: pendientes → «SEM de IAP: mejoras por hacer».
 
 ## 2. PR con Carlos delante
 Por qué juntos: todo es en hz492, donde Claude no entra sin Carlos presente; una sola sesión con él en vez de cinco. Lo de PR de «nginx en todos los servidores» puede ir aquí si Carlos quiere.
