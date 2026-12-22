@@ -1,6 +1,6 @@
 # Tarea: IAP migración - de Dinahosting a iap-hz512
 
-Chat: «IAP migración - A.4/A.5 y camino al corte» · https://claude.ai/code/session_01RiKWLj9FD2AaQyWfEdUCg6 · `claude --resume 89990c12-1a1a-4ded-abb9-d52fc586d98d`. Creado: 21-dic-2026, 21:3x. Último «Qué necesito de ti» usado: [11].
+Chat: «IAP migración - A.4/A.5 y camino al corte» · https://claude.ai/code/session_01RiKWLj9FD2AaQyWfEdUCg6 · `claude --resume 89990c12-1a1a-4ded-abb9-d52fc586d98d`. Creado: 21-dic-2026, 21:3x. Último «Qué necesito de ti» usado: [12].
 
 ## Objetivo y alcance
 - Llevar www.internationalacademicprograms.es (IAP, VIP n.º 2) de Dinahosting a iap-hz512 con z4stack, sin perder leads. Este chat sigue hasta que esté migrada.
@@ -19,7 +19,7 @@ Chat: «IAP migración - A.4/A.5 y camino al corte» · https://claude.ai/code/s
 - **100 GB valen**: basta con que quede sitio para copiar los 33 GB. **Aviso por correo si la web se acerca a 45 GB** (tope contratado); solo avisar, nunca limitar. Hacerlo antes de cerrar esta tarea.
 - Filtro de `z4-alta-logs.sh`: OK, hecho y con commit en claude-config; sin instalar.
 - «Ciclo de vida web»: lo lleva él, no volver a preguntarlo.
-- **Aún sin OK al plan.** Quiere verlo a alto nivel, con el protocolo que se usa y si se modifica o se crea uno. Piensa dar «vía libre reglas Z4»; **la IP en Cloudflare la cambia él**, y en ese momento la copia tiene que ser exactamente igual que la original.
+- **La IP en Cloudflare la cambia él**, y en ese momento la copia tiene que ser exactamente igual que la original.
 - Ha dado acceso al original (SSH del panel abierto) y root en el nuevo (certificado hasta las 22:48 del 21-dic).
 
 ## Plan presentado (21-dic, espera OK)
@@ -45,7 +45,6 @@ Protocolo (22-dic): uno solo, z4stack → «[Proto] deployment» → Opción 1; 
 - Alias de agent-hz498 en 22512 (copia `~/.ssh/config.bck-20261222-iap22512`).
 - PHP: subidas a 20 MB. Rama de IAP: ad5cc7e, bc108a1 y b5399a0 (los tres cherry-picks), sin push.
 - Migraciones web: la 1.ª contraseña, sugerencia enviada (`#heading=h.3t3vssk0jh75`); la 2.ª (`#heading=h.tdze495pvmx6`), enviada a las 15:10; las dos esperan que Carlos las acepte.
-- No bloquear `ubuntu` hasta que Carlos pruebe la KVM.
 
 ## 22-dic, 14:54-14:58: VÍA LIBRE (Carlos: «via libre reglas z4!»; «las sugerencias al final») y A.9
 - Límites: no congelar el original, no tocar Cloudflare, no bloquear `ubuntu` (espera a la KVM), no push. Certificados `root-iap` y `web-iap-dinahosting` hasta las 06:53 del 23-dic.
@@ -65,8 +64,8 @@ Protocolo (22-dic): uno solo, z4stack → «[Proto] deployment» → Opción 1; 
 
 ## 22-dic, 16:17-16:18: copia adelantada (Carlos: «por qué no pruebas a hacer la copia ya?… si se cae me avisas»)
 - Ficheros en marcha en iap-hz512 (`z4-iap-copia-dia.service`, 4.000 KB/s, `copia.log`). Al acabar, la BD (`copia-bd.sh no-esperar`). Los temporizadores de la noche siguen: harán una segunda pasada. **Si la web cae, avisar a Carlos y parar** (`systemctl stop z4-iap-copia-dia`).
-- KVM: a Carlos le da «login incorrect», pero iap-hz512 no registra hoy ningún intento en consola (el 13-dic sí). Lo probable: es la KVM de otro servidor.
-- Firewall de OVH, reglas nuevas según su guía: 0 autorizar TCP ESTABLISHED; 1, 2 y 3 autorizar TCP 22512, 80 y 443; 19 denegar TCP.
+- **Firewall de OVH: manda el Protocolo de alta (A.5 y B), con SYN:** 0, 1 y 2 Permit TCP 22512, 80 y 443, SYN; 19 Deny TCP, SYN. Las de [11] (guía de OVH) eran un error mío. KVM: Carlos entró a las 17:13 (antes probaba iap-hz511); `ubuntu`, bloqueado a las 17:20 (copia y DESHACER en `/root/z4-baja-ubuntu-*`).
+- Carlos (17:1x): lo que se salga del protocolo se dice **antes**, para que él decida. Lista de lo que me he salido y propuesta de regla, en [12].
 
 ## Siguiente paso exacto
 1. Al acabar las copias (aviso en este chat hacia las 02:30; certificados hasta las 06:53): comparar ficheros y BD; wp-config sin mostrarlo; pruebas; formulario; ensayo cronometrado; probar copia a Drive y su restauración. 2. Parar antes del corte.
@@ -77,7 +76,7 @@ Protocolo (22-dic): uno solo, z4stack → «[Proto] deployment» → Opción 1; 
 - Mantener los datos al día (puertos, celdas de Z4 Servers) no se pregunta: «debemos tener tood bien actualizado».
 
 ## Tareas de Carlos (ya dichas; no volver a pedirlas hasta que hagan falta)
-Firewall de OVH; probar la KVM (luego bloqueo `ubuntu`); abrir el chat de Google Ads; más adelante, TXT del certificado y push de la rama de IAP.
+Firewall de OVH; abrir el chat de Google Ads; más adelante, TXT del certificado y push de la rama de IAP.
 
 ## Documentación en Drive
 22-dic: iap-hz512 (entrada `#heading=h.nf5wzgtezi29` y línea «Red» en Configuración) e historial de IAP (sugerencia, arriba del todo). Z4 Servers, al día (C37, Q37 y R37).
