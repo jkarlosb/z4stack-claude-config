@@ -2,13 +2,6 @@
 
 Plan completo: `staging-hz499/.claude/pendientes.md` → «Alta de `agent-hz498`…» → «6-dic, 03:40» (vía libre de Carlos, pasos 6-9). Aquí, solo lo abierto (limpieza del 14-dic: lo cerrado está en los historiales que se nombran en cada bloque).
 
-## Comentador para `agent-claudina@` en los archivos de otra carpeta de Drive (Carlos, 22-dic-2026)
-Sesión de origen: Drive comentador - acceso de Claudina a los archivos de una carpeta · 726589e4, https://claude.ai/code/session_01RiKWLixfy5gArmrXDXYs8w, `claude --resume 726589e4-ba78-5608-acb7-31c89ced9204`.
-- **Problema:** `agent-claudina@` no ve la carpeta `1O2yv2zzCL-QhGyAToUbFxcyOyO6yLb9p` («Item not found», 22-dic, 19:24). **Objetivo:** comentador en todos sus archivos con `~/claude-config/scripts/z4-drive-comentador.gs`, como en 📘 Tecnología el 20-dic.
-- **Espera a Carlos:** lo ejecuta él en script.google.com con `CARPETA_ID` = esa carpeta y primero `PRUEBA = true` (su copia pudo quedarse en `false`); que pase el resumen. **22-dic, 19:3x (qn1):** la carpeta es la de Marketing y Claude puede ver todo; «OK» a ejecutarlo, sin resultado todavía (la carpeta sigue en «Item not found»). Última lista: [2].
-- **Documentado (sugerencia, 22-dic):** Agentes IA → Historial → «Comentador en la carpeta de Marketing: cómo pasar el script por otra carpeta». Falta añadirle el resultado.
-- **Después:** comprobar con `read_doc` → `SUGGESTIONS_INLINE` en un Doc de la carpeta y documentarlo en Agentes IA.
-
 ## Caída del Cloud 1 de SiteGround del 21-dic (16:56-17:24), Corner Salud (VIP) y otras: causa probable, un bot de carrito en doncopion.es; solución por decidir (tarea `20261221-1703-caida-corner-salud`)
 Sesión de origen: tg-caida-corner-salud-20261221-1703, https://claude.ai/code/session_01RiKWLnzVU6jLy5TyEPtEnZ, `claude --resume 0be2b5be-48d0-4184-aa5b-4f4330a0002a`.
 - **Problema:** el Cloud 1 (`c121554`) se quedó sin CPU ni memoria y al menos 9 webs dejaron de responder 28 min. Volvió solo, sin cambios; puede repetirse.
@@ -895,7 +888,7 @@ Sesión «Acceso y permisos diagnósticos», https://claude.ai/code/session_01Ri
 - **Objetivo:** dos skills ligadas a los protocolos de Drive, sin agente nuevo (criterio del bloque de arriba), y acceso de solo lectura a Google Ads para auditar.
 - **Carlos (20-dic, 14:4x):** «Ponlo como pendiente en puesto 8 o 10, ahora no tengo tiempo». Sesión «Agentes IA por rol - ¿especializados o uno solo? · f5ae30f4», https://claude.ai/code/session_01RiKWLmgf8oJ7iWMV3YmuMY, `claude --resume f5ae30f4-8957-5add-8d5a-d80a1c42fc8e`.
 - **Siguiente paso exacto:**
-  1. Pedir a Carlos comentador **de archivo** en [Protocolo SEO](https://docs.google.com/document/d/1isMUcBunt5EL9RIupg3-fqx8wKMbsiAAx5EDZ3mID8g/edit), [Protocolo SEM](https://docs.google.com/document/d/1kGrWKOr2qMDRtQveDK12uNXS2I5FEGmsQ04NUsYhAMs/edit), [SEO](https://docs.google.com/document/d/1h4me59q483uJ5EBd8lv9uiS1TePJmxt0NC8HItJ9iUs/edit) y [SEM con Google Ads](https://docs.google.com/document/d/1ElvfT9_qNf3ftMWbnUth6b_bfYy6Upa1Fzx3S-Bfnk8/edit) (hoy dan «Item not found»).
+  1. Pedir a Carlos comentador **de archivo** en [Protocolo SEO](https://docs.google.com/document/d/1isMUcBunt5EL9RIupg3-fqx8wKMbsiAAx5EDZ3mID8g/edit), [Protocolo SEM](https://docs.google.com/document/d/1kGrWKOr2qMDRtQveDK12uNXS2I5FEGmsQ04NUsYhAMs/edit), [SEO](https://docs.google.com/document/d/1h4me59q483uJ5EBd8lv9uiS1TePJmxt0NC8HItJ9iUs/edit) y [SEM con Google Ads](https://docs.google.com/document/d/1ElvfT9_qNf3ftMWbnUth6b_bfYy6Upa1Fzx3S-Bfnk8/edit) (hoy dan «Item not found»). **Resuelto (22-dic, 19:36; chat «Drive comentador… · 726589e4»):** Carlos pasó `z4-drive-comentador.gs` por la carpeta de Marketing y los cuatro ya abren. Seguir por el punto 2; al leer cada uno, mirar `suggestionsViewMode`.
   2. Leerlos enteros con sus enlaces y proponer las dos skills (regla B del global: la skill enlaza el protocolo; los pasos viven en Drive).
   3. Google Ads: mirar el servidor MCP oficial de Google (solo lectura; pide developer token) y proponer el acceso. Escribir en Ads gasta dinero: estructural, con OK.
   4. Preguntar quién pedirá las tareas (¿Aida?). Sin contestar todavía.
