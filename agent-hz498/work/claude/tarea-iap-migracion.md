@@ -1,6 +1,6 @@
 # Tarea: IAP migración - de Dinahosting a iap-hz512
 
-Chat: «IAP migración - A.4/A.5 y camino al corte» · https://claude.ai/code/session_01RiKWLj9FD2AaQyWfEdUCg6 · `claude --resume 89990c12-1a1a-4ded-abb9-d52fc586d98d`. Creado: 21-dic-2026, 21:3x. Último «Qué necesito de ti» usado: [18].
+Chat: «IAP migración - A.4/A.5 y camino al corte» · https://claude.ai/code/session_01RiKWLj9FD2AaQyWfEdUCg6 · `claude --resume 89990c12-1a1a-4ded-abb9-d52fc586d98d`. Creado: 21-dic-2026, 21:3x. Último «Qué necesito de ti» usado: [20].
 
 ## Objetivo y alcance
 - Llevar www.internationalacademicprograms.es (IAP, VIP n.º 2) de Dinahosting a iap-hz512 con z4stack, sin perder leads. Este chat sigue hasta que esté migrada.
@@ -27,19 +27,16 @@ Chat: «IAP migración - A.4/A.5 y camino al corte» · https://claude.ai/code/s
 Protocolo (22-dic): uno solo, z4stack → «[Proto] deployment» → Opción 1; el cambio de IP, con Migraciones web → «Mover una web… con acceso SSH» → Producción. Carlos no quiere documento ni apartado específico.
 
 ## 22-dic (qn2 de Carlos)
-- Protocolo nuevo: **NO** («quiero algo más genérico»). Plan: «Tiene buena pinta, de momento OK a la espera de que hagas un análisis nuevo por si hay mejoras». La frase de vía libre, aún no.
+- Protocolo nuevo: **NO** («quiero algo más genérico»).
 - Análisis hecho: apartado «Mejoras del 22-dic» del plan (MariaDB 11.4 → MySQL 8.4, 483 redirecciones, certificado por DNS).
 - Bloque A hecho: WordPress 7.2, PHP 8.3.38, 33 GB, BD 1,6 GB en 80 tablas. `web-dina-cert.pub` y `ssh_dina`, en la carpeta de la tarea.
-- Leads: diciembre, 4 envíos, 3 con datos de Z4 (3, 18 y 19-dic); el último sin ellos, el 5-dic. Mismo periodo de 2025: 8.
 
 ## 22-dic, 14:4x-14:50 (qn3 y qn4 de Carlos)
 - **Vía libre reglas Z4** al plan [3] (14:4x); la paró con «para» para recordar los puertos; la retoma al confirmar KVM y sesión.
 - Hecho: `z4-logs` instalado (deshacer: `rm /usr/local/sbin/z4-logs /etc/sudoers.d/z4-agent-logs`).
-- Google Ads de IAP: mirarlo ahora en otro chat, solo lectura; los arreglos en la web, después de la migración (OK de Carlos).
 
 ## 22-dic, 14:50-14:53: A.4/A.5 aplicado (Carlos: «lo hacemos sin eso», sin KVM; «cierra ya el 22 y probamos y me voy y te dejo vía libre»)
 - SSH solo en 22512, ufw y DOCKER-USER activos, 2087 cerrado también en IPv6. Carlos entró por el 22512 a las 14:51:45. Copia y `vuelta.sh`/`vuelta-22.sh` en `/root/z4-copias/20261222-migracion/a4a5/`. Vuelta atrás automática cancelada a las 14:54 (Carlos confirmó: por el 22 no, por el 22512 sí).
-- Alias de agent-hz498 en 22512 (copia `~/.ssh/config.bck-20261222-iap22512`).
 - PHP: subidas a 20 MB. Rama de IAP: ad5cc7e, bc108a1 y b5399a0 (los tres cherry-picks), sin push.
 - Migraciones web: la 1.ª contraseña, sugerencia enviada (`#heading=h.3t3vssk0jh75`); la 2.ª (`#heading=h.tdze495pvmx6`), enviada a las 15:10; las dos esperan que Carlos las acepte.
 
@@ -50,7 +47,6 @@ Protocolo (22-dic): uno solo, z4stack → «[Proto] deployment» → Opción 1; 
 ## 22-dic, 15:00-15:04: copia preparada y redirecciones
 - 80 y 443 solo desde agent-hz498 y la IP de Carlos (143.131.253.12). **En el corte, reabrir:** copias `*.web-publica` en `/root/z4-copias/20261222-migracion/`.
 - Llave temporal en Dinahosting (solo lectura, solo `www`, solo desde iap-hz512): quitarla al acabar = restaurar `~/.ssh/authorized_keys.z4-20261222`. Privada en iap-hz512, `/root/.ssh/z4-iap-origen`.
-- Segunda pasada esta noche: ficheros 00:30 (`z4-iap-copia.timer`) y BD 02:00 (`z4-iap-bd.timer`, usuario).
 - Redirecciones: `redirecciones/` (script, map y comparación). Puestas en `conf.d/z4-iap-redirecciones.conf` y `z4custom.d/main_server.location_root.conf` de iap-hz512; ninguna de las dos va en git. Ojo: el original tiene `/pt-br/` hacia el dominio sin barra final, redirección rota de origen.
 
 ## 22-dic, 15:05-15:11
@@ -73,8 +69,8 @@ Protocolo (22-dic): uno solo, z4stack → «[Proto] deployment» → Opción 1; 
 
 ## Siguiente paso exacto
 **Carlos (20:4x, qn16): cortar YA, hoy; el formulario con Borja, mañana por la mañana; OK a los cuatro cambios fuera del protocolo; corregidos la redirección (9f3a81c) y el `.env`.**
-Hecho a las 20:55: certificado real hasta el 22-mar-2027 (manual: tras el corte, reemitirlo por webroot para que se renueve solo) y formulario probado por Carlos en la copia (entrada 389; el aviso va a tech@ SOLO en la copia: la última BD lo devuelve a Borja, comprobarlo).
-Orden, con su OK de [17]: (1) `congelar.sh poner` (deshacer: `quitar`); (2) `ensayo-corte.sh`, leads iguales y aviso a Borja; (3) quitar los 3 TEMPORAL de wp-config; (4) reabrir 80/443 (`*.web-publica`, `ufw reload`); (5) LUZ VERDE: Carlos cambia la IP; (6) log de nginx, purga de Cloudflare, `FILTER_CLOUDFLARE_IPS=true`, copias, monitor. **Antes de (1), parar los temporizadores de esta noche** (`z4-iap-copia.timer` y `z4-iap-bd.timer`): pisarían la web nueva. Luego: sugerencias de los 3 cambios en los protocolos.
+**CORTE HECHO (22-dic).** Dinahosting congelado a las 20:56; 388 leads iguales; luz verde a las 21:00; IP cambiada por Carlos (~21:03) y caché purgada (~21:04); último envío a Dinahosting a las 21:05:12 (mío); ningún envío de visitantes rechazado. `FILTER_CLOUDFLARE_IPS=true` a las 21:07 (3 s sin servicio). **Vuelta atrás: 82.98.171.236** (A de dominio y www, con nube) y `congelar.sh quitar`; con el filtro, la IP directa da 403. Hecho a las 21:21: cron, certificado con renovación automática, copias encendidas, monitor UP (tarea de la caída, cerrada por su sesión), 202 páginas bien, documentado (iap-hz512 `#heading=h.eqx3vbrp1nce`; historial de IAP `#heading=h.s4roic31quyc`, sugerencia; tres notas en z4stack, sugerencias).
+**Falta:** (1) avisar a Aida y Nuria por Telegram, encargo de Carlos (21:1x): que PRUEBEN la web con urgencia, ahora o mañana por la mañana; el texto está en `iap-hz512/20261210-1233-iap-migracion-z4stack/aviso-equipo.txt`; Zentralita no recibe `SendMessage`, falta el id de un tema; (2) 23-dic: comprobar la copia de la BD de las 00:30 y el formulario real con Borja; (3) quitar la llave temporal de Dinahosting; WAF Edit del token; servicios contratados; Z4 Servers; push (Carlos).
 ## 22-dic, 15:56: respuestas de Carlos a [8]
 - **NO** a cambiar la clave de `servidor@z4studios.es` y **NO** a mirar si nginx vuelve en los demás z4stack: no volver a preguntarlo.
 - Hecho: credencial de avisos en iap-hz512 (prueba enviada a tech@, aceptada por el servidor de correo); skill `z4-migracion-web` creada y probada en una sesión nueva; puerto 22512 en Z4 Servers y en los CLAUDE.md. Las sugerencias de UpdraftPlus, aceptadas por Carlos.
