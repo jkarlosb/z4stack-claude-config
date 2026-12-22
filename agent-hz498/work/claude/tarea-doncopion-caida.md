@@ -43,7 +43,7 @@ Literal: «Lo que quiero es que me expliques POR QUÉ decides aplicar esa soluci
 ## Siguiente paso exacto
 1. **Respuestas de Carlos a la lista [2] (22-dic, 17:55):** (1) NO cerrar la entrada directa en SiteGround («no quiero depender de ellos»); se queda así hasta migrar a un sitio con z4stack; preguntó si es mejor dejarlo en SG. (2) Ticket a Sucuri: ENVIADO. (3) Compra de prueba: «no lo veo necesario de momento».
 2. Migrar doncopion y Corner Salud: sus bloques en pendientes, sin prisa (Carlos, 22-dic, 18:03).
-3. **Sucuri aún no ha contestado (22-dic, 18:03); la respuesta va a tech@, que se copia a z4agente@.** La vigila `z4-correo-espera@doncopion-sucuri.timer` (cada 10 min, hasta el 29-dic 09:40) y avisa a Carlos en General; él escribirá «ya» aquí. **La leo yo con el conector de Gmail (`in:anywhere sucuri`; si no sale, puede ser spam), no se la pido a Carlos.** Con eso, decidir el filtro. Ningún cambio en producción sin plan y OK.
+3. **Sucuri aún no ha contestado (22-dic, 20:28); la respuesta llega a info@, que Claude no puede ver: avisa Carlos y pega aquí el texto** (corrige lo de tech@). `z4-correo-espera@doncopion-sucuri.timer`, parado por eso; el script sirve para otros correos. Con la respuesta, decidir el filtro. Ningún cambio en producción sin plan y OK.
 4. Registros: firma nueva `web-sg-todas` (la del 22-dic acaba a las 16:34:31); SiteGround guarda 30 días.
 5. Aviso del certificado: `z4-aviso-programado`, `doncopion-cert-sucuri-20270107`, 7-ene-2027 09:36, General, solo a Carlos.
 
