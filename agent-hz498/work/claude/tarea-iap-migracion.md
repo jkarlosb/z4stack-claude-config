@@ -1,6 +1,6 @@
 # Tarea: IAP migración - de Dinahosting a iap-hz512
 
-Chat: «IAP migración - A.4/A.5 y camino al corte» · https://claude.ai/code/session_01RiKWLj9FD2AaQyWfEdUCg6 · `claude --resume 89990c12-1a1a-4ded-abb9-d52fc586d98d`. Creado: 21-dic-2026, 21:3x. Último «Qué necesito de ti» usado: [13].
+Chat: «IAP migración - A.4/A.5 y camino al corte» · https://claude.ai/code/session_01RiKWLj9FD2AaQyWfEdUCg6 · `claude --resume 89990c12-1a1a-4ded-abb9-d52fc586d98d`. Creado: 21-dic-2026, 21:3x. Último «Qué necesito de ti» usado: [14].
 
 ## Objetivo y alcance
 - Llevar www.internationalacademicprograms.es (IAP, VIP n.º 2) de Dinahosting a iap-hz512 con z4stack, sin perder leads. Este chat sigue hasta que esté migrada.
@@ -63,7 +63,7 @@ Protocolo (22-dic): uno solo, z4stack → «[Proto] deployment» → Opción 1; 
 - Ficheros en marcha en iap-hz512 (`z4-iap-copia-dia.service`, 4.000 KB/s, `copia.log`). Al acabar, la BD (`copia-bd.sh no-esperar`). Los temporizadores de la noche siguen: harán una segunda pasada. **Si la web cae, avisar a Carlos y parar** (`systemctl stop z4-iap-copia-dia`).
 - **Firewall de OVH: manda el Protocolo de alta (A.5 y B), con SYN:** 0, 1 y 2 Permit TCP 22512, 80 y 443, SYN; 19 Deny TCP, SYN. Las de [11] (guía de OVH) eran un error mío. KVM: Carlos entró a las 17:13 (antes probaba iap-hz511); `ubuntu`, bloqueado a las 17:20 (copia y DESHACER en `/root/z4-baja-ubuntu-*`).
 - **Carlos (17:38, qn12): valen a-h.** `restart: always` se queda, sin proponerlo. **Todo lo que haga va al historial y lo que no sea del protocolo, remarcado** (iap-hz512 → «Qué se ha hecho distinto del protocolo», `#heading=h.p7hjbo63wqhg`: ampliarlo con cada cambio). Notas y sugerencias (a, c, f) puestas en Protocolo de alta, z4stack y Migraciones web. Regla en el global (E) y en la skill.
-- Firewall de OVH activado por Carlos; la DENY está en la 3 y tiene que ser la 19.
+- Firewall de OVH: hecho (0, 1, 2 y DENY en la 19); Carlos entra desde el Mac (17:51).
 
 ## Siguiente paso exacto
 1. Al acabar las copias (aviso en este chat hacia las 02:30; certificados hasta las 06:53): comparar ficheros y BD; wp-config sin mostrarlo; pruebas; formulario; ensayo cronometrado; probar copia a Drive y su restauración. 2. Parar antes del corte.
@@ -74,7 +74,7 @@ Protocolo (22-dic): uno solo, z4stack → «[Proto] deployment» → Opción 1; 
 - Mantener los datos al día (puertos, celdas de Z4 Servers) no se pregunta: «debemos tener tood bien actualizado».
 
 ## Tareas de Carlos (ya dichas; no volver a pedirlas hasta que hagan falta)
-Firewall de OVH; abrir el chat de Google Ads; más adelante, TXT del certificado y push de la rama de IAP.
+Abrir el chat de Google Ads; más adelante, TXT del certificado y push de la rama de IAP.
 
 ## Documentación en Drive
 22-dic: iap-hz512 (entrada `#heading=h.nf5wzgtezi29` y línea «Red» en Configuración) e historial de IAP (sugerencia, arriba del todo). Z4 Servers, al día (C37, Q37 y R37).
