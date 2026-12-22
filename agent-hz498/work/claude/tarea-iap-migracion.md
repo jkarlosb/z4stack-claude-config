@@ -1,6 +1,6 @@
 # Tarea: IAP migración - de Dinahosting a iap-hz512
 
-Chat: «IAP migración - A.4/A.5 y camino al corte» · https://claude.ai/code/session_01RiKWLj9FD2AaQyWfEdUCg6 · `claude --resume 89990c12-1a1a-4ded-abb9-d52fc586d98d`. Creado: 21-dic-2026, 21:3x. Último «Qué necesito de ti» usado: [7].
+Chat: «IAP migración - A.4/A.5 y camino al corte» · https://claude.ai/code/session_01RiKWLj9FD2AaQyWfEdUCg6 · `claude --resume 89990c12-1a1a-4ded-abb9-d52fc586d98d`. Creado: 21-dic-2026, 21:3x. Último «Qué necesito de ti» usado: [8].
 
 ## Objetivo y alcance
 - Llevar www.internationalacademicprograms.es (IAP, VIP n.º 2) de Dinahosting a iap-hz512 con z4stack, sin perder leads. Este chat sigue hasta que esté migrada.
@@ -14,14 +14,6 @@ Chat: «IAP migración - A.4/A.5 y camino al corte» · https://claude.ai/code/s
 
 ## Hecho
 - 21-dic, 21:34-21:36: estado real de iap-hz512 comprobado en solo lectura; plan de A.4/A.5/A.9 escrito en `~/work/iap-hz512/20261210-1233-iap-migracion-z4stack/plan-a4-a5-20261221.md`. Nada cambiado en el servidor.
-
-## Camino hasta el corte
-1. **Cerrar el servidor** (A.4, A.5, logs, A.9, bloquear ubuntu). Carlos delante; root 1 h.
-2. **Completar el stack:** cherry-picks, subir la rama (Carlos, desde su Mac), copias con rclone, alerta de disco. Root corto.
-3. **Primera copia desde Dinahosting:** SSH del panel (Carlos) y certificados. Antes, exportar WP Rocket, Rank Math, Forminator y Cloudflare. Copia limitada y en hora tranquila, sin guardar nada en agent-hz498. `u:agent:---` en wp-config.php. Mirar Varnish de WP Rocket y las reglas de `.htaccess` (nginx no las lee).
-4. **Pruebas con /etc/hosts:** páginas, formulario, correo, captcha, GA4/GTM con y sin cookies, robots.txt, verificación de Search Console, redirección sin www con `:443`.
-5. **Corte:** fecha de Carlos y aviso a Borja, Aida y Nuria. Congelar la edición, última copia (BD con los leads), IP en Cloudflare (tech@), certificado real, `FILTER_CLOUDFLARE_IPS=true`, camino del lead. Vuelta atrás: IP anterior en Cloudflare; los leads entrados después se pasan a mano.
-6. **Después:** Dinahosting intacto un par de semanas, Site24x7 VIP, quitar WAF Edit del token, revisión y mantenimiento, documentación.
 
 ## Decisiones de Carlos (21-dic, 21:5x, qn1)
 - **100 GB valen**: basta con que quede sitio para copiar los 33 GB. **Aviso por correo si la web se acerca a 45 GB** (tope contratado); solo avisar, nunca limitar. Hacerlo antes de cerrar esta tarea.
@@ -52,7 +44,7 @@ Protocolo (22-dic): uno solo, z4stack → «[Proto] deployment» → Opción 1; 
 - SSH solo en 22512, ufw y DOCKER-USER activos, 2087 cerrado también en IPv6. Carlos entró por el 22512 a las 14:51:45. Copia y `vuelta.sh`/`vuelta-22.sh` en `/root/z4-copias/20261222-migracion/a4a5/`. Vuelta atrás automática cancelada a las 14:54 (Carlos confirmó: por el 22 no, por el 22512 sí).
 - Alias de agent-hz498 en 22512 (copia `~/.ssh/config.bck-20261222-iap22512`).
 - PHP: subidas a 20 MB. Rama de IAP: ad5cc7e, bc108a1 y b5399a0 (los tres cherry-picks), sin push.
-- Migraciones web: la 1.ª contraseña, sugerencia enviada (`#heading=h.3t3vssk0jh75`); la 2.ª (`#heading=h.tdze495pvmx6`), dentro de una sugerencia ajena sin aceptar, falta.
+- Migraciones web: la 1.ª contraseña, sugerencia enviada (`#heading=h.3t3vssk0jh75`); la 2.ª (`#heading=h.tdze495pvmx6`), enviada a las 15:10; las dos esperan que Carlos las acepte.
 - Firewall de OVH: lo pone Carlos al final (22512, 80 y 443 SYN; 19 denegar SYN).
 - No bloquear `ubuntu` hasta que Carlos pruebe la KVM.
 
@@ -66,11 +58,17 @@ Protocolo (22-dic): uno solo, z4stack → «[Proto] deployment» → Opción 1; 
 - Programado: ficheros a las 00:30 (iap-hz512, `z4-iap-copia.timer`, log `copia.log`, límite 06:30); BD a las 02:00, tras los ficheros (agent-hz498, `systemctl --user` `z4-iap-bd.timer`, `copia-bd.sh`, log `copia-bd.log`). La estructura (80 tablas) ya entra en MySQL 8.4.
 - Redirecciones: `redirecciones/` (script, map y comparación). Puestas en `conf.d/z4-iap-redirecciones.conf` y `z4custom.d/main_server.location_root.conf` de iap-hz512; ninguna de las dos va en git. Ojo: el original tiene `/pt-br/` hacia el dominio sin barra final, redirección rota de origen.
 
-## Siguiente paso exacto
-1. Comparar `redirecciones/original-20261222.tsv` con `nuevo-20261222.tsv`. 2. Por la mañana: logs de las dos copias; comparar ficheros y BD; wp-config; pruebas; ensayo. 3. Aviso de 45 GB y copias a Drive. 4. Drive: iap-hz512, historial de IAP, Z4 Servers; CLAUDE.md (puerto 22512). 5. Skill de migraciones y mensaje de Google Ads.
+## 22-dic, 15:05-15:11
+- Redirecciones: 169 de 169 iguales al original; Dinahosting dio 429 y se paró. El resto (314), en `original-resto-20261222.tsv`, una cada 6 s desde las 15:26; se compara con `nuevo-20261222.tsv`.
+- Avisos de disco y de 40/45 GB instalados (`/etc/cron.d/z4-alertas`), probados; sin credencial no envían.
+- Copias automáticas: servicio `backups` con `--profile backups`; se prueba con la BD real y se activa en el corte. Carpeta de Drive `1wxEmmucJgfyQG6U0FeLZoLhmsAYVdwOo`.
+- **Error mío:** al leer `send-email.sh` salió en el chat, en base64, la clave de servidor@z4studios.es (está escrita en el repo de z4stack). No reproducirla; proponer cambiarla con plan.
 
-## Esperando a Carlos ([7], 22-dic; se ha ido, vía libre)
-1. Firewall de OVH (22512, 80 y 443 SYN; 19 denegar SYN). 2. KVM y luego bloquear `ubuntu`. 3. TXT del certificado HTTPS. 4. Clave SMTP de avisos en el servidor. 5. Aceptar sugerencias de Migraciones web (falta enviar la 2.ª). 6. OK al texto de la skill. 7. `restart` de nginx en los demás servidores.
+## Siguiente paso exacto
+1. Comparar el resto de redirecciones. 2. Al acabar las copias (aviso en este chat hacia las 02:30; certificados hasta las 06:53): comparar ficheros y BD; wp-config sin mostrarlo; pruebas; formulario; ensayo cronometrado; probar copia a Drive y su restauración. 3. Parar antes del corte.
+
+## Esperando a Carlos ([8], 22-dic; vía libre)
+1. Firewall de OVH. 2. KVM (luego, bloquear `ubuntu`). 3. Aceptar sugerencias de Migraciones web. 4. Texto de la skill (`docs/borrador-skill-z4-migracion-web.md`). 5. Credencial de avisos y clave expuesta. 6. nginx que no vuelve en los demás z4stack. 7. CLAUDE.md (puerto 22512) y celdas de Z4 Servers. 8. Abrir el chat de Google Ads (`docs/mensaje-chat-google-ads.md`). 9. TXT del certificado, más adelante. 10. Push de la rama de IAP.
 
 ## Documentación en Drive
-Nada nuevo todavía: no se ha cambiado nada. Al ejecutar: iap-hz512, historial de IAP y Z4 Servers.
+22-dic: iap-hz512 (entrada `#heading=h.nf5wzgtezi29` y línea «Red» en Configuración) e historial de IAP (sugerencia, arriba del todo). Falta Z4 Servers (OK de Carlos).
