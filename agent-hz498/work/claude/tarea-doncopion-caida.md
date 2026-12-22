@@ -19,7 +19,7 @@ Literal: «Lo que quiero es que me expliques POR QUÉ decides aplicar esa soluci
 - **El hosting (34.175.236.67) responde directo, sin Cloudflare ni Sucuri** (GET 200). En 2023 Maka lo cerró en `.htaccess` a las IP de Sucuri; hoy no está cerrado. `FBP007` de Sucuri = POST sin referrer: el bot no llevaba referrer y pasó, así que PROBABLEMENTE entró directo (sin confirmar: 24 de sus 547 peticiones salen con IP 185.93.x, de Sucuri).
 - **Ritmo del bot el 21-dic:** 547 peticiones, 20 IP, máximo 35 por IP en 9 min; minuto pico, 145 entre todas (7 por IP). Un límite por IP no lo frena (WooCommerce: 25 cada 10 s, desactivado por defecto; solo POST).
 - 22-dic 05:08: volumen parecido y ninguna tarea de caída abierta. La causa única «bot» sigue sin probarse.
-- Fichas sin caché: 1,4-3,8 s hasta el primer byte. Certificado de Sucuri: caduca el 13-ene-2027 (caídas 526 por esto el 23-abr sin confirmar, 15-jun y 16-sep-2026).
+- Fichas sin caché: 1,4-3,2 s hasta el primer byte (14 fichas, 22-dic). Certificado de Sucuri: caduca el 13-ene-2027 (caídas 526 por esto el 23-abr sin confirmar, 15-jun y 16-sep-2026).
 - **Siguiente:** firma `web-sg-todas` y `lee.sh` (origen del bot, `.htaccess`, pagos por código en 30 días, productos con «solo letras», pedidos por método). Después, plan de compra de prueba con OK de Carlos.
 
 ## Medido (salidas en `~/work/agent-hz498/20261221-caida-cloud1-sg/`)
