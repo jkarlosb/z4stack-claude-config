@@ -304,10 +304,10 @@ Cada uno con su puntero a pendientes. Se retoman cuando Carlos lo diga.
 - **Acceso de Claude a GA4 y GTM de IAP.** → «Acceso de Claude a GA4 y GTM de IAP».
 - **Copia de cada web dada de baja, sin datos personales** (Carlos, 21-dic: «prioridad baja»). Problema: las copias de las bajas llevan datos personales y contraseñas, y solo hace falta nuestro trabajo. Objetivo: decidir qué se queda y qué se elimina, igual para todas; de momento, copia completa como siempre. → «Copia de cada web dada de baja, sin datos personales».
 - **Tareas de Telegram en pausa y tareas hermanas.** → «Tareas de Telegram en pausa y tareas hermanas».
-- **Id en el título de las sesiones.** Rehecho e instalado (22-dic): solo falta verlo en un chat nuevo de la app. → «Id de la sesión a la derecha del título».
 - **Limpieza del Cerebro de Zerebro.** En pausa hasta el 29-dic; falta comprobar que el aviso del 21-dic llega al General. → «Limpieza del cerebro y aviso para revisarlo».
 
 ## Salido de la lista
+- Id en el título de las sesiones (pendientes → «Id de la sesión a la derecha del título»): cerrado el 22-dic, 14:1x; Carlos lo ha visto en un chat nuevo de la app. Registro en Agentes IA, 22-dic.
 - Lo que Carlos aprobó y no se hizo (los 4 de la revisión A; pendientes → «Autorizar a Claude por Telegram con seguridad» → «20-dic, 20:1x-20:2x» y «20-dic, 20:2x»): cerrado el 20-dic, 20:2x, en el chat «Aprobado sin hacer · 626fd4a4». El snippet ya estaba en master; vigía de soporte@ instalado; binlogs de iap-hz512 a 7 días; sin llaves de Maka ni Yago en iap-hz512. Queda: el push de 493a4db y e039707 en iap-hz512 (bloque de IAP, punto 3).
 - Caídas dadas por buenas mirando la portada cacheada (pendientes, bloque quitado): hecho el 20-dic, 15:2x; registro en Agentes IA («Caídas: nunca «funciona» sin comprobar sin caché»). Quitado con OK de Carlos (qn3).
 - Sugerencias invisibles en Docs (pendientes → «Sugerencias invisibles en Google Docs…»): cerrada el 20-dic, 03:5x.
