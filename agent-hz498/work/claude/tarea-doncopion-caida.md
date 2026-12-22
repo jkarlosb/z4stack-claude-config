@@ -1,5 +1,5 @@
 # Tarea: doncopion.es - que un cliente pueda comprar siempre, y qué hacer con el bot que coincidió con la caída del 21-dic
-Chat: (el chat nuevo pone aquí su título, enlace e id local). Chat anterior: tg-caida-corner-salud-20261221-1703, https://claude.ai/code/session_01RiKWLnzVU6jLy5TyEPtEnZ, `claude --resume 0be2b5be-48d0-4184-aa5b-4f4330a0002a`. Actualizado: 22-dic-2026, 14:26. Último «Qué necesito de ti» del chat anterior: [9].
+Chat: «doncopion compra y bot - que un cliente compre bien y qué solución aplicar», https://claude.ai/code/session_01RiKWLmvjiaTJQyVemeR5eu, `claude --resume 9b42a8b9-8c46-571a-a36d-6d8d7086dd0d` (desde el 22-dic-2026, 14:37). Chat anterior: tg-caida-corner-salud-20261221-1703, https://claude.ai/code/session_01RiKWLnzVU6jLy5TyEPtEnZ, `claude --resume 0be2b5be-48d0-4184-aa5b-4f4330a0002a`. Actualizado: 22-dic-2026, 14:48. Último «Qué necesito de ti» del chat anterior: [9].
 
 ## Objetivo (Carlos, 22-dic, relevo)
 Literal: «Lo que quiero es que me expliques POR QUÉ decides aplicar esa solución y no otra. No me convence para nada todo lo que has hecho, demasiados errores y decisiones equivocadas que no me convencen, porque no las explicas bien y sobre todo me hace dudar que Doncopion funcione perfecto para un cliente humano que es lo principal».
@@ -12,6 +12,16 @@ Literal: «Lo que quiero es que me expliques POR QUÉ decides aplicar esa soluci
 - Carlos, 14:04: un bloqueo a medida de un bot es un parche. 14:17: seguir por la app, sin escribir en URGENCIAS.
 - Migrar Corner Salud: otra tarea, `20261222-1411-corner-salud-migracion`. No tocarla desde aquí.
 
+## Comprobado por el chat nuevo (22-dic, 14:37-14:48; `~/work/agent-hz498/20261222-doncopion-compra/`; solo lectura, nada llegó a añadirse)
+- **Cómo añade un cliente:** botón normal = formulario clásico (POST a la propia ficha), no la API de tienda. Visto en navegador con el calendario de sobremesa (escritorio), cortando la petición. Página de pago: clásica (shortcode), no bloques. Carrito y pago con producto dentro: SIN probar.
+- **Google Pay, Apple Pay y Link (Stripe) sí usan la API de tienda:** `cart/add-item` si el cliente está identificado y el producto es simple (los de variaciones, `wc-ajax`), y `checkout` siempre. Sin identificar, el botón pide entrar o crear cuenta. Sale del código `express-checkout.js`; no pagado de verdad. **Bloquear `cart/add-item` rompía esa compra.**
+- **Fallo que impide comprar hoy (sin relación con el bot):** «Cojín Papá 4 Fotos» (16486): el campo «Indica el tiempo» tiene «solo letras» y rechaza su propio texto, números y espacios; probado. «Cojín Tiempo» (16416) y «Cojín Momentos» (15933) tienen el mismo ajuste (leído, no probado). Mirados 13 cojines de 221 productos.
+- **El hosting (34.175.236.67) responde directo, sin Cloudflare ni Sucuri** (GET 200). En 2023 Maka lo cerró en `.htaccess` a las IP de Sucuri; hoy no está cerrado. `FBP007` de Sucuri = POST sin referrer: el bot no llevaba referrer y pasó, así que PROBABLEMENTE entró directo (sin confirmar: 24 de sus 547 peticiones salen con IP 185.93.x, de Sucuri).
+- **Ritmo del bot el 21-dic:** 547 peticiones, 20 IP, máximo 35 por IP en 9 min; minuto pico, 145 entre todas (7 por IP). Un límite por IP no lo frena (WooCommerce: 25 cada 10 s, desactivado por defecto; solo POST).
+- 22-dic 05:08: volumen parecido y ninguna tarea de caída abierta. La causa única «bot» sigue sin probarse.
+- Fichas sin caché: 1,4-3,8 s hasta el primer byte. Certificado de Sucuri: caduca el 13-ene-2027 (caídas 526 por esto el 23-abr sin confirmar, 15-jun y 16-sep-2026).
+- **Siguiente:** firma `web-sg-todas` y `lee.sh` (origen del bot, `.htaccess`, pagos por código en 30 días, productos con «solo letras», pedidos por método). Después, plan de compra de prueba con OK de Carlos.
+
 ## Medido (salidas en `~/work/agent-hz498/20261221-caida-cloud1-sg/`)
 - Caída del Cloud 1: 21-dic, 16:56:43-17:24:16; CPU 3-4 de 4 núcleos y RAM 7-8,7 de 9 GB. Más CPU: doncopion, luego reformadohogar y artesaniaarabar.
 - Bot en doncopion: 21-dic, primeros `batch` 16:56:52, 512 `add-item` hasta las 17:05 (94 con 201, 79 con 400, 339 con 499/502). 22-dic, desde las 05:08: 438 `add-item` (315 con 201, 123 con 400) y 38 `batch`; ninguno con 499/502. No visto en los 30 días anteriores.
@@ -19,7 +29,7 @@ Literal: «Lo que quiero es que me expliques POR QUÉ decides aplicar esa soluci
 - API de tienda por no-bots en 30 días: 1 `add-item` y 1 `update-customer` (27-nov, desde redes de servidores), 1 `checkout` con 200 desde DIGI (1-dic; no comprobé el pedido). `GET cart`, a diario (258 en 24 días): algo de la web lo llama.
 - Vía clásica (`add-to-cart=` o `wc-ajax=add_to_cart`): 1.086-2.170 peticiones al día. No sé cuántas son personas.
 - Pedidos: 17-dic 4, 18-dic 9, 19-dic 0, 20-dic 1, 21-dic 2, 22-dic 0 hasta las 13:58.
-- Camino: Cloudflare → Sucuri → SiteGround. Los POST a la API de tienda desde agent-hz498 dan 403 de Sucuri (`x-sucuri-block: FBP007`), también con UA de navegador: no sé qué regla es ni si afecta a algún cliente.
+- Camino: Cloudflare → Sucuri → SiteGround. Los POST a la API de tienda desde agent-hz498 dan 403 de Sucuri (`x-sucuri-block: FBP007`), también con UA de navegador: es la regla «POST sin referrer» (documentación de GoDaddy/Sucuri); un navegador normal lo manda.
 
 ## NO comprobado (lo que faltó antes de recomendar nada)
 - **Que una persona pueda comprar:** ficha → añadir al carrito → cambiar cantidad → carrito → pago, en móvil y escritorio, y con qué peticiones lo hace (¿usa `add-item` o `batch`?). WooCommerce usa esa API en sus bloques: bloquearla podría romper el carrito.
