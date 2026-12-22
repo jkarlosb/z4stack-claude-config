@@ -1,6 +1,6 @@
 # Tarea: IAP migración - de Dinahosting a iap-hz512
 
-Chat: «IAP migración - A.4/A.5 y camino al corte» · https://claude.ai/code/session_01RiKWLj9FD2AaQyWfEdUCg6 · `claude --resume 89990c12-1a1a-4ded-abb9-d52fc586d98d`. Creado: 21-dic-2026, 21:3x. Último «Qué necesito de ti» usado: [15].
+Chat: «IAP migración - A.4/A.5 y camino al corte» · https://claude.ai/code/session_01RiKWLj9FD2AaQyWfEdUCg6 · `claude --resume 89990c12-1a1a-4ded-abb9-d52fc586d98d`. Creado: 21-dic-2026, 21:3x. Último «Qué necesito de ti» usado: [16].
 
 ## Objetivo y alcance
 - Llevar www.internationalacademicprograms.es (IAP, VIP n.º 2) de Dinahosting a iap-hz512 con z4stack, sin perder leads. Este chat sigue hasta que esté migrada.
@@ -8,9 +8,9 @@ Chat: «IAP migración - A.4/A.5 y camino al corte» · https://claude.ai/code/s
 - Fuera: nginx en z4studios-com-hz455 y PR.
 
 ## Aprobado por Carlos (antes de este chat; detalle en pendientes → «Migración de IAP a iap-hz512»)
-- 13 y 14-dic: tres accesos de Claude; A.4/A.5 con él delante; traer a la rama de IAP solo lo general de prnoticias.com (bca4a12, 205551e, 9baadf4), sin unir a master.
+- 13 y 14-dic: tres accesos de Claude; traer a la rama de IAP solo lo general de prnoticias.com, sin unir a master.
 - 15-dic: logs para la lectura, opción (a)+(b), primero aquí con el root de A.4/A.5; subir la rama, no antes de A.4/A.5.
-- 21-dic: abrir esta tarea. Nada en servidores ni en la web sin plan y OK.
+- 21-dic: abrir esta tarea.
 
 ## Hecho
 - 21-dic: estado real comprobado y plan de A.4/A.5/A.9 (`plan-a4-a5-20261221.md`).
@@ -70,7 +70,7 @@ Protocolo (22-dic): uno solo, z4stack → «[Proto] deployment» → Opción 1; 
 - **TEMPORAL en `wp-config.php` (quitar en el corte):** `DISABLE_WP_CRON`, `WP_HTTP_BLOCK_EXTERNAL`, `WP_ACCESSIBLE_HOSTS` (Jetpack, Cloudflare y ManageWP llevan la identidad de la web real).
 - Error mío: llamé a `/wp-cron.php` en la copia y corrió la limpieza de datos de Forminator; 388 envíos antes y después, ningún correo.
 - Correo desde el servidor nuevo: aceptado (a tech+test221226@). **Formulario: el navegador automático lo rechaza reCAPTCHA v3; falta que lo envíe Carlos con /etc/hosts.**
-- Copias a Drive: BD (`db.dump-20261222-185131.tgz`), restaurada y comparada; ficheros (`httpdocs-20261222-185541.gz`), subida.
+- Copias a Drive: BD (`db.dump-20261222-185131.tgz`), restaurada y comparada; ficheros (`httpdocs-20261222-185541.gz`), leída entera a las 20:33 y completa. Error mío (20:1x): el registro de Docker llenó el disco; resuelto, skill `z4-copia-drive` (a7d7624).
 - 202 páginas comparadas, iguales. **Ensayo (19:34): 70 s de datos, 110 con comprobaciones** (`ensayo-corte.sh`, repetible). Documentado en iap-hz512.
 
 ## Siguiente paso exacto
