@@ -109,6 +109,10 @@ Por qué juntos: Z4 Servers es la lista de webs que hay que recorrer.
   - Problema: Corner Salud (VIP) y al menos otras 8 webs cayeron 28 minutos por falta de CPU y memoria justo al llegar un bot a doncopion.es, que pasó por Cloudflare y Sucuri; puede repetirse.
   - Objetivo: que un cliente compre bien en doncopion.es y que Sucuri o Cloudflare paren estos bots sin estorbarle.
   - Puntero: pendientes → «Caída del Cloud 1 de SiteGround del 21-dic (16:56-17:24)…».
+- **Llevar un cambio de z4stack a todos los servidores: lista de versiones y script** (OK de Carlos, 22-dic, 18:20: por delante de las dos migraciones de abajo; estructural).
+  - Problema: cada cambio de z4stack hay que repetirlo a mano en cada servidor; por eso en 2023 se dejó de usar para muchas webs.
+  - Objetivo: llevar un cambio probado a todos los servidores con comprobación y vuelta atrás, estrenándolo con la subida de nginx.
+  - Puntero: pendientes → «Llevar un cambio de z4stack a todos los servidores…».
 - **Migrar Corner Salud fuera del Cloud 1 de SiteGround** (Carlos, 22-dic, 14:11; estructural; puesto confirmado por Carlos el 22-dic, 14:16, en URGENCIAS).
   - Problema: Corner Salud (VIP) comparte CPU con doncopion.es, que ya ha tumbado el Cloud entero dos veces; bloquear cada bot es un parche.
   - Objetivo: un destino donde ninguna otra web la pueda tumbar (¿VPS de OVH?), decidido con un mapa de opciones y migrado sin perder leads, mejor después de IAP.
