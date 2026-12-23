@@ -2,6 +2,14 @@
 
 Plan completo: `staging-hz499/.claude/pendientes.md` → «Alta de `agent-hz498`…» → «6-dic, 03:40» (vía libre de Carlos, pasos 6-9). Aquí, solo lo abierto (limpieza del 14-dic: lo cerrado está en los historiales que se nombran en cada bloque).
 
+## Protocolo del correo corporativo gratis de los clientes de web: dejarlo claro en Drive y en una skill (Carlos, 23-dic-2026, 16:48; tarea `20261223-1648-z4-protocolo-correo-clientes`)
+Sesión de origen: tg-z4-protocolo-correo-clientes-20261223-1648, https://claude.ai/code/session_01RiKWLkNqYyqYjKb3CCNAXW, `claude --resume 57bf1098-7fbd-490a-8d70-0f11bc742487`.
+- **Problema:** Nuria pidió el protocolo para crear en OVH el correo que regalamos con la web y la documentación se contradice (IONOS 2-oct-2024, «todo en OVH» 21-oct-2024, Dinahosting como hosting principal 24-mar-2025; 2 GB o 5 GB; 12 meses o «siempre»).
+- **Objetivo:** un solo protocolo claro (qué se regala, dónde se crea, pasos, comprobación, cómo se entregan los datos), enlazado desde el Índice, y una skill que lo enlace.
+- **23-dic, 16:5x:** mapa de fuentes y contradicciones enviado a Carlos en la sesión y en el tema (thread 1104). Espera sus decisiones (dónde se crea, tamaño, plazo, quién aprueba) y su OK a la skill y a reescribir texto ajeno en Ciclo de vida y Servicios paquetizados.
+- **Fuentes leídas:** [Ciclo de vida web](https://docs.google.com/document/d/1lapryKmRqFnXiwhMPXKkNZ7FpcA0M5TK4Wug0yrspBQ/edit#heading=h.4m7ywzfugj93) (H1 «Cuentas de Email»), [Servicios paquetizados](https://docs.google.com/document/d/1ci7vNSWgW_EtLRAqR2VEdC3QyoLGSXDTd0GS_UdA2mQ/edit?tab=t.0) (H1 «Servicio de emails» y «Hosting»), [EMAILS for dummies](https://docs.google.com/document/d/1veqo-IutKniFk6ne_SuH_3wdbxSbclm1Kxp6M6uk0Mo/edit). Sin acceso: «Comunicación y soporte a clientes - Dpto. Comercial» (cómo se dan las contraseñas).
+- **Seguridad (avisado a Carlos):** contraseñas de ejemplo de cuentas de clientes en Ciclo de vida, retiradas solo como sugerencia del 15-dic sin aceptar; contraseñas en claro en órdenes de imapsync de EMAILS for dummies.
+
 ## Caída del Cloud 1 de SiteGround del 21-dic (16:56-17:24), Corner Salud (VIP) y otras: causa probable, un bot de carrito en doncopion.es; solución por decidir (tarea `20261221-1703-caida-corner-salud`)
 Sesión de origen: tg-caida-corner-salud-20261221-1703, https://claude.ai/code/session_01RiKWLnzVU6jLy5TyEPtEnZ, `claude --resume 0be2b5be-48d0-4184-aa5b-4f4330a0002a`.
 - **Problema:** el Cloud 1 (`c121554`) se quedó sin CPU ni memoria y al menos 9 webs dejaron de responder 28 min. Volvió solo, sin cambios; puede repetirse.
