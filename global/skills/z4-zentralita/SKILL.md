@@ -37,6 +37,5 @@ description: Todo lo de Zentralita (la centralita de Telegram, usuario telegram_
 - **20-dic-2026:** le dije a Carlos «escribe 1 en su tema» de una tarea sin tema (la ficha no llevaba `thread_id`: habla en el General); escribió en «Cerebro [id: 308]» y Zentralita no supo a qué respondía. **Antes de decirle a Carlos dónde contestar, mira el `thread_id` de la ficha:** si lo tiene, el título del tema con su `[id: N]`; si no, «en el General, pulsa Responder en el mensaje «🛠 Claudina · tarea <tarea>» de las <hora> y escribe…».
 
 ## Pendiente (el detalle, en `~/work/.claude/pendientes.md`; al cerrarlo, quita la línea)
-- Próxima instalación: lleva `z4-telegram-respuesta` y el seguro de `z4-telegram-enviar` (bloque «Envío doble a Telegram…», 23-dic-2026).
 - Comprobación automática de sus reglas vivas antes de instalar, en lugar de preguntarle (bloque «Zentralita: comprobación automática…», 18-dic-2026).
 - `z4-tarea` → `reconecta()`: desde Claude Code 2.1.347, `/remote-control <nombre>` envía el nombre como mensaje; revisar si se cambia por `/rename` (bloque «Claude Code 2.1.352: revisar más a fondo…», 19-dic-2026, punto 1).
