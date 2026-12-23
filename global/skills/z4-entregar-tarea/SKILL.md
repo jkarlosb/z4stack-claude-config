@@ -6,6 +6,8 @@ description: Entregar una tarea terminada, o una parte, a quien la pidió en Z4 
 # Entregar una tarea a quien la pidió
 (Carlos, 17-dic-2026: «Así es como se entrega una tarea que te solicitan… Es muy importante esto». Entregué a Nuria la accesibilidad de alavelayachting.com sin mencionarla, sin documento y sin capturas.)
 
+**Excepción: si Carlos dice «ya» o es una noticia que el equipo espera, el aviso va primero**: un mensaje corto con el dato comprobado y la mención, antes que nada más. La documentación y la captura van después, con el enlace en un segundo mensaje. (Carlos, 23-dic-2026: la IP de Muriblat.)
+
 **El mensaje de «ya está» es lo último, no lo primero.** Antes de enviarlo, en este orden:
 
 1. **Documentado en Drive.** La entrada está escrita en el historial del cliente (o en el documento que toque: sección O del global; cómo se escribe, skill `z4-google-docs`). Si el cliente no tiene documento, se propone crearlo a Carlos al empezar la tarea, no al final. Si falta su OK para escribir, se le pide antes de entregar.
