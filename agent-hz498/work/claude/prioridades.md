@@ -270,7 +270,7 @@ Por qué juntos: cada servidor tiene su lista y su orden; una sesión por servid
 ## 16. Mantenimiento del Cerebro de Zerebro
 Por qué juntos: todo son ficheros de `~/work` y `claude-config`.
 - **Forma de trabajar: cerrar la tarea.**
-  - Problema: está toda hecha y documentada, pero falta ver en real que las compactaciones automáticas funcionan (chats a 367k, `tg-*` a 400k, chats parados).
+  - Problema: está toda hecha y documentada, pero falta ver en real que las compactaciones automáticas funcionan (chats a 367k, `tg-*` a 400k, chats parados) y que un chat sin fichero de tarea lo crea al compactarse (hook cambiado el 23-dic).
   - Objetivo: medirlo hacia el 2-ene-2027 y cerrar la tarea. Partir `pendientes.md`: aparcado por Carlos.
   - Puntero: `.claude/tarea-forma-de-trabajar.md` y pendientes → «Nueva forma de trabajar…».
 - **Subir al respaldo lo que solo está en hz498.**
