@@ -13,7 +13,10 @@ quedó fuera «Servicios de control de plagas», a la que solo se llega desde un
   wp-content y sin URLs con «?». Quita el «#…» y normaliza la barra final.
 - Por defecto, como máximo 60 páginas y 1 s entre cargas (webs de terceros: las mínimas cargas).
 - --inseguro: acepta certificados caducados o no válidos (p. ej. una web antigua sin renovar).
-Salida: una línea por página, «código<TAB>URL<TAB>título», y al final el recuento. Sale con 1 si se
+- Carga cada página saltándose la caché del hosting (añade «?nc=<hora>»; 23-dic-2026: la caché de
+  SiteGround servía una versión antigua de los servicios de reformas de muriblat.com) y dice en la
+  4.ª columna si la respuesta venía de caché (cabeceras x-proxy-cache, x-cache, cf-cache-status).
+Salida: una línea por página, «código<TAB>URL<TAB>título<TAB>caché», y al final el recuento. Sale con 1 si se
 corta por --max (puede haber más páginas) y con 2 si la URL de inicio no carga.
 """
 import argparse
@@ -62,7 +65,7 @@ def main():
                 continue
             vistas.add(u)
             try:
-                r = pg.goto(u, wait_until="domcontentloaded", timeout=60000)
+                r = pg.goto(f"{u}?nc={time.time_ns()}", wait_until="domcontentloaded", timeout=60000)
             except Exception as e:  # noqa: BLE001 - se informa y se sigue con las demás
                 print(f"ERROR\t{u}\t{str(e).splitlines()[0][:120]}")
                 if n == 0:
@@ -71,10 +74,12 @@ def main():
                 n += 1
                 continue
             n += 1
-            final = normaliza(pg.url, dominio)
+            final = normaliza(pg.url.split("?nc=")[0], dominio)
             if final:
                 vistas.add(final)
-            print(f"{r.status if r else '?'}\t{u}\t{pg.title()}", flush=True)
+            h = r.headers if r else {}
+            cache = ",".join(f"{k}={h[k]}" for k in ("x-proxy-cache", "x-cache", "cf-cache-status") if k in h) or "-"
+            print(f"{r.status if r else '?'}\t{u}\t{pg.title()}\t{cache}", flush=True)
             for h in pg.eval_on_selector_all("a[href]", "e => e.map(x => x.href)"):
                 h = normaliza(h, dominio)
                 if h and h not in vistas and h not in cola:
