@@ -24,6 +24,8 @@ description: Migrar o mover una web de Z4 de un servidor u hosting a otro (tambi
 
 **Corte:** fecha de Carlos; ensayo cronometrado antes; congelar la edición; última copia; comparar; IP en Cloudflare, la cambia Carlos; certificado; formulario, correo y Analytics (no perder ningún lead); el envío real, uno solo, con Tag Assistant y sin bloqueador (Protocolo SEM, puntos 4 y 6). La vuelta atrás, escrita antes de empezar.
 
+**Antes del corte y de cada prueba real:** leer entero el bloque de pendientes de la web y marcar uno a uno lo aprobado para la migración; lo que no esté hecho se le dice a Carlos antes. (IAP, 23-dic-2026: la clave del captcha y Tag Assistant se quedaron sin hacer.)
+
 **Al documentar:** todo lo hecho, en el historial, y lo que se salga del protocolo, remarcado («Fuera del protocolo»). En cada protocolo usado, una nota con la fecha, quién lo usó y el enlace a ese registro.
 
 **Después:** copias automáticas, Site24x7, `z4-servicios-contratados`, documentación, quitar las llaves temporales; el hosting antiguo, intacto un par de semanas y luego `z4-baja-web`.
