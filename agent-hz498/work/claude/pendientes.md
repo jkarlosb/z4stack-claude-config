@@ -2,6 +2,12 @@
 
 Plan completo: `staging-hz499/.claude/pendientes.md` → «Alta de `agent-hz498`…» → «6-dic, 03:40» (vía libre de Carlos, pasos 6-9). Aquí, solo lo abierto (limpieza del 14-dic: lo cerrado está en los historiales que se nombran en cada bloque).
 
+## Muriblat: ¿volver a apuntar muriblat.es a la web antigua? (Carlos, 23-dic-2026; tarea `20261223-1450-muriblat-ip-web-antigua`) — ESPERA A CARLOS
+- Sesión: «Muriblat - IP de la web en .es · 41334377», https://claude.ai/code/session_01RiKWLmosESALVUTVWz2BTK, id local `41334377-26bc-5c12-a6c2-3b4630b88d75`. Última lista: «[2] Qué necesito de ti».
+- **Hecho (23-dic, 14:4x-14:5x):** IP de la web antigua, 35.181.65.149; la portada responde ahí. Detalle en el [historial de Muriblat](https://docs.google.com/document/d/1V4DUz_Pxl7An0S5FFyN8jM5j499uQhdqqCyneV11PVY/edit?tab=t.0#heading=h.i4iqj45cosdz) (sugerencia). Aida y Nuria, avisadas (tema 1069, mensaje 1073).
+- **Falta:** que Carlos decida si se cambian en OVH los registros A de muriblat.es y www. Antes, hablar con OA Cloud: el certificado de ese servidor caducó el 1-dic.
+- **Caducidad de muriblat.es:** 10-01-2027 según las capturas de dominios.es del 19-oct y del 3-nov; el pedido de OVH decía octubre de 2027. Carlos, 23-dic: «me da igual eso ahora».
+
 ## Caída del Cloud 1 de SiteGround del 21-dic (16:56-17:24), Corner Salud (VIP) y otras: causa probable, un bot de carrito en doncopion.es; solución por decidir (tarea `20261221-1703-caida-corner-salud`)
 Sesión de origen: tg-caida-corner-salud-20261221-1703, https://claude.ai/code/session_01RiKWLnzVU6jLy5TyEPtEnZ, `claude --resume 0be2b5be-48d0-4184-aa5b-4f4330a0002a`.
 - **Problema:** el Cloud 1 (`c121554`) se quedó sin CPU ni memoria y al menos 9 webs dejaron de responder 28 min. Volvió solo, sin cambios; puede repetirse.
