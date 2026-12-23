@@ -1,5 +1,5 @@
 # Tarea: doncopion.es - que un cliente pueda comprar siempre, y qué hacer con el bot que coincidió con la caída del 21-dic
-Chat: «doncopion compra y bot - que un cliente compre bien y qué solución aplicar», https://claude.ai/code/session_01RiKWLmvjiaTJQyVemeR5eu, `claude --resume 9b42a8b9-8c46-571a-a36d-6d8d7086dd0d` (desde el 22-dic-2026, 14:37). Chat anterior: tg-caida-corner-salud-20261221-1703, https://claude.ai/code/session_01RiKWLnzVU6jLy5TyEPtEnZ, `claude --resume 0be2b5be-48d0-4184-aa5b-4f4330a0002a`. Actualizado: 23-dic-2026, 17:17. Último «Qué necesito de ti» del chat anterior: [9].
+Chat: «doncopion compra y bot - que un cliente compre bien y qué solución aplicar», https://claude.ai/code/session_01RiKWLmvjiaTJQyVemeR5eu, `claude --resume 9b42a8b9-8c46-571a-a36d-6d8d7086dd0d` (desde el 22-dic-2026, 14:37). Chat anterior: tg-caida-corner-salud-20261221-1703, https://claude.ai/code/session_01RiKWLnzVU6jLy5TyEPtEnZ, `claude --resume 0be2b5be-48d0-4184-aa5b-4f4330a0002a`. Actualizado: 23-dic-2026, 17:39. **CERRADA.** Último «Qué necesito de ti» del chat anterior: [9].
 
 ## Objetivo (Carlos, 22-dic, relevo)
 Literal: «Lo que quiero es que me expliques POR QUÉ decides aplicar esa solución y no otra. No me convence para nada todo lo que has hecho, demasiados errores y decisiones equivocadas que no me convencen, porque no las explicas bien y sobre todo me hace dudar que Doncopion funcione perfecto para un cliente humano que es lo principal».
@@ -9,7 +9,7 @@ Literal: «Lo que quiero es que me expliques POR QUÉ decides aplicar esa soluci
 ## Decisiones y estado
 - **La regla de Cloudflare propuesta (bloquear `cart/add-item` y `batch` + AS200373) está RETIRADA.** Carlos no puso ninguna regla (22-dic): «era una idea absurda que perdía de vista lo fundamental».
 - **Carlos, 22-dic:** NO arreglar los cojines («son sus productos… No estamos aqui para trabajar gratis»; solo registrarlos para proponérselo). Compra de prueba: SIN OK todavía, antes «reflexionar despacio»: doncopion debe estar detrás de Sucuri y Cloudflare y que nadie entre por fuera. OK al aviso del certificado y a corregir el Doc: hechos.
-- Nada cambiado en servidores ni webs. Todo fue lectura.
+- **23-dic, 17:32: freno instalado** (OK de Carlos) y documentado; único cambio en producción.
 - Carlos, 14:04: un bloqueo a medida de un bot es un parche. 14:17: seguir por la app, sin escribir en URGENCIAS.
 - Migrar Corner Salud: otra tarea, `20261222-1411-corner-salud-migracion`. No tocarla desde aquí.
 
@@ -43,7 +43,7 @@ Literal: «Lo que quiero es que me expliques POR QUÉ decides aplicar esa soluci
 ## Siguiente paso exacto
 1. **Respuestas de Carlos a la lista [2] (22-dic, 17:55):** (1) NO cerrar la entrada directa en SiteGround («no quiero depender de ellos»); se queda así hasta migrar a un sitio con z4stack; preguntó si es mejor dejarlo en SG. (2) Ticket a Sucuri: ENVIADO. (3) Compra de prueba: «no lo veo necesario de momento».
 2. Migrar doncopion y Corner Salud: sus bloques en pendientes, sin prisa (Carlos, 22-dic, 18:03).
-3. **Sucuri contestó (23-dic); detalle en el Doc de doncopion, 23 dic.** Carlos (23-dic, 17:17): nada de cron de SiteGround (no depender de ningún hosting); Stripe, no es cosa nuestra. No encender el filtro de bots de Sucuri: podría cortar `wp-cron`. Su idea: detectar solo al bot y bloquearlo. Preguntó por qué Cloudflare y no PHP o Apache/nginx. **Espera su OK ([11].1) a un mu-plugin** (`agent-hz498/20261223-doncopion-filtro/z4-carrito-solo-web.php`, sin ejecutar aún): 403 a los POST a `/wc/store/` sin referrer de la propia web (deja pasar Google Pay). Al ponerlo, probar en el momento. Nada cambiado.
+3. **HECHO (23-dic, 17:32):** `wp-content/mu-plugins/z4-carrito-solo-web.php` en doncopion.es: 403 a los POST a `/wc/store/` sin referrer de la propia web. Quitar: borrar el fichero. Probado: bot 403, cliente hasta el pago en escritorio y móvil. Sin probar: Google/Apple Pay con una persona. Argumentos y pruebas: Doc de doncopion, 23 dic. Nada pendiente aquí; migrar va en pendientes.
 4. Registros: firma `web-sg-todas` +30m; SiteGround guarda 30 días.
 5. Aviso del certificado: `z4-aviso-programado`, `doncopion-cert-sucuri-20270107`, 7-ene-2027 09:36, General, solo a Carlos.
 

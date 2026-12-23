@@ -109,7 +109,7 @@ Por qué juntos: Z4 Servers es la lista de webs que hay que recorrer.
   - Objetivo: terminar el paso 5 para que Z4 Servers sea la única lista fiable.
   - Puntero: pendientes → «Z4 Servers como fuente de la verdad…» → «Siguiente paso exacto (18-dic)».
 
-- **Caída del Cloud 1 de SiteGround del 21-dic: que doncopion.es funcione para sus clientes y decidir qué hacer con el bot** (22-dic: regla de bloqueo retirada; relevo en `.claude/tarea-doncopion-caida.md`).
+- **CERRADA (23-dic-2026): caída del Cloud 1 de SiteGround del 21-dic y bot de doncopion.es.** Freno instalado dentro de la web y probado. Lo de fondo sigue en los dos «Migrar…» de abajo.
   - Problema: Corner Salud (VIP) y al menos otras 8 webs cayeron 28 minutos por falta de CPU y memoria justo al llegar un bot a doncopion.es, que pasó por Cloudflare y Sucuri; puede repetirse.
   - Objetivo: que un cliente compre bien en doncopion.es y que Sucuri o Cloudflare paren estos bots sin estorbarle.
   - Puntero: pendientes → «Caída del Cloud 1 de SiteGround del 21-dic (16:56-17:24)…».
