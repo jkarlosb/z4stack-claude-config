@@ -16,7 +16,7 @@ Base: la lista [12] del 19-dic (chat «Forma de trabajar · 5f08a294»; Carlos, 
 ## 1. IAP (subida al primer puesto el 21-dic: Carlos, «ponlo en prioridades arriba»; el puesto exacto lo he elegido yo: es VIP y se está cayendo ahora)
 Por qué juntos: es la misma web; las caídas y los cabos se cierran de paso al migrar. La migración la pone en marcha Carlos («ya lo haré», 21-dic): no volver a preguntarle la fecha.
 - **Migración de IAP a iap-hz512.**
-  - Problema: la web está en iap-hz512 desde el 22-dic, 21:03; formulario real y panel probados el 23-dic; queda cambiar la clave del captcha (desde el 28-dic, con el envío de prueba) y la baja del hosting antiguo.
+  - Problema: la web está en iap-hz512 desde el 22-dic, 21:03; formulario real y panel probados el 23-dic; queda cambiar la clave del captcha (28-dic, 13:00, con Carlos) y la baja del hosting antiguo.
   - Objetivo: terminar A.4/A.5 (puerto y accesos) y migrar la web, probando después el camino del lead.
   - Puntero: pendientes → «Migración de IAP a iap-hz512» → «Relevo (15-dic)».
 - **Caídas de IAP del 18 al 21-dic: respuesta de Dinahosting.**
