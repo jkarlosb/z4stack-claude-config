@@ -541,11 +541,13 @@ Sesión: tg-20261215-1130-correo-lucas-aparicio-e-contenidos-sa, https://claude.
   2. `taboolanews.com`: 893 clics y 134 € de los 281 € de Display en esos días. Es Taboola News, noticias recomendadas y anuncios en móviles; no es una web de mala fama, pero ahí se pincha por curiosidad o sin querer. Decidir si se excluye (recomendado).
   3. Presupuesto de Display: 2.704 € desde sep-2025 y 2 formularios.
   4. Google Ads no apunta los formularios («Configuración errónea»): lo lleva `.claude/tarea-iap-parches.md`. Sin eso no se puede optimizar por formularios.
+     - 23-dic (sesión tg-20261219-2117-iap-parche-seguridad): sin pings del formulario desde el 19-nov, aunque entraron 6 reales; la etiqueta de clics del mismo GTM sí llega. Historial: https://docs.google.com/document/d/1QVyMo3SV0oLZHTrMxLWB7Hg_LO2zFD-v0-dpEAYMCxw/edit?tab=t.0#heading=h.be8npg4alyvn. «Llamadas desde sitio web» (número de Google), 0 desde sep-2025: valorar quitarla como principal (Protocolo SEM: no usar conversiones de llamada).
   5. Campaña de USA: «Lead form asset is disapproved» desde el 30-oct como tarde.
   6. El formulario 9 (portada y páginas de país) no se mide como conversión en GTM.
   7. A mediados de enero, volver a mirar cuánta gente empieza el formulario (del 6 al 21-dic, 2; lo normal, unas 7), para separar el parón navideño de lo demás.
 
 ## Migración de IAP a iap-hz512 (tarea `20261210-1233-iap-migracion-z4stack`)
+- **23-dic-2026 (sesión tg-20261219-2117-iap-parche-seguridad, https://claude.ai/code/session_01RiKWLiY1tzK6WEEqq9cagY):** en la prueba real del formulario que hace Carlos, mirar también con Tag Assistant y sin bloqueador que sale el aviso de Google Ads «Formulario de contacto» (AW-822839822/Fn7_CLffpX4QjpSuiAM): Ads no recibe ninguno desde el 19-nov. Detalle: `.claude/tarea-iap-parches.md`.
 - **22-dic-2026, 22:19 — tras el corte (sesión «IAP migración - A.4/A.5 y camino al corte», https://claude.ai/code/session_01RiKWLj9FD2AaQyWfEdUCg6, id local `89990c12-1a1a-4ded-abb9-d52fc586d98d`):**
   - Errata «Guadadalupe» de un testimonio: es contenido, solo se cambia si Borja lo pide. Avisada Aida (tema «IAP · Probar la web tras la migración [id: 1049]»); si dice que sí, corregir el título de la entrada 73423.
   - Mismo testimonio (Aida, 23-dic, 10:58): en ordenador, el vídeo vertical de YouTube va a todo el ancho (1200 × 2133 px) y queda gigante; en móvil, bien. Igual en Dinahosting: no es de la migración. Contestado a Aida (respuesta-3); decide Carlos si se toca.
