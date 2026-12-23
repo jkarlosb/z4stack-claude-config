@@ -250,9 +250,6 @@ Por qué juntos: el mismo método, una web detrás de otra (Carlos, 20-dic: «va
 ## 14. Otros
 - Landing de Agentes IA duplicada para Aida.
 - Lucas tiene que confirmar lo de clubagencias (pendientes → «Captcha y documento de clubagencias»).
-- **Muriblat: decidir si muriblat.es vuelve a enseñar la web antigua** (23-dic; puesto por confirmar por Carlos).
-  - Problema: la clienta se quedó sin web en muriblat.es al pasar el dominio a nuestro OVH; ya tenemos la IP antigua y sigue respondiendo.
-  - Objetivo: que Carlos decida si se cambia el DNS. → «Muriblat: ¿volver a apuntar muriblat.es a la web antigua?».
 
 ## 15. Listas de cada servidor
 Por qué juntos: cada servidor tiene su lista y su orden; una sesión por servidor.
