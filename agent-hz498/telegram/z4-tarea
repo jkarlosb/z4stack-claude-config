@@ -18,6 +18,7 @@
 # misma conversación (`--resume`), no una nueva. Si la ficha no apunta `sesion_id:` (las tg-* abiertas con `nueva`), la
 # busca: la conversación que empezó con el encargo de esta tarea. La apunta en la cabecera y contesta «Reabierta».
 # Si la conversación sigue abierta con otro título, no la reabre: corrige `sesion:` y contesta RENOMBRADA (la centralita reenvía).
+# Si sigue abierta pero sin app (archivada; Carlos, 23-dic-2026), la reconecta, le teclea el aviso y contesta RECONECTADA.
 # Sin app (Carlos, 10-dic-2026): archivar una tg-* en la app solo corta el puente de Remote Control; el proceso sigue en
 # tmux y contesta por Telegram, pero no se ve en la app. `mensaje` y `reanudar` lo detectan y la reconectan antes de
 # avisarla (`/remote-control`: vuelve la misma entrada de la app); `lista` la marca «(sin app…)». Cerrar de verdad: `cerrar`.
@@ -155,10 +156,32 @@ reconecta() {
   nota=""
   b=$(puente "$tarea") || return 0
   [ -z "$b" ] || return 0
-  local s; s=$(campo sesion_id) || true; [ -n "$s" ] || s=$(conversacion) || true
-  teclea "/remote-control $(app "$s")"
+  # Sin nombre detrás: desde Claude Code 2.1.347, `/remote-control <texto>` manda el texto a Claude como mensaje (gasta un
+  # turno); la sesión conserva el nombre que ya tenía (Carlos, 23-dic-2026).
+  teclea "/remote-control"
   sleep 2
   nota=" (estaba sin app; reconectada)"
+}
+# Sesión dueña viva, pid $1, sin app (Carlos, 23-dic-2026): archivarla en la app corta el puente, el proceso sigue en tmux
+# y la centralita (telegram_agent) ya no llega a ella por SendMessage. Si está parada y su panel de tmux es de ese mismo
+# proceso, se reconecta (`/remote-control`) y se le teclea el aviso. Devuelve 1 sin tocar nada si no se dan las tres cosas.
+# Deja en $b el puente nuevo (vacío si a los 15 s aún no lo tiene: el aviso llega igual, pero no se ve en la app).
+reconecta_viva() {
+  local j="$VIVAS/$1.json" panel _
+  b=""
+  [ -z "$(jq -r '.bridgeSessionId // empty' "$j" 2>/dev/null)" ] || return 1
+  [ "$(jq -r '.status // empty' "$j" 2>/dev/null)" = idle ] || return 1
+  panel=$(jq -r '.tmux // empty' "$j" 2>/dev/null); panel=${panel##*.}
+  [[ $panel =~ ^%[0-9]+$ ]] || return 1
+  [ "$(tmux -L "$SOCK" display-message -p -t "$panel" '#{pane_pid}' 2>/dev/null)" = "$1" ] || return 1
+  tmux -L "$SOCK" send-keys -t "$panel" -l "/remote-control"; tmux -L "$SOCK" send-keys -t "$panel" Enter
+  for _ in $(seq 15); do
+    sleep 1
+    b=$(jq -r '.bridgeSessionId // empty' "$j" 2>/dev/null) || b=""
+    [ -z "$b" ] || break
+  done
+  sleep 2
+  tmux -L "$SOCK" send-keys -t "$panel" -l "$(aviso)"; tmux -L "$SOCK" send-keys -t "$panel" Enter
 }
 # Enlace de claude.ai de tg-$tarea (Carlos, 19-dic-2026: al reabrir una sesión, su enlace). Espera hasta 15 s a que la
 # sesión arranque y conecte el puente; si no llega, lo dice y no falla.
@@ -269,6 +292,13 @@ case $orden in
     # Dos procesos sobre la misma conversación se pisan: si sigue abierta, no se reabre.
     p=$(viva "$sid")
     if [ -n "$p" ]; then
+      # Archivada en la app: se reconecta y se avisa aquí, sin SendMessage (va antes que RENOMBRADA: sin puente, el
+      # SendMessage al título nuevo tampoco llegaría).
+      if reconecta_viva "$p"; then
+        echo "RECONECTADA y avisada: la sesión de $tarea seguía abierta sin app (pid $p, «$(jq -r '.name // "?"' "$VIVAS/$p.json" 2>/dev/null)»); la he reconectado y le he pasado el mensaje."
+        if [ -n "$b" ]; then echo "Enlace: https://claude.ai/code/$b"; else echo "Enlace: aún sin app (el aviso le ha llegado igual)"; fi
+        exit 0
+      fi
       # Lo normal es que Carlos le haya cambiado el título: el nuevo está en la ficha de la sesión (si lo puso él o la app;
       # «derived» es el nombre provisional work-xx, que no vale de dirección). Se corrige la ficha y la centralita reenvía.
       antes=$(campo sesion)
