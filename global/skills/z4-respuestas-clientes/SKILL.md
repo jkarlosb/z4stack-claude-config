@@ -18,7 +18,7 @@ description: Relación con clientes de Z4 - decidir si se contesta a un correo o
 3. **Z4 queda en buen lugar.** Que el cliente se quede con que su web es muy segura y está bien llevada, no con que hubo una chapuza.
 4. **Genérico, pero cierto.** Se omite el detalle, no se inventa una causa. «Hemos comprobado que…» solo si se ha comprobado.
 5. **Breve y cercano:** frases cortas, de tú si ya se le trata así.
-6. **Quién decide y quién envía:** manda el protocolo (plantilla, remitente, precios). Si el protocolo no lo dice, deciden Aida o Nuria. Si es dudoso o se contradice, se le explica a Carlos con las citas y una recomendación. Envían Aida o Nuria. Claude solo propone el texto: nunca responde, reenvía ni envía. (Carlos, 23-dic-2026: «ellas o el protocolo… el protocolo manda»; antes, «desde soporte@ y con el OK de Carlos a ese texto, de momento siempre».)
+6. **Quién decide y quién envía:** Claude prepara el texto según el protocolo (plantilla, remitente, precios); si el protocolo es dudoso o se contradice, se le explica a Carlos con las citas y una recomendación. Aida o Nuria lo revisan y tienen la última palabra; si el protocolo no lo dice, deciden ellas. **Si lo que deciden no es lo que dice el protocolo, antes de enviarlo pasa por el OK de Carlos**, con la cita del protocolo y lo que proponen ellas. Envían Aida o Nuria. Claude solo propone el texto: nunca responde, reenvía ni envía. (Carlos, 23-dic-2026: «el protocolo manda»; «por encima mandan Aida y Nuria»; «si lo que digan ellas no es lo mismo que el protocolo, antes debe pasar por mi OK»; antes, «desde soporte@ y con el OK de Carlos a ese texto, de momento siempre».)
 
 Si hay que decir que no a algo: «más tarde o más caro» (sección O del CLAUDE.md global).
 
