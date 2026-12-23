@@ -1,0 +1,63 @@
+#!/bin/bash
+# z4-telegram-tema — cierra el tema de Telegram de una tarea: le pone 🏁 y lo cierra, como `cerrar_tema` del bot.
+# Uso (desde agent): sudo -n -u tg_puerta /usr/local/bin/z4-telegram-tema cerrar <tarea>
+# Lo llama `z4-tarea cerrar` (Carlos, 23-dic-2026: «que las tareas cierren su tema solas cuando Carlos les dice que
+# se cierren»): así el tema se cierra con la tarea, la cierre quien la cierre, sin depender de que alguien se acuerde.
+# El tema y el grupo salen de la cabecera de /srv/z4-bandeja/<tarea>.md (thread_id:, chat_id:), y el grupo tiene que
+# estar en la lista de acceso de la puerta. Sin thread_id (tarea en General) no hace nada.
+# El nombre del tema no se toca: lo guarda el bot (z4-temas.json) y escribirlo a la vez que él podría pisarlo. Desde el
+# 17-dic-2026 todos los temas llevan ya « [id: N]»; si alguno antiguo lleva aún ⛔, se arregla con `cerrar_tema`.
+# Telegram da error si el tema ya estaba cerrado o ya tenía el 🏁: no es un fallo, se dice y sigue.
+# Registro: journald, etiqueta z4-tg-enviar (la que vuelca z4-tg-registro), evento tema_cerrado.
+set -euo pipefail
+ESTADO=/var/lib/z4-telegram; BANDEJA=/srv/z4-bandeja
+
+# Llamada a la API: método y argumentos de curl; la respuesta JSON, por stdout. Sin respuesta, un JSON de error.
+# La URL lleva el token: va por -K (stdin) para que no se vea en la lista de procesos.
+api() {
+  local m=$1; shift
+  printf 'url = "https://api.telegram.org/bot%s/%s"\n' "$token" "$m" | curl -sS --max-time 20 -K - "$@" 2>/dev/null \
+    || echo '{"ok":false,"description":"sin respuesta de Telegram"}'
+}
+ok() { printf '%s' "$1" | jq -r '.ok // false' 2>/dev/null || echo false; }
+desc() { printf '%s' "$1" | jq -r '.description // "sin detalle"' 2>/dev/null || echo "respuesta no válida"; }
+
+principal() {
+  [ "$(id -un)" = tg_puerta ] || { echo "z4-telegram-tema: solo como tg_puerta (sudo -u tg_puerta …)" >&2; exit 1; }
+  [ "${1:-}" = cerrar ] || { echo "Uso: z4-telegram-tema cerrar <tarea>" >&2; exit 2; }
+  local tarea=${2:-}
+  [[ $tarea =~ ^[0-9]{8}-[0-9]{4}-[a-z0-9-]{1,50}$ ]] || { echo "Tarea no válida: $tarea" >&2; exit 2; }
+  local f="$BANDEJA/$tarea.md"
+  [ -f "$f" ] && [ ! -L "$f" ] || { echo "No existe $f" >&2; exit 2; }
+  local chat tema
+  chat=$(awk -F': *' '/^chat_id:/{print $2; exit}' "$f")
+  tema=$(awk -F': *' '/^thread_id:/{print $2; exit}' "$f")
+  [[ $tema =~ ^[0-9]+$ ]] || { echo "Sin tema (la tarea habla en General): nada que cerrar"; exit 0; }
+  [[ $chat =~ ^-[0-9]+$ ]] || { echo "chat_id de grupo no válido en $f: $chat" >&2; exit 2; }
+  jq -e --arg c "$chat" '.groups | has($c)' "$ESTADO/access.json" >/dev/null || { echo "El grupo $chat no está en la lista de acceso" >&2; exit 3; }
+  token=$(awk -F= '/^TELEGRAM_BOT_TOKEN=/{print $2; exit}' "$ESTADO/.env")
+  [ -n "$token" ] || { echo "Sin token" >&2; exit 3; }
+
+  local notas=() r icono cerrado=false
+  # Icono de cerrado: su custom_emoji_id, en z4-icono-cerrado (lo mismo que usa el bot). Sin ese fichero, no se toca.
+  icono=$(tr -d '[:space:]' 2>/dev/null < "$ESTADO/z4-icono-cerrado" || true)
+  if [[ $icono =~ ^[0-9]{1,30}$ ]]; then
+    r=$(api editForumTopic --form-string "chat_id=$chat" --form-string "message_thread_id=$tema" --form-string "icon_custom_emoji_id=$icono")
+    if [ "$(ok "$r")" = true ]; then notas+=("🏁 puesto")
+    elif [[ $(desc "$r") =~ NOT_MODIFIED ]]; then notas+=("ya tenía el 🏁")
+    else notas+=("no he podido poner el 🏁: $(desc "$r")"); fi
+  else notas+=("sin icono de cerrado configurado: no he puesto el 🏁"); fi
+  r=$(api closeForumTopic --form-string "chat_id=$chat" --form-string "message_thread_id=$tema")
+  if [ "$(ok "$r")" = true ]; then cerrado=true; notas+=("cerrado")
+  elif [[ $(desc "$r") =~ NOT_MODIFIED|CLOSED ]]; then cerrado=true; notas+=("ya estaba cerrado")
+  else notas+=("no he podido cerrarlo: $(desc "$r")"); fi
+
+  local marca; marca=$(IFS=';'; printf '%s' "${notas[*]}" | sed 's/;/; /g')
+  jq -cn --arg tarea "$tarea" --arg chat "$chat" --arg tema "$tema" --arg marca "$marca" --argjson cerrado "$cerrado" \
+    '{ev: "tema_cerrado", tarea: $tarea, chat: $chat, tema: $tema, cerrado: $cerrado, marca: $marca}' \
+    | logger -t z4-tg-enviar || true
+  if [ "$cerrado" = true ]; then echo "Tema $tema cerrado ($marca)"; else
+    echo "Tema $tema NO cerrado ($marca)" >&2; exit 4; fi
+}
+
+if [ "${BASH_SOURCE[0]}" = "$0" ]; then principal "$@"; fi

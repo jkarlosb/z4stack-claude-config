@@ -4,7 +4,7 @@
 #   nueva <tarea>    abre la sesión tg-<tarea> (tmux claude-rc + Remote Control) en /home/agent/work
 #   mensaje <tarea>  pasa a la sesión abierta el último mensaje del apartado «Mensajes» de su fichero
 #   reanudar <tarea> respaldo: reabre como tg-<tarea> la conversación apuntada en `sesion_id:` y le pasa el último mensaje
-#   cerrar <tarea>   cierra la sesión tg-<tarea> (lo pide Carlos, Aida o Nuria; la regla, en el CLAUDE.md de la centralita, punto 5)
+#   cerrar <tarea>   cierra la sesión tg-<tarea> y su tema de Telegram (z4-telegram-tema; lo pide Carlos, Aida o Nuria: CLAUDE.md de la centralita, punto 5)
 #   pausar <tarea>   cierra el proceso de tg-<tarea> sin terminar la tarea: el siguiente mensaje la reabre sola (si está parada)
 #   recoger          pausa las tg-* que llevan más de ESPERA sin actividad (lo lanza cada 15 min z4-tareas-pausa.timer)
 #   lista            sesiones de tareas abiertas y, debajo, las que están en pausa
@@ -89,6 +89,15 @@ hueco() {
   [ "$n" -lt "$MAX" ] || { echo "z4-tarea: LLENO: hay $n tareas abiertas, el máximo es $MAX. Abiertas: $(nombres)" >&2; exit 3; }
   libre=$(libres)
   [ "$libre" -ge "$MINMEM" ] || { echo "z4-tarea: SIN MEMORIA: quedan $libre MB libres y hacen falta $MINMEM para abrir otra. Abiertas ($n): $(nombres)" >&2; exit 5; }
+}
+# El tema de Telegram se cierra con la tarea (Carlos, 23-dic-2026), también si la sesión ya estaba cerrada (tareas con
+# `sesion:`). Lo hace z4-telegram-tema como tg_puerta (tiene el token del bot). Si falla, la sesión queda cerrada igual
+# y se dice, para que la centralita lo cierre con `cerrar_tema`. Sin thread_id (tarea en General), nada.
+cierra_tema() {
+  local t
+  [[ $(campo thread_id) =~ ^[0-9]+$ ]] || return 0
+  if t=$(sudo -n -u tg_puerta /usr/local/bin/z4-telegram-tema cerrar "$tarea" 2>&1); then echo "$t"
+  else echo "z4-tarea: NO HE PODIDO CERRAR EL TEMA ($t): ciérralo con cerrar_tema" >&2; fi
 }
 # Sesión de Claude que llama (ficha y sesion): su id local y un título de una línea.
 esta_sesion() {
@@ -313,9 +322,9 @@ case $orden in
   cerrar)
     valida
     rm -f "$BANDEJA/$tarea.pausa"
-    abierta || { echo "Ya estaba cerrada: tg-$tarea"; exit 0; }
-    tmux -L "$SOCK" kill-session -t "=tg-$tarea"
-    echo "Cerrada: tg-$tarea"
+    if abierta; then tmux -L "$SOCK" kill-session -t "=tg-$tarea"; echo "Cerrada: tg-$tarea"
+    else echo "Ya estaba cerrada: tg-$tarea"; fi
+    cierra_tema
     ;;
   lista)
     tmux -L "$SOCK" ls -F '#S #{session_created_string}' 2>/dev/null | grep '^tg-' | while read -r s resto; do
