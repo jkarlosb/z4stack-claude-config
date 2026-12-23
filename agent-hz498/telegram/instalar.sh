@@ -106,7 +106,7 @@ printf '%s\n' 'e /var/lib/z4-telegram/inbox - - - 3d' 'e /var/lib/z4-telegram/pe
 chmod 644 /etc/tmpfiles.d/z4-telegram.conf
 
 echo "== Scripts"
-install -m 755 -o root -g root z4-telegram-puerta z4-tarea z4-telegram-enviar z4-telegram-tema z4-centralita z4-transcribir z4-pendientes z4-tg-accion z4-tg-registro z4-permiso z4-permiso-hook z4-caida-comprobar /usr/local/bin/
+install -m 755 -o root -g root z4-telegram-puerta z4-tarea z4-telegram-enviar z4-telegram-respuesta z4-telegram-tema z4-centralita z4-transcribir z4-pendientes z4-tg-accion z4-tg-registro z4-permiso z4-permiso-hook z4-caida-comprobar /usr/local/bin/
 # z4-tg-instalar (17-dic-2026): instala desde un commit; en sbin, solo para root.
 install -m 755 -o root -g root z4-tg-instalar /usr/local/sbin/z4-tg-instalar
 install -d -m 755 /usr/local/lib/z4-telegram/bin

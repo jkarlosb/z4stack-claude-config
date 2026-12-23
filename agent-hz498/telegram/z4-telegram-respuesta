@@ -1,0 +1,61 @@
+#!/bin/bash
+# z4-telegram-respuesta — una tarea contesta en Telegram con el texto que recibe por la entrada estándar.
+# Uso (desde agent):  /usr/local/bin/z4-telegram-respuesta <tarea> <<'FIN'
+#                     Texto para el equipo (plano, máximo 4000 caracteres)
+#                     FIN
+# Quien llama no elige fichero ni número: crea el siguiente <tarea>-respuesta-N.md libre, sin poder pisar otro, y envía
+# ese con z4-telegram-enviar. Así una tarea no puede enviar un fichero que no ha escrito ella.
+# (18 y 22-dic-2026: dos tareas escribían respuesta-1.md, que ya era la alarma del vigía; `noclobber` no les dejó, el
+# envío estaba en la línea siguiente y salió otra vez la alarma al equipo. OK de Carlos, 22 y 23-dic-2026.)
+# Si el envío falla, el fichero pasa a <tarea>-no-enviada-N-<hora>.md: respuesta-*.md es lo que se ha dicho en el grupo.
+# Salida: 0 enviado; 2 texto o tarea no válidos (no crea nada); 4 no enviado; 5 no se sabe si ha llegado.
+set -euo pipefail
+BANDEJA=/srv/z4-bandeja
+ENVIAR=(sudo -n -u tg_puerta /usr/local/bin/z4-telegram-enviar)
+
+error() { echo "z4-telegram-respuesta: $1" >&2; exit "${2:-2}"; }
+
+# Siguiente número: uno más que el mayor que haya (no el primer hueco: el orden de los números es el de los mensajes).
+siguiente() {
+  local f n max=0
+  for f in "$BANDEJA/$1"-respuesta-*.md; do
+    n=${f##*-respuesta-}; n=${n%.md}
+    [[ $n =~ ^[0-9]{1,6}$ ]] || continue
+    n=$((10#$n)); [ "$n" -le "$max" ] || max=$n
+  done
+  echo $((max + 1))
+}
+
+principal() {
+  local tarea=${1:-} largo n f='' rc=0 aparte
+  [ $# -eq 1 ] || error "uso: z4-telegram-respuesta <tarea> <<'FIN' … FIN (el texto, por la entrada estándar)"
+  [[ $tarea =~ ^[0-9]{8}-[0-9]{4}-[a-z0-9-]{1,50}$ ]] || error "tarea no válida: $tarea"
+  [ -f "$BANDEJA/$tarea.md" ] || error "no existe la ficha $BANDEJA/$tarea.md"
+  [ ! -t 0 ] || error "falta el texto por la entrada estándar"
+  umask 002
+  tmp=$(mktemp "$BANDEJA/.$tarea-XXXXXX")   # global: lo borra el trap
+  trap 'rm -f -- "$tmp"' EXIT
+  cat > "$tmp"
+  grep -q '[^[:space:]]' "$tmp" || error "el texto está vacío: no envío nada"
+  largo=$(LC_ALL=C.UTF-8 wc -m < "$tmp")
+  [ "$largo" -le 4000 ] || error "texto de $largo caracteres; máximo 4000: resúmelo"
+  chmod 664 "$tmp"
+  # `ln` falla si el nombre ya existe: si otra sesión se lleva el número entre medias, se prueba con el siguiente.
+  for _ in 1 2 3 4 5 6 7 8 9 10; do
+    n=$(siguiente "$tarea"); f="$BANDEJA/$tarea-respuesta-$n.md"
+    if ln -T -- "$tmp" "$f" 2>/dev/null; then break; fi
+    f=''
+  done
+  [ -n "$f" ] || error "no he podido crear el fichero de respuesta en $BANDEJA: no envío nada" 4
+
+  "${ENVIAR[@]}" "$tarea" "$f" || rc=$?
+  if [ "$rc" -eq 0 ]; then echo "Enviado: $f"; return 0; fi
+  if [ "$rc" -eq 5 ]; then
+    error "NO SÉ SI HA LLEGADO (Telegram no ha contestado bien). El texto está en $f. Compruébalo en el grupo antes de repetirlo" 5
+  fi
+  aparte="$BANDEJA/$tarea-no-enviada-$n-$(date +%H%M%S).md"
+  mv -nT -- "$f" "$aparte"
+  error "NO ENVIADO (z4-telegram-enviar ha salido con $rc). El texto está en $aparte; para reintentar, vuelve a pasarlo por la entrada estándar" 4
+}
+
+if [ "${BASH_SOURCE[0]}" = "$0" ]; then principal "$@"; fi

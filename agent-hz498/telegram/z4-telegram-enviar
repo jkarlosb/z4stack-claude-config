@@ -9,6 +9,9 @@
 # al mensaje original, que pudo escribirse en «General» o en otro tema.
 # Cada mensaje sale con la cabecera «🛠 Claudina · tarea <tema>» (Carlos, 9-dic-2026): en el grupo se ve qué tarea
 # habla, y la centralita lo reconoce cuando alguien responde a ese mensaje.
+# Un fichero ya enviado no se envía otra vez con el mismo texto, tampoco a otro grupo (Carlos, 23-dic-2026): el 18 y el
+# 22-dic-2026 dos tareas reenviaron al equipo la alarma del vigía. Las tareas contestan con z4-telegram-respuesta.
+# Salida: 0 enviado; 1-4 no enviado; 5 no se sabe si ha llegado; 6 ya estaba enviado.
 set -euo pipefail
 ESTADO=/var/lib/z4-telegram; BANDEJA=/srv/z4-bandeja
 [ "$(id -un)" = tg_puerta ] || { echo "z4-telegram-enviar: solo como tg_puerta (sudo -u tg_puerta …)" >&2; exit 1; }
@@ -18,6 +21,9 @@ tarea=${1:-}; texto=${2:-}
 f="$BANDEJA/$tarea.md"; [ -f "$f" ] && [ ! -L "$f" ] || { echo "No existe $f" >&2; exit 2; }
 real=$(realpath -e -- "$texto" 2>/dev/null) || { echo "No existe el fichero de texto: $texto" >&2; exit 2; }
 [[ $real == "$BANDEJA"/* ]] || { echo "El texto tiene que estar en $BANDEJA" >&2; exit 2; }
+# Un envío a la vez por fichero, y el texto se lee una sola vez: lo que se compara es lo que se envía.
+exec 9< "$real"; flock -w 30 9 || { echo "Otro envío del mismo fichero está en marcha: $real" >&2; exit 4; }
+contenido=$(cat -- "$real")
 n=$(wc -m < "$real"); [ "$n" -le 4000 ] || { echo "Texto de $n caracteres; máximo 4000: resúmelo" >&2; exit 2; }
 chat=$(awk -F': *' '/^chat_id:/{print $2; exit}' "$f")
 msg=$(awk -F': *' '/^message_id:/{print $2; exit}' "$f")
@@ -25,18 +31,28 @@ tema=$(awk -F': *' '/^thread_id:/{print $2; exit}' "$f")
 if [ "$aviso" = 1 ]; then chat=$(awk -F': *' '/^aviso_chat_id:/{print $2; exit}' "$f"); msg=""; tema=""; fi
 [[ $chat =~ ^-[0-9]+$ ]] || { echo "chat_id de grupo no válido en $f: $chat" >&2; exit 2; }
 jq -e --arg c "$chat" '.groups | has($c)' "$ESTADO/access.json" >/dev/null || { echo "El grupo $chat no está en la lista de acceso" >&2; exit 3; }
+# Ya enviado = misma ruta y mismo texto. Si la lista no se puede leer, se envía: perder una alarma es peor que repetirla.
+LISTA="$ESTADO/ficheros-enviados.tsv"
+suma=$(printf '%s\n%s' "$real" "$contenido" | sha256sum | cut -d' ' -f1)
+if antes=$(grep -m1 "^$suma"$'\t' "$LISTA" 2>/dev/null | cut -f2) && [ -n "$antes" ]; then
+  echo "NO ENVIADO: $real ya se envió con este mismo texto ($antes). Si tu texto es otro, no se ha guardado ahí: usa z4-telegram-respuesta" >&2; exit 6
+fi
 [[ $msg =~ ^[0-9]+$ ]] || msg=""
 [[ $tema =~ ^[0-9]+$ ]] || tema=""
 [ -n "$tema" ] && msg=""
 token=$(awk -F= '/^TELEGRAM_BOT_TOKEN=/{print $2; exit}' "$ESTADO/.env")
 [ -n "$token" ] || { echo "Sin token" >&2; exit 3; }
-cuerpo="🛠 Claudina · tarea ${tarea#????????-????-}"$'\n\n'"$(cat -- "$real")"
+cuerpo="🛠 Claudina · tarea ${tarea#????????-????-}"$'\n\n'"$contenido"
 args=(--form-string "chat_id=$chat" --form-string "text=$cuerpo")
 [ -n "$tema" ] && args+=(--form-string "message_thread_id=$tema")
 [ -n "$msg" ] && args+=(--form-string "reply_parameters={\"message_id\":$msg,\"allow_sending_without_reply\":true}")
 # La URL lleva el token: va por -K (stdin) para que no se vea en la lista de procesos.
-respuesta=$(printf 'url = "https://api.telegram.org/bot%s/sendMessage"\n' "$token" | curl -sS --max-time 20 -K - "${args[@]}")
-ok=$(printf '%s' "$respuesta" | jq -r '.ok // false')
+respuesta=$(printf 'url = "https://api.telegram.org/bot%s/sendMessage"\n' "$token" | curl -sS --max-time 20 -K - "${args[@]}") \
+  || { echo "Sin respuesta de Telegram: no sé si ha llegado" >&2; exit 5; }
+ok=$(printf '%s' "$respuesta" | jq -r '.ok // false' 2>/dev/null) && [ -n "$ok" ] \
+  || { echo "Respuesta de Telegram no válida: no sé si ha llegado" >&2; exit 5; }
+[ "$ok" = true ] && { printf '%s\t%s\t%s\n' "$suma" "$(date '+%F %H:%M')" "${real##*/}" >> "$LISTA" \
+  || echo "Aviso: enviado, pero no he podido apuntarlo en $LISTA" >&2; }
 # Registro (journald, etiqueta z4-tg-enviar): qué tarea, a qué chat, si salió y el texto enviado.
 id=$(printf '%s' "$respuesta" | jq -r '.result.message_id // empty')
 jq -cn --arg tarea "$tarea" --arg chat "$chat" --arg tema "$tema" --arg ok "$ok" --arg id "$id" \
