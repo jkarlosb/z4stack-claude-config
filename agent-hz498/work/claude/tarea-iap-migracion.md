@@ -1,6 +1,6 @@
 # Tarea: IAP migración - de Dinahosting a iap-hz512
 
-Chat: «IAP migración - A.4/A.5 y camino al corte» · https://claude.ai/code/session_01RiKWLj9FD2AaQyWfEdUCg6 · `claude --resume 89990c12-1a1a-4ded-abb9-d52fc586d98d`. Creado: 21-dic-2026, 21:3x. Último «Qué necesito de ti» usado: [30].
+Chat: «IAP migración - A.4/A.5 y camino al corte» · https://claude.ai/code/session_01RiKWLj9FD2AaQyWfEdUCg6 · `claude --resume 89990c12-1a1a-4ded-abb9-d52fc586d98d`. Creado: 21-dic-2026, 21:3x. Último «Qué necesito de ti» usado: [31].
 
 ## Objetivo y alcance
 - Llevar www.internationalacademicprograms.es (IAP, VIP n.º 2) de Dinahosting a iap-hz512 con z4stack, sin perder leads. Este chat sigue hasta que esté migrada.
@@ -11,12 +11,8 @@ Chat: «IAP migración - A.4/A.5 y camino al corte» · https://claude.ai/code/s
 - 13 y 14-dic: tres accesos de Claude; traer a la rama de IAP solo lo general de prnoticias.com, sin unir a master.
 - 15-dic: logs para la lectura, opción (a)+(b), primero aquí con el root de A.4/A.5; subir la rama, no antes de A.4/A.5.
 
-## Hecho
-- 21-dic: estado real comprobado y plan de A.4/A.5/A.9 (`plan-a4-a5-20261221.md`).
-
 ## Decisiones de Carlos (21-dic, 21:5x, qn1)
 - **100 GB valen**: basta con que quede sitio para copiar los 33 GB. **Aviso por correo si la web se acerca a 45 GB** (tope contratado); solo avisar, nunca limitar. Hacerlo antes de cerrar esta tarea.
-- Filtro de `z4-alta-logs.sh`: OK, hecho y con commit en claude-config; sin instalar.
 - «Ciclo de vida web»: lo lleva él, no volver a preguntarlo.
 - **La IP en Cloudflare la cambia él**, y en ese momento la copia tiene que ser exactamente igual que la original.
 - Accesos: `ssh_dina` (original) y `iap-hz512-root` (nuevo).
@@ -37,7 +33,6 @@ Protocolo (22-dic): uno solo, z4stack → «[Proto] deployment» → Opción 1; 
 ## 22-dic, 14:50-14:53: A.4/A.5 aplicado (Carlos: «lo hacemos sin eso», sin KVM; «cierra ya el 22 y probamos y me voy y te dejo vía libre»)
 - SSH solo en 22512, ufw y DOCKER-USER activos, 2087 cerrado también en IPv6. Carlos entró por el 22512 a las 14:51:45. Copia y `vuelta.sh`/`vuelta-22.sh` en `/root/z4-copias/20261222-migracion/a4a5/`.
 - PHP: subidas a 20 MB. Rama de IAP: ad5cc7e, bc108a1 y b5399a0 (los tres cherry-picks), sin push.
-- Migraciones web: la 1.ª contraseña, sugerencia enviada (`#heading=h.3t3vssk0jh75`); la 2.ª (`#heading=h.tdze495pvmx6`), enviada a las 15:10; las dos esperan que Carlos las acepte.
 
 ## 22-dic, 14:54-14:58: VÍA LIBRE (Carlos: «via libre reglas z4!»; «las sugerencias al final») y A.9
 - Límites: no congelar el original, no tocar Cloudflare, no push. Certificados `root-iap` y `web-iap-dinahosting` hasta las 06:53 del 23-dic.
@@ -50,7 +45,6 @@ Protocolo (22-dic): uno solo, z4stack → «[Proto] deployment» → Opción 1; 
 
 ## 22-dic, 15:05-15:11
 - Redirecciones: 479 rutas iguales. Avisos de disco y de 40/45 GB en `/etc/cron.d/z4-alertas`. Copias automáticas: `--profile backups`, se activan en el corte.
-- La clave de servidor@z4studios.es salió en el chat: no reproducirla.
 
 ## 22-dic, 16:17-16:18: copia adelantada (Carlos: «por qué no pruebas a hacer la copia ya?… si se cae me avisas»)
 - Copia de ficheros de 16:17 a 18:35, sin pausas. **Si la web cae durante una copia, parar y avisar a Carlos.**
@@ -67,14 +61,14 @@ Protocolo (22-dic): uno solo, z4stack → «[Proto] deployment» → Opción 1; 
 ## Siguiente paso exacto
 **Carlos (20:4x, qn16): cortar YA, hoy; el formulario con Borja, mañana por la mañana; OK a los cuatro cambios fuera del protocolo; corregidos la redirección (9f3a81c) y el `.env`.**
 **CORTE HECHO (22-dic).** Dinahosting congelado a las 20:56; 388 leads iguales; luz verde a las 21:00; IP cambiada por Carlos (~21:03) y caché purgada (~21:04); último envío a Dinahosting a las 21:05:12 (mío); ningún envío de visitantes rechazado. `FILTER_CLOUDFLARE_IPS=true` a las 21:07 (3 s sin servicio). **Vuelta atrás: 82.98.171.236** (A de dominio y www, con nube) y `congelar.sh quitar`; con el filtro, la IP directa da 403. Hecho a las 21:21: cron, certificado con renovación automática, copias encendidas, monitor UP (tarea de la caída, cerrada por su sesión), 202 páginas bien, documentado (iap-hz512 `#heading=h.eqx3vbrp1nce`; historial de IAP `#heading=h.s4roic31quyc`, sugerencia; tres notas en z4stack, sugerencias).
-**Avisadas Aida y Nuria a las 21:23** (tema «IAP · Probar la web tras la migración [id: 1049]», tarea `20261222-2123-iap-probar-web`; las respuestas llegan a este chat; Zentralita se llama «[*] Zentralita» en `SendMessage`). Nuria (21:37): todo bien, en invitado y en móvil. 7.385 imágenes de las 202 páginas: faltan 3 y tampoco están en la original. **23-dic, 00:31: primera copia automática de la BD, bien** (Drive; iap-hz512, entrada del 23-dic). **Carlos (23-dic):** la falsa caída no se marca en Site24x7; regla del contenido, en el global. **Aida (23-dic, 11:09): Medios y borradores, bien; le dirá a Borja la errata.** **Falta:** (1) y (2) hechos el 23-dic: Elementor (Nuria, 14:54) y **formulario real de Carlos (16:35): lead 389 en la BD, correo a Carlos y a Borja; documentado. A Borja no se le avisa de pruebas** (regla en `z4-respuestas-clientes`). Sin saber: si lo envió con Tag Assistant (Ads; lo lleva `tarea-iap-parches.md`), preguntado en [30]; (3) quitar la llave temporal de Dinahosting; WAF Edit del token; servicios contratados; Z4 Servers; push (Carlos).
+**Avisadas Aida y Nuria a las 21:23** (tema «IAP · Probar la web tras la migración [id: 1049]», tarea `20261222-2123-iap-probar-web`; las respuestas llegan a este chat; Zentralita se llama «[*] Zentralita» en `SendMessage`). Nuria (21:37): todo bien, en invitado y en móvil. 7.385 imágenes de las 202 páginas: faltan 3 y tampoco están en la original. **23-dic, 00:31: primera copia automática de la BD, bien** (Drive; iap-hz512, entrada del 23-dic). **Carlos (23-dic):** la falsa caída no se marca en Site24x7; regla del contenido, en el global. **Aida (23-dic, 11:09): Medios y borradores, bien; le dirá a Borja la errata.** **Falta:** (1) y (2) hechos el 23-dic: Elementor (Nuria, 14:54) y **formulario real de Carlos (16:35): lead 389 en la BD, correo a Carlos y a Borja; documentado. A Borja no se le avisa de pruebas** (regla en `z4-respuestas-clientes`). Lo envió sin Tag Assistant. **Carlos (23-dic): ningún otro envío de prueba hasta dentro de 3 o 4 días (desde el 28-dic).** (3) Llave temporal de Dinahosting, quitada (23-dic, 17:11); falta borrar `/root/.ssh/z4-iap-origen` con el próximo root. WAF Edit del token: **se queda** (Carlos), y cada uso, con su OK. **(4) ERROR MÍO: la clave del captcha (`YE1f` → `2CTg`, aprobada el 22-dic para antes del corte) no se cambió;** propuesto el 28-dic con el envío de prueba y Tag Assistant ([31]). (5) Servicios contratados; Z4 Servers; push (Carlos).
 ## 22-dic, 15:56: respuestas de Carlos a [8]
-- **NO** a cambiar la clave de `servidor@z4studios.es` y **NO** a mirar si nginx vuelve en los demás z4stack: no volver a preguntarlo.
+- **NO** a cambiar la clave de `servidor@z4studios.es` (salió en el chat: no reproducirla) y **NO** a mirar si nginx vuelve en los demás z4stack: no volver a preguntarlo.
 - Hecho: credencial de avisos en iap-hz512 (prueba enviada a tech@, aceptada por el servidor de correo); skill `z4-migracion-web` creada y probada en una sesión nueva; puerto 22512 en Z4 Servers y en los CLAUDE.md. Las sugerencias de UpdraftPlus, aceptadas por Carlos.
 - Mantener los datos al día (puertos, celdas de Z4 Servers) no se pregunta: «debemos tener tood bien actualizado».
 
 ## Tareas de Carlos (ya dichas; no volver a pedirlas hasta que hagan falta)
-Abrir el chat de Google Ads; más adelante, TXT del certificado y push de la rama de IAP.
+Push de la rama de IAP.
 
 ## Documentación en Drive
 22-dic: iap-hz512 (entrada `#heading=h.nf5wzgtezi29` y línea «Red» en Configuración) e historial de IAP (sugerencia, arriba del todo). Z4 Servers, al día (C37, Q37 y R37).
