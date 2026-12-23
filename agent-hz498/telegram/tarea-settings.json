@@ -11,7 +11,7 @@
       "Bash(ssh foros-hz470 *)",
       "Bash(ssh resources-hz458 *)",
       "Bash(ssh z4studios-com-hz455 *)",
-      "Bash(sudo -u tg_puerta /usr/local/bin/z4-telegram-enviar *)",
+      "Bash(/usr/local/bin/z4-telegram-respuesta *)",
       "mcp__claude_ai_Google_Drive__search_files",
       "mcp__claude_ai_Google_Drive__read_file_content",
       "mcp__claude_ai_Google_Drive__get_file_metadata",
@@ -25,7 +25,8 @@
     ],
     "deny": [
       "Read(//home/agent/.ssh/**)",
-      "Read(//home/agent/.claude/.credentials.json)"
+      "Read(//home/agent/.claude/.credentials.json)",
+      "Bash(sudo *z4-telegram-enviar*)"
     ],
     "ask": [
       "mcp__claude_ai_Gmail__send_message",
