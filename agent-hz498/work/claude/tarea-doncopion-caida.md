@@ -1,5 +1,5 @@
 # Tarea: doncopion.es - que un cliente pueda comprar siempre, y qué hacer con el bot que coincidió con la caída del 21-dic
-Chat: «doncopion compra y bot - que un cliente compre bien y qué solución aplicar», https://claude.ai/code/session_01RiKWLmvjiaTJQyVemeR5eu, `claude --resume 9b42a8b9-8c46-571a-a36d-6d8d7086dd0d` (desde el 22-dic-2026, 14:37). Chat anterior: tg-caida-corner-salud-20261221-1703, https://claude.ai/code/session_01RiKWLnzVU6jLy5TyEPtEnZ, `claude --resume 0be2b5be-48d0-4184-aa5b-4f4330a0002a`. Actualizado: 22-dic-2026, 17:55. Último «Qué necesito de ti» del chat anterior: [9].
+Chat: «doncopion compra y bot - que un cliente compre bien y qué solución aplicar», https://claude.ai/code/session_01RiKWLmvjiaTJQyVemeR5eu, `claude --resume 9b42a8b9-8c46-571a-a36d-6d8d7086dd0d` (desde el 22-dic-2026, 14:37). Chat anterior: tg-caida-corner-salud-20261221-1703, https://claude.ai/code/session_01RiKWLnzVU6jLy5TyEPtEnZ, `claude --resume 0be2b5be-48d0-4184-aa5b-4f4330a0002a`. Actualizado: 23-dic-2026, 14:06. Último «Qué necesito de ti» del chat anterior: [9].
 
 ## Objetivo (Carlos, 22-dic, relevo)
 Literal: «Lo que quiero es que me expliques POR QUÉ decides aplicar esa solución y no otra. No me convence para nada todo lo que has hecho, demasiados errores y decisiones equivocadas que no me convencen, porque no las explicas bien y sobre todo me hace dudar que Doncopion funcione perfecto para un cliente humano que es lo principal».
@@ -43,8 +43,8 @@ Literal: «Lo que quiero es que me expliques POR QUÉ decides aplicar esa soluci
 ## Siguiente paso exacto
 1. **Respuestas de Carlos a la lista [2] (22-dic, 17:55):** (1) NO cerrar la entrada directa en SiteGround («no quiero depender de ellos»); se queda así hasta migrar a un sitio con z4stack; preguntó si es mejor dejarlo en SG. (2) Ticket a Sucuri: ENVIADO. (3) Compra de prueba: «no lo veo necesario de momento».
 2. Migrar doncopion y Corner Salud: sus bloques en pendientes, sin prisa (Carlos, 22-dic, 18:03).
-3. **Sucuri aún no ha contestado (22-dic, 20:28); la respuesta llega a info@, que Claude no puede ver: avisa Carlos y pega aquí el texto** (corrige lo de tech@). `z4-correo-espera@doncopion-sucuri.timer`, parado por eso; el script sirve para otros correos. Con la respuesta, decidir el filtro. Ningún cambio en producción sin plan y OK.
-4. Registros: firma nueva `web-sg-todas` (la del 22-dic acaba a las 16:34:31); SiteGround guarda 30 días.
+3. **Sucuri contestó (texto pegado por Carlos el 23-dic, 14:0x).** Propone: Aggressive bot filter (apagado; según ellos por eso pasan POST sin referrer), Emergency DDoS, quitar Cloudflare y cerrar la entrada directa con credenciales. Contraste: su hora es UTC-5 y su lista de `add-item` está cortada en 500: de la ráfaga de la caída vio 62 de 512. Nueva visita del bot, 23-dic 08:56 CET (17 `batch`). **En 30 días no llegó ningún aviso de pago de Stripe (`/?wc-api=wc_stripe`) al servidor: averiguar por qué.** Siguiente: firma, medir a quién cortaría el filtro y solo después proponerlo. Nada cambiado.
+4. Registros: firma `web-sg-todas` +30m; SiteGround guarda 30 días.
 5. Aviso del certificado: `z4-aviso-programado`, `doncopion-cert-sucuri-20270107`, 7-ene-2027 09:36, General, solo a Carlos.
 
 ## Errores del chat anterior, para no repetirlos
