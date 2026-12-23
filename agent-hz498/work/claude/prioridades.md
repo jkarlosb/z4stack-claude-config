@@ -181,6 +181,10 @@ Por qué juntos: los mismos scripts y una sola instalación con `z4-tg-instalar`
   - Problema: la tarea de la caída de IAP del 22-dic volvió a mandar al grupo la alarma del vigía (mensaje 1046) y Zentralita no recibía mis `SendMessage`.
   - Objetivo: el script `z4-telegram-respuesta` (con OK de Carlos), el «EDIT: YA NADA» del 1046 y ver por qué Zentralita no recibe los mensajes.
   - Puntero: pendientes → «Envío doble a Telegram por un `respuesta-N.md` ya usado».
+- **Zentralita deja de pasar mensajes mientras espera un permiso** (añadido el 23-dic, 17:2x, al final del grupo; puesto por confirmar con Carlos; es de la familia de «Avisos que se pierden en Zentralita»).
+  - Problema: el 23-dic, de 17:03 a 17:16, un permiso pendiente la dejó parada y 6 mensajes del tema de Muriblat no llegaron a la tarea; en una caída VIP sería grave.
+  - Objetivo: que un bloqueo de Zentralita no deje mensajes sin entregar, o que se note enseguida (en otra sesión, Carlos 23-dic).
+  - Puntero: pendientes → «Zentralita deja de pasar mensajes a las tareas mientras espera un permiso».
 
 ## 11. nginx en todos los servidores
 Por qué juntos: el mismo cambio, servidor a servidor. Lo de PR puede ir en «PR con Carlos delante».
