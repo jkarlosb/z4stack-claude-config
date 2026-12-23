@@ -33,17 +33,21 @@ echo "== Copia del commit ${commit:0:12} en $d"
 sin_commit=$(g status --short -- agent-hz498/telegram)
 [ -z "$sin_commit" ] || { echo "Aviso: estos cambios están sin commit y NO se instalan:"; echo "$sin_commit"; }
 
-if [ -f "$VIVO" ]; then
-  ref=$REF; [ -f "$ref" ] || ref=/dev/null
+# Se comprueba dos veces (23-dic-2026): antes de enseñar el diff y otra vez justo después de la «s», porque Zentralita
+# puede apuntar una regla mientras Carlos lee el diff, y eso se perdería sin que nadie lo viera.
+comprueba_suyas() {
+  [ -f "$VIVO" ] || return 0
+  local ref=$REF suyas; [ -f "$ref" ] || ref=/dev/null
   suyas=$(grep -vxF -f "$ref" "$VIVO" | grep -vxF -f "$d/centralita/CLAUDE.md" | grep -v '^[[:space:]]*$' || true)
   if [ -n "$suyas" ]; then
-    echo "!! PARADO: Zentralita tiene en su CLAUDE.md estas líneas que no están en el commit (se perderían):" >&2
+    echo "!! PARADO$1: Zentralita tiene en su CLAUDE.md estas líneas que no están en el commit (se perderían):" >&2
     printf '%s\n' "$suyas" >&2
     echo "Pásalas a centralita/CLAUDE.md del repo, haz commit y vuelve a ejecutar con el commit nuevo." >&2
     exit 3
   fi
   echo "== Zentralita no tiene nada que falte en el commit"
-fi
+}
+comprueba_suyas ""
 
 if [ -s "$HECHO" ] && g cat-file -e "$(cat "$HECHO")^{commit}" 2>/dev/null; then
   antes=$(cat "$HECHO")
@@ -55,6 +59,7 @@ else
 fi
 read -rp "¿Instalar el commit ${commit:0:12} y reiniciar Zentralita? (s/N) " ok
 [ "$ok" = s ] || { echo "Cancelado"; exit 1; }
+comprueba_suyas " (ha escrito mientras leías el diff; no se ha instalado nada)"
 
 cp -a "$VIVO" "$d/centralita-CLAUDE.md.antes" 2>/dev/null || true
 (cd "$d" && ./instalar.sh --pisar-centralita)
