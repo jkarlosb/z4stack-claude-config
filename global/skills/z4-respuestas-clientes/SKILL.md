@@ -4,10 +4,12 @@ description: Relación con clientes de Z4 - decidir si se contesta a un correo o
 ---
 
 # Respuestas a clientes
-(Reglas de Carlos, 15-dic-2026; la de si se contesta, del 17-dic-2026.)
+(Reglas de Carlos, 15-dic-2026; la de si se contesta, del 17-dic-2026; la de las pruebas, del 23-dic-2026.)
 
 ## Primero: ¿hay que contestar?
 **No se contesta a todo lo que responde un cliente.** Si ya le hemos dicho que lo estamos resolviendo, no se le escribe otra vez ni se propone otro texto hasta que haya algo nuevo: está resuelto, o hace falta algo que de verdad tenga que hacer él. «El cliente no manda, manda Z4»; si no, sería un bucle infinito. (Carlos, 17-dic-2026: propuse un tercer correo a Laura, de PR, para pedirle una captura cuando ya le habíamos dicho que lo íbamos a resolver.)
+
+**A un cliente no se le escribe para avisarle de pruebas nuestras ni para pedirle que confirme nada, aunque le llegue un correo de prueba.** Solo si es muy importante y 100 % necesario. (Carlos, 23-dic-2026: en la migración de IAP dejé la prueba del formulario esperando a que se avisara a Borja y él confirmara el correo.)
 
 ## Cómo se escribe
 
