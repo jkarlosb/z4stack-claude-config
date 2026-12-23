@@ -8,7 +8,12 @@ siguiente paso no dependan del resumen de la compactación.
 
 Qué fichero: el `tarea-*.md` de `<cwd>/.claude/` o de `~/work/.claude/` que lleve
 el id local del chat (el UUID de `claude --resume`) en su cabecera (primeros
-CABECERA caracteres). Sin fichero, no dice nada.
+CABECERA caracteres).
+
+Sin fichero (Carlos, 23-dic-2026): manda crearlo en ese momento, en
+`~/work/.claude/`, que es donde se busca siempre. Del 19 al 23-dic no decía nada y
+8 compactaciones de chats de la app se quedaron solo con el resumen automático.
+Si no existe `~/work/.claude/`, no dice nada.
 
 Claude Code corta a 10.000 caracteres lo que un hook añade al contexto (doc
 oficial de hooks: «capped at 10,000 characters»; lo que pasa se queda en una
@@ -57,6 +62,29 @@ def ficheros(sid, cwd):
                 yield f, t
 
 
+def sin_fichero(sid, transcript):
+    """Lo que se le dice a Claude cuando el chat se ha compactado sin tener fichero de tarea."""
+    carpeta = os.path.expanduser("~/work/.claude")
+    if not os.path.isdir(carpeta):
+        return ""
+    texto = (f"[z4-tarea-fichero] Este chat se acaba de compactar y NO tiene fichero de tarea: solo queda el resumen "
+             f"automático. Antes de seguir, créalo: {carpeta}/tarea-<nombre>.md, con el formato de la skill z4-relevo "
+             f"(objetivo, alcance, lo aprobado por Carlos con fecha y cita, lo hecho, el siguiente paso exacto y lo que "
+             f"espera a Carlos), el id local de este chat ({sid}) en la cabecera y menos de {TOPE} caracteres; después, "
+             f"su línea en estado.md. Si ya hay un tarea-*.md de esta misma tarea, añade este id a su cabecera en vez "
+             f"de crear otro.")
+    if transcript.endswith(".jsonl") and os.path.isfile(transcript):
+        texto += (f" Lo que falte en el resumen (OK de Carlos, rutas, cifras) está en la conversación completa: "
+                  f"{transcript} (búscalo con grep o un script, no lo leas entero).")
+    return texto + (" Si la tarea ya está terminada y documentada, no lo crees. En los dos casos, díselo a Carlos en "
+                    "una línea.")
+
+
+def responde(texto):
+    print(json.dumps({"hookSpecificOutput": {"hookEventName": "SessionStart", "additionalContext": texto[:LIMITE]}},
+                     ensure_ascii=False))
+
+
 def main():
     if os.environ.get("Z4_TAREA"):
         return
@@ -68,6 +96,9 @@ def main():
         return
     hallados = list(ficheros(sid, e.get("cwd") or ""))
     if not hallados:
+        texto = sin_fichero(sid, e.get("transcript_path") or "")
+        if texto:
+            responde(texto)
         return
     ruta, t = hallados[0]
     texto = (f"[z4-tarea-fichero] Este chat se acaba de compactar. Este es su fichero de tarea ({ruta}, "
@@ -79,9 +110,7 @@ def main():
         texto += (f" SOLO VAN LOS PRIMEROS {TOPE} CARACTERES: léelo entero con Read antes de seguir y recórtalo "
                   f"por debajo de {TOPE}.")
         t = t[:TOPE]
-    texto = (texto + "\n\n" + t)[:LIMITE]
-    print(json.dumps({"hookSpecificOutput": {"hookEventName": "SessionStart", "additionalContext": texto}},
-                     ensure_ascii=False))
+    responde(texto + "\n\n" + t)
 
 
 if __name__ == "__main__":
