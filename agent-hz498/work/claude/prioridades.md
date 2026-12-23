@@ -143,6 +143,10 @@ Por qué juntos: el mismo patrón (skill ligada a un protocolo de Drive y acceso
 
 ## 10. Vigías y Zentralita
 Por qué juntos: los mismos scripts y una sola instalación con `z4-tg-instalar`.
+- **Zentralita deja de pasar mensajes mientras espera un permiso** (añadido el 23-dic, 17:2x; primero del grupo por OK de Carlos, 23-dic, qn7 punto 4; es de la familia de «Avisos que se pierden en Zentralita»).
+  - Problema: el 23-dic, de 17:03 a 17:16, un permiso pendiente la dejó parada y 6 mensajes del tema de Muriblat no llegaron a la tarea; en una caída VIP sería grave.
+  - Objetivo: que un bloqueo de Zentralita no deje mensajes sin entregar, o que se note enseguida (en otra sesión, Carlos 23-dic).
+  - Puntero: pendientes → «Zentralita deja de pasar mensajes a las tareas mientras espera un permiso».
 - **Avisos de Solid: montar el vigía** (seguridad de webs VIP).
   - Problema: Solid avisa de plugins vulnerables a tech@, y nadie los mira. Desde el 20-dic, 04:15, los correos entrantes a tech@ ya llegan a z4agente@: Carlos creó la regla en «Routing»; antes solo estaba en «Compliance», que copiaba los salientes. Lo comprobé con su correo «test 2». Desde entonces llegan avisos reales a z4agente@ (comprobado el 20-dic, 20:0x: resúmenes diarios de cornersalud.com, que es VIP, equipate77 y somoslievre, y escaneos de issapsicologia). Pero nadie los lee todavía.
   - Objetivo: montar el vigía `z4-solid-vigia`, que ya tiene OK. Avisa por Telegram de las vulnerabilidades nuevas y pide OK para parchear.
@@ -177,10 +181,6 @@ Por qué juntos: los mismos scripts y una sola instalación con `z4-tg-instalar`
   - Problema: los formularios de IAP, Corner Salud, Holaducha, Reformado Hogar y Z4 salen por OVH Email Pro; si falla, se pierden leads. El vigía ya está instalado, pero falta probarlo de verdad con Telegram.
   - Objetivo: cerrar esa prueba y que Carlos decida la regla para Zentralita y el latido en Site24x7.
   - Puntero: pendientes → «Vigía de OVH Email Pro: cerrar la prueba y los flecos».
-- **Zentralita deja de pasar mensajes mientras espera un permiso** (añadido el 23-dic, 17:2x, al final del grupo; puesto por confirmar con Carlos; es de la familia de «Avisos que se pierden en Zentralita»).
-  - Problema: el 23-dic, de 17:03 a 17:16, un permiso pendiente la dejó parada y 6 mensajes del tema de Muriblat no llegaron a la tarea; en una caída VIP sería grave.
-  - Objetivo: que un bloqueo de Zentralita no deje mensajes sin entregar, o que se note enseguida (en otra sesión, Carlos 23-dic).
-  - Puntero: pendientes → «Zentralita deja de pasar mensajes a las tareas mientras espera un permiso».
 
 ## 11. nginx en todos los servidores
 Por qué juntos: el mismo cambio, servidor a servidor. Lo de PR puede ir en «PR con Carlos delante».
