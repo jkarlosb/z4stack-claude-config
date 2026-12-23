@@ -22,7 +22,7 @@ description: Migrar o mover una web de Z4 de un servidor u hosting a otro (tambi
 
 **El plan lleva una tabla «Fuera del protocolo»** (qué dice, qué se propone y por qué), y Carlos la aprueba antes de empezar.
 
-**Corte:** fecha de Carlos; ensayo cronometrado antes; congelar la edición; última copia; comparar; IP en Cloudflare, la cambia Carlos; certificado; formulario, correo y Analytics (no perder ningún lead); el envío real, uno solo, con Tag Assistant y sin bloqueador (Protocolo SEM, puntos 4 y 6). La vuelta atrás, escrita antes de empezar.
+**Corte:** fecha de Carlos; ensayo cronometrado antes; congelar la edición; última copia; comparar; IP en Cloudflare, la cambia Carlos; certificado; formulario, correo y Analytics (no perder ningún lead); el envío real, uno solo y sin bloqueador de anuncios; Claude comprueba después en Google Ads la hora del último aviso (`conversion_last_received_request_date_time`, skill `z4-sem`). Tag Assistant, solo si no llega. La vuelta atrás, escrita antes de empezar.
 
 **Antes del corte y de cada prueba real:** leer entero el bloque de pendientes de la web y marcar uno a uno lo aprobado para la migración; lo que no esté hecho se le dice a Carlos antes. (IAP, 23-dic-2026: la clave del captcha y Tag Assistant se quedaron sin hacer.)
 
