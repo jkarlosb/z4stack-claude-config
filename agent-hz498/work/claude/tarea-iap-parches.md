@@ -37,8 +37,14 @@ Detalle completo del 19-dic (fase 1, lotes, decisiones una a una): `~/work/iap-h
 - 18:46: simulado sin aceptar cookies (`lead-sin-cookies.py`), la conversión también se dispara. **Sin probar: un envío real.** Mi prueba lanza a mano el evento de Forminator.
 - Pedido a Aida (`-respuesta-5.md`, 18:46): motivo del error (ratón encima) y conversiones de todo 2026; «Invitaciones» en GTM. Entrada del 21-dic ampliada en el historial.
 
+## 23-dic (solo lectura; nada cambiado)
+- Aida aceptó la invitación a GTM. Su captura de Ads: formulario en «Configuración errónea», última conversión 15-nov 13:00, **último ping 19-nov 10:08**. API de Ads (`z4-google-leer.py`): última conversión de formulario, 20-nov.
+- Formularios reales (716, sin Z4) después: 23-nov (2), 26, 27, 30-nov, 5-dic: ningún ping. «Clics en teléfonos y email» (mismo GTM, misma cuenta) sí cuenta: 32 en dic, último 22-dic. Falla solo la etiqueta del formulario. AW-822839822/Fn7_CLffpX4QjpSuiAM = acción 264859575, principal. Mi simulación usa el mismo camino (jQuery trigger) que Forminator: no explica la diferencia.
+- «Llamadas desde sitio web» (número de Google): 0 desde sep-2025; el Protocolo SEM dice no usar conversiones de llamada.
+- Entrada nueva en el historial (sugerencia): `h.be8npg4alyvn`. Aida: `-respuesta-7.md` (11:2x), pedida captura de «Versiones» de GTM.
+
 ## Siguiente paso exacto
-1. Con las capturas de Aida, saber desde cuándo no cuenta el formulario y por qué. Si no se aclara, proponer a Carlos un envío real de prueba mirando lo que sale hacia Google (le llega a Borja: necesita su OK).
+1. Captura de Versiones de GTM (Aida): ¿se publicó algo hacia el 15-19 nov? La prueba real con Tag Assistant y sin AdBlock (Protocolo SEM, puntos 4 y 6) la hace Carlos con la de la migración (apuntado en pendientes → Migración de IAP).
 2. Nuria: respuesta sobre las reseñas (tema 871, sin contestar desde el 19-dic; recordatorio urgente de parte de Carlos el 21-dic a las 18:04, `-respuesta-4.md`). **Ojo:** Borja pidió el 27-oct-2025 que en las páginas de país no salieran en el pie, sino más arriba; el 21-dic, en `/pais/eeuu/internados/` y `/pais/canada/internados/` la plantilla 73338 sale una sola vez y dentro del pie (HTML, solo lectura). Sin saber si se cambió después a propósito: preguntado a Nuria. Corregirlo es un cambio en la web: OK de Carlos.
 3. 18-ene-2027: borrar `~/z4-parches-20261219/`, con OK de Carlos, SSH del panel y certificado `web-iap-dinahosting`.
 4. Vigilar: leads (el 19-dic, sin uno real desde el 5-dic), `swiper.js` de Jetpack 503 en Hawái y New Hampshire, licencia de Elementor Pro (28-ene-2027).
@@ -47,4 +53,4 @@ Detalle completo del 19-dic (fase 1, lotes, decisiones una a una): `~/work/iap-h
 - **Decidido (21-dic, qn11, 20.a):** él mira Google Ads y da acceso a Aida, **solo de lectura** («me gustaría solo acceso lectura»): GTM, cuenta «Usuario» y contenedor GTM-53LSLNGL «Lectura»; GA4, propiedad G-JYR54W37YN, «Lector». Comprobado en la ayuda de Google: con esos permisos no se puede cambiar la configuración.
 - **Hecho (Carlos, 21-dic, qn12):** 21, accesos de lectura dados en GTM y GA4 (falta que Aida confirme que entra); 22, la captura de Google Ads la saca Aida, que tiene ahí acceso de **editora**: «id con cuidado» (solo mirar).
 - **23, hecho (Carlos, 21-dic, captura):** Aida está en el contenedor bueno (cuenta de GTM «International Academic Programs», distinta de la antigua «IAP») con «Lectura» e **invitación pendiente**; carlos.b@ tiene «Publicación». La tabla dice 3 filas y en la captura se ven 2. Avisada Aida de aceptar (`-respuesta-6.md`).
-- [14] (21-dic): 24, quién es la tercera persona con acceso. **Esperando a Aida** (aceptar la invitación y capturas de Google Ads) y **a Nuria** (reseñas).
+- [15] (23-dic): 24, quién es la tercera persona con acceso; 25, la prueba real del formulario mirando Google Ads. **Esperando a Aida** (Versiones de GTM) y **a Nuria** (reseñas).
