@@ -2,6 +2,12 @@
 
 Plan completo: `staging-hz499/.claude/pendientes.md` → «Alta de `agent-hz498`…» → «6-dic, 03:40» (vía libre de Carlos, pasos 6-9). Aquí, solo lo abierto (limpieza del 14-dic: lo cerrado está en los historiales que se nombran en cada bloque).
 
+## Zentralita deja de pasar mensajes a las tareas mientras espera un permiso (Carlos, 23-dic-2026, 17:2x: «me parece bastante grave, ¿cómo lo solucionamos? en otra sesión si quieres») — EN OTRA SESIÓN
+Sesión de origen: tg-muriblat-copia-blog-20261223-1636, https://claude.ai/code/session_01RiKWLiG3DmSLb2d79gWcEo, `claude --resume 6bef0784-7bce-470a-8595-962b0fb9d2a2`.
+- **Problema:** el 23-dic, de 17:03:29 a 17:16:03, Zentralita estuvo parada esperando un permiso (`permiso_pedido` id `hmdjb`, un `grep` de sus propios permisos que le pidió por SendMessage la tarea `20261223-1649-z4-tareas-cierran-tema` tras la instalación de las 17:00). Mientras tanto entraron 6 mensajes en el tema de Muriblat (1121-1129, uno con una petición directa a Claudina, 1123) y no pasó ninguno a la ficha ni a la tarea hasta las 17:16:43. Lo mismo pasaría en una caída VIP. Datos: `sudo z4-tg-registro 2026-12-23` (eventos `entra`, `permiso_pedido`/`permiso_respuesta`, `tarea mensaje`).
+- **Objetivo:** que un permiso pendiente (o cualquier bloqueo de Zentralita) nunca deje sin entregar los mensajes, o al menos que se note enseguida.
+- **Opciones vistas (por decidir en la otra sesión, con la skill `z4-zentralita`):** (a) aviso: si un permiso de Zentralita lleva más de N min sin respuesta, la puerta avisa a Carlos (push o Telegram); (b) que las sesiones no pidan a Zentralita órdenes que le saquen un permiso (regla en `telegram.md` y en su CLAUDE.md); (c) de raíz: que la puerta, que recibe los mensajes aunque Zentralita esté parada (se ve en `entra`), los apunte en la ficha y avise a la tarea sin pasar por Zentralita. (c) es estructural: punto único de fallo en el reparto.
+
 ## Protocolo del correo corporativo gratis de los clientes de web: dejarlo claro en Drive y en una skill (Carlos, 23-dic-2026, 16:48; tarea `20261223-1648-z4-protocolo-correo-clientes`)
 Sesión de origen: tg-z4-protocolo-correo-clientes-20261223-1648, https://claude.ai/code/session_01RiKWLkNqYyqYjKb3CCNAXW, `claude --resume 57bf1098-7fbd-490a-8d70-0f11bc742487`.
 - **Problema:** Nuria pidió el protocolo para crear en OVH el correo que regalamos con la web y la documentación se contradice (IONOS 2-oct-2024, «todo en OVH» 21-oct-2024, Dinahosting como hosting principal 24-mar-2025; 2 GB o 5 GB; 12 meses o «siempre»).
