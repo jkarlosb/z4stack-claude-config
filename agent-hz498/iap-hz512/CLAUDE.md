@@ -1,9 +1,9 @@
-# CLAUDE.md — iap-hz512 (producción en preparación: IAP)
+# CLAUDE.md — iap-hz512 (PRODUCCIÓN: IAP, web VIP)
 
 > Claude trabaja desde agent-hz498. Las rutas son de iap-hz512. Accesos (alias en `~/.ssh/config`): lectura `iap-hz512` (agent, principal `agent-iap`, hasta el 6-ene-2027), root `iap-hz512-root` (agent-root, `root-iap`, certificado corto) y `iap-hz512-web` (agent-web, `web-iap`: solo `sudo -n z4-wp` y `z4-wp-copia`). Firmar: `z4-firma <principal> +30m ~/.ssh/z4-ca-mac/llaves/z4-iap-hz512.pub "<tarea>"`. Puerto 22512 desde el 22-dic-2026 (el 22, cerrado). Llave temporal de `ubuntu`: `~/.ssh/z4-iap-hz512-alta` (caduca el 20-dic; se retira al bloquear `ubuntu`).
 
 ## Qué es
-VPS-3 2027 de OVH en Estrasburgo, 51.255.174.147 (IPv6 2001:41d0:404:200::8885), `vps-b6cfd360.vps.ovh.net`, Ubuntu 26.04. Servidor nuevo para **internationalacademicprograms.es (IAP, web VIP)**, que hoy sigue en Dinahosting. z4stack en `/z4/web` (de akuario), rama local `internationalacademicprograms.es`, nginx 1.30.9.
+VPS-3 2027 de OVH en Estrasburgo, 51.255.174.147 (IPv6 2001:41d0:404:200::8885), `vps-b6cfd360.vps.ovh.net`, Ubuntu 26.04. Servidor de **internationalacademicprograms.es (IAP, web VIP)** desde el 22-dic-2026, 21:03 (antes, Dinahosting). z4stack en `/z4/web` (de akuario), rama local `internationalacademicprograms.es`, nginx 1.30.9.
 
 ## Documentos
 - Servidor: [iap-hz512](https://docs.google.com/document/d/14BUy7s-da1uiTXetAY1Ij_fTndtd8YYmvxYl7L0JQkw/edit) (edición directa, OK del 13-dic).

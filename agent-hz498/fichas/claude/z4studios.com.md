@@ -1,0 +1,59 @@
+# Ficha: z4studios.com
+<!-- z4-ficha (lo leen los hooks)
+nombres: z4studios.com, z4studios, z4 studios web, la web de z4
+ssh: z4studios-com-hz455
+-->
+Cómo está la web HOY. El historial, los hardcodeos y los pasos de mantenimiento viven en Drive y aquí solo se enlazan. Cada dato lleva la fecha en que se comprobó. Sin contraseñas ni tokens.
+
+**Revisada:** 24-dic-2026, 17:05 (lectura en el servidor y desde fuera).
+
+## Qué es
+- Web de Z4 Studios. Prioridad 1000 en Z4 Servers y VIP propia, justo por debajo de las VIP de clientes. La lleva Carlos.
+- WordPress 7.1.5 con Elementor Pro; tema `z4studios-theme`, hijo de `hello-elementor` (24-dic). Tiene área privada de clientes (Ultimate Member).
+- Cloudflare delante (24-dic).
+
+## Documentos
+- Historial y «¡Antes de actualizar o gestionar!»: [WEB - Z4 STUDIOS](https://docs.google.com/document/d/1_qWvjwbbAtdW3PzLUEmNSz7Z9YyG-mxzaHgrqzzg5Wo/edit#heading=h.1p3yukxgmxw)
+- Servidor: [Sysadmin - Z4 STUDIOS](https://docs.google.com/document/d/1Vqnx6rYYz3pYUHXPTNcvDStk4iK35OlV-d-QlMhRgbg/edit) · [SEO - Z4 STUDIOS](https://docs.google.com/document/d/1DFmt9r76ukNJ1jCvoKtMxl_ANtZjVLtmwZVFjEPt1Lg/edit)
+- Mis notas: `~/work/z4studios-com-hz455/CLAUDE.md` y `.claude/hechos.md` (landings, Elementor, hackeo).
+
+## Servidor y acceso
+- `z4studios-com-hz455`: droplet de DigitalOcean, 207.154.227.223, SSH 22400, Ubuntu 22.04, 2 CPU, 3,8 GB de RAM (24-dic).
+- Disco: 48 de 78 GB, 62 % (24-dic). **Sin alerta de disco** (24-dic; propuesta a Carlos).
+- Alias: `z4studios-com-hz455` (lectura), `-web` (contenido de WordPress), `-root` (firma corta).
+- z4stack en `/z4/web`: `web`, `db`, `server`, `certs`, `cron` y `backups`. **Otra rama que la de PR**: no copiar cambios sin comparar.
+- PHP: 4 procesos (antes 2; 24-dic, 02:54).
+
+## Copias
+- Base de datos: contenedor `backups`, cada 4 h, a Drive, «Backups webs/z4studios.com» (desde el 19-dic; visto el 24-dic).
+- Ficheros: el día 2 de cada mes. Primera, 24-dic a las 04:41, descifrada entera desde Drive (52.465 ficheros). Restaurarla en una web no se ha probado.
+- UpdraftPlus: solo a mano (24-dic). Copias de Solid en el servidor, 515 MB, por decidir si se borran.
+
+## Cachés
+- WP Rocket con Rocket-Nginx y Cloudflare. Purgar los dos. El plugin de Cloudflare 4.14.5 purga todo con `(new \CF\WordPress\Hooks())->purgeCacheEverything()` (10-dic).
+
+## Staging
+- No consta ninguno (sin confirmar).
+
+## Formularios, correo y medición
+- Contacto (`/contacto/`): formulario de Elementor con reCAPTCHA (visto desde fuera, 24-dic). Correo con WP Mail SMTP. **Sin comprobar:** a quién llega y si el envío real funciona hoy.
+- Etiqueta GTM-NF29QK7T (24-dic).
+
+## Monitor
+- Site24x7, «Z4 STUDIOS», www.z4studios.com. Caída: `/usr/local/bin/z4-caida-comprobar`.
+
+## Qué no tocar
+- Producción: nada que cambie sin OK de Carlos.
+- Pruebas del hackeo del 2-dic-2026 (foros-hz470, Drive y snapshot «HACKEADA-…»): ni se tocan ni se borran.
+- Permisos y roles, solo con Ultimate Member; el rol de clientes es `um_cliente`. UM está desactivado en ciertas URL por SEO.
+- Los bloques compartidos de Elementor no se editan desde una landing. Al clonar por script, no copiar `_elementor_css`.
+- El git del tema no es la fuente de la verdad, y su remoto lleva un token: no mostrarlo.
+- nginx no lee `.htaccess`: lo que se proteja, en nginx.
+- `/z4/web`: no hacer commits como root.
+- `wp db export` necesita `--skip-ssl-verify-server-cert`.
+
+## Últimos cambios
+- 24-dic: copias a Drive y fuera del servidor (disco del 82 al 62 %), PHP a 4 procesos → [Sysadmin](https://docs.google.com/document/d/1Vqnx6rYYz3pYUHXPTNcvDStk4iK35OlV-d-QlMhRgbg/edit#heading=h.qqljam4op2wg)
+- 19-dic: base de datos a Drive cada 4 h con z4stack.
+- 18-dic: copias y registros cerrados al público en nginx.
+- 2-dic: hackeo por WP Rocket y restauración (WP Rocket, a 3.24.3) → [historial](https://docs.google.com/document/d/1_qWvjwbbAtdW3PzLUEmNSz7Z9YyG-mxzaHgrqzzg5Wo/edit#heading=h.jhf43wd0e8jh)
