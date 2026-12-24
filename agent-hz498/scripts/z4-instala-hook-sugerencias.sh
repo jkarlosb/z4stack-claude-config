@@ -3,7 +3,7 @@
 # «es TAN importante… haz algo para que nunca lo olvides»).
 # Después de cada read_doc, read_file_content o download_file_content de Google, avisa a Claude si ha leído un Doc
 # sin sugerencias (permiso de lector) o sin acceso, para que lo diga y pida a Carlos comentador de ese archivo, o si
-# el conector no puede abrirlo por tamaño (z4-gdocs-gigante.py). Los fallos llegan por PostToolUseFailure (24-dic-2026).
+# el conector no puede abrirlo por tamaño (z4-gdocs-gigante.py). Los fallos llegan por los dos eventos (24-dic-2026).
 # Nunca bloquea: solo añade contexto.
 # Va en la política gestionada porque /etc/claude-code/managed-settings.json tiene allowManagedHooksOnly.
 # Uso, como root (regla «congelar antes de revisar», CLAUDE.md global, H): nunca desde ~agent, que puede cambiar Claude.

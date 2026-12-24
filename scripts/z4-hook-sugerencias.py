@@ -14,8 +14,10 @@ comentadora. Carlos, 20-dic-2026: «es TAN importante… haz algo para que nunca
   antes de basar algo en él, read_doc y mirar suggestionsViewMode.
 - read_doc que no puede abrir el documento por tamaño (tiempo agotado, servicio no disponible) → aviso con la
   orden exacta de z4-gdocs-gigante.py. (Carlos, 24-dic-2026: di por bueno un apaño teniendo la vía en la skill.)
-Los fallos llegan por PostToolUseFailure, con el texto en `error`: hasta el 24-dic-2026 el hook solo estaba en
-PostToolUse y el aviso de «sin acceso» no saltaba nunca (0 avisos en 77 lecturas fallidas de ese día).
+Hasta el 24-dic-2026 el aviso de «sin acceso» no saltaba nunca (0 avisos en 77 lecturas fallidas de ese día) porque
+el patrón no reconocía «Document not found or unavailable». Un fallo llega por PostToolUseFailure (texto en `error`)
+y, medido ese día, también por PostToolUse: el aviso sale dos veces. Se dejan los dos, porque la documentación de
+Claude Code solo garantiza el segundo para «some failed calls».
 Nunca bloquea: solo añade contexto. Si algo falla, sale con 0 sin decir nada.
 """
 import json
