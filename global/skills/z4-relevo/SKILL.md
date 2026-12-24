@@ -21,6 +21,7 @@ description: Un chat por tarea - fichero de tarea del chat, guardar el estado (.
 - **La fecha y la hora de cada entrada, de `date` justo antes de escribirla**, nunca de lo que recuerdas de la conversación (global, I). `sync.sh --pendientes` se para con una hora de hoy posterior a ahora. (19-dic-2026: dos entradas de pendientes salieron como «04:0x» y «04:1x», escritas a las 03:44 y a las 03:53.)
 - Súbelo con `sync.sh --trozos` y `--si` (solo lo tuyo; global, P) y enséñalo; los cambios de instrucciones, con su diff y el porqué del sitio (global, D).
 - En ese mismo momento, revisa si falta documentar algo en Drive (sección O) y, si falta, documéntalo como sugerencia.
+- **Cada línea del estado empieza por lo que es verdad hoy.** Al cambiar un dato, se busca el viejo en estado, pendientes, hechos y su documento, y se marca «SUPERADO (fecha)». El estado se lee con las líneas enteras, nunca cortadas. (24-dic-2026: copias de z4studios.com.)
 - **Lo que quede esperando una acción de Carlos (instalar, firmar, un OK) va también en «Esperando a Carlos», la primera línea del estado del proyecto, y sale de ahí al cerrarse.** (Carlos, 19-dic-2026: el hook del id en el título se quedó sin instalar desde el 18-dic, 19:10, porque solo estaba en pendientes y nadie se lo volvió a pedir.)
 
 ## Compactar en vez de relevo
