@@ -39,10 +39,11 @@ Dentro: regla, inventario (títulos del Índice y de dentro de los documentos), 
 - Dos notas en Comunicación y soporte a clientes, como sugerencia: causa (antes de «Si el cliente nos avisa de que hay un problema en la web pero ya está funcionando») y segundo lmytd (al final de «Normas para dar lmytd»).
 
 ## Espera a Carlos ([10])
-1. OK a llevar (2), (3) y (4) a `z4-respuestas-clientes` (`~/work/agent-hz498/20261224-protocolos/propuestas-10.md`).
+1. OK a llevar (2), (3) y (4) a `z4-respuestas-clientes` (`~/work/agent-hz498/20261224-protocolos/propuestas-10.md`, a-c).
+2. `z4-servicios-contratados`: Notificación de servicios contratados (leído entero, con sugerencias) es solo un correo de ejemplo antiguo, no un protocolo. OK a un apartado nuevo en ese documento y a enlazarlo desde la skill (`propuestas-10.md`, d-e). Los tres de Tesorería y Contabilidad (facturación, SEPA) siguen sin acceso; no hacen falta.
 
 ## Siguiente paso exacto
-Con el OK: escribirlo y `sync.sh`. Después, en este orden: `z4-servicios-contratados` (leer Notificación de servicios contratados, `1gzanKgmKO5BNPxT9tE2feu9bo3ZeH5DV3pl1-QHctu0`), mantenimiento, z4stack y alta de servidor, staging, crear web. Al cambiar una skill, poner al día la hoja («Índice», columna F; «Apartados», al terminar todas, de una vez).
+Con el OK: escribirlo y `sync.sh`. Después, en este orden: mantenimiento, z4stack y alta de servidor, staging, crear web. Al cambiar una skill, poner al día la hoja («Índice», columna F; «Apartados», al terminar todas, de una vez).
 
 ## Cuidado
 - 4 títulos dudosos (BASH, Servicio técnico, EMAILS y Fidelización de clientes): en la hoja con OK de Carlos; no mostrarlos en el chat.
