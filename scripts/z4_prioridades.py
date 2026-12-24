@@ -55,7 +55,8 @@ def main():
           file=sys.stderr)
     for f, t in sin:
         print(f'   {f} → «{t}»', file=sys.stderr)
-    print('   Añádelos al índice (al final de su grupo) y pregunta a Carlos el puesto.', file=sys.stderr)
+    print('   Añádelos al índice (al final de su grupo). El puesto se pregunta a Carlos solo si la tarea '
+          'se deja para otro momento; el de la que lleva este chat con él, nunca.', file=sys.stderr)
     return 0
 
 
