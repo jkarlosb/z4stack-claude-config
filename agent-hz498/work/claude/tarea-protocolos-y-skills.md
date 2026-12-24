@@ -1,6 +1,6 @@
 # Tarea: todo por protocolos, inventario de protocolos y una skill por protocolo
 
-Chat: «Cerebro de Zerebro - Protocolos y documentación en Z4 · 4f7acbde», https://claude.ai/code/session_01RiKWLkqPyuUu6L3Q5cDTTJ (`claude --resume 4f7acbde-6c41-5b12-8b80-4dab0a4e652e`). Fichero creado el 24-dic-2026, 15:50, tras la primera compactación. Último «Qué necesito de ti»: **[5]**.
+Chat: «Cerebro de Zerebro - Protocolos y documentación en Z4 · 4f7acbde», https://claude.ai/code/session_01RiKWLkqPyuUu6L3Q5cDTTJ (`claude --resume 4f7acbde-6c41-5b12-8b80-4dab0a4e652e`). Fichero creado el 24-dic-2026, 15:50, tras la primera compactación. Último «Qué necesito de ti»: **[6]**.
 Protocolo de Drive: no existe (son instrucciones de Claude). Skills: `z4-apuntar-regla` (antes de cada cambio de instrucciones) y `z4-google-docs`. Detalle con cifras y enlaces: `pendientes.md` → «Todo pasa por protocolos y todo queda registrado».
 
 ## Objetivo
@@ -22,17 +22,17 @@ Dentro: regla, inventario (títulos del Índice y de dentro de los documentos), 
 - Hoja [Inventario de protocolos y skills - Z4 STUDIOS](https://docs.google.com/spreadsheets/d/1bzPEOU0bIadUcsjL8OA6Kz9I-fV2lH68G4QsWJfcxKs/edit): «Léeme» e «Índice» (732 filas).
 - Lote 1 con Haiku: 54 de 58 documentos, 5.774 títulos, 4 min 30 s, 0,05 $ (tokens finales: 0,21 M escritura de caché, 1,89 M lectura, 10.492 salida). Material en `~/work/agent-hz498/20261224-protocolos/`.
 
-## Espera a Carlos ([5])
-1. OK a leer los 160 documentos que faltan con tres subagentes Haiku (esfuerzo bajo, unos 0,15 $).
-2. Qué títulos van a la pestaña «Apartados», que ven Nuria y Aida: (a, recomendada) Tecnología, Marketing, Comercial y Operaciones sin RRHH; (b) todos. Sin respuesta, ninguno.
-3. Comentador para `agent-claudina@` en tres archivos: EC parte 2 (PR, con el protocolo de caída), Protocolo Spam en foros y Dar de baja SEO.
-4. OK a empezar las skills por `z4-incidente`.
+- 24-dic, 16:05: OK de Carlos a [5] («1. OK 2. Todos 3. OK, el de dar baja SEO no lo necesitas, si dudas de algo, me preguntas y te digo yo 4. OK»). Leídos los tres lotes que faltaban con Haiku: de 231 documentos, 159 leídos y 72 sin acceso (Estrategia, RRHH, Administración, Comercial). Pestaña «Apartados» en la hoja (17.348 títulos, 3.868 con pinta de procedimiento, 4 fuera por posible clave) y «Léeme» al día. Coste total de los cuatro lotes, 0,19 $. Entrada nueva en el Historial de agentes de IA, como sugerencia.
+- Leídos enteros los protocolos de caída y de malware, y el apartado de urgencia de PR (Carlos dio acceso a EC parte 2 y a Spam en foros).
+
+## Espera a Carlos ([6])
+1. OK al diff de `z4-incidente` (texto en `~/work/agent-hz498/20261224-protocolos/z4-incidente-propuesta.md`).
+2. Choque 1: el protocolo de malware manda borrar todo antes de restaurar y no pide guardar pruebas; la skill, pruebas primero. Propuesto: manda la skill y se añade ese paso al protocolo, como sugerencia.
+3. Choque 2: el protocolo de PR dice reiniciar los contenedores («Solo con eso vale»); `work/CLAUDE.md`, «Nada de reinicios… como arreglo». Propuesto: lo decide Carlos o el equipo, mirando antes los registros, y añadir ese paso al protocolo.
+4. Comentador en tres documentos para las skills siguientes: Atención y trato al cliente (`1htHEUM8…`), Canales de comunicación (`1GVDZiqe…`) y Notificaciones servicios contratados clientes (`1gzanKgm…`).
 
 ## Siguiente paso exacto
-Con el OK a 1: ids que faltan = 231 Docs del Índice − 13 ya leídos − 58 de `lote1.txt`; tres lotes; el mismo encargo del lote 1 (solo `read_doc`, 5 en paralelo, sin copiar contenido); recoger con `lote-titulos.py` y cuadrar pedidos, leídos y fallidos.
-Con el OK a 4: leer enteros [Protocolo cuando se cae una web](https://docs.google.com/document/d/1tCzM7FHraIHLEZBk_nU9ja1sPu-1YxU4-Y04MkPwFSU/edit) y [Protocolo cuando encontramos malware](https://docs.google.com/document/d/1TIP1ZsET7Ei4Q1AejNP-KoauTRkoLRGuAM-ImMrpYVo/edit), con sus enlaces, y enseñar el diff antes de escribir.
-Después: títulos de «WordPress, web & cía.» con Drive `read_file_content`; pestaña «Apartados» y «Léeme» al día; entrada nueva en el Historial de agentes de IA con el inventario definitivo; skills en este orden: `z4-incidente` y `z4-servidor-nuevo`, mantenimiento, z4stack y alta de servidor, staging, crear web.
+Con el OK a 1: Edit de `~/.claude/skills/z4-incidente/SKILL.md` con ese texto y `sync.sh`; con el OK a 2 y 3, las dos sugerencias en Drive. Después, `z4-servidor-nuevo` (enlazar el Protocolo de alta) y las demás en este orden: mantenimiento, z4stack y alta de servidor, staging, crear web. Para `z4-respuestas-clientes`, el protocolo está en [Comunicación y soporte a clientes](https://docs.google.com/document/d/1JV4l7dDvGST8ba8O27ZSAVF2CsZsBYEP0Cd9y2gxwRA/edit) (ya con acceso). Al cambiar una skill, poner al día la columna de skills de la hoja.
 
 ## Cuidado
-- 2 títulos del lote 1 pueden llevar un secreto (documentos BASH y Servicio técnico): ni abrirlos, ni mostrarlos, ni volcarlos.
-- Falta releer en Drive la viñeta «Corrección (24-dic, 03:2x)» del Historial de agentes de IA.
+- 4 títulos pueden llevar un secreto (BASH, Servicio técnico, EMAILS y Fidelización de clientes): ni abrirlos, ni mostrarlos, ni volcarlos.
