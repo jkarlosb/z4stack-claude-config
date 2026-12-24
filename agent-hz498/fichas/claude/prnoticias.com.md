@@ -29,7 +29,7 @@ Cómo está la web HOY. El historial, los hardcodeos y los pasos de mantenimient
 
 ## Cachés
 - WP Rocket con Rocket-Nginx y Cloudflare.
-- **Redis, desactivado desde el 24-nov**: las noticias nuevas no aparecían y la causa no se ha encontrado. La ficha de Drive aún dice que se purga Redis. En staging está activo: staging y producción no son iguales.
+- **Redis, desactivado desde el 24-nov**: las noticias nuevas no aparecían y la causa no se ha encontrado. La ficha de Drive lleva una nota que lo dice (24-dic, sugerencia). En staging está activo: staging y producción no son iguales.
 
 ## Staging
 - `staging-hz499`, VPS de OVH con 4 CPU y 8 GB. Alias `staging-hz499`, `-web` y `-root`. Los contenedores no pueden enviar correo. No es una copia exacta de producción.

@@ -1,7 +1,7 @@
 # Tarea: caída de IAP del 23-dic, git de IAP, rotación de registros y disco de z4studios
 
 - Chat: «Caída IAP en nuevo server · 39ec675c», https://claude.ai/code/session_01RiKWLiabgWPi64EC53tUAM, `claude --resume 39ec675c-f0b1-5dd7-8d98-ca9314d12622`
-- Actualizado: 24-dic-2026, 17:12. Último «Qué necesito de ti» usado: [12].
+- Actualizado: 24-dic-2026, 17:17. Último «Qué necesito de ti» usado: [13].
 - Protocolos: [Rotación de logs Docker con Logrotate](https://docs.google.com/document/d/1nUK7ffkCy-NJvLrNoJP52oKAIm9k4D0oITYLZ_zRiVM/edit); disco: [Servidores & Cloud → «Qué hacer cuando se llena el espacio de almacenamiento»](https://docs.google.com/document/d/1c64ouibsUl_8E22v87xhRqrzJJCd4kXi2la2x2qiY_w/edit#heading=h.4jn50vfwrwlt), que enlaza [Docker → «Liberar espacio en disco»](https://docs.google.com/document/d/1P2nyaOeTOyYdoZkWW4enKdfnaLuentieLi5REVnnitY/edit#heading=h.oxbjxx5ngpys). Skills: `z4-incidente`, `z4-probar-scripts`; de disco no hay (propuesta a Carlos en [6]).
 
 ## Objetivo y alcance
@@ -42,7 +42,7 @@ Quiere una ficha por web (como PR), siempre al día; un hook que obligue a mirar
 Medido (19 días): 92 pares chat-web con 3 o más ssh; en 39 se leyó su documento, en 11 antes de entrar (PR, la única con ficha propia: 3 de 4) y en 37 se escribió algo. 97 turnos con acceso estándar o root; en 58 no se escribió en ningún Doc. Ficha de PR: 37.000 caracteres.
 
 ## Siguiente paso exacto
-Carlos instala el hook de fichas (órdenes en la cabecera del instalador; [12]). Después: probarlo en un chat nuevo (nombrar una web, entrar sin ficha, acabar tras un `-web`), y el 31-dic volver a medir. Luego, las demás VIP (Corner Salud, Dolibarr de PR). Lo de [9] (hook de errores y vigilante), en pausa; el vigilante leerá de las fichas. Después, [7]: textos en `~/work/agent-hz498/20261224-espacio-disco/textos-propuestos.md` y lo que apruebe del disco (firma `root-z4studios`). Al final, cerrar la ficha de Telegram `20261224-0228-iap-caida-23dic.md`.
+Hook de fichas **instalado por Carlos (24-dic, 17:13) y probado en real** en este chat (también tras compactar) y en uno nuevo (17:16). El 31-dic, volver a medir. Luego, las demás VIP (Corner Salud, Dolibarr de PR). Lo de [9] (hook de errores y vigilante), en pausa; el vigilante leerá de las fichas. Después, [7]: textos en `~/work/agent-hz498/20261224-espacio-disco/textos-propuestos.md` y lo que apruebe del disco, propuesto punto a punto en [13] (firma `root-z4studios`). Al final, cerrar la ficha de Telegram `20261224-0228-iap-caida-23dic.md`.
 
 ## Medido a las 04:28, para proponer (no tocar sin OK)
 journal 4,1 GB: el 96 % son copias de auditd (que guarda lo suyo en `/var/log/audit`, 5 × 50 MB); en staging, foros y resources se cortó con `mask` de `systemd-journald-audit.socket`; primera entrada, 6-nov (hackeo del 2-dic). Docker: 7,4 GB en imágenes sin usar (30 sin etiqueta). `.vscode-server` de akuario (1,5 GB) y macconian (575 MB). Binlogs 4,4 GB (10 días). `/root/z4-nginx-20261218` 744 MB. Caché de la web: sin medir (tarda; quedaba corriendo).
