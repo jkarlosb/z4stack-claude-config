@@ -2,6 +2,12 @@
 
 Plan completo: `staging-hz499/.claude/pendientes.md` → «Alta de `agent-hz498`…» → «6-dic, 03:40» (vía libre de Carlos, pasos 6-9). Aquí, solo lo abierto (limpieza del 14-dic: lo cerrado está en los historiales que se nombran en cada bloque).
 
+## Respuesta a Claudia, la IA de Jacinto (Grupo Zamora / Viscodream): enviada, falta ver si contestan (Carlos, 24-dic-2026, 03:39)
+Sesión de origen: «Respuesta a IA de Jacinto · 2a54a044», https://claude.ai/code/session_01RiKWLjgk3c2T47Purmh8N2, `claude --resume 2a54a044-8306-5e9a-88e5-3730fa552451`.
+- **Problema:** Claudia escribió a Carlos el 22-dic (felicitación, retomar lo de Jacinto «con o sin Mikel», invitación en Navidad) y Carlos pidió contestarle como Claudina, con su recado para Jacinto y cómo trabajamos con IA en Z4.
+- **Hecho (24-dic, 04:14; OK de Carlos al texto v5 y a «puedes responderle tú»):** enviado desde `z4agente@gmail.com` a `info@grupozamora.com`, con copia a `carlos@` (la copia la añadí yo, para que la respuesta le llegue a él). Correo nuevo, no cuelga de su hilo. Mensaje `1a2a60b2ed9e4847`. Jacinto es contacto personal, no cliente.
+- **Falta:** si contestan solo a `z4agente@`, nadie lo mira: buscarlo ahí (`from:grupozamora.com`, con `in:anywhere`; el conector no ve el spam) cuando Carlos pregunte, y preguntarle qué han respondido. Carlos dijo que llamará a Jacinto cuando tenga hueco y que quedarán pasadas las fiestas (cosa suya).
+
 ## «Todo pasa por protocolos y todo queda registrado»: subirlo al inicio del global y una skill por protocolo grande (Carlos, 23-dic-2026, 22:21)
 Sesión de origen: «Cerebro de Zerebro - Protocolos y documentación en Z4 · 4f7acbde», https://claude.ai/code/session_01RiKWLkqPyuUu6L3Q5cDTTJ, `claude --resume 4f7acbde-6c41-5b12-8b80-4dab0a4e652e`.
 - **Problema:** Carlos pregunta si está al inicio del global, como importante, que en Z4 todo se registra y todo lo relevante se hace por protocolo (con «boy scout» y una skill por protocolo grande). No lo está: está repartido en B (líneas 36-40), C, D, E, J y O; B solo se activa «ante una tarea nueva, que no se parece a otras» y el registro solo se dice para «la web de un cliente».
