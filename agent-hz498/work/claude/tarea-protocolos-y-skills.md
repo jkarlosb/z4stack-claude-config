@@ -27,6 +27,7 @@ Dentro: regla, inventario (títulos del Índice y de dentro de los documentos), 
 
 - 24-dic, 16:49, respuestas a [6]: (1) los 4 títulos dudosos, «Puedes ponerlos, no pasa nada»: puestos. (2) «OK» al texto de `z4-incidente`: escrito. (3) «Guardar pruebas o no, dependerá de lo que ocupen y la importancia de ese momento y web. Así que esa decisión pasa por mí, me preguntas»: en la skill, punto 2. (4) reinicio en PR: «que esa decisión pase por mí la próxima vez… en ese momento veré si cambiar protocolo o no, escríbelo para que al pasar por ahí me lo recuerdes»: en la skill, punto 3. Los protocolos de Drive no se tocan. (5) acceso a los tres documentos: leídos; hoja con 162 de 231 documentos y 17.358 títulos.
 - Error de hoy (`errores.md`): manual de WordPress leído por la exportación en vez de con la cuenta de servicio. Hecho `~/claude-config/scripts/z4-gdocs-gigante.py`; hook `z4-hook-sugerencias` ampliado y probado, sin instalar.
+- 24-dic, 16:52: añadido en el Historial de agentes de IA (sugerencia) y skill `z4-incidente` puesta en la pestaña «Índice» de la hoja (3 filas). En «Apartados» sigue saliendo «existe, no lo enlaza»: se arregla al recargarla con el manual de WordPress. Todo subido (d270e10).
 
 ## Espera a Carlos ([7])
 1. Compartir WEB & WORDPRESS. Manual para dummies como Comentador con `claudina-lector-docs@backups-automaticos-38732.iam.gserviceaccount.com`.
