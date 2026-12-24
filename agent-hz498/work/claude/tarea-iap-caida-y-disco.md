@@ -1,7 +1,7 @@
 # Tarea: caída de IAP del 23-dic, git de IAP, rotación de registros y disco de z4studios
 
 - Chat: «Caída IAP en nuevo server · 39ec675c», https://claude.ai/code/session_01RiKWLiabgWPi64EC53tUAM, `claude --resume 39ec675c-f0b1-5dd7-8d98-ca9314d12622`
-- Actualizado: 24-dic-2026, 03:34. Último «Qué necesito de ti» usado: [6].
+- Actualizado: 24-dic-2026, 04:51. Último «Qué necesito de ti» usado: [7].
 - Protocolos: [Rotación de logs Docker con Logrotate](https://docs.google.com/document/d/1nUK7ffkCy-NJvLrNoJP52oKAIm9k4D0oITYLZ_zRiVM/edit); disco: [Servidores & Cloud → «Qué hacer cuando se llena el espacio de almacenamiento»](https://docs.google.com/document/d/1c64ouibsUl_8E22v87xhRqrzJJCd4kXi2la2x2qiY_w/edit#heading=h.4jn50vfwrwlt), que enlaza [Docker → «Liberar espacio en disco»](https://docs.google.com/document/d/1P2nyaOeTOyYdoZkWW4enKdfnaLuentieLi5REVnnitY/edit#heading=h.oxbjxx5ngpys). Skills: `z4-incidente`, `z4-probar-scripts`; de disco no hay (propuesta a Carlos en [6]).
 
 ## Objetivo y alcance
@@ -20,15 +20,24 @@ Cerrar los cabos de la caída (push de IAP, rotación) y decir a Carlos qué ocu
 - **Disco de z4studios-com-hz455, lo medido sin root (03:24-03:32):** 63 de 78 GB (82 %), 15 libres. `/var/log/journal` 4,2 GB (del 11-2026 al 24-dic, ~110 MB/día en diciembre, sin límite puesto; `journald.conf` sin nada); `/usr` 1,9; `/var/lib` 1,2 sin Docker. `/z4` y Docker, sin medir (root). Última medida por partes, 2-dic antes de restaurar: `/z4/web/data` 16 GB, updraft 11, Docker 11, `/z4/backups` 5,5, registros web 2,6. `/etc/cron.d` no tiene `z4-alerta-disco`.
 - `nginx_access.log` crece ~1,4 MB/día de media (2,4 GB desde may-2022): 1 GB tarda unos dos años.
 
+## VÍA LIBRE REGLAS Z4 (Carlos, 24-dic, ~04:30, se va a dormir; lo lee mañana)
+«pensaba que las copias de Z4 ya se subian al drive con el sostema de backups de z4stack, si es así quita las copias de updraft tb al drive o haz que se suban y no ocupen espacio. No tiene sentido backups en el servidor ocupando cuando tenemos drive». Solo z4studios-com-hz455. No cubre: borrar sin copia comprobada, push, reiniciar, otros servidores.
+Respuestas a [6]: 1 push HECHO por Carlos; 2 sugerencias de resources aceptadas; 3 OK comprimir una vez; 4 rotación en PR «hazlo tú, o ya lo harás cuando puedas» (sin acceso a hz492: a pendientes); 5 firma (hasta las 04:57:05); 6 OK a protocolo de espacio y skill `z4-espacio-disco`, y OK a prohibir `docker system prune` (enseñar el diff antes de escribir instrucciones).
+**ERROR MÍO, lo primero del mensaje:** dije que UpdraftPlus no tenía copia automática en Drive y que z4studios no subía nada. Falso desde el 19-dic: el contenedor `backups` sube la BD a Drive cada 4 h (33 copias). Matiz: los ficheros de la web aún no han subido nunca con el stack (cron el día 2 de cada mes; primera, 2-ene).
+
+## Hecho en vía libre
+- 04:32: `nginx_access.log` comprimido (sha256 igual): 2,4 GB → 212 MB, `/z4/web/logs/web/nginx_access.log.hasta-20261224.gz`; nginx reabierto sin perder líneas. Deshacer: `gunzip`. Disco 82 → 79 %.
+- 04:32: servicio `z4-sube-copias` (`/root/z4-copias/subir-copias-20261224.sh`, registro `.log` al lado; NO borra): updraft (7,8 GB) y 3 `web-*.tgz` de `/z4/backups` (5,8 GB) a Drive, `z4remote:z4studios.com/20261224-0433-updraftplus-y-copias-a-mano`. A las 04:35 `copy updraft rc=0`; faltan copy backups y los dos check (md5).
+
+- 04:37-04:41: subida terminada (79 ficheros, md5 iguales, 0 diferencias; 23 gz y 30 zip sanos; restauración NO probada). Borrados del servidor los 76 que estaban en Drive (3 fijos de updraft se quedan); UpdraftPlus a manual y sus 2 crons quitados. Disco 79 → **62 % (30 GB libres)**. `z4-caida-comprobar`: FUNCIONA (04:41). Deshacer y huellas: `/root/z4-copias/20261224-copias-a-drive/` (`DESHACER.txt`, `en-drive.md5`, `updraft-antes.txt`, `updraft_backup_history.json`).
+- 04:41:57-04:45:06: primera copia de ficheros del stack en Drive (`httpdocs-20261224-044157.gz`, 2,4 GB). Descifrada desde Drive: 52.465 ficheros, los mismos que en el servidor. `z4-caida-comprobar` a las 04:47: FUNCIONA. **Objetivo de la vía libre cumplido.**
+- Documentado (sugerencias; iap-hz512, edición directa): [Sysadmin Z4](https://docs.google.com/document/d/1Vqnx6rYYz3pYUHXPTNcvDStk4iK35OlV-d-QlMhRgbg/edit?tab=t.0#heading=h.qqljam4op2wg), [WEB Z4](https://docs.google.com/document/d/1_qWvjwbbAtdW3PzLUEmNSz7Z9YyG-mxzaHgrqzzg5Wo/edit?tab=t.0#heading=h.szgiz06v1pxm) y su ficha, [resources](https://docs.google.com/document/d/1PMGr0nY_rJB-Y3w-tWJ6EKcvIpvBUi3L3-UUscSLrqg/edit?tab=t.0#heading=h.ji7oz173typk), iap-hz512 (push hecho).
+
 ## Siguiente paso exacto
-1. Con `root-z4studios` firmado: medir `/z4`, `/var/lib/docker` (`docker system df`), `updraft`, binlogs, caché, `/root`, `/home` y quién llena el journal. Solo lectura. No leer entero `nginx_access.log`.
-2. Tabla para Carlos: qué se puede quitar, cuánto libera, si hay copia fuera y cómo se deshace. Nada se borra sin su OK. **UpdraftPlus de z4studios no tiene copia en Drive.**
-3. Rotación en z4studios-com-hz455 según lo que conteste (rotación entera o comprimir una vez).
-4. Documentar en Sysadmin Z4 y, con OK, el protocolo de espacio y su skill.
-5. Cuando Carlos haga el push: marcarlo en la entrada de iap-hz512 (Pendiente y Resumen), pendientes y ficha de Telegram.
+Con lo que conteste a [7]: escribir los textos de `~/work/agent-hz498/20261224-espacio-disco/textos-propuestos.md` (protocolo y nota de Docker como sugerencia; regla y skill) y lo que apruebe del disco (firma `root-z4studios`). Después, cerrar la ficha de Telegram `20261224-0228-iap-caida-23dic.md`.
 
-## Espera a Carlos ([6])
-Push de IAP; firma de `root-z4studios`; aceptar las sugerencias del 6, 8 y 9-dic en el doc «Servidor resources» (bloquean la entrada de la llave: «Permission denied»); rotación o compresión única; protocolo y skill de espacio, y qué manda sobre `docker system prune`.
+## Medido a las 04:28, para proponer (no tocar sin OK)
+journal 4,1 GB: el 96 % son copias de auditd (que guarda lo suyo en `/var/log/audit`, 5 × 50 MB); en staging, foros y resources se cortó con `mask` de `systemd-journald-audit.socket`; primera entrada, 6-nov (hackeo del 2-dic). Docker: 7,4 GB en imágenes sin usar (30 sin etiqueta). `.vscode-server` de akuario (1,5 GB) y macconian (575 MB). Binlogs 4,4 GB (10 días). `/root/z4-nginx-20261218` 744 MB. Caché de la web: sin medir (tarda; quedaba corriendo).
 
-## Entrada lista para «Servidor resources» (va arriba del Historial)
-24/12/2026 (Carlos) - Llave de iap-hz512 en el git. Motivo: publicar la rama de IAP desde su propio servidor; akuario no tenía allí llave del git. Cambio (03:25): llave «z4-git-iap-hz512» (ED25519, con frase; SHA256:OZs2+PJoggvcwfL1oSMHMEwaMsdNL0WB8vD0IY1/PQ8) en `/home/git/keys/z4-git-iap-hz512.pub`, que git-server lee al arrancar, y en su `authorized_keys`, sin reiniciarlo. Las dos anteriores, iguales. Comprobado: «Server accepts key». Alcance: lee y escribe en todos los repositorios, como las otras dos. Deshacer: `/root/z4-copias/20261224-git-llave-iap/DESHACER.txt`. Enlace a la entrada del 24-dic de iap-hz512.
+## Espera a Carlos ([7])
+1 copia de ficheros semanal; 2 journal; 3 imágenes de Docker; 4 `.vscode-server`; 5 textos del protocolo, la skill y la regla; 6 cambio sin commit de iap-hz512 (`config/mysql/conf.d/z4stack-mysql.cnf`, del 20-dic a las 20:27; el de los binlogs ya tiene commit, e039707: no se sabe qué es, hace falta root o el `git diff` de Carlos).
