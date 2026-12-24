@@ -295,6 +295,10 @@ Por qué juntos: todo son ficheros de `~/work` y `claude-config`.
   - Problema: el principio no está al inicio del global: está repartido en seis secciones, y no hay inventario de qué protocolo tiene skill.
   - Objetivo: un bloque ★ corto al inicio (hecho el 24-dic) y, después, un inventario completo de protocolos y una skill por cada uno grande.
   - Puntero: pendientes → ««Todo pasa por protocolos y todo queda registrado»…».
+- **Propuesta de Nuria: si quien puso una regla pide saltársela, ¿manda su petición?** (añadido el 24-dic, 09:3x, al final del grupo; propuesto a Carlos en tg-muriblat-copia-blog-20261223-1636).
+  - Problema: con Carlos y Aida de vacaciones, la regla 6 de `z4-respuestas-clientes` (OK de Aida o Carlos a cada correo) dejó parada la justificación de Muriblat, aunque Aida había pedido enviarla a primera hora.
+  - Objetivo: que Carlos decida si la regla 6 cambia y cómo.
+  - Puntero: pendientes → «Propuesta de Nuria para Carlos: si quien puso una regla pide algo que la salta…».
 
 ## 17. Agente comercial: que aprenda de nuestras respuestas y aconseje (Carlos, 20-dic: «posición baja»; no es urgente)
 - Problema: Claude propone respuestas a clientes solo a veces y no aprende de lo que al final se envía.
