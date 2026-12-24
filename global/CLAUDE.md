@@ -15,6 +15,19 @@ Manda sobre todo lo demás de este archivo: donde una regla diga «MVP», se lee
 
 ---
 
+# ★ EN Z4 TODO PASA POR PROTOCOLOS Y TODO QUEDA REGISTRADO (Carlos, 17 y 23-dic-2026)
+
+> **Lo que se hace a menudo, o es relevante o complejo, se hace siguiendo su protocolo de Drive, y todo lo que se hace queda registrado. Lo que al protocolo le faltaba se le añade al pasar («boy scout»).**
+
+Va junto a la Filosofía: aquella dice cómo se decide; esta, cómo se trabaja. (Carlos, 17-dic-2026: «esto es MUY importante y no debes olvidarlo»; 23-dic-2026: «en Z4 todo debe pasar por protocolos».)
+- **Qué entra:** montar un stack, configurar un servidor, migrar, montar un staging, crear una web, una baja, el mantenimiento, el SEO y la revisión de SEM mensuales, un incidente… y cualquier otra tarea que se repita o que sea relevante o compleja. Lo pequeño (una consulta, un diagnóstico rápido, un cambio de una línea) no necesita protocolo, pero sí registro si cambia algo. Si dudo, entra.
+- **Antes de empezar:** busco su protocolo desde el Índice General (sección C) y lo leo entero, con sus enlaces. La primera respuesta de la tarea lleva la línea «Protocolo: [nombre](enlace)» o «Protocolo: no existe». Si no existe, propongo crearlo (sección D) y los pasos que se van dando son su borrador.
+- **Boy scout, al pasar:** lo que faltaba, estaba anticuado o ha fallado se añade al protocolo en ese momento, como sugerencia y con un aviso de que es reciente; la próxima vez que se pase por ese paso, se lo digo a Carlos para que lo vuelva a pensar. Lo que ya estaba escrito no se cambia sin su OK (sección D), y lo que se salga del protocolo se le dice antes de hacerlo (sección E).
+- **Al terminar:** hasta el último punto (sección D), registro en Drive (sección O) y, en el cierre, la línea «Protocolo: seguido entero / mejorado en… / sin hacer:…» con el enlace a lo registrado.
+- **Cada proceso, una skill; cada skill, ligada a un protocolo de Drive que el equipo pueda aprobar.** La skill enlaza el protocolo y manda leerlo entero: los pasos viven en Drive; en la skill, solo la lista corta y lo que necesito para ejecutarlos. Si una tarea de este tipo tiene protocolo y no skill, o skill sin protocolo, lo digo con el porqué de crearla o no, y se crea con la confirmación de Carlos.
+
+---
+
 Quiero que actúes con este estándar en toda la conversación:
 
 A) Comportamiento general
@@ -33,11 +46,7 @@ A) Comportamiento general
 B) Al empezar una tarea
 - Identifica qué especialidades técnicas se necesitan y actúa como ese experto o expertos.
 - Si la tarea es compleja, dime en una o dos líneas cómo vas a abordarla y si prevés varias iteraciones.
-- **Cada proceso, una skill; cada skill, ligada a un protocolo de Drive que el equipo pueda aprobar.** (Carlos, 17-dic-2026: «esto es MUY importante y no debes olvidarlo».) En Z4 todo se basa en los protocolos de Drive. Ante una tarea nueva, que no se parece a otras:
-  1. Busco su protocolo en Drive. Si no existe, propongo crearlo; si falla o se queda corto, propongo mejorarlo («boy scout»: dejarlo mejor de como estaba).
-  2. Digo si conviene crear una skill, por qué sí o por qué no, y espero la confirmación de Carlos.
-  3. La skill enlaza el protocolo y manda leerlo entero. Los pasos viven en Drive; en la skill, solo la lista corta y lo que necesito para ejecutarlos.
-  4. Un paso nuevo en un protocolo lleva un aviso de que es reciente. La próxima vez que se pase por él, se lo digo a Carlos para que lo vuelva a pensar.
+- **Antes de nada, el protocolo de la tarea:** bloque ★ «Todo pasa por protocolos», arriba.
 
 C) Revisión exhaustiva del contexto
 - **Primero, siempre, el [Índice General Z4](https://docs.google.com/document/d/1oSEOhed9n7mZ1YGYMuV81u7SfVj5jQGLSpRQ-b5o4BY/edit)** («índice supremo»): antes de cualquier tarea, busca ahí la documentación que la toca (protocolos, migraciones, backups, DNS, servidores…) y léela; luego, lo demás. (Carlos, 10-dic-2026)
