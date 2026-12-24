@@ -1,6 +1,6 @@
 # Tarea: todo por protocolos, inventario de protocolos y una skill por protocolo
 
-Chat: «Cerebro de Zerebro - Protocolos y documentación en Z4 · 4f7acbde», https://claude.ai/code/session_01RiKWLkqPyuUu6L3Q5cDTTJ (`claude --resume 4f7acbde-6c41-5b12-8b80-4dab0a4e652e`). Fichero creado el 24-dic-2026, 15:50, tras la primera compactación. Último «Qué necesito de ti»: **[7]**.
+Chat: «Cerebro de Zerebro - Protocolos y documentación en Z4 · 4f7acbde», https://claude.ai/code/session_01RiKWLkqPyuUu6L3Q5cDTTJ (`claude --resume 4f7acbde-6c41-5b12-8b80-4dab0a4e652e`). Fichero creado el 24-dic-2026, 15:50, tras la primera compactación. Último «Qué necesito de ti»: **[8]**.
 Protocolo de Drive: no existe (son instrucciones de Claude). Skills: `z4-apuntar-regla` (antes de cada cambio de instrucciones) y `z4-google-docs`. Detalle con cifras y enlaces: `pendientes.md` → «Todo pasa por protocolos y todo queda registrado».
 
 ## Objetivo
@@ -29,14 +29,15 @@ Dentro: regla, inventario (títulos del Índice y de dentro de los documentos), 
 - Error de hoy (`errores.md`): manual de WordPress leído por la exportación en vez de con la cuenta de servicio. Hecho `~/claude-config/scripts/z4-gdocs-gigante.py`; hook `z4-hook-sugerencias` ampliado y probado, sin instalar.
 - 24-dic, 16:52: añadido en el Historial de agentes de IA (sugerencia) y skill `z4-incidente` puesta en la pestaña «Índice» de la hoja (3 filas). En «Apartados» sigue saliendo «existe, no lo enlaza»: se arregla al recargarla con el manual de WordPress. Todo subido (d270e10).
 
-## Espera a Carlos ([7])
-1. Compartir WEB & WORDPRESS. Manual para dummies como Comentador con `claudina-lector-docs@backups-automaticos-38732.iam.gserviceaccount.com`.
-2. Instalar el hook (instalador `~/claude-config/agent-hz498/scripts/z4-instala-hook-sugerencias.sh`).
-3. OK al diff de la viñeta «Señal» de `z4-google-docs`.
-4. OK a quitar la contradicción de las pruebas en el global (sección D, «Incidente de seguridad») y en `z4-incidente` (viñeta «Hackeo» y descripción).
+- 24-dic, 17:09, respuestas a [7]: manual de WordPress compartido, hook instalado, «Ok» a la viñeta de `z4-google-docs` (escrita). Hook comprobado con dos lecturas fallidas reales (sale dos veces, una por evento: se deja). Hoja recargada con el manual entero: 17.356 títulos, 3.868 con pinta de procedimiento. Historial de agentes de IA al día.
+- Leído entero el Protocolo de alta de servidores para `z4-servidor-nuevo`.
+
+## Espera a Carlos ([8])
+1. OK a que las pruebas de un hackeo las decida él también en el global (sección D, «Incidente de seguridad») y en `z4-incidente` (viñeta «Hackeo» y descripción).
+2. OK a enlazar el Protocolo de alta en `z4-servidor-nuevo`.
 
 ## Siguiente paso exacto
-Con 1: `z4-gdocs-gigante.py 1v7gaZneZlku0c35Lw84PCWK_FJ7gHcMyfLpyr1OPUkk --titulos > titulos-wordpress-api.tsv`, repetir `apartados.py --con-dudosos` con ese TSV en vez de `titulos-wordpress-toc.tsv` y volver a pegar la pestaña «Apartados» (subir CSV, copiar la pestaña, `copyPaste` encima, borrar la temporal). Con 2: comprobar con un `read_doc` real que falle y cerrar la línea de `errores.md`; entrada en el Historial de agentes de IA. Después, `z4-servidor-nuevo` (enlazar el Protocolo de alta) y las demás en este orden: `z4-respuestas-clientes` (protocolo: [Comunicación y soporte a clientes](https://docs.google.com/document/d/1JV4l7dDvGST8ba8O27ZSAVF2CsZsBYEP0Cd9y2gxwRA/edit) y Atención y trato al cliente) y `z4-servicios-contratados` (Notificación de servicios contratados), mantenimiento, z4stack y alta de servidor, staging, crear web. Al cambiar una skill, poner al día la columna de skills de la hoja.
+Con 1 y 2: escribir esos textos (están en la respuesta [8] y en `~/work/agent-hz498/20261224-protocolos/propuestas-8.md`), `sync.sh` y poner `z4-servidor-nuevo` en la hoja (pestaña «Índice», fila del Protocolo de alta). Después, en este orden: `z4-respuestas-clientes` (protocolo: [Comunicación y soporte a clientes](https://docs.google.com/document/d/1JV4l7dDvGST8ba8O27ZSAVF2CsZsBYEP0Cd9y2gxwRA/edit) y Atención y trato al cliente), `z4-servicios-contratados` (Notificación de servicios contratados), mantenimiento, z4stack y alta de servidor, staging, crear web. Al cambiar una skill, poner al día la columna de skills de la hoja.
 
 ## Cuidado
 - 4 títulos dudosos (BASH, Servicio técnico, EMAILS y Fidelización de clientes): en la hoja con OK de Carlos; no mostrarlos en el chat.
