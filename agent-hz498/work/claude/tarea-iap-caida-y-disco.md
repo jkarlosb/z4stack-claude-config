@@ -1,7 +1,7 @@
 # Tarea: caída de IAP del 23-dic, git de IAP, rotación de registros y disco de z4studios
 
 - Chat: «Caída IAP en nuevo server · 39ec675c», https://claude.ai/code/session_01RiKWLiabgWPi64EC53tUAM, `claude --resume 39ec675c-f0b1-5dd7-8d98-ca9314d12622`
-- Actualizado: 24-dic-2026, 04:51. Último «Qué necesito de ti» usado: [7].
+- Actualizado: 24-dic-2026, 15:49. Último «Qué necesito de ti» usado: [8].
 - Protocolos: [Rotación de logs Docker con Logrotate](https://docs.google.com/document/d/1nUK7ffkCy-NJvLrNoJP52oKAIm9k4D0oITYLZ_zRiVM/edit); disco: [Servidores & Cloud → «Qué hacer cuando se llena el espacio de almacenamiento»](https://docs.google.com/document/d/1c64ouibsUl_8E22v87xhRqrzJJCd4kXi2la2x2qiY_w/edit#heading=h.4jn50vfwrwlt), que enlaza [Docker → «Liberar espacio en disco»](https://docs.google.com/document/d/1P2nyaOeTOyYdoZkWW4enKdfnaLuentieLi5REVnnitY/edit#heading=h.oxbjxx5ngpys). Skills: `z4-incidente`, `z4-probar-scripts`; de disco no hay (propuesta a Carlos en [6]).
 
 ## Objetivo y alcance
@@ -32,6 +32,11 @@ Respuestas a [6]: 1 push HECHO por Carlos; 2 sugerencias de resources aceptadas;
 - 04:37-04:41: subida terminada (79 ficheros, md5 iguales, 0 diferencias; 23 gz y 30 zip sanos; restauración NO probada). Borrados del servidor los 76 que estaban en Drive (3 fijos de updraft se quedan); UpdraftPlus a manual y sus 2 crons quitados. Disco 79 → **62 % (30 GB libres)**. `z4-caida-comprobar`: FUNCIONA (04:41). Deshacer y huellas: `/root/z4-copias/20261224-copias-a-drive/` (`DESHACER.txt`, `en-drive.md5`, `updraft-antes.txt`, `updraft_backup_history.json`).
 - 04:41:57-04:45:06: primera copia de ficheros del stack en Drive (`httpdocs-20261224-044157.gz`, 2,4 GB). Descifrada desde Drive: 52.465 ficheros, los mismos que en el servidor. `z4-caida-comprobar` a las 04:47: FUNCIONA. **Objetivo de la vía libre cumplido.**
 - Documentado (sugerencias; iap-hz512, edición directa): [Sysadmin Z4](https://docs.google.com/document/d/1Vqnx6rYYz3pYUHXPTNcvDStk4iK35OlV-d-QlMhRgbg/edit?tab=t.0#heading=h.qqljam4op2wg), [WEB Z4](https://docs.google.com/document/d/1_qWvjwbbAtdW3PzLUEmNSz7Z9YyG-mxzaHgrqzzg5Wo/edit?tab=t.0#heading=h.szgiz06v1pxm) y su ficha, [resources](https://docs.google.com/document/d/1PMGr0nY_rJB-Y3w-tWJ6EKcvIpvBUi3L3-UUscSLrqg/edit?tab=t.0#heading=h.ji7oz173typk), iap-hz512 (push hecho).
+
+## PRIMERO (Carlos, 24-dic, tras leer [7]): que el error no se repita; [7] espera hasta cerrarlo
+«Cada error que se comete debe ejecutarse unas acciones para prevenir»; «necesitamos un sistema que no falle cuando tengas que gestionar cientos de webs»; «céntrate en esto y una vez lo corrijamos, volvemos donde estábamos y te contesto a las preguntas».
+Causa medida: el apunte del 17-dic seguía sin marcar como superado en pendientes, estado y Sysadmin Z4; leí `estado.md` con `cut -c1-400` y «B montado» estaba en el carácter 737; la columna «Backups» de Z4 Servers → Webs decía algo falso; y el vigilante de copias que Carlos pidió el 17-dic («muy muy importante») no se ha hecho. Corregidos los cuatro sitios (15:49), más la celda de IAP.
+Propuesto en [8], espera OK: (1) skill `z4-error` + hook Stop + registro `errores.md` + frase en el global; (2) vigilante diario de copias por web, leyendo Drive desde staging-hz499; (3) regla de «primero lo de hoy» en `estado.md` (skill `z4-relevo`).
 
 ## Siguiente paso exacto
 Con lo que conteste a [7]: escribir los textos de `~/work/agent-hz498/20261224-espacio-disco/textos-propuestos.md` (protocolo y nota de Docker como sugerencia; regla y skill) y lo que apruebe del disco (firma `root-z4studios`). Después, cerrar la ficha de Telegram `20261224-0228-iap-caida-23dic.md`.
