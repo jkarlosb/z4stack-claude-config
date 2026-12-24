@@ -26,6 +26,8 @@ description: Migrar o mover una web de Z4 de un servidor u hosting a otro (tambi
 
 **Antes del corte y de cada prueba real:** leer entero el bloque de pendientes de la web y marcar uno a uno lo aprobado para la migración; lo que no esté hecho se le dice a Carlos antes. (IAP, 23-dic-2026: la clave del captcha y Tag Assistant se quedaron sin hacer.)
 
+Workers y `memory_limit` de PHP: calcularlos (HZ492 → PHP Workers), nunca los del `.dist` ni menos que en el origen. Cotejar el último punto del apartado B (optimización).
+
 **Al documentar:** todo lo hecho, en el historial, y lo que se salga del protocolo, remarcado («Fuera del protocolo»). En cada protocolo usado, una nota con la fecha, quién lo usó y el enlace a ese registro.
 
 **Después:** copias automáticas, Site24x7, `z4-servicios-contratados`, documentación, quitar las llaves temporales; el hosting antiguo, intacto un par de semanas y luego `z4-baja-web`.
