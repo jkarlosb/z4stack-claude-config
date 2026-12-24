@@ -1,0 +1,125 @@
+#!/usr/bin/python3 -I
+# z4-copias-vigia — ¿está subiendo cada web sus copias a Drive de verdad? Una pasada al día, a las 08:20 (Carlos, 17 y 24-dic-2026).
+# 1. Lee la lista que deja staging-hz499 (z4-copias-lista: fecha, tamaño y ruta; por ssh, solo lectura).
+# 2. La cruza con copias-webs.tsv (qué tiene que haber de cada web).
+# 3. Escribe ~/work/.claude/copias-webs.md: lo que hay hoy de verdad. Se mira antes de decir nada de las copias de una web.
+# 4. Avisa en el General del grupo del equipo solo cuando algo cambia (se retrasa o vuelve), no cada día. La primera pasada, un resumen.
+# Si la lista no se puede leer o tiene más de 30 h, avisa una vez y no toca la tabla, que lleva su fecha.
+# Límites: mira que la copia llegue y no esté vacía, no que se pueda restaurar. Si se para el temporizador de aquí, no avisa: la tabla se queda con fecha vieja.
+# Uso: z4-copias-vigia [--seco] [--lista fichero] [--ahora «AAAA-MM-DD HH:MM»]   (--lista y --ahora, para pruebas; implican --seco)
+# Registro: journalctl -t z4-copias. Estado: ~/.local/state/z4-copias/estado.json
+# Instalar: install -m 755 z4-copias-vigia ~/.local/bin/ ; install -m 644 z4-copias-vigia.{service,timer} ~/.config/systemd/user/
+#   systemctl --user daemon-reload && systemctl --user enable --now z4-copias-vigia.timer
+# Deshacer: systemctl --user disable --now z4-copias-vigia.timer ; borrar esos tres ficheros y el estado.
+import datetime as D, json, os, re, subprocess, sys, syslog
+
+H = '/home/agent'
+WEBS = os.environ.get('Z4_WEBS', f'{H}/claude-config/agent-hz498/scripts/copias-webs.tsv')
+TABLA = os.environ.get('Z4_TABLA', f'{H}/work/.claude/copias-webs.md')
+ESTADO = os.environ.get('Z4_ESTADO', f'{H}/.local/state/z4-copias/estado.json')
+BANDEJA, FICHA, EQUIPO = '/srv/z4-bandeja', '20261224-1600-copias-webs', '-1005910514077'
+arg = lambda n: sys.argv[sys.argv.index(n) + 1] if n in sys.argv else None
+LISTA, AHORA = arg('--lista'), arg('--ahora')
+SECO = bool('--seco' in sys.argv or LISTA or AHORA)
+ahora = D.datetime.fromisoformat(AHORA) if AHORA else D.datetime.now()
+BD = re.compile(r'^db\.dump|database|-db\b|\.sql', re.I)
+OTROS = re.compile(r'^data-|\.(md5|sha256|txt|log)$|^SHA256SUMS', re.I)
+
+def apunta(t):
+    if SECO: print('[registro]', t)
+    else: syslog.openlog('z4-copias'); syslog.syslog(t)
+
+def envia(texto):
+    if SECO: print('[telegram]\n    ' + texto.replace('\n', '\n    ')); return True
+    ficha, f = f'{BANDEJA}/{FICHA}.md', f'{BANDEJA}/{FICHA}-aviso-{D.datetime.now():%Y%m%d-%H%M%S-%f}.md'
+    if not os.path.exists(ficha):
+        with open(ficha, 'w', encoding='utf-8') as g:
+            g.write(f'---\nchat_id: {EQUIPO}\npide: vigía de copias (automático, z4-copias-vigia)\n---\n\n'
+                    '## Qué pide\nFicha fija para los avisos de z4-copias-vigia. No es una tarea: no la abras ni la cierres.\n')
+        os.chmod(ficha, 0o664)
+    with open(f, 'w', encoding='utf-8') as g: g.write(texto[:3900] + '\n')
+    os.chmod(f, 0o664)
+    r = subprocess.run(['sudo', '-n', '-u', 'tg_puerta', '/usr/local/bin/z4-telegram-enviar', FICHA, f], capture_output=True, text=True, timeout=60)
+    if r.returncode: apunta('ERROR: Telegram: ' + ' '.join(r.stderr.split())[:300])
+    return r.returncode == 0
+
+def guarda(ruta, texto):
+    os.makedirs(os.path.dirname(ruta), exist_ok=True)
+    with open(ruta + '.tmp', 'w', encoding='utf-8') as f: f.write(texto)
+    os.replace(ruta + '.tmp', ruta)
+
+def lee_lista():
+    if LISTA:
+        with open(LISTA, encoding='utf-8') as f: t = f.read()
+    else:
+        r = subprocess.run(['ssh', '-o', 'BatchMode=yes', '-o', 'ConnectTimeout=20', 'staging-hz499', 'cat /var/lib/z4-copias/lista.tsv'],
+                           capture_output=True, text=True, timeout=120)
+        if r.returncode: raise RuntimeError('no he podido leer la lista de staging-hz499')
+        t = r.stdout
+    l = t.rstrip('\n').split('\n'); fin = l[-1].split('\t')
+    if fin[0] != '#fin' or int(fin[1]) != len(l) - 1: raise RuntimeError('la lista de staging-hz499 está cortada')
+    hecha = D.datetime.fromisoformat(fin[2])
+    if ahora - hecha > D.timedelta(hours=30): raise RuntimeError(f'la lista de staging-hz499 es del {hecha:%d/%m a las %H:%M}')
+    ult = {}
+    for x in l[:-1]:
+        fecha, tam, ruta = x.split('\t', 2); carpeta, _, resto = ruta.partition('/')
+        n = resto.rsplit('/', 1)[-1]
+        if not n or int(tam) < 1000 or OTROS.search(n): continue
+        # Una copia a mano o un hito, en subcarpeta con fecha, no cuenta como copia automática.
+        if re.match(r'(\d{8}-|_hitos)', resto) and '/' in resto: continue
+        k = (carpeta.lower(), 'bd' if BD.search(n) else 'ficheros'); f = D.datetime.fromisoformat(fecha)
+        if k not in ult or f > ult[k]: ult[k] = f
+    return hecha, ult
+
+def revisa(ult):
+    filas = []
+    with open(WEBS, encoding='utf-8') as f: lineas = [x.rstrip('\n') for x in f if x.strip() and not x.startswith('#')]
+    for x in lineas:
+        web, carpeta, mbd, mfi, nota = x.split('\t')
+        if mbd == 'no': filas.append((web, 'no se vigila', '—', '—', nota)); continue
+        f = {k: ult.get((carpeta.lower(), k)) for k in ('bd', 'ficheros')}
+        mal = [n for k, n, m in (('bd', 'base de datos', mbd), ('ficheros', 'ficheros', mfi)) if not f[k] or ahora - f[k] > D.timedelta(days=int(m))]
+        est = 'BIEN' if not mal else 'NO SÉ DE NINGUNA CARPETA EN DRIVE' if carpeta == '-' else 'SIN COPIAS RECIENTES EN DRIVE' if not any(f.values()) else 'TARDE: ' + ' y '.join(mal)
+        filas.append((web, est, *(f'{f[k]:%d-%m-%Y}' if f[k] else 'ninguna en 45 días' for k in ('bd', 'ficheros')), nota))
+    return filas
+
+def main():
+    try:
+        with open(ESTADO, encoding='utf-8') as f: e = json.load(f)
+    except FileNotFoundError: e = {'webs': None, 'fallo': False}
+    def cierra():
+        if not SECO or 'Z4_ESTADO' in os.environ: guarda(ESTADO, json.dumps(e, ensure_ascii=False, indent=1))
+    try: hecha, ult = lee_lista()
+    except Exception as x:
+        apunta(f'ERROR: {x}')
+        if not e['fallo'] and envia(f'⚠️ Vigía de copias: hoy no puedo saber si las webs suben sus copias a Drive ({x}). Lo tiene que mirar Claude.'): e['fallo'] = True
+        cierra(); return
+    filas = revisa(ult); mal = {w: s for w, s, *_ in filas if s not in ('BIEN', 'no se vigila')}
+    orden = sorted(filas, key=lambda r: (r[1] == 'no se vigila', r[1] == 'BIEN'))
+    t = ('# Copias de cada web en Drive: lo que hay de verdad\n'
+         f'Lista de Drive leída el {hecha:%d-%m-%Y a las %H:%M}. La escribe z4-copias-vigia cada día: no editar a mano. '
+         '**Si esa fecha tiene más de 2 días, no te fíes:** el vigía está parado.\n'
+         f'{sum(r[1] == "BIEN" for r in filas)} bien, {len(mal)} mal, {sum(r[1] == "no se vigila" for r in filas)} sin vigilar. No comprueba que se puedan restaurar.\n\n'
+         '| Web | Estado | Última base de datos | Últimos ficheros | Nota |\n|---|---|---|---|---|\n'
+         + ''.join('| ' + ' | '.join(r) + ' |\n' for r in orden))
+    if not SECO or 'Z4_TABLA' in os.environ: guarda(TABLA, t)
+    else: print(t)
+    antes = e['webs']; txt = ''
+    if antes is None:
+        if mal: txt = f'📦 Vigía de copias en marcha. {len(mal)} webs no tienen al día sus copias en Drive:\n' + '\n'.join(f'- {w}: {s}' for w, s in mal.items())
+    else:
+        nuevo = [f'- {w}: {s}' for w, s in mal.items() if antes.get(w) != s]
+        bien = [f'- {w}' for w in antes if w not in mal]
+        if nuevo: txt = '⚠️ Copias de las webs en Drive. Ha cambiado a peor:\n' + '\n'.join(nuevo)
+        if bien: txt += ('\n\n' if txt else '') + '✅ Vuelven a estar bien o ya no se vigilan:\n' + '\n'.join(bien)
+    if e['fallo']: txt = 'Vuelvo a leer bien la lista de copias.' + ('\n\n' + txt if txt else '')
+    apunta(f'{len(filas)} webs, {len(mal)} mal')
+    if not txt or envia(txt): e.update(webs=mal, fallo=False)
+    cierra()
+
+if __name__ == '__main__':
+    try: main()
+    except Exception as x:   # un fallo del propio script también se avisa
+        apunta(f'ERROR: {type(x).__name__}: {x}')
+        envia(f'⚠️ El vigía de copias ha fallado ({type(x).__name__}) y hoy no ha revisado nada. Lo tiene que mirar Claude.')
+        sys.exit(1)

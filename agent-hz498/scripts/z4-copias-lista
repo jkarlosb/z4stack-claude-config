@@ -1,0 +1,23 @@
+#!/bin/bash
+# z4-copias-lista — lista qué copias han llegado a Drive («Backups webs») en los últimos 45 días: fecha, tamaño y ruta.
+# Solo lee nombres (rclone lsf): no abre, baja ni cambia ninguna copia. La lista la cruza z4-copias-vigia en agent-hz498.
+# Pedido por Carlos el 17 y el 24-dic-2026. Corre en staging-hz499 como root por cron (/etc/cron.d/z4-copias-lista, 07:10).
+# Si falla, deja la lista anterior: el vigía ve que es vieja y avisa. Registro: journalctl -t z4-copias-lista
+# Instalar (root): install -m 755 z4-copias-lista /usr/local/sbin/ ;
+#   echo '10 7 * * * root /usr/local/sbin/z4-copias-lista' > /etc/cron.d/z4-copias-lista
+# Deshacer (root): rm -r /etc/cron.d/z4-copias-lista /usr/local/sbin/z4-copias-lista /var/lib/z4-copias
+set -euo pipefail
+export PATH=/usr/sbin:/usr/bin:/sbin:/bin
+DIR=${Z4_DIR:-/var/lib/z4-copias}; GRUPO=${Z4_GRUPO:-agent}
+UNIDAD=0AMoxp1D20YyiUk9PVA; IMG=rclone/rclone:1.58.1; CONF=/z4/web/maintenance/rclone
+falla() { logger -t z4-copias-lista "ERROR: $1"; echo "ERROR: $1" >&2; exit 1; }
+install -d -m 750 -g "$GRUPO" "$DIR"
+exec 9>"$DIR/lock"; flock -n 9 || falla "ya hay otra en marcha"
+TMP=$(mktemp "$DIR/lista.XXXXXX"); trap 'rm -f "$TMP"' EXIT
+timeout 40m docker run --rm --pull=never --log-driver none -v "$CONF:/config/rclone:ro" "$IMG" \
+  lsf -R --files-only --fast-list --format tsp --separator $'\t' --max-age 45d \
+  --drive-team-drive "$UNIDAD" --drive-root-folder-id "$UNIDAD" z4maint: >"$TMP" || falla "rclone no ha podido listar Drive"
+N=$(wc -l <"$TMP"); [ "$N" -gt 0 ] || falla "Drive no ha devuelto ningún fichero"
+printf '#fin\t%s\t%s\n' "$N" "$(date '+%Y-%m-%d %H:%M:%S')" >>"$TMP"
+chgrp "$GRUPO" "$TMP"; chmod 640 "$TMP"; mv -f "$TMP" "$DIR/lista.tsv"
+logger -t z4-copias-lista "bien: $N ficheros"

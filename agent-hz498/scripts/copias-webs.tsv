@@ -1,0 +1,46 @@
+# Qué copias tiene que haber en Drive («Backups webs») de cada web con hosting activo en Z4 Servers → Webs. Lo lee z4-copias-vigia.
+# web	carpeta de Drive (- = no se sabe de ninguna)	máx. días BD	máx. días ficheros	nota
+# Con «no» en BD, la web no se vigila y la nota dice por qué. Al montar, cambiar o dar de baja unas copias: esta línea y la columna «Backups».
+Z4 Studios	z4studios.com	2	33	VIP; z4stack
+PR Noticias	prnoticias.com	2	33	VIP; z4stack
+Dolibarr PR	dolibarr.z4st.com	2	33	VIP; z4stack
+IAP	internationalacademicprograms.es	2	33	VIP; z4stack desde el 23-dic-2026; primera de ficheros, 2-ene-2027
+Corner Salud	cornersalud.com	3	3	VIP; Akeeba
+Don Copión	doncopion.es	3	3	Akeeba
+Viraliza369	viraliza369.com	3	3	Akeeba
+Somoslievre	somoslievre.com	3	3	Akeeba
+Reformado Hogar	reformadohogar.com	3	3	Akeeba
+Decoflor	decoflormadrid.es	3	3	Akeeba
+El Cerebro de Aparicio	elcerebrodeaparicio.com	3	3	Akeeba
+AF Naturdevise	afnaturdevise.com	3	3	Akeeba
+El Cerebro (blog)	blog.elcerebrodeaparicio.com	no	no	la hoja dice «No hay que poner»; copias semanales de DigitalOcean; última en Drive, el 17-dic-2025 (visto el 16-dic-2026)
+Holaducha	holaducha.es	3	3	Akeeba
+Díaz Aparicio	diazaparicio.com	3	3	Akeeba
+SWA Spain	swaspain.com	3	3	Akeeba
+El Correo del Orinoco	elcorreodelorinoco.com	3	3	la hoja dice «UpdraftPlus en local»; última en Drive, el 23-dic-2025 (visto el 16-dic-2026)
+Equipate77	equipate77	no	no	abandonada (Carlos, 19-dic-2026); la buena es la del 22-may-2026; última en Drive, el 25-may-2026 (visto el 16-dic-2026)
+Z4 Cubicaje	-	3	3	sin dato en la hoja
+Artesanía Arabar	artesaniaarabar.es	3	3	la hoja dice Akeeba; última en Drive, el 2-ago-2023 (visto el 16-dic-2026)
+NoroesteSalud	noroestesalud.com	3	3	Akeeba
+Profesionales Farmacéuticos	profesionalesfarmaceuticos.com	3	3	Akeeba
+iOSXtreme	-	no	no	la hoja dice «No hay que poner»
+iPad Foros	-	no	no	la hoja dice «No hay que poner»
+Gestión Arroba	gestionarroba.com	no	no	será estática: no se toca (Carlos, 19-dic-2026); última en Drive, el 24-may-2026 (visto el 16-dic-2026)
+Grupo PRNoticias	grupoprnoticias.com	no	no	la hoja dice «No hay que poner»; copias semanales de DigitalOcean; última en Drive, el 19-jun-2026 (visto el 16-dic-2026)
+xthefirst.com	xthefirst.com	3	3	sin dato en la hoja; última en Drive, el 9-sep-2025 (visto el 16-dic-2026)
+xpramerican.com	xpramerican.com	3	3	sin dato en la hoja; última en Drive, el 28-ago-2023 (visto el 16-dic-2026)
+clubagencias.com	-	3	3	solo UpdraftPlus en el hosting (17-dic-2026)
+xthelastuniverse.com	-	3	3	sin dato en la hoja
+issapsicologia.com	issapsicologos.com	3	3	la hoja dice «Dinahosting»; última en Drive, el 16-feb-2026 (visto el 16-dic-2026)
+engineerproyectosenergeticos.com	engineerproyectosenergeticos.com	3	3	la hoja dice «Akeeba?»; última en Drive, el 3-abr-2025 (visto el 16-dic-2026)
+ankalog.es	-	no	no	baja
+Calcao	calcaolowcost.es	3	3	la hoja dice Akeeba; última en Drive, el 13-jun-2025 (visto el 16-dic-2026)
+Foro iPod	-	no	no	la hoja dice «No hay que poner»
+Android Foros	-	no	no	la hoja dice «No hay que poner»
+PS4 Foros	-	no	no	la hoja dice «No hay que poner»
+Smart TV Foros	-	no	no	la hoja dice «No hay que poner»
+Smart TV Noticias	smarttvnoticias.com	2	33	z4stack
+Windows Foros	-	no	no	la hoja dice «No hay que poner»
+Xbox One Foros	-	no	no	la hoja dice «No hay que poner»
+Tizen Foros	-	no	no	la hoja dice «No hay que poner»
+Beagle	beaglepharma.com	3	3	en pausa; la hoja dice Akeeba; última en Drive, el 13-ago-2026 (visto el 16-dic-2026)

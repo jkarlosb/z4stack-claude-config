@@ -1,0 +1,8 @@
+# Una pasada del vigía de copias. Ver la cabecera de z4-copias-vigia.
+[Unit]
+Description=Z4: vigía de copias en Drive (una pasada)
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/bin/z4-copias-vigia
+TimeoutStartSec=10min

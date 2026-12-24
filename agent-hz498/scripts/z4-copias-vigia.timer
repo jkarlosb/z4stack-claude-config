@@ -1,0 +1,10 @@
+# Lanza el vigía de copias cada día a las 08:20, después de la lista de staging-hz499 (07:10).
+[Unit]
+Description=Z4: vigía de copias en Drive, cada día
+
+[Timer]
+OnCalendar=*-*-* 08:20:00
+Persistent=true
+
+[Install]
+WantedBy=timers.target
