@@ -1,6 +1,6 @@
 # Tarea: todo por protocolos, inventario de protocolos y una skill por protocolo
 
-Chat: «Cerebro de Zerebro - Protocolos y documentación en Z4 · 4f7acbde», https://claude.ai/code/session_01RiKWLkqPyuUu6L3Q5cDTTJ (`claude --resume 4f7acbde-6c41-5b12-8b80-4dab0a4e652e`). Fichero creado el 24-dic-2026, 15:50, tras la primera compactación. Último «Qué necesito de ti»: **[6]**.
+Chat: «Cerebro de Zerebro - Protocolos y documentación en Z4 · 4f7acbde», https://claude.ai/code/session_01RiKWLkqPyuUu6L3Q5cDTTJ (`claude --resume 4f7acbde-6c41-5b12-8b80-4dab0a4e652e`). Fichero creado el 24-dic-2026, 15:50, tras la primera compactación. Último «Qué necesito de ti»: **[7]**.
 Protocolo de Drive: no existe (son instrucciones de Claude). Skills: `z4-apuntar-regla` (antes de cada cambio de instrucciones) y `z4-google-docs`. Detalle con cifras y enlaces: `pendientes.md` → «Todo pasa por protocolos y todo queda registrado».
 
 ## Objetivo
@@ -25,14 +25,17 @@ Dentro: regla, inventario (títulos del Índice y de dentro de los documentos), 
 - 24-dic, 16:05: OK de Carlos a [5] («1. OK 2. Todos 3. OK, el de dar baja SEO no lo necesitas, si dudas de algo, me preguntas y te digo yo 4. OK»). Leídos los tres lotes que faltaban con Haiku: de 231 documentos, 159 leídos y 72 sin acceso (Estrategia, RRHH, Administración, Comercial). Pestaña «Apartados» en la hoja (17.348 títulos, 3.868 con pinta de procedimiento, 4 fuera por posible clave) y «Léeme» al día. Coste total de los cuatro lotes, 0,19 $. Entrada nueva en el Historial de agentes de IA, como sugerencia.
 - Leídos enteros los protocolos de caída y de malware, y el apartado de urgencia de PR (Carlos dio acceso a EC parte 2 y a Spam en foros).
 
-## Espera a Carlos ([6])
-1. OK al diff de `z4-incidente` (texto en `~/work/agent-hz498/20261224-protocolos/z4-incidente-propuesta.md`).
-2. Choque 1: el protocolo de malware manda borrar todo antes de restaurar y no pide guardar pruebas; la skill, pruebas primero. Propuesto: manda la skill y se añade ese paso al protocolo, como sugerencia.
-3. Choque 2: el protocolo de PR dice reiniciar los contenedores («Solo con eso vale»); `work/CLAUDE.md`, «Nada de reinicios… como arreglo». Propuesto: lo decide Carlos o el equipo, mirando antes los registros, y añadir ese paso al protocolo.
-4. Comentador en tres documentos para las skills siguientes: Atención y trato al cliente (`1htHEUM8…`), Canales de comunicación (`1GVDZiqe…`) y Notificaciones servicios contratados clientes (`1gzanKgm…`).
+- 24-dic, 16:49, respuestas a [6]: (1) los 4 títulos dudosos, «Puedes ponerlos, no pasa nada»: puestos. (2) «OK» al texto de `z4-incidente`: escrito. (3) «Guardar pruebas o no, dependerá de lo que ocupen y la importancia de ese momento y web. Así que esa decisión pasa por mí, me preguntas»: en la skill, punto 2. (4) reinicio en PR: «que esa decisión pase por mí la próxima vez… en ese momento veré si cambiar protocolo o no, escríbelo para que al pasar por ahí me lo recuerdes»: en la skill, punto 3. Los protocolos de Drive no se tocan. (5) acceso a los tres documentos: leídos; hoja con 162 de 231 documentos y 17.358 títulos.
+- Error de hoy (`errores.md`): manual de WordPress leído por la exportación en vez de con la cuenta de servicio. Hecho `~/claude-config/scripts/z4-gdocs-gigante.py`; hook `z4-hook-sugerencias` ampliado y probado, sin instalar.
+
+## Espera a Carlos ([7])
+1. Compartir WEB & WORDPRESS. Manual para dummies como Comentador con `claudina-lector-docs@backups-automaticos-38732.iam.gserviceaccount.com`.
+2. Instalar el hook (instalador `~/claude-config/agent-hz498/scripts/z4-instala-hook-sugerencias.sh`).
+3. OK al diff de la viñeta «Señal» de `z4-google-docs`.
+4. OK a quitar la contradicción de las pruebas en el global (sección D, «Incidente de seguridad») y en `z4-incidente` (viñeta «Hackeo» y descripción).
 
 ## Siguiente paso exacto
-Con el OK a 1: Edit de `~/.claude/skills/z4-incidente/SKILL.md` con ese texto y `sync.sh`; con el OK a 2 y 3, las dos sugerencias en Drive. Después, `z4-servidor-nuevo` (enlazar el Protocolo de alta) y las demás en este orden: mantenimiento, z4stack y alta de servidor, staging, crear web. Para `z4-respuestas-clientes`, el protocolo está en [Comunicación y soporte a clientes](https://docs.google.com/document/d/1JV4l7dDvGST8ba8O27ZSAVF2CsZsBYEP0Cd9y2gxwRA/edit) (ya con acceso). Al cambiar una skill, poner al día la columna de skills de la hoja.
+Con 1: `z4-gdocs-gigante.py 1v7gaZneZlku0c35Lw84PCWK_FJ7gHcMyfLpyr1OPUkk --titulos > titulos-wordpress-api.tsv`, repetir `apartados.py --con-dudosos` con ese TSV en vez de `titulos-wordpress-toc.tsv` y volver a pegar la pestaña «Apartados» (subir CSV, copiar la pestaña, `copyPaste` encima, borrar la temporal). Con 2: comprobar con un `read_doc` real que falle y cerrar la línea de `errores.md`; entrada en el Historial de agentes de IA. Después, `z4-servidor-nuevo` (enlazar el Protocolo de alta) y las demás en este orden: `z4-respuestas-clientes` (protocolo: [Comunicación y soporte a clientes](https://docs.google.com/document/d/1JV4l7dDvGST8ba8O27ZSAVF2CsZsBYEP0Cd9y2gxwRA/edit) y Atención y trato al cliente) y `z4-servicios-contratados` (Notificación de servicios contratados), mantenimiento, z4stack y alta de servidor, staging, crear web. Al cambiar una skill, poner al día la columna de skills de la hoja.
 
 ## Cuidado
-- 4 títulos pueden llevar un secreto (BASH, Servicio técnico, EMAILS y Fidelización de clientes): ni abrirlos, ni mostrarlos, ni volcarlos.
+- 4 títulos dudosos (BASH, Servicio técnico, EMAILS y Fidelización de clientes): en la hoja con OK de Carlos; no mostrarlos en el chat.

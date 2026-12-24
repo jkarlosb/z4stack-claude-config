@@ -50,7 +50,8 @@ Sesión de origen: «Cerebro de Zerebro - Protocolos y documentación en Z4 · 4
 - **Antes de volcar títulos a la hoja:** Nuria y Aida la ven; no volcar los de documentos que ellas no tengan compartidos (estrategia, RRHH, nóminas, contabilidad) sin que lo decida Carlos.
 - **Después (Carlos, 24-dic, ~02:5x: «después hay una tarea pendiente de reducir el global y agrandar los skills, para cumplir con las guidelines de Anthropic. Me ayudarías una vez terminado esto?»):** sí. Es el «Siguiente gran paso: el recorte del CLAUDE.md global» del bloque «Limpieza del cerebro y aviso para revisarlo» de este fichero (material en `~/work/agent-hz498/20261214-limpieza-cerebro/`). Otra tarea: chat nuevo con relevo cuando Carlos diga.
 - **OK de Carlos a qn5 (24-dic, 16:05): inventario completo, HECHO.** Leídos 159 de los 231 documentos; 72 sin acceso. Pestaña «Apartados» en la hoja, con todos los títulos («Todos»). «Dar de baja SEO» no hace falta. Detalle, lo que espera y el siguiente paso: `.claude/tarea-protocolos-y-skills.md` (manda ese fichero).
-- **Último «Qué necesito de ti» de este chat: [6].**
+- **Skill `z4-incidente` enlazada a sus protocolos (24-dic, 16:49, OK de Carlos).** Lo que decide él: guardar pruebas en un hackeo, en cada caso; reiniciar PR, la próxima vez que caiga (recordárselo).
+- **Último «Qué necesito de ti» de este chat: [7].**
 
 ## Zentralita deja de pasar mensajes a las tareas mientras espera un permiso (Carlos, 23-dic-2026, 17:2x: «me parece bastante grave, ¿cómo lo solucionamos? en otra sesión si quieres») — EN OTRA SESIÓN
 Sesión de origen: tg-muriblat-copia-blog-20261223-1636, https://claude.ai/code/session_01RiKWLiG3DmSLb2d79gWcEo, `claude --resume 6bef0784-7bce-470a-8595-962b0fb9d2a2`.
