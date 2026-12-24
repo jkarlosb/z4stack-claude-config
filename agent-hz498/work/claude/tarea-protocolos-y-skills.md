@@ -1,6 +1,6 @@
 # Tarea: todo por protocolos, inventario de protocolos y una skill por protocolo
 
-Chat: «Cerebro de Zerebro - Protocolos y documentación en Z4 · 4f7acbde», https://claude.ai/code/session_01RiKWLkqPyuUu6L3Q5cDTTJ (`claude --resume 4f7acbde-6c41-5b12-8b80-4dab0a4e652e`). Fichero creado el 24-dic-2026, 15:50, tras la primera compactación. Último «Qué necesito de ti»: **[8]**.
+Chat: «Cerebro de Zerebro - Protocolos y documentación en Z4 · 4f7acbde», https://claude.ai/code/session_01RiKWLkqPyuUu6L3Q5cDTTJ (`claude --resume 4f7acbde-6c41-5b12-8b80-4dab0a4e652e`). Fichero creado el 24-dic-2026, 15:50, tras la primera compactación. Último «Qué necesito de ti»: **[9]**.
 Protocolo de Drive: no existe (son instrucciones de Claude). Skills: `z4-apuntar-regla` (antes de cada cambio de instrucciones) y `z4-google-docs`. Detalle con cifras y enlaces: `pendientes.md` → «Todo pasa por protocolos y todo queda registrado».
 
 ## Objetivo
@@ -32,12 +32,17 @@ Dentro: regla, inventario (títulos del Índice y de dentro de los documentos), 
 - 24-dic, 17:09, respuestas a [7]: manual de WordPress compartido, hook instalado, «Ok» a la viñeta de `z4-google-docs` (escrita). Hook comprobado con dos lecturas fallidas reales (sale dos veces, una por evento: se deja). Hoja recargada con el manual entero: 17.356 títulos, 3.868 con pinta de procedimiento. Historial de agentes de IA al día.
 - Leído entero el Protocolo de alta de servidores para `z4-servidor-nuevo`.
 
-## Espera a Carlos ([8])
-1. OK a que las pruebas de un hackeo las decida él también en el global (sección D, «Incidente de seguridad») y en `z4-incidente` (viñeta «Hackeo» y descripción).
-2. OK a enlazar el Protocolo de alta en `z4-servidor-nuevo`.
+- 24-dic, 17:17: «1. OK 2. OK» a [8]. Escritos los textos del global, `z4-incidente` y `z4-servidor-nuevo` (9df34c7); hoja e Historial de agentes de IA al día.
+- Leídos enteros Comunicación y soporte a clientes (103.000 caracteres) y Atención y trato con el cliente, no los documentos que enlazan.
+
+## Espera a Carlos ([9])
+1. OK al apartado nuevo de `z4-respuestas-clientes` (`~/work/agent-hz498/20261224-protocolos/propuestas-9.md`).
+2. Choque: plantillas del protocolo que cuentan la causa técnica (Cloudflare, LaLiga) y la skill, punto 1 («sin detalles técnicos»). Propuesto: manda la skill, salvo LaLiga.
+3. Choque: el protocolo manda «lo miro y te digo» si el cliente lleva 1 día sin escribir; la skill, no contestar otra vez hasta que haya algo nuevo. Propuesto: manda la skill si es el mismo asunto.
+4. Firma de soporte con nombres inventados. Propuesto: nombres reales (Nuria o Aida).
 
 ## Siguiente paso exacto
-Con 1 y 2: escribir esos textos (están en la respuesta [8] y en `~/work/agent-hz498/20261224-protocolos/propuestas-8.md`), `sync.sh` y poner `z4-servidor-nuevo` en la hoja (pestaña «Índice», fila del Protocolo de alta). Después, en este orden: `z4-respuestas-clientes` (protocolo: [Comunicación y soporte a clientes](https://docs.google.com/document/d/1JV4l7dDvGST8ba8O27ZSAVF2CsZsBYEP0Cd9y2gxwRA/edit) y Atención y trato al cliente), `z4-servicios-contratados` (Notificación de servicios contratados), mantenimiento, z4stack y alta de servidor, staging, crear web. Al cambiar una skill, poner al día la columna de skills de la hoja.
+Con 1: escribirlo, `sync.sh` y columna de skills de la hoja (pestaña «Índice», filas de los dos documentos). Con 2, 3 y 4: ajustar la skill y una «Nota:» como sugerencia en el protocolo. Después, en este orden: `z4-servicios-contratados` (Notificación de servicios contratados), mantenimiento, z4stack y alta de servidor, staging, crear web. Al cambiar una skill, poner al día la hoja.
 
 ## Cuidado
 - 4 títulos dudosos (BASH, Servicio técnico, EMAILS y Fidelización de clientes): en la hoja con OK de Carlos; no mostrarlos en el chat.
