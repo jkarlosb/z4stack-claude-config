@@ -1,7 +1,7 @@
 # Tarea: caída de IAP del 23-dic, git de IAP, rotación de registros y disco de z4studios
 
 - Chat: «Caída IAP en nuevo server · 39ec675c», https://claude.ai/code/session_01RiKWLiabgWPi64EC53tUAM, `claude --resume 39ec675c-f0b1-5dd7-8d98-ca9314d12622`
-- Actualizado: 24-dic-2026, 17:17. Último «Qué necesito de ti» usado: [13].
+- Actualizado: 24-dic-2026, 17:46. Último «Qué necesito de ti» usado: [14].
 - Protocolos: [Rotación de logs Docker con Logrotate](https://docs.google.com/document/d/1nUK7ffkCy-NJvLrNoJP52oKAIm9k4D0oITYLZ_zRiVM/edit); disco: [Servidores & Cloud → «Qué hacer cuando se llena el espacio de almacenamiento»](https://docs.google.com/document/d/1c64ouibsUl_8E22v87xhRqrzJJCd4kXi2la2x2qiY_w/edit#heading=h.4jn50vfwrwlt), que enlaza [Docker → «Liberar espacio en disco»](https://docs.google.com/document/d/1P2nyaOeTOyYdoZkWW4enKdfnaLuentieLi5REVnnitY/edit#heading=h.oxbjxx5ngpys). Skills: `z4-incidente`, `z4-probar-scripts`; de disco no hay (propuesta a Carlos en [6]).
 
 ## Objetivo y alcance
@@ -41,11 +41,14 @@ Quiere una ficha por web (como PR), siempre al día; un hook que obligue a mirar
 **Piloto hecho (24-dic, 17:12), menos instalar:** 3 fichas en `~/work/fichas/.claude/` (unos 4.500 caracteres cada una; las respalda `sync.sh`); la línea, como sugerencia y releída, en WEB - Z4 STUDIOS, IAP PARTE 2 («Antes de actualizar», adonde remite el doc interno, que el conector no abre) y ficha de PR; hook único `claude-config/scripts/z4-hook-fichas.py` + `agent-hz498/scripts/z4-instala-hook-fichas.sh`. Pruebas: 40 de 40 simuladas, instalador en carpeta de prueba y 303 chats de 19 días (120 fichas al hablar, 84 rechazos con ficha, 208 en servidores sin ficha, 111 turnos con acceso de cambio). Documentado en Agentes IA (sugerencia). Datos viejos de IAP puestos al día: Z4 Servers Webs!N5, `servidores.txt` del vigía (copia `.antes-20261224` al lado) y `iap-hz512/CLAUDE.md`.
 Medido (19 días): 92 pares chat-web con 3 o más ssh; en 39 se leyó su documento, en 11 antes de entrar (PR, la única con ficha propia: 3 de 4) y en 37 se escribió algo. 97 turnos con acceso estándar o root; en 58 no se escribió en ningún Doc. Ficha de PR: 37.000 caracteres.
 
+## VÍA LIBRE [13] (Carlos, 24-dic, ~17:25): «Todo ok, via libre reglas z4»
+Hecho (17:28-17:45), con firma hasta las 18:10:17: copia de ficheros los domingos a las 06:00; journal a Drive (78 ficheros, md5) y a 0,4 GB, sin duplicar auditd; 29 imágenes de Docker; `.vscode-server`; 18 copias de Solid a Drive; alerta al 80 %; protocolo, nota de Docker, skill `z4-espacio-disco` y regla «Nunca»; calendario del 31-dic. Disco, 52 %. Deshacer: `/root/z4-copias/20261224-limpieza-disco/DESHACER.txt`. Falta ver la primera copia semanal (27-dic).
+
 ## Siguiente paso exacto
-Hook de fichas **instalado por Carlos (24-dic, 17:13) y probado en real** en este chat (también tras compactar) y en uno nuevo (17:16). El 31-dic, volver a medir. Luego, las demás VIP (Corner Salud, Dolibarr de PR). Lo de [9] (hook de errores y vigilante), en pausa; el vigilante leerá de las fichas. Después, [7]: textos en `~/work/agent-hz498/20261224-espacio-disco/textos-propuestos.md` y lo que apruebe del disco, propuesto punto a punto en [13] (firma `root-z4studios`). Al final, cerrar la ficha de Telegram `20261224-0228-iap-caida-23dic.md`.
+Hook de fichas **instalado por Carlos (24-dic, 17:13) y probado en real** en este chat (también tras compactar) y en uno nuevo (17:16). El 31-dic, volver a medir. Luego, las demás VIP (Corner Salud, Dolibarr de PR). Lo de [9] (hook de errores y vigilante), en pausa; el vigilante leerá de las fichas. Al final, cerrar la ficha de Telegram `20261224-0228-iap-caida-23dic.md`.
 
-## Medido a las 04:28, para proponer (no tocar sin OK)
-journal 4,1 GB: el 96 % son copias de auditd (que guarda lo suyo en `/var/log/audit`, 5 × 50 MB); en staging, foros y resources se cortó con `mask` de `systemd-journald-audit.socket`; primera entrada, 6-nov (hackeo del 2-dic). Docker: 7,4 GB en imágenes sin usar (30 sin etiqueta). `.vscode-server` de akuario (1,5 GB) y macconian (575 MB). Binlogs 4,4 GB (10 días). `/root/z4-nginx-20261218` 744 MB. Caché de la web: sin medir (tarda; quedaba corriendo).
-
-## Espera a Carlos ([7])
-1 copia de ficheros semanal; 2 journal; 3 imágenes de Docker; 4 `.vscode-server`; 5 textos del protocolo, la skill y la regla; 6 cambio sin commit de iap-hz512 (`config/mysql/conf.d/z4stack-mysql.cnf`, del 20-dic a las 20:27; el de los binlogs ya tiene commit, e039707: no se sabe qué es, hace falta root o el `git diff` de Carlos).
+## Espera a Carlos ([14])
+1. Medida contra el error de la clave a la vista (hook que tapa secretos en la salida). **Primero esto; lo demás no se pregunta hasta cerrarlo.**
+2. Quitar la copia de la base de datos que Solid Security hace cada 5 días dentro de z4studios.com.
+3. Correo de prueba de la alerta de disco a tech@ (la conexión y la clave, probadas sin enviar nada).
+4. Salida del `git diff config/mysql/conf.d/z4stack-mysql.cnf` de iap-hz512 (cambio del 20-dic a las 20:27, sin commit).

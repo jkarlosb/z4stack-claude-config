@@ -41,6 +41,7 @@ Listado oficial de todos los servidores de Z4: [Z4 Servers](https://docs.google.
 `~/claude-config` (GitHub `jkarlosb/z4stack-claude-config`, deploy key `~/.ssh-deploy/z4stack-claude-config`, la misma que usaba foros-hz470). `.servidor` = `agent-hz498`; proyectos en `agent-hz498/proyectos.txt`. Tras cambiar un CLAUDE.md o un `.claude/*.md`: `~/claude-config/sync.sh --trozos` (y `--si "mensaje" --trozos <códigos>` con solo tus trozos, sin esperar OK desde el 19-dic-2026 y enseñando el cambio en la respuesta; los de un `.claude/pendientes.md`, con `--pendientes "mensaje" --trozos <códigos>`, sin enseñarlos: global, secciones D y P).
 
 ## Nunca
+- `docker system prune`, `docker volume prune` o `docker image prune`, en ningún servidor (Carlos, 24-dic-2026): las imágenes sin usar se quitan de una en una. Cómo: skill `z4-espacio-disco`.
 - Tocar prod `hz492` (`pr-prnoticias-hz492`) sin Carlos presente: portero y llaves de escritura por tarea.
 - Borrar los chats traídos de staging y foros (`~/traspaso/`, y en cada servidor `/root/z4-claude-<servidor>-20261206`) antes del 5-ene-2027.
 - Subir chats a git: van por `scp` (llevan secretos).
