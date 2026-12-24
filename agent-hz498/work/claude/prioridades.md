@@ -251,6 +251,7 @@ Por qué juntos: el mismo método, una web detrás de otra (Carlos, 20-dic: «va
 - Landing de Agentes IA duplicada para Aida.
 - Lucas tiene que confirmar lo de clubagencias (pendientes → «Captcha y documento de clubagencias»).
 - **Protocolo del correo gratis de los clientes de web** (añadido el 23-dic al final del grupo; puesto por confirmar con Carlos; lo lleva tg-z4-protocolo-correo-clientes-20261223-1648). Problema: la documentación se contradice y Nuria lo necesita ya. Objetivo: un protocolo claro y una skill. → «Protocolo del correo corporativo gratis de los clientes de web…».
+- **Respuesta a Claudia, la IA de Jacinto** (añadido el 24-dic al final del grupo; enviada, solo falta ver si contestan). Problema: si responden solo a `z4agente@`, nadie lo mira. Objetivo: que la respuesta llegue a Carlos. → «Respuesta a Claudia, la IA de Jacinto (Grupo Zamora / Viscodream)…».
 
 ## 15. Listas de cada servidor
 Por qué juntos: cada servidor tiene su lista y su orden; una sesión por servidor.
