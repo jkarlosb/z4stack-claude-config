@@ -291,9 +291,9 @@ Por qué juntos: todo son ficheros de `~/work` y `claude-config`.
   - Problema: 1.058 $ a precio de API en 7 días y el límite semanal en aviso.
   - Objetivo: que Carlos decida qué medidas se aplican (de la A a la F; a Carlos le gusta la A) y documentarlo en el Historial de agentes de IA.
   - Puntero: pendientes → «Reducir el consumo de Claude: decidir qué medidas se aplican».
-- **«Todo pasa por protocolos y todo queda registrado»** (añadido el 23-dic al final del grupo; puesto por confirmar con Carlos; chat «Cerebro de Zerebro - Protocolos y documentación en Z4 · 4f7acbde»).
+- **«Todo pasa por protocolos y todo queda registrado»** (añadido el 23-dic al final del grupo; en curso en el chat «Cerebro de Zerebro - Protocolos y documentación en Z4 · 4f7acbde»; el puesto no se pregunta mientras se esté haciendo: Carlos, 24-dic).
   - Problema: el principio no está al inicio del global: está repartido en seis secciones, y no hay inventario de qué protocolo tiene skill.
-  - Objetivo: un bloque ★ corto al inicio (espera el OK de Carlos al diff) y, después, una skill por protocolo grande.
+  - Objetivo: un bloque ★ corto al inicio (hecho el 24-dic) y, después, un inventario completo de protocolos y una skill por cada uno grande.
   - Puntero: pendientes → ««Todo pasa por protocolos y todo queda registrado»…».
 
 ## 17. Agente comercial: que aprenda de nuestras respuestas y aconseje (Carlos, 20-dic: «posición baja»; no es urgente)
