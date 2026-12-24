@@ -188,10 +188,6 @@ Por qué juntos: los mismos scripts y una sola instalación con `z4-tg-instalar`
   - Problema: los formularios de IAP, Corner Salud, Holaducha, Reformado Hogar y Z4 salen por OVH Email Pro; si falla, se pierden leads. El vigía ya está instalado, pero falta probarlo de verdad con Telegram.
   - Objetivo: cerrar esa prueba y que Carlos decida la regla para Zentralita y el latido en Site24x7.
   - Puntero: pendientes → «Vigía de OVH Email Pro: cerrar la prueba y los flecos».
-- **Vigía de soporte@: la respuesta de un proveedor sobre algo ya pasado salta como urgencia** (añadido el 24-dic, al final del grupo).
-  - Problema: la respuesta de Dinahosting del 22-dic salió en URGENCIAS como «URGENCIA MUY GRAVE» sin serlo.
-  - Objetivo: instalar la corrección, ya preparada y probada (6 de 6 correos); espera el OK de Carlos.
-  - Puntero: pendientes → «Vigía de soporte@: la respuesta de un proveedor…».
 
 ## 11. nginx en todos los servidores
 Por qué juntos: el mismo cambio, servidor a servidor. Lo de PR puede ir en «PR con Carlos delante».
@@ -343,6 +339,7 @@ Cada uno con su puntero a pendientes. Se retoman cuando Carlos lo diga.
 - **Limpieza del Cerebro de Zerebro.** En pausa hasta el 29-dic; falta comprobar que el aviso del 21-dic llega al General. → «Limpieza del cerebro y aviso para revisarlo».
 
 ## Salido de la lista
+- Vigía de soporte@, la respuesta de un proveedor sobre algo ya pasado salta como urgencia (bloque quitado, ya cerrado): instalado el 24-dic, 15:37, con OK de Carlos. Registro en Agentes IA, 24-dic.
 - Token de Cloudflare de IAP con escritura (pendientes → mismo título): sin nada por hacer; Carlos decidió el 23-dic que el permiso se queda. El bloque sigue porque guarda cómo usarlo.
 - Respuesta a Claudia, la IA de Jacinto (pendientes → «Respuesta a Claudia, la IA de Jacinto (Grupo Zamora / Viscodream)…»): cerrado el 24-dic, 04:19 (Carlos: «cierra»); correo enviado a las 04:14 con copia a `carlos@`.
 - Id en el título de las sesiones (pendientes, bloque quitado con OK de Carlos, 22-dic): cerrado el 22-dic, 14:1x; Carlos lo ha visto en un chat nuevo de la app. Registro en Agentes IA, 19 y 22-dic.

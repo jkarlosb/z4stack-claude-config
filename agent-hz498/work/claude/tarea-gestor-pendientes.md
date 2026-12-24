@@ -1,6 +1,6 @@
 # Tarea: gestor de tareas pendientes (lista y prioridades)
 
-Chat: «Gestor de tareas pendientes · 322057bf», https://claude.ai/code/session_01RiKWLnC1Ed5UCLhzgm7pni (`claude --resume 322057bf-4783-501e-9443-c3ebf2704706`). Creado el 22-dic-2026, 13:5x (hasta entonces este chat no tenía fichero de tarea). Último «Qué necesito de ti»: **[19]**.
+Chat: «Gestor de tareas pendientes · 322057bf», https://claude.ai/code/session_01RiKWLnC1Ed5UCLhzgm7pni (`claude --resume 322057bf-4783-501e-9443-c3ebf2704706`). Creado el 22-dic-2026, 13:5x (hasta entonces este chat no tenía fichero de tarea). Último «Qué necesito de ti»: **[20]**.
 
 ## Objetivo
 Llevar la lista de pendientes y su orden (`.claude/prioridades.md`), apuntar lo que Carlos pide y abrir cada tarea en su propio chat. Aquí no se hacen las tareas de la lista.
@@ -20,6 +20,7 @@ Llevar la lista de pendientes y su orden (`.claude/prioridades.md`), apuntar lo 
 - 21 y 22-dic: id en el título: `z4-abre-chat.sh` y hook `z4-titulo-id` nuevo, instalado por Carlos el 22-dic a las 13:47 (igual al repo, 14 de 14).
 - 22-dic: línea de modelo y esfuerzo en `z4-recuperar-chat` («la última versión de Opus», no estricta).
 - 24-dic: bloque «Sin ordenar aún» en la lista (compra de dominios con IA, ruleta, blockchain); falta que Carlos diga problema, objetivo y puesto.
+- 24-dic: reabierta la tarea del correo de Dinahosting con el OK de Carlos (qn19); vigía de soporte@ corregido e instalado (2354a05). Falta que Carlos escriba «cierra» en su tema de Telegram.
 
 ## Siguiente paso
 Ninguno en marcha: esperar lo que pida Carlos.
