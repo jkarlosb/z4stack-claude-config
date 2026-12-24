@@ -13,6 +13,13 @@
 
 Base: la lista [12] del 19-dic (chat «Forma de trabajar · 5f08a294»; Carlos, qn12: «orden sin cambios»), reordenada por Carlos el 20-dic, 04:0x, y agrupada en tareas el 20-dic, 20:2x (Carlos, qn7: «está genial, puedes aplicar»). Al agrupar subieron con su tarea, con OK de Carlos: los cabos de ACF y el incidente del 12-dic (a «PR con Carlos delante»), agent-hz511 (a «Continuidad de agent-hz498») y Z4 Servers, paso 5 (a «Acceso de Claude a todas las webs»). El agente comercial se quedó abajo.
 
+## Sin ordenar aún (Carlos, 24-dic: «para que no se me olvide»)
+Va arriba para que se vea, no porque sea prioritario. Falta que Carlos diga de cada uno el problema, el objetivo y el puesto; al hacerlo, sale de aquí y va a su tarea.
+- **Sistema de compra de dominios con IA.**
+- **Sistema de ruleta.**
+- **Sistema blockchain.**
+- Puntero de los tres: pendientes → «Sin ordenar aún: compra de dominios con IA, ruleta y blockchain».
+
 ## 1. IAP (subida al primer puesto el 21-dic: Carlos, «ponlo en prioridades arriba»; el puesto exacto lo he elegido yo: es VIP y se está cayendo ahora)
 Por qué juntos: es la misma web; las caídas y los cabos se cierran de paso al migrar. La migración la pone en marcha Carlos («ya lo haré», 21-dic): no volver a preguntarle la fecha.
 - **Migración de IAP a iap-hz512.**
@@ -181,6 +188,10 @@ Por qué juntos: los mismos scripts y una sola instalación con `z4-tg-instalar`
   - Problema: los formularios de IAP, Corner Salud, Holaducha, Reformado Hogar y Z4 salen por OVH Email Pro; si falla, se pierden leads. El vigía ya está instalado, pero falta probarlo de verdad con Telegram.
   - Objetivo: cerrar esa prueba y que Carlos decida la regla para Zentralita y el latido en Site24x7.
   - Puntero: pendientes → «Vigía de OVH Email Pro: cerrar la prueba y los flecos».
+- **Vigía de soporte@: la respuesta de un proveedor sobre algo ya pasado salta como urgencia** (añadido el 24-dic, al final del grupo).
+  - Problema: la respuesta de Dinahosting del 22-dic salió en URGENCIAS como «URGENCIA MUY GRAVE» sin serlo.
+  - Objetivo: instalar la corrección, ya preparada y probada (6 de 6 correos); espera el OK de Carlos.
+  - Puntero: pendientes → «Vigía de soporte@: la respuesta de un proveedor…».
 
 ## 11. nginx en todos los servidores
 Por qué juntos: el mismo cambio, servidor a servidor. Lo de PR puede ir en «PR con Carlos delante».
@@ -332,6 +343,7 @@ Cada uno con su puntero a pendientes. Se retoman cuando Carlos lo diga.
 - **Limpieza del Cerebro de Zerebro.** En pausa hasta el 29-dic; falta comprobar que el aviso del 21-dic llega al General. → «Limpieza del cerebro y aviso para revisarlo».
 
 ## Salido de la lista
+- Token de Cloudflare de IAP con escritura (pendientes → mismo título): sin nada por hacer; Carlos decidió el 23-dic que el permiso se queda. El bloque sigue porque guarda cómo usarlo.
 - Respuesta a Claudia, la IA de Jacinto (pendientes → «Respuesta a Claudia, la IA de Jacinto (Grupo Zamora / Viscodream)…»): cerrado el 24-dic, 04:19 (Carlos: «cierra»); correo enviado a las 04:14 con copia a `carlos@`.
 - Id en el título de las sesiones (pendientes, bloque quitado con OK de Carlos, 22-dic): cerrado el 22-dic, 14:1x; Carlos lo ha visto en un chat nuevo de la app. Registro en Agentes IA, 19 y 22-dic.
 - Lo que Carlos aprobó y no se hizo (los 4 de la revisión A; pendientes → «Autorizar a Claude por Telegram con seguridad» → «20-dic, 20:1x-20:2x» y «20-dic, 20:2x»): cerrado el 20-dic, 20:2x, en el chat «Aprobado sin hacer · 626fd4a4». El snippet ya estaba en master; vigía de soporte@ instalado; binlogs de iap-hz512 a 7 días; sin llaves de Maka ni Yago en iap-hz512. Queda: el push de 493a4db y e039707 en iap-hz512 (bloque de IAP, punto 3).
