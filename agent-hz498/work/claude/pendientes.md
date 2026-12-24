@@ -2,6 +2,12 @@
 
 Plan completo: `staging-hz499/.claude/pendientes.md` → «Alta de `agent-hz498`…» → «6-dic, 03:40» (vía libre de Carlos, pasos 6-9). Aquí, solo lo abierto (limpieza del 14-dic: lo cerrado está en los historiales que se nombran en cada bloque).
 
+## Propuesta de Nuria para Carlos: si quien puso una regla pide algo que la salta, ¿manda su petición? (Nuria, 24-dic-2026, 09:29; tarea `20261223-1636-muriblat-copia-blog`)
+Sesión de origen: tg-muriblat-copia-blog-20261223-1636, https://claude.ai/code/session_01RiKWLiG3DmSLb2d79gWcEo, `claude --resume 6bef0784-7bce-470a-8595-962b0fb9d2a2`.
+- **Problema:** la regla 6 de `z4-respuestas-clientes` (Aida, 23-dic, con OK de Carlos) dice que Nuria no envía un correo a un cliente sin el OK de Aida o de Carlos a ese texto. Para la justificación de Muriblat, Aida dijo a las 22:02 del 23-dic «siempre me lo tienes que enseñar, por protocolo», pero en otro chat (sin hora) «Envíalo a primerísima hora y listo». El 24-dic a las 09:2x ni Aida ni Carlos estaban para dar el OK, y Nuria cree que no habrá nadie hasta las 11 o las 12.
+- **Lo que pide Nuria, literal:** «si hay una regla, pero por encima la misma persona que ha puesto la regla dice que se salte la regla, porque pide que se envíe a primera hora, sabiendo que Carlos y Aida están de vacaciones, la decisión de esa persona está por encima de la regla, apúntalo para decírselo a Carlos».
+- **Objetivo:** que Carlos decida si eso pasa a la regla 6 (y cómo), para no volver a quedarse bloqueados con Carlos y Aida fuera. Cambio de regla: OK de Carlos con el diff (skill `z4-apuntar-regla`). Se lo propuse en la sesión el 24-dic, 09:3x.
+
 ## Respuesta a Claudia, la IA de Jacinto (Grupo Zamora / Viscodream): enviada, falta ver si contestan (Carlos, 24-dic-2026, 03:39) — CERRADO el 24-dic-2026, 04:19 (Carlos: «cierra»; el bloque puede salir de pendientes en la próxima limpieza)
 Sesión de origen: «Respuesta a IA de Jacinto · 2a54a044», https://claude.ai/code/session_01RiKWLjgk3c2T47Purmh8N2, `claude --resume 2a54a044-8306-5e9a-88e5-3730fa552451`.
 - **Problema:** Claudia escribió a Carlos el 22-dic (felicitación, retomar lo de Jacinto «con o sin Mikel», invitación en Navidad) y Carlos pidió contestarle como Claudina, con su recado para Jacinto y cómo trabajamos con IA en Z4.
