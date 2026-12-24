@@ -1,6 +1,6 @@
 # Tarea: todo por protocolos, inventario de protocolos y una skill por protocolo
 
-Chat: «Cerebro de Zerebro - Protocolos y documentación en Z4 · 4f7acbde», https://claude.ai/code/session_01RiKWLkqPyuUu6L3Q5cDTTJ (`claude --resume 4f7acbde-6c41-5b12-8b80-4dab0a4e652e`). Fichero creado el 24-dic-2026, 15:50, tras la primera compactación. Último «Qué necesito de ti»: **[9]**.
+Chat: «Cerebro de Zerebro - Protocolos y documentación en Z4 · 4f7acbde», https://claude.ai/code/session_01RiKWLkqPyuUu6L3Q5cDTTJ (`claude --resume 4f7acbde-6c41-5b12-8b80-4dab0a4e652e`). Fichero creado el 24-dic-2026, 15:50, tras la primera compactación. Último «Qué necesito de ti»: **[10]**.
 Protocolo de Drive: no existe (son instrucciones de Claude). Skills: `z4-apuntar-regla` (antes de cada cambio de instrucciones) y `z4-google-docs`. Detalle con cifras y enlaces: `pendientes.md` → «Todo pasa por protocolos y todo queda registrado».
 
 ## Objetivo
@@ -35,14 +35,14 @@ Dentro: regla, inventario (títulos del Índice y de dentro de los documentos), 
 - 24-dic, 17:17: «1. OK 2. OK» a [8]. Escritos los textos del global, `z4-incidente` y `z4-servidor-nuevo` (9df34c7); hoja e Historial de agentes de IA al día.
 - Leídos enteros Comunicación y soporte a clientes (103.000 caracteres) y Atención y trato con el cliente, no los documentos que enlazan.
 
-## Espera a Carlos ([9])
-1. OK al apartado nuevo de `z4-respuestas-clientes` (`~/work/agent-hz498/20261224-protocolos/propuestas-9.md`).
-2. Choque: plantillas del protocolo que cuentan la causa técnica (Cloudflare, LaLiga) y la skill, punto 1 («sin detalles técnicos»). Propuesto: manda la skill, salvo LaLiga.
-3. Choque: el protocolo manda «lo miro y te digo» si el cliente lleva 1 día sin escribir; la skill, no contestar otra vez hasta que haya algo nuevo. Propuesto: manda la skill si es el mismo asunto.
-4. Firma de soporte con nombres inventados. Propuesto: nombres reales (Nuria o Aida).
+- 24-dic, 17:26, respuestas a [9]: (1) «OK»: escrito el apartado en `z4-respuestas-clientes`; hoja al día (3 filas de «Índice»). (2) Causa al cliente: «lo que más convenga a la reputación de Z4»: si la culpa es de un tercero, se dice, genérico; si no, «solo algo genérico… a poder ser algo que no nos haga responsables, pero nunca nos echamos la culpa ni nos pillamos los dedos ni damos explicaciones de más». (3) Segundo «lo miro y te digo»: «que lo decida Aida (o project manager del cliente, o quien lleva la comunicación), cuando ocurra. Le das las dos opciones en ese momento. Pon eso en el protocolo». (4) Firma de soporte: en decisión; «cuando lo necesites, debes preguntar a Aida y Nuria… pero no les molestes ahora».
+- Dos notas en Comunicación y soporte a clientes, como sugerencia: causa (antes de «Si el cliente nos avisa de que hay un problema en la web pero ya está funcionando») y segundo lmytd (al final de «Normas para dar lmytd»).
+
+## Espera a Carlos ([10])
+1. OK a llevar (2), (3) y (4) a `z4-respuestas-clientes` (`~/work/agent-hz498/20261224-protocolos/propuestas-10.md`).
 
 ## Siguiente paso exacto
-Con 1: escribirlo, `sync.sh` y columna de skills de la hoja (pestaña «Índice», filas de los dos documentos). Con 2, 3 y 4: ajustar la skill y una «Nota:» como sugerencia en el protocolo. Después, en este orden: `z4-servicios-contratados` (Notificación de servicios contratados), mantenimiento, z4stack y alta de servidor, staging, crear web. Al cambiar una skill, poner al día la hoja.
+Con el OK: escribirlo y `sync.sh`. Después, en este orden: `z4-servicios-contratados` (leer Notificación de servicios contratados, `1gzanKgmKO5BNPxT9tE2feu9bo3ZeH5DV3pl1-QHctu0`), mantenimiento, z4stack y alta de servidor, staging, crear web. Al cambiar una skill, poner al día la hoja («Índice», columna F; «Apartados», al terminar todas, de una vez).
 
 ## Cuidado
 - 4 títulos dudosos (BASH, Servicio técnico, EMAILS y Fidelización de clientes): en la hoja con OK de Carlos; no mostrarlos en el chat.

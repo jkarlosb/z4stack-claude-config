@@ -6,6 +6,17 @@ description: Relación con clientes de Z4 - decidir si se contesta a un correo o
 # Respuestas a clientes
 (Reglas de Carlos, 15-dic-2026; la de si se contesta, del 17-dic-2026; la de las pruebas, del 23-dic-2026.)
 
+## Antes de escribir, el protocolo de Drive
+[Comunicación y soporte a clientes](https://docs.google.com/document/d/1JV4l7dDvGST8ba8O27ZSAVF2CsZsBYEP0Cd9y2gxwRA/edit). Es muy largo: leer entero el apartado del caso, con sus enlaces, y partir de su plantilla si la hay. Lo que ponga entre «Antiguo protocolo» y «FIN Antiguo protocolo» no vale.
+- **Primera respuesta («lo miro y te digo»):** [normas y plantillas](https://docs.google.com/document/d/1JV4l7dDvGST8ba8O27ZSAVF2CsZsBYEP0Cd9y2gxwRA/edit#heading=h.5eejs4vsax3j).
+- **Web caída o fallo del hosting:** [mi web no funciona](https://docs.google.com/document/d/1JV4l7dDvGST8ba8O27ZSAVF2CsZsBYEP0Cd9y2gxwRA/edit#heading=h.t6ee5v6qli8j) y [fallo técnico del hosting](https://docs.google.com/document/d/1JV4l7dDvGST8ba8O27ZSAVF2CsZsBYEP0Cd9y2gxwRA/edit#heading=h.ruj38m7gmveu).
+- **Escribe alguien que no conocemos:** [correo no asociado a la cuenta](https://docs.google.com/document/d/1JV4l7dDvGST8ba8O27ZSAVF2CsZsBYEP0Cd9y2gxwRA/edit#heading=h.77knb8z5lvve). Sin autorización del cliente principal no se da información.
+- **Pide accesos o contraseñas:** [acceso al hosting y admin](https://docs.google.com/document/d/1JV4l7dDvGST8ba8O27ZSAVF2CsZsBYEP0Cd9y2gxwRA/edit#heading=h.rz6w53e39rlx) y [entregar contraseñas](https://docs.google.com/document/d/1JV4l7dDvGST8ba8O27ZSAVF2CsZsBYEP0Cd9y2gxwRA/edit#heading=h.hiqfc1n79mul).
+- **Pide cambios, formación o algo no incluido:** [cambios en la web o formación](https://docs.google.com/document/d/1JV4l7dDvGST8ba8O27ZSAVF2CsZsBYEP0Cd9y2gxwRA/edit#heading=h.5ig6982z4b0e) (bolsa de horas).
+- **Pide una llamada:** [el cliente pide llamada](https://docs.google.com/document/d/1JV4l7dDvGST8ba8O27ZSAVF2CsZsBYEP0Cd9y2gxwRA/edit#heading=h.vpn6kvl5l3m7).
+- **Se da de baja:** [hosting](https://docs.google.com/document/d/1JV4l7dDvGST8ba8O27ZSAVF2CsZsBYEP0Cd9y2gxwRA/edit#heading=h.m0tgb0lclqtt), [mantenimiento](https://docs.google.com/document/d/1JV4l7dDvGST8ba8O27ZSAVF2CsZsBYEP0Cd9y2gxwRA/edit#heading=h.fr5ktqjrf9g7) o [SEM](https://docs.google.com/document/d/1JV4l7dDvGST8ba8O27ZSAVF2CsZsBYEP0Cd9y2gxwRA/edit#heading=h.8kobqz91koe2).
+- **Trato y plazos, siempre:** [Atención y trato con el cliente](https://docs.google.com/document/d/1htHEUM83XvOaL2KcH7Ejy-lJgRfZ5pqVwipi6T5sv8g/edit): solo se promete lo que sabemos que podemos cumplir.
+
 ## Primero: ¿hay que contestar?
 **No se contesta a todo lo que responde un cliente.** Si ya le hemos dicho que lo estamos resolviendo, no se le escribe otra vez ni se propone otro texto hasta que haya algo nuevo: está resuelto, o hace falta algo que de verdad tenga que hacer él. «El cliente no manda, manda Z4»; si no, sería un bucle infinito. (Carlos, 17-dic-2026: propuse un tercer correo a Laura, de PR, para pedirle una captura cuando ya le habíamos dicho que lo íbamos a resolver.)
 
