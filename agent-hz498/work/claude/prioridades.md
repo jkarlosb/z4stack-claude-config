@@ -251,7 +251,6 @@ Por qué juntos: el mismo método, una web detrás de otra (Carlos, 20-dic: «va
 - Landing de Agentes IA duplicada para Aida.
 - Lucas tiene que confirmar lo de clubagencias (pendientes → «Captcha y documento de clubagencias»).
 - **Protocolo del correo gratis de los clientes de web** (añadido el 23-dic al final del grupo; puesto por confirmar con Carlos; lo lleva tg-z4-protocolo-correo-clientes-20261223-1648). Problema: la documentación se contradice y Nuria lo necesita ya. Objetivo: un protocolo claro y una skill. → «Protocolo del correo corporativo gratis de los clientes de web…».
-- **Respuesta a Claudia, la IA de Jacinto** (añadido el 24-dic al final del grupo; enviada, solo falta ver si contestan). Problema: si responden solo a `z4agente@`, nadie lo mira. Objetivo: que la respuesta llegue a Carlos. → «Respuesta a Claudia, la IA de Jacinto (Grupo Zamora / Viscodream)…».
 
 ## 15. Listas de cada servidor
 Por qué juntos: cada servidor tiene su lista y su orden; una sesión por servidor.
@@ -329,6 +328,7 @@ Cada uno con su puntero a pendientes. Se retoman cuando Carlos lo diga.
 - **Limpieza del Cerebro de Zerebro.** En pausa hasta el 29-dic; falta comprobar que el aviso del 21-dic llega al General. → «Limpieza del cerebro y aviso para revisarlo».
 
 ## Salido de la lista
+- Respuesta a Claudia, la IA de Jacinto (pendientes → «Respuesta a Claudia, la IA de Jacinto (Grupo Zamora / Viscodream)…»): cerrado el 24-dic, 04:19 (Carlos: «cierra»); correo enviado a las 04:14 con copia a `carlos@`.
 - Id en el título de las sesiones (pendientes, bloque quitado con OK de Carlos, 22-dic): cerrado el 22-dic, 14:1x; Carlos lo ha visto en un chat nuevo de la app. Registro en Agentes IA, 19 y 22-dic.
 - Lo que Carlos aprobó y no se hizo (los 4 de la revisión A; pendientes → «Autorizar a Claude por Telegram con seguridad» → «20-dic, 20:1x-20:2x» y «20-dic, 20:2x»): cerrado el 20-dic, 20:2x, en el chat «Aprobado sin hacer · 626fd4a4». El snippet ya estaba en master; vigía de soporte@ instalado; binlogs de iap-hz512 a 7 días; sin llaves de Maka ni Yago en iap-hz512. Queda: el push de 493a4db y e039707 en iap-hz512 (bloque de IAP, punto 3).
 - Caídas dadas por buenas mirando la portada cacheada (pendientes, bloque quitado): hecho el 20-dic, 15:2x; registro en Agentes IA («Caídas: nunca «funciona» sin comprobar sin caché»). Quitado con OK de Carlos (qn3).
