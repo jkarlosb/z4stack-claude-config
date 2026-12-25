@@ -6,6 +6,8 @@ description: Comprobar y completar el documento «Servicios contratados» de un 
 # Servicios contratados, siempre documentados
 (Aida, 17-dic-2026, con OK de Carlos: salió de la baja del hosting de ANKA, donde la caducidad y los 6 meses de regalo no estaban claros en el documento.)
 
+Protocolo de Drive, para el equipo: [Notificación de servicios contratados](https://docs.google.com/document/d/1gzanKgmKO5BNPxT9tE2feu9bo3ZeH5DV3pl1-QHctu0/edit) → «Qué tiene que llevar el documento "Servicios contratados" de cada cliente». Leerlo antes de empezar; su «Email tipo» es un ejemplo antiguo: ni precios ni datos salen de ahí.
+
 Cada cliente tiene su documento «Servicios contratados». Al tocar un servicio suyo:
 
 1. Comprueba que en su «Historial administración» estén: fecha de alta, caducidad, si se renueva solo, quién lo paga y lo acordado (regalos, meses extra).
