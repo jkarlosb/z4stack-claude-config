@@ -43,11 +43,15 @@ Dentro: regla, inventario (títulos del Índice y de dentro de los documentos), 
 
 - 25-dic, 05:39: «1. OK» a [11] (escribió también «2.» vacío; preguntado en [12]). Creada la skill `z4-mantenimiento-web`, hoja al día (F289-F291 y F293) y frase en la entrada del 25-dic del Historial de agentes de IA.
 
+- 25-dic, 05:40: leídos en z4stack «Cómo actualizar z4stack» y el deployment (Opción 1 entera, Opción 2 a medias) y en Migraciones web los apartados de crear y actualizar un staging. No sus enlaces. Conclusión: z4stack no necesita skill propia; montar uno siempre es para un staging, una migración o una web nueva.
+
 ## Espera a Carlos ([12])
-1. Si quería decir algo en el «2.» vacío. No bloquea.
+1. OK a crear la skill `z4-staging` (staging y z4stack vacío). Texto entero: `~/work/agent-hz498/20261224-protocolos/propuestas-12.md`.
+2. Choque: Migraciones web, «Opción 1. Staging completo», manda `docker system prune -af`; la skill `z4-espacio-disco` dice «Nunca los `prune` de Docker». Propuesto: manda la skill, y una «Nota:» como sugerencia en ese paso (`h.o7jptu6ozcsn`) y en los otros tres de Migraciones web que lo mandan: «Fase host» (`h.ellh0rtmj43g`), «Versión 2022: z4stack 1.5.1» (`h.vctsoqorqvte`) y «Versión diciembre 2019» (`h.stpop9ze6sgh`). En z4stack sale otra vez, comentado.
+3. Si quería decir algo en el «2.» vacío de [11]. No bloquea.
 
 ## Siguiente paso exacto
-z4stack: decidir si hace falta skill propia (montar y mantener el stack) o basta `z4-migracion-web` (ya enlaza «[Proto] Cómo hacer el deployment de z4stack») y `z4-servidor-nuevo` (ya enlaza el Protocolo de alta). Leer ese apartado de z4stack (`1zjYVqCUAz22FmiwzTeQGCyF6rxnRgGojYRnCgbSCmUs`, `h.5vwcyqsspdv2`) y proponerlo con diff. Después, staging (Migraciones web, `1nTrFYUfn0PGmAVBxnqNR_J7pSmQ5MigSsD1-cvWYsRk`, «Staging servers») y crear web (Ciclo de vida web, `1lapryKmRqFnXiwhMPXKkNZ7FpcA0M5TK4Wug0yrspBQ`). Con cada skill: hoja («Índice», columna F) y su CSV. «Apartados», al terminar todas, de una vez.
+Con el OK: crear `~/.claude/skills/z4-staging/SKILL.md`, `sync.sh`, hoja («Índice», columna F: F352 añadir y F458 añadir, sin quitar `z4-migracion-web`, y lo mismo en el CSV), la nota y una frase en la entrada del 25-dic del Historial de agentes de IA (o entrada nueva si es otro día). Después, la última: crear web (Ciclo de vida web, `1lapryKmRqFnXiwhMPXKkNZ7FpcA0M5TK4Wug0yrspBQ`, y «Opción 2» del deployment, `h.mb91lon1vt0b`). «Apartados» de la hoja, al terminar todas, de una vez. Y el recorte del global, en otro chat con relevo.
 
 ## Cuidado
 - 4 títulos dudosos (BASH, Servicio técnico, EMAILS y Fidelización de clientes): en la hoja con OK de Carlos; no mostrarlos en el chat.
