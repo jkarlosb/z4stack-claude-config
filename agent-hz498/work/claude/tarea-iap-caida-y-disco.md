@@ -1,7 +1,7 @@
 # Tarea: caída de IAP del 23-dic, git de IAP, rotación de registros y disco de z4studios
 
 - Chat: «Caída IAP en nuevo server · 39ec675c», https://claude.ai/code/session_01RiKWLiabgWPi64EC53tUAM, `claude --resume 39ec675c-f0b1-5dd7-8d98-ca9314d12622`
-- Actualizado: 25-dic-2026. Último «Qué necesito de ti» usado: [16].
+- Actualizado: 25-dic-2026. Último «Qué necesito de ti» usado: [17].
 - Protocolos: [Rotación de logs Docker con Logrotate](https://docs.google.com/document/d/1nUK7ffkCy-NJvLrNoJP52oKAIm9k4D0oITYLZ_zRiVM/edit); disco: [Servidores & Cloud → «Qué hacer cuando se llena el espacio de almacenamiento»](https://docs.google.com/document/d/1c64ouibsUl_8E22v87xhRqrzJJCd4kXi2la2x2qiY_w/edit#heading=h.4jn50vfwrwlt), que enlaza [Docker → «Liberar espacio en disco»](https://docs.google.com/document/d/1P2nyaOeTOyYdoZkWW4enKdfnaLuentieLi5REVnnitY/edit#heading=h.oxbjxx5ngpys). Skills: `z4-incidente`, `z4-probar-scripts`; de disco no hay (propuesta a Carlos en [6]).
 
 ## Objetivo y alcance
@@ -24,8 +24,6 @@ Respuestas a [6]: 1 push HECHO por Carlos; 2 sugerencias de resources aceptadas;
 
 ## Hecho en vía libre
 - 04:32: `nginx_access.log` comprimido (sha256 igual): 2,4 GB → 212 MB, `/z4/web/logs/web/nginx_access.log.hasta-20261224.gz`; nginx reabierto sin perder líneas. Deshacer: `gunzip`. Disco 82 → 79 %.
-- 04:32: servicio `z4-sube-copias` (`/root/z4-copias/subir-copias-20261224.sh`, registro `.log` al lado; NO borra): updraft (7,8 GB) y 3 `web-*.tgz` de `/z4/backups` (5,8 GB) a Drive, `z4remote:z4studios.com/20261224-0433-updraftplus-y-copias-a-mano`. A las 04:35 `copy updraft rc=0`; faltan copy backups y los dos check (md5).
-
 - 04:37-04:41: subida terminada (79 ficheros, md5 iguales, 0 diferencias; 23 gz y 30 zip sanos; restauración NO probada). Borrados del servidor los 76 que estaban en Drive (3 fijos de updraft se quedan); UpdraftPlus a manual y sus 2 crons quitados. Disco 79 → **62 % (30 GB libres)**. `z4-caida-comprobar`: FUNCIONA (04:41). Deshacer y huellas: `/root/z4-copias/20261224-copias-a-drive/` (`DESHACER.txt`, `en-drive.md5`, `updraft-antes.txt`, `updraft_backup_history.json`).
 - 04:41:57-04:45:06: primera copia de ficheros del stack en Drive (`httpdocs-20261224-044157.gz`, 2,4 GB). Descifrada desde Drive: 52.465 ficheros, los mismos que en el servidor. `z4-caida-comprobar` a las 04:47: FUNCIONA. **Objetivo de la vía libre cumplido.**
 - Documentado (sugerencias; iap-hz512, edición directa): [Sysadmin Z4](https://docs.google.com/document/d/1Vqnx6rYYz3pYUHXPTNcvDStk4iK35OlV-d-QlMhRgbg/edit?tab=t.0#heading=h.qqljam4op2wg), [WEB Z4](https://docs.google.com/document/d/1_qWvjwbbAtdW3PzLUEmNSz7Z9YyG-mxzaHgrqzzg5Wo/edit?tab=t.0#heading=h.szgiz06v1pxm) y su ficha, [resources](https://docs.google.com/document/d/1PMGr0nY_rJB-Y3w-tWJ6EKcvIpvBUi3L3-UUscSLrqg/edit?tab=t.0#heading=h.ji7oz173typk), iap-hz512 (push hecho).
@@ -47,8 +45,9 @@ Hecho (17:28-17:45), con firma hasta las 18:10:17: copia de ficheros los domingo
 ## Siguiente paso exacto
 Hook de fichas **instalado por Carlos (24-dic, 17:13) y probado en real** en este chat (también tras compactar) y en uno nuevo (17:16). El 31-dic, volver a medir. Luego, las demás VIP (Corner Salud, Dolibarr de PR). Lo de [9] (hook de errores y vigilante), en pausa; el vigilante leerá de las fichas. Al final, cerrar la ficha de Telegram `20261224-0228-iap-caida-23dic.md`.
 
-## Espera a Carlos ([16])
+## Espera a Carlos ([17])
 1. ~~Hook que tapa secretos en la salida~~: **no** (Carlos, 25-dic: «No hace falta, no es relevante ahora»). No volver a proponerlo.
 2. Copia de Solid Security: **desactivada (25-dic, 05:34)** y documentada en WEB - Z4 STUDIOS.
 3. Correo de prueba de la alerta: **no** (Carlos, 25-dic: «ya lo sabremos si se llena»).
-4. `sudo git diff config/mysql/conf.d/z4stack-mysql.cnf` en iap-hz512: sin sudo da «Permission denied» (fichero 660 de 999:999, 1.344 bytes, 20-dic a las 20:27).
+4. `sudo git diff` de `z4stack-mysql.cnf` en iap-hz512: **vacío** (Carlos, 25-dic, 05:38). Es igual que el commit e039707 (binlogs); git lo marcaba porque akuario no puede leerlo (660 de 999:999).
+5. Cerrar el tema de Telegram de la caída (`20261224-0228-iap-caida-23dic`, tema 1374); cierre escrito en la bandeja.
