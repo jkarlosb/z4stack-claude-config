@@ -1,7 +1,7 @@
 # Tarea: caída de IAP del 23-dic, git de IAP, rotación de registros y disco de z4studios
 
 - Chat: «Caída IAP en nuevo server · 39ec675c», https://claude.ai/code/session_01RiKWLiabgWPi64EC53tUAM, `claude --resume 39ec675c-f0b1-5dd7-8d98-ca9314d12622`
-- Actualizado: 25-dic-2026. Último «Qué necesito de ti» usado: [15].
+- Actualizado: 25-dic-2026. Último «Qué necesito de ti» usado: [16].
 - Protocolos: [Rotación de logs Docker con Logrotate](https://docs.google.com/document/d/1nUK7ffkCy-NJvLrNoJP52oKAIm9k4D0oITYLZ_zRiVM/edit); disco: [Servidores & Cloud → «Qué hacer cuando se llena el espacio de almacenamiento»](https://docs.google.com/document/d/1c64ouibsUl_8E22v87xhRqrzJJCd4kXi2la2x2qiY_w/edit#heading=h.4jn50vfwrwlt), que enlaza [Docker → «Liberar espacio en disco»](https://docs.google.com/document/d/1P2nyaOeTOyYdoZkWW4enKdfnaLuentieLi5REVnnitY/edit#heading=h.oxbjxx5ngpys). Skills: `z4-incidente`, `z4-probar-scripts`; de disco no hay (propuesta a Carlos en [6]).
 
 ## Objetivo y alcance
@@ -47,8 +47,8 @@ Hecho (17:28-17:45), con firma hasta las 18:10:17: copia de ficheros los domingo
 ## Siguiente paso exacto
 Hook de fichas **instalado por Carlos (24-dic, 17:13) y probado en real** en este chat (también tras compactar) y en uno nuevo (17:16). El 31-dic, volver a medir. Luego, las demás VIP (Corner Salud, Dolibarr de PR). Lo de [9] (hook de errores y vigilante), en pausa; el vigilante leerá de las fichas. Al final, cerrar la ficha de Telegram `20261224-0228-iap-caida-23dic.md`.
 
-## Espera a Carlos ([15])
+## Espera a Carlos ([16])
 1. ~~Hook que tapa secretos en la salida~~: **no** (Carlos, 25-dic: «No hace falta, no es relevante ahora»). No volver a proponerlo.
-2. Quitar la copia de la base de datos que Solid Security hace cada 5 días dentro de z4studios.com.
-3. Correo de prueba de la alerta de disco a tech@ (la conexión y la clave, probadas sin enviar nada).
-4. Salida del `git diff config/mysql/conf.d/z4stack-mysql.cnf` de iap-hz512 (cambio del 20-dic a las 20:27, sin commit).
+2. Copia de Solid Security: **desactivada (25-dic, 05:34)** y documentada en WEB - Z4 STUDIOS.
+3. Correo de prueba de la alerta: **no** (Carlos, 25-dic: «ya lo sabremos si se llena»).
+4. `sudo git diff config/mysql/conf.d/z4stack-mysql.cnf` en iap-hz512: sin sudo da «Permission denied» (fichero 660 de 999:999, 1.344 bytes, 20-dic a las 20:27).

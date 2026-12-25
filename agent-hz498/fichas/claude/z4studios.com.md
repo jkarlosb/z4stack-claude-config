@@ -5,7 +5,7 @@ ssh: z4studios-com-hz455
 -->
 Cómo está la web HOY. El historial, los hardcodeos y los pasos de mantenimiento viven en Drive y aquí solo se enlazan. Cada dato lleva la fecha en que se comprobó. Sin contraseñas ni tokens.
 
-**Revisada:** 24-dic-2026, 17:43 (en el servidor y desde fuera).
+**Revisada:** 25-dic-2026, 05:35 (en el servidor y desde fuera).
 
 ## Qué es
 - Web de Z4 Studios. Prioridad 1000 en Z4 Servers y VIP propia, justo por debajo de las VIP de clientes. La lleva Carlos.
@@ -28,7 +28,7 @@ Cómo está la web HOY. El historial, los hardcodeos y los pasos de mantenimient
 ## Copias
 - Base de datos: contenedor `backups`, cada 4 h, a Drive, «Backups webs/z4studios.com» (desde el 19-dic; visto el 24-dic).
 - Ficheros: **los domingos a las 06:00** (desde el 24-dic; antes, el día 2). Primera automática, 27-dic. Hay una del 24-dic a las 04:41, descifrada entera desde Drive (52.465 ficheros). Restaurarla en una web no se ha probado.
-- UpdraftPlus: solo a mano (24-dic). Solid Security sigue copiando la base de datos cada 5 días en `uploads/ithemes-security/backups` (guarda 20); las 18 que había, en Drive y borradas de la web (24-dic).
+- UpdraftPlus: solo a mano (24-dic). Solid Security ya no copia la base de datos (desactivado el 25-dic); las 18 copias que había, en Drive y borradas de la web (24-dic).
 
 ## Cachés
 - WP Rocket con Rocket-Nginx y Cloudflare. Purgar los dos. El plugin de Cloudflare 4.14.5 purga todo con `(new \CF\WordPress\Hooks())->purgeCacheEverything()` (10-dic).
@@ -54,6 +54,7 @@ Cómo está la web HOY. El historial, los hardcodeos y los pasos de mantenimient
 - `wp db export` necesita `--skip-ssl-verify-server-cert`.
 
 ## Últimos cambios
+- 25-dic: desactivada la copia de la base de datos de Solid Security → [historial](https://docs.google.com/document/d/1_qWvjwbbAtdW3PzLUEmNSz7Z9YyG-mxzaHgrqzzg5Wo/edit#heading=h.jhf43wd0e8jh)
 - 24-dic, 17:28-17:45: disco al 52 %, copia de ficheros semanal y alerta de disco → [Sysadmin](https://docs.google.com/document/d/1Vqnx6rYYz3pYUHXPTNcvDStk4iK35OlV-d-QlMhRgbg/edit#heading=h.y1arxvx31lxz)
 - 24-dic: copias a Drive y fuera del servidor (disco del 82 al 62 %), PHP a 4 procesos → [Sysadmin](https://docs.google.com/document/d/1Vqnx6rYYz3pYUHXPTNcvDStk4iK35OlV-d-QlMhRgbg/edit#heading=h.qqljam4op2wg)
 - 19-dic: base de datos a Drive cada 4 h con z4stack.
