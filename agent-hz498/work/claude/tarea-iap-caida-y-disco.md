@@ -50,4 +50,4 @@ Hook de fichas **instalado por Carlos (24-dic, 17:13) y probado en real** en est
 2. Copia de Solid Security: **desactivada (25-dic, 05:34)** y documentada en WEB - Z4 STUDIOS.
 3. Correo de prueba de la alerta: **no** (Carlos, 25-dic: «ya lo sabremos si se llena»).
 4. `sudo git diff` de `z4stack-mysql.cnf` en iap-hz512: **vacío** (Carlos, 25-dic, 05:38). Es igual que el commit e039707 (binlogs); git lo marcaba porque akuario no puede leerlo (660 de 999:999).
-5. Cerrar el tema de Telegram de la caída (`20261224-0228-iap-caida-23dic`, tema 1374); cierre escrito en la bandeja.
+5. Tema de Telegram de la caída (1374): **OK de Carlos a cerrarlo (25-dic)**; aviso enviado y cierre lanzado. Chat terminado.
