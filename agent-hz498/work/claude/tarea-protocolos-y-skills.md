@@ -1,6 +1,6 @@
 # Tarea: todo por protocolos, inventario de protocolos y una skill por protocolo
 
-Chat: «Cerebro de Zerebro - Protocolos y documentación en Z4 · 4f7acbde», https://claude.ai/code/session_01RiKWLkqPyuUu6L3Q5cDTTJ (`claude --resume 4f7acbde-6c41-5b12-8b80-4dab0a4e652e`). Fichero creado el 24-dic-2026, 15:50, tras la primera compactación. Último «Qué necesito de ti»: **[12]**.
+Chat: «Cerebro de Zerebro - Protocolos y documentación en Z4 · 4f7acbde», https://claude.ai/code/session_01RiKWLkqPyuUu6L3Q5cDTTJ (`claude --resume 4f7acbde-6c41-5b12-8b80-4dab0a4e652e`). Fichero creado el 24-dic-2026, 15:50, tras la primera compactación. Último «Qué necesito de ti»: **[13]**.
 Protocolo de Drive: no existe (son instrucciones de Claude). Skills: `z4-apuntar-regla` (antes de cada cambio de instrucciones) y `z4-google-docs`. Detalle con cifras y enlaces: `pendientes.md` → «Todo pasa por protocolos y todo queda registrado».
 
 ## Objetivo
@@ -45,13 +45,13 @@ Dentro: regla, inventario (títulos del Índice y de dentro de los documentos), 
 
 - 25-dic, 05:40: leídos en z4stack «Cómo actualizar z4stack» y el deployment (Opción 1 entera, Opción 2 a medias) y en Migraciones web los apartados de crear y actualizar un staging. No sus enlaces. Conclusión: z4stack no necesita skill propia; montar uno siempre es para un staging, una migración o una web nueva.
 
-## Espera a Carlos ([12])
-1. OK a crear la skill `z4-staging` (staging y z4stack vacío). Texto entero: `~/work/agent-hz498/20261224-protocolos/propuestas-12.md`.
-2. Choque: Migraciones web, «Opción 1. Staging completo», manda `docker system prune -af`; la skill `z4-espacio-disco` dice «Nunca los `prune` de Docker». Propuesto: manda la skill, y una «Nota:» como sugerencia en ese paso (`h.o7jptu6ozcsn`) y en los otros tres de Migraciones web que lo mandan: «Fase host» (`h.ellh0rtmj43g`), «Versión 2022: z4stack 1.5.1» (`h.vctsoqorqvte`) y «Versión diciembre 2019» (`h.stpop9ze6sgh`). En z4stack sale otra vez, comentado.
-3. Si quería decir algo en el «2.» vacío de [11]. No bloquea.
+- 25-dic, 05:50, respuestas a [12]: el «2.» vacío fue un error; «Ok» a `z4-staging`, creada; hoja y CSV al día (F352 y F458) y frase en la entrada del 25-dic del Historial. Sobre `docker system prune`: ninguna nota en Migraciones web; «cuando pase eso y haya esa duda/contradicción se me pregunte y en ese momento se me sugiera reflexionar para dejar apuntada la decisión en el protocolo. Ahora no puedo decidir, prefiero hacerlo con contexto en medio de un staging». Puesto en la skill. Mientras tanto sigue el «Nunca» de `work/CLAUDE.md`.
+
+## Espera a Carlos
+Nada.
 
 ## Siguiente paso exacto
-Con el OK: crear `~/.claude/skills/z4-staging/SKILL.md`, `sync.sh`, hoja («Índice», columna F: F352 añadir y F458 añadir, sin quitar `z4-migracion-web`, y lo mismo en el CSV), la nota y una frase en la entrada del 25-dic del Historial de agentes de IA (o entrada nueva si es otro día). Después, la última: crear web (Ciclo de vida web, `1lapryKmRqFnXiwhMPXKkNZ7FpcA0M5TK4Wug0yrspBQ`, y «Opción 2» del deployment, `h.mb91lon1vt0b`). «Apartados» de la hoja, al terminar todas, de una vez. Y el recorte del global, en otro chat con relevo.
+La última skill: crear web. Leer Ciclo de vida web (`1lapryKmRqFnXiwhMPXKkNZ7FpcA0M5TK4Wug0yrspBQ`) y la «Opción 2» del deployment de z4stack (`h.mb91lon1vt0b`), y proponer `z4-web-nueva` con su texto en `propuestas-13.md`. Después, recargar «Apartados» de la hoja, de una vez. Y el recorte del global, en otro chat con relevo.
 
 ## Cuidado
 - 4 títulos dudosos (BASH, Servicio técnico, EMAILS y Fidelización de clientes): en la hoja con OK de Carlos; no mostrarlos en el chat.
