@@ -1,6 +1,6 @@
 # Tarea: todo por protocolos, inventario de protocolos y una skill por protocolo
 
-Chat: «Cerebro de Zerebro - Protocolos y documentación en Z4 · 4f7acbde», https://claude.ai/code/session_01RiKWLkqPyuUu6L3Q5cDTTJ (`claude --resume 4f7acbde-6c41-5b12-8b80-4dab0a4e652e`). Fichero creado el 24-dic-2026, 15:50, tras la primera compactación. Último «Qué necesito de ti»: **[11]**.
+Chat: «Cerebro de Zerebro - Protocolos y documentación en Z4 · 4f7acbde», https://claude.ai/code/session_01RiKWLkqPyuUu6L3Q5cDTTJ (`claude --resume 4f7acbde-6c41-5b12-8b80-4dab0a4e652e`). Fichero creado el 24-dic-2026, 15:50, tras la primera compactación. Último «Qué necesito de ti»: **[12]**.
 Protocolo de Drive: no existe (son instrucciones de Claude). Skills: `z4-apuntar-regla` (antes de cada cambio de instrucciones) y `z4-google-docs`. Detalle con cifras y enlaces: `pendientes.md` → «Todo pasa por protocolos y todo queda registrado».
 
 ## Objetivo
@@ -41,11 +41,13 @@ Dentro: regla, inventario (títulos del Índice y de dentro de los documentos), 
 - 25-dic, 05:34: «1. OK 2. OK» a [10]. Escritas las tres frases en `z4-respuestas-clientes` y el enlace en `z4-servicios-contratados` (b323ab7); apartado nuevo en Notificación de servicios contratados y entrada del 25-dic en el Historial de agentes de IA, como sugerencia; hoja al día (F252).
 - Leídos: Mantenimiento web en z4stack, entero; del general anterior, todo menos Akeeba, stack, host y mantenimiento automático; del de Maka, todo menos el apartado de PR. No sus enlaces.
 
-## Espera a Carlos ([11])
-1. OK a crear la skill `z4-mantenimiento-web` (no había ninguna). Texto entero: `~/work/agent-hz498/20261224-protocolos/propuestas-11.md`.
+- 25-dic, 05:39: «1. OK» a [11] (escribió también «2.» vacío; preguntado en [12]). Creada la skill `z4-mantenimiento-web`, hoja al día (F289-F291 y F293) y frase en la entrada del 25-dic del Historial de agentes de IA.
+
+## Espera a Carlos ([12])
+1. Si quería decir algo en el «2.» vacío. No bloquea.
 
 ## Siguiente paso exacto
-Con el OK: crear `~/.claude/skills/z4-mantenimiento-web/SKILL.md`, `sync.sh`, hoja («Índice», columna F, filas 289, 290, 291 y 293, y las mismas del CSV) y frase en la entrada del 25-dic (o entrada nueva si es otro día). Después, en este orden: z4stack y alta de servidor, staging, crear web. «Apartados» de la hoja, al terminar todas, de una vez.
+z4stack: decidir si hace falta skill propia (montar y mantener el stack) o basta `z4-migracion-web` (ya enlaza «[Proto] Cómo hacer el deployment de z4stack») y `z4-servidor-nuevo` (ya enlaza el Protocolo de alta). Leer ese apartado de z4stack (`1zjYVqCUAz22FmiwzTeQGCyF6rxnRgGojYRnCgbSCmUs`, `h.5vwcyqsspdv2`) y proponerlo con diff. Después, staging (Migraciones web, `1nTrFYUfn0PGmAVBxnqNR_J7pSmQ5MigSsD1-cvWYsRk`, «Staging servers») y crear web (Ciclo de vida web, `1lapryKmRqFnXiwhMPXKkNZ7FpcA0M5TK4Wug0yrspBQ`). Con cada skill: hoja («Índice», columna F) y su CSV. «Apartados», al terminar todas, de una vez.
 
 ## Cuidado
 - 4 títulos dudosos (BASH, Servicio técnico, EMAILS y Fidelización de clientes): en la hoja con OK de Carlos; no mostrarlos en el chat.
