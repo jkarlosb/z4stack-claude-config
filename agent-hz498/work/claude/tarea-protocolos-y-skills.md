@@ -47,11 +47,13 @@ Dentro: regla, inventario (títulos del Índice y de dentro de los documentos), 
 
 - 25-dic, 05:50, respuestas a [12]: el «2.» vacío fue un error; «Ok» a `z4-staging`, creada; hoja y CSV al día (F352 y F458) y frase en la entrada del 25-dic del Historial. Sobre `docker system prune`: ninguna nota en Migraciones web; «cuando pase eso y haya esa duda/contradicción se me pregunte y en ese momento se me sugiera reflexionar para dejar apuntada la decisión en el protocolo. Ahora no puedo decidir, prefiero hacerlo con contexto en medio de un staging». Puesto en la skill. Mientras tanto sigue el «Nunca» de `work/CLAUDE.md`.
 
-## Espera a Carlos
-Nada.
+- 25-dic, 05:52: leídos en Ciclo de vida web (se abre con `read_doc`) preparar proyecto, CDN, servidor y stack, primer acceso, configuración, copias, revisión, comprobaciones finales, WPO, seguridad y antes de poner online; a medias dominios y dar acceso; sin leer cuentas de email, tienda, multiidioma, menús del back office y lo antiguo. En z4stack, la Opción 2 entera. No sus enlaces.
+
+## Espera a Carlos ([13])
+1. OK a crear la skill `z4-web-nueva`. Texto entero: `~/work/agent-hz498/20261224-protocolos/propuestas-13.md`.
 
 ## Siguiente paso exacto
-La última skill: crear web. Leer Ciclo de vida web (`1lapryKmRqFnXiwhMPXKkNZ7FpcA0M5TK4Wug0yrspBQ`) y la «Opción 2» del deployment de z4stack (`h.mb91lon1vt0b`), y proponer `z4-web-nueva` con su texto en `propuestas-13.md`. Después, recargar «Apartados» de la hoja, de una vez. Y el recorte del global, en otro chat con relevo.
+Con el OK: crear `~/.claude/skills/z4-web-nueva/SKILL.md`, `sync.sh`, hoja («Índice», columna F, y CSV): F277 «z4-baja-web (solo la baja), z4-web-nueva» y F352 añadir `z4-web-nueva`; frase en la entrada del 25-dic del Historial (quitando «Falta: crear web.»). Después, recargar «Apartados» de la hoja, de una vez. Y el recorte del global, en otro chat con relevo.
 
 ## Cuidado
 - 4 títulos dudosos (BASH, Servicio técnico, EMAILS y Fidelización de clientes): en la hoja con OK de Carlos; no mostrarlos en el chat.
