@@ -1,6 +1,6 @@
 # Tarea: Metodología para colaboradores - staging y paso a producción
 - Chat: «Colaboradores - Documentación de metodología staging-producción · 60d90ab6», https://claude.ai/code/session_01RiKWLkxmyKwm7BQ1BpMzzx, `claude --resume 60d90ab6-8376-5fbe-b816-7bcd9f087194`
-- Actualizado: 2026-12-27 21:06. Último «Qué necesito de ti»: [7].
+- Actualizado: 2026-12-27 21:21. Último «Qué necesito de ti»: [7].
 
 ## Objetivo
 Decir a Carlos en qué documento de Drive dejar esta metodología y, con su OK al sitio y al texto, escribirla (cita literal y documentos leídos: pendientes → «Metodología para colaboradores nuevos»).
@@ -22,4 +22,5 @@ Decir a Carlos en qué documento de Drive dejar esta metodología y, con su OK a
 ## Espera a Carlos
 - Regla de `z4-google-docs` (quién lee el documento): OK de Carlos y escrita el 27-dic.
 - Entrada IDEA: quitados los párrafos vacíos que sobraban, a petición suya (27-dic).
-- Falta su respuesta: cambiar la convención de párrafos vacíos de `z4-gdocs-entrada.py` y la skill (propuesta en [7]).
+- Cambiar la convención de párrafos vacíos de `z4-gdocs-entrada.py` y la skill: Carlos, «No» (27-dic). Se queda como está; no volver a proponerlo.
+- Nada más. «Cierra tarea» (Carlos, 27-dic).
