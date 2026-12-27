@@ -1,31 +1,33 @@
-# Plan: vaciar el Cloud 2 de SiteGround (PROPUESTA, sin OK de Carlos; 27-dic-2026, 21:02)
+# Plan: vaciar el Cloud 2 de SiteGround (rehecho el 27-dic-2026, 21:26, con el método de Maka; el método, sin OK todavía)
 Chat: «SiteGround Cloud 1 y 2 - Consolidar en un solo servidor · b7894b34», https://claude.ai/code/session_01RiKWLo3Bhc24RzhDEugexb, id local b7894b34-f45c-54e1-8360-a54d11b91ebf. Tarea: `tarea-siteground-cloud2.md`.
 
-## Vía
-- **A (preferida):** que SiteGround mueva cada sitio entero (web, correo, DNS) de un Cloud al otro. Sin confirmar: su ayuda describe «Transfer Ownership» (ficheros, bases de datos, correo y SSL; 1 al día por cuenta de destino) solo hacia otro usuario: https://www.siteground.com/kb/can-transfer-ownership-website. Lo pregunta Carlos a su soporte.
-- **B (si A no existe):** a mano, según Migraciones web → «Migración pasando por un dominio temporal» y «Mover una web… con acceso SSH».
+## Método: el de Maka (Carlos, 27-dic: «lo ideal es hacerlo como lo hace él»)
+- **Migraciones web → «Migración pasando por un dominio temporal [Mejor procedimiento]»** (Maka, 13-mar-2023; `#heading=h.3t3vssk0jh75`): sitio nuevo con dominio temporal, UpdraftPlus Pro con Migrator, restaurar sin `wp-config.php`, probar, «Cambiar dominio principal», IP, certificado y sustitución de URLs. La web no se cae y el original queda intacto.
+- Última vez: el propio Maka llevó yesosrubio.com al Cloud 2 el 3-mar-2026 restaurando la copia de UpdraftPlus (historial de Yesos Rubio).
+- **Otra vía, apuntada por Maka el 30-may-2025** (documento Siteground → «Migración de webs de cloud a gogeek…»): el soporte de SG pasaba gratis las webs del Cloud 2 a GoGeek. Pega, según él: la web está caída desde que la mueven hasta que se cambia la IP; una por día. Sin constancia de que se hiciera (calcaolowcost.es se fue a Dinahosting el 10-jun-2025). No es para clubagencias. Reserva, si el método de Maka falla.
+- Correo, según EMAILS → «Migración con thunderbird (recomendado 2023 - sobretodo de SG a SG)» y Servidores → 06/10/2023: los buzones no viajan; servidor nuevo `c121554.sgvps.net`. Afecta a equipate77 y muriblat. Crear buzones y copiar mensajes ANTES de cambiar los MX.
 
 ## Orden (de menos a más riesgo)
 1. yesosrubio.myz4.com (nadie la usa: es el ensayo). 2. equipate77.com. 3. yesosrubio.com. 4. clubagencias.com. 5. muriblat.com (DNS y correo en SiteGround; Kit sin firmar).
 Todas movidas hacia el 8-ene-2027, para dejar las originales intactas dos semanas antes del 23-ene.
 
-## Pasos por web (vía B)
-1. Memoria del Cloud 2 (captura de Carlos), sumada a los 5,5 GB del Cloud 1. Copia de ficheros y base de datos fuera de la web.
+## Pasos por web
+1. Memoria: escalado automático del Cloud 1 decidido (abajo). Copia de ficheros y base de datos fuera de la web.
 2. Sitio nuevo en el Cloud 1 con dominio temporal y WordPress vacío, misma versión de PHP (Carlos o Nuria, en el panel); CA de Claude en ese sitio.
-3. Copia en tubería entre los dos sitios, sin escribir en agent-hz498; sin copias de UpdraftPlus ni cachés. Importar la base de datos.
+3. UpdraftPlus Pro en los dos sitios, clave en el nuevo, «Enviar copia a otro sitio» y restaurar todo menos `wp-config.php`. De noche y de una en una. Si se corta (riesgo en equipate77, 9,2 GB): copia por SSH en tubería entre los dos sitios, sin escribir en agent-hz498.
 4. Probar con el dominio temporal: páginas (z4-web-paginas.py), panel, captcha. Con los avisos de correo apagados.
-5. Corte: congelar la edición, última copia de la base de datos, cambiar el dominio principal, buzones, certificado, IP en Cloudflare (Carlos).
+5. Corte: congelar la edición, última copia de la base de datos, cambiar el dominio principal, buzones, certificado, HTTPS forzado, IP en Cloudflare (Carlos), sustitución de URLs del dominio temporal (obligatoria).
 6. Después: formulario y correo (un envío), Analytics, cachés, licencias, monitor de Site24x7, cron, Z4 Servers e historial.
 **Vuelta atrás:** volver a poner la IP 34.175.84.82; el original no se toca hasta cancelar. Si el dominio hay que quitarlo del sitio viejo para usarlo en el nuevo, la vuelta atrás incluye devolvérselo: por eso se ensaya con el cubicaje.
 
 ## Lo propio de cada una
 - equipate77: cerrar pedidos durante el corte; buzones info@ (33 MB), no-reply@ y test-odoo@; MX en SiteGround.
 - yesosrubio.com: formularios a direcciones de yesosrubio.com; correo en Google (no se toca); `www` va directo a la IP, sin Cloudflare.
-- clubagencias: el usuario «Pedro» entra (22-dic): avisar antes, con texto que apruebe Carlos. Correo en IONOS. Cambio a mano en Essential Addons.
+- clubagencias: **sagrada (Carlos, 27-dic): es de PR; Pedro y Lucas entran de vez en cuando; un corte de 1 h no es problema, pero bien hecha.** Va cuando el método ya haya salido bien en tres webs; avisar antes a los dos, con texto que apruebe Carlos. Correo en IONOS. Cambio a mano en Essential Addons.
 - muriblat: buzones info@ y no-reply@; DNS en ns1/ns2.siteground.net. A Tamy no se le escribe sin el OK de Aida o de Carlos.
 
 ## Riesgo principal: la memoria del Cloud 1
-Caídas del 21, 24 y 26-dic, con Corner Salud (VIP) dentro. El 24-dic la memoria pasó de 5,5 a 8,5 GB de 9. Las cinco webs suman entre 4.900 y 9.000 peticiones al día que no son imágenes, CSS ni JS (registros del 24 al 27-dic; equipate77, unas 4.000). Memoria que gastan hoy en el Cloud 2: sin medir. Añadir RAM: +8 €/mes por GB.
+Caídas del 21, 24 y 26-dic, con Corner Salud (VIP) dentro. El 24-dic la memoria pasó de 5,5 a 8,5 GB de 9. Las cinco webs suman entre 4.900 y 9.000 peticiones al día que no son imágenes, CSS ni JS (registros del 24 al 27-dic; equipate77, unas 4.000). Memoria real en el Cloud 2, último mes: 0,7-2,5 GB; en el Cloud 1, 1,4-6,6 de 9 (leído en gráficas, que suavizan los picos). **Propuesta: activar en el Cloud 1 el escalado automático de RAM, de 1 en 1 GB y con máximo 11 GB** (el ajuste de Maka de may-2023); está inactivo (21-dic); 8 €/mes por GB, salta al 75 % y dura un mes. Bajar antes los límites por defecto (40 núcleos y 130 GB).
 - **Ya analizado (pendientes, bloques de las caídas y «Migrar…»):** el Cloud 1 trabaja en unos 5,5 GB de 9; las caídas del 21 y del 24-dic coincidieron con picos de bots (doncopion.es, POST al carrito; artesaniaarabar.es, GET a páginas), no con el uso normal; la del 26, sin causa. Carlos (22-dic): doncopion.es y Corner Salud salen del Cloud 1, sin prisa.
 - **Consecuencia:** equipate77 y yesosrubio.com también llevan WooCommerce, el mismo punto de entrada que doncopion.es. Propuesta: poner en las dos, al moverlas, el freno `z4-carrito-solo-web.php` (código en `claude-config/doncopion-2020-hz427/scripts/`), probando antes una compra en equipate77. No frena los GET.
 - Cancelar el Cloud 2 quita una de las opciones apuntadas para Corner Salud (pasarla al Cloud 2).
@@ -33,10 +35,10 @@ Caídas del 21, 24 y 26-dic, con Corner Salud (VIP) dentro. El 24-dic la memoria
 ## Fuera del protocolo
 | Qué dice | Qué se propone | Por qué |
 |---|---|---|
-| UpdraftPlus Migrator | Copia por SSH | Ya hay acceso, no hay que tocar plugins en la web viva |
+| UpdraftPlus Migrator | Lo mismo; SSH solo si se corta | El 27-dic Carlos aprobó SSH, antes de encontrar el método de Maka: confirmarlo |
 | Quitar la nube de Cloudflare en el corte | Dejarla | No enseña la IP; el protocolo ya lo anota como mejora (22-dic) |
 | Reinstalar iThemes/Solid | Conservarlo si funciona en la prueba | Mismo dominio y mismo proveedor |
 | Configurar copias con Akeeba | Decidir aparte | En equipate77 Carlos decidió no rehacerlas (19-dic) |
 
-## Leído de Migraciones web
-Los apartados de SiteGround, back office sin SSH, SSH, pasos finales, licencias y DigitalOcean a SiteGround. No leídos: Docker/z4stack, staging, cambio de dominio (solo licencias y pasos finales), PrestaShop y Joomla. Documentos enlazados: ninguno leído todavía; antes de la vía B, los de SiteGround y el de correo.
+## Leído
+Migraciones web: SiteGround, back office sin SSH, SSH, pasos finales, licencias y DigitalOcean a SiteGround. Siteground: migración, GoGeek, historial e información del Cloud. Servidores & Cloud Computing: Cloud contratado e historial de SG. EMAILS: pasos genéricos y Thunderbird. Enteros: «Migrar de IONOS a SiteGround» (Yago, plugin Migrate Guru) y «Migración imagen Digital Ocean hacia SiteGround» (a mano, por SSH). No leídos: Docker/z4stack, staging, PrestaShop y Joomla.
