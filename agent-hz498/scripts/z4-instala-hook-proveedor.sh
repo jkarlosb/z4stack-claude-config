@@ -36,15 +36,16 @@ principal() {
   echo '{"type":"user","isMeta":true,"message":{"content":"Stop hook feedback: z4-hook-proveedor: x"}}' > "$TMP/con.jsonl"
 
   # Primero se prueba y solo si va bien se activa.
-  local a b c d e
+  local a b c d e f
   local pide="Antes hay que preguntar a SiteGround."
   a=$(prueba agent "$pide" "$TMP/sin.jsonl")
   b=$(prueba agent "$pide" "$TMP/con.jsonl")
   c=$(prueba agent "$pide Buscado en nuestra documentación: Migraciones web, y no está." "$TMP/sin.jsonl")
   d=$(prueba agent "Hecho." "$TMP/sin.jsonl")
   e=$(prueba telegram_agent "$pide" "$TMP/sin.jsonl")
-  echo "Prueba: propone preguntar -> $a (debe ser 1); ya avisado -> $b (0); con la línea -> $c (0); normal -> $d (0); en Zentralita -> $e (0)"
-  [ "$a$b$c$d$e" = 10000 ] || { echo "La prueba no ha salido bien: NO se activa. Pásale esta salida a Claude." >&2; exit 1; }
+  f=$(prueba agent "Ayer te mandé a preguntar a SiteGround." "$TMP/sin.jsonl")
+  echo "Prueba: propone preguntar -> $a (debe ser 1); ya avisado -> $b (0); con la línea -> $c (0); normal -> $d (0); en Zentralita -> $e (0); contar algo pasado -> $f (0)"
+  [ "$a$b$c$d$e$f" = 100000 ] || { echo "La prueba no ha salido bien: NO se activa. Pásale esta salida a Claude." >&2; exit 1; }
 
   cat > "$TMP/politica.json" <<FIN
 {

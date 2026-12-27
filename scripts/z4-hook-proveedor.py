@@ -29,6 +29,12 @@ SOPORTE = r"(?:ticket|(?:el|al|del|su|un) (?:chat|soporte)|a soporte)\b(?!@)"
 PROPONE = re.compile(
     rf"{PEDIR}[^\n.;|]{{0,60}}?(?:{SOPORTE}[^\n.;|]{{0,40}}?{PROVEEDOR}|\ba su soporte\b(?!@))"
     rf"|(?<!la )(?<!una )(?<!esa )\bpregunt(?:ar|a|as|es|amos)(?:le)?\b[^\n.;|]{{0,30}}?\ba {PROVEEDOR}", re.I)
+# Lo que va justo delante y cambia el sentido: contar algo pasado («te mandé a preguntar») o descartarlo («no hace falta
+# que preguntes», «sin preguntar»). 27-dic-2026: el primer día saltó por contar el error que lo motivó.
+NO_PROPONE = re.compile(
+    r"(?:\b(?:mandé|pedí|dije|propuse|hice|recomendé|sugerí)\b[^,.:;\n]{0,30}"
+    r"|\bno (?:hace falta|hacía falta|hay que|hay por qué|tienes que|necesitas|te propongo|te pido)\b[^,.:;\n]{0,30}"
+    r"|\b(?:sin|antes de|en vez de|en lugar de)\s+)$", re.I)
 BUSCADO = re.compile(r"Buscado en nuestra documentación", re.I)
 
 
@@ -38,7 +44,14 @@ def propone(t):
     t = "\n".join(x for x in t.split("\n") if not x.lstrip().startswith(">"))
     t = re.sub(r"`[^`\n]*`|«[^»]*»", " ", t)
     t = re.sub(r"\[([^\]\n]*)\]\([^)\s]*\)", r"\1", t).replace("*", "")
-    return bool(PROPONE.search(t)) and not BUSCADO.search(t)
+    if BUSCADO.search(t):
+        return False
+    m = PROPONE.search(t)
+    while m:   # basta una propuesta de verdad; se sigue desde el carácter siguiente para no saltarse ninguna
+        if not NO_PROPONE.search(t[max(0, m.start() - 60):m.start()]):
+            return True
+        m = PROPONE.search(t, m.start() + 1)
+    return False
 
 
 def avisado(ruta):
