@@ -1,7 +1,8 @@
-# Plan: vaciar el Cloud 2 de SiteGround (rehecho el 27-dic-2026, 21:26, con el método de Maka; el método, sin OK todavía)
+# Plan: vaciar el Cloud 2 de SiteGround (puesto al día el 27-dic-2026, 21:38: esqueleto de Maka y copia por SSH)
 Chat: «SiteGround Cloud 1 y 2 - Consolidar en un solo servidor · b7894b34», https://claude.ai/code/session_01RiKWLo3Bhc24RzhDEugexb, id local b7894b34-f45c-54e1-8360-a54d11b91ebf. Tarea: `tarea-siteground-cloud2.md`.
 
-## Método: el de Maka (Carlos, 27-dic: «lo ideal es hacerlo como lo hace él»)
+## Método: el esqueleto de Maka, con la copia por SSH
+(Carlos, 27-dic: «lo ideal es hacerlo como lo hace él»; después, sobre si es lo mejor para Claude: «debes pensar si para ti es igual de eficiente o si crees que puedes mejorarlo. Lo que veas».) Cómo y por qué: `~/.claude/skills/z4-migracion-web/siteground.md`. UpdraftPlus queda de reserva.
 - **Migraciones web → «Migración pasando por un dominio temporal [Mejor procedimiento]»** (Maka, 13-mar-2023; `#heading=h.3t3vssk0jh75`): sitio nuevo con dominio temporal, UpdraftPlus Pro con Migrator, restaurar sin `wp-config.php`, probar, «Cambiar dominio principal», IP, certificado y sustitución de URLs. La web no se cae y el original queda intacto.
 - Última vez: el propio Maka llevó yesosrubio.com al Cloud 2 el 3-mar-2026 restaurando la copia de UpdraftPlus (historial de Yesos Rubio).
 - **Otra vía, apuntada por Maka el 30-may-2025** (documento Siteground → «Migración de webs de cloud a gogeek…»): el soporte de SG pasaba gratis las webs del Cloud 2 a GoGeek. Pega, según él: la web está caída desde que la mueven hasta que se cambia la IP; una por día. Sin constancia de que se hiciera (calcaolowcost.es se fue a Dinahosting el 10-jun-2025). No es para clubagencias. Reserva, si el método de Maka falla.
@@ -13,12 +14,12 @@ Todas movidas hacia el 8-ene-2027, para dejar las originales intactas dos semana
 
 ## Pasos por web
 1. Memoria: escalado automático del Cloud 1 decidido (abajo). Copia de ficheros y base de datos fuera de la web.
-2. Sitio nuevo en el Cloud 1 con dominio temporal y WordPress vacío, misma versión de PHP (Carlos o Nuria, en el panel); CA de Claude en ese sitio.
-3. UpdraftPlus Pro en los dos sitios, clave en el nuevo, «Enviar copia a otro sitio» y restaurar todo menos `wp-config.php`. De noche y de una en una. Si se corta (riesgo en equipate77, 9,2 GB): copia por SSH en tubería entre los dos sitios, sin escribir en agent-hz498.
-4. Probar con el dominio temporal: páginas (z4-web-paginas.py), panel, captcha. Con los avisos de correo apagados.
-5. Corte: congelar la edición, última copia de la base de datos, cambiar el dominio principal, buzones, certificado, HTTPS forzado, IP en Cloudflare (Carlos), sustitución de URLs del dominio temporal (obligatoria).
+2. Sitio nuevo en el Cloud 1 con dominio temporal y WordPress vacío, misma versión de PHP; CA de Claude en ese sitio (Carlos o Nuria, en el panel). Y un subdominio nuestro (`xxx.z4st.com`) preparado para el sitio viejo: SiteGround solo deja elegir un dominio temporal suyo al crear un sitio, no al cambiarle el dominio.
+3. Copia por SSH de sitio a sitio, sin escribir en agent-hz498, de noche y de una en una; la base de datos conserva el dominio real y el `wp-config.php` nuevo lleva `WP_HOME`/`WP_SITEURL` temporales. Comparar ficheros y filas.
+4. Probar con el dominio temporal: páginas (z4-web-paginas.py), panel, captcha. Sin correos, sin cron y sin indexar.
+5. Corte: congelar la edición, última copia de la base de datos y de lo cambiado, soltar el dominio en el sitio viejo y ponerlo en el nuevo, buzones, certificado, HTTPS forzado, IP en Cloudflare (Carlos).
 6. Después: formulario y correo (un envío), Analytics, cachés, licencias, monitor de Site24x7, cron, Z4 Servers e historial.
-**Vuelta atrás:** volver a poner la IP 34.175.84.82; el original no se toca hasta cancelar. Si el dominio hay que quitarlo del sitio viejo para usarlo en el nuevo, la vuelta atrás incluye devolvérselo: por eso se ensaya con el cubicaje.
+**Vuelta atrás:** volver a poner la IP 34.175.84.82; el original no se toca hasta cancelar. Si el dominio hay que quitarlo del sitio viejo para usarlo en el nuevo, la vuelta atrás incluye devolvérselo: por eso se ensaya con el cubicaje. El ensayo aclara además qué pasa con los buzones del sitio viejo y cuánto dura el corte: SiteGround no lo documenta.
 
 ## Lo propio de cada una
 - equipate77: cerrar pedidos durante el corte; buzones info@ (33 MB), no-reply@ y test-odoo@; MX en SiteGround.
@@ -35,7 +36,8 @@ Caídas del 21, 24 y 26-dic, con Corner Salud (VIP) dentro. El 24-dic la memoria
 ## Fuera del protocolo
 | Qué dice | Qué se propone | Por qué |
 |---|---|---|
-| UpdraftPlus Migrator | Lo mismo; SSH solo si se corta | El 27-dic Carlos aprobó SSH, antes de encontrar el método de Maka: confirmarlo |
+| UpdraftPlus Migrator | Copia por SSH; UpdraftPlus, de reserva | No instala nada en la web viva, no pasa por PHP ni gasta memoria del Cloud y se comprueba fichero a fichero |
+| Sustituir las URLs del dominio temporal | No hace falta | La base de datos conserva siempre el dominio real |
 | Quitar la nube de Cloudflare en el corte | Dejarla | No enseña la IP; el protocolo ya lo anota como mejora (22-dic) |
 | Reinstalar iThemes/Solid | Conservarlo si funciona en la prueba | Mismo dominio y mismo proveedor |
 | Configurar copias con Akeeba | Decidir aparte | En equipate77 Carlos decidió no rehacerlas (19-dic) |

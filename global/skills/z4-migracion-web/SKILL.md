@@ -8,6 +8,7 @@ description: Migrar o mover una web de Z4 de un servidor u hosting a otro (tambi
 1. Destino con z4stack: [z4stack](https://docs.google.com/document/d/1zjYVqCUAz22FmiwzTeQGCyF6rxnRgGojYRnCgbSCmUs) → «[Proto] Cómo hacer el deployment de z4stack» → «Opción 1» (stack vacío para una web ya creada).
 2. Copia y cambio de IP: [Migraciones web](https://docs.google.com/document/d/1nTrFYUfn0PGmAVBxnqNR_J7pSmQ5MigSsD1-cvWYsRk) → «Mover una web de un server a otro (migración) con acceso SSH» → «Pasos finales» → «Producción».
 3. Servidor nuevo: [Protocolo de alta](https://docs.google.com/document/d/1D6YHZltvRB799abeK1seFcOSpnzEvn4syi4x-4xlu-0/edit). Base de datos grande: [MySQL](https://docs.google.com/document/d/1XEy_IF3A_aNlavZvAsXsYu_TnPc315Ybaq1liWMWFeM).
+4. De un SiteGround a otro (dos Cloud o planes de la misma cuenta): [siteground.md](siteground.md), siempre antes del plan.
 
 **Lo que se olvida (IAP, dic-2026):**
 - Antes de cada fase, decir a Carlos sus pasos: sesión SSH abierta, KVM, firewall del proveedor, firmas.
