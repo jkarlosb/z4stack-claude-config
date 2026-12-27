@@ -23,10 +23,6 @@ Va arriba para que se vea, no porque sea prioritario. Falta que Carlos diga de c
   - Problema: se entra en las webs sin leer su documentación y a veces no queda escrito lo que cambia.
   - Objetivo: que cada web tenga su ficha al día y que sea imposible trabajar en ella sin leerla ni cerrar sin revisarla.
   - Puntero: pendientes → «Una ficha por web, con hooks que obliguen a leerla y a ponerla al día».
-- **Metodología para colaboradores nuevos: staging y paso a producción por Maka o Carlos** (Carlos, 27-dic; la lleva el chat «Colaboradores - Documentación de metodología staging-producción · 60d90ab6»).
-  - Problema: ya está escrita en Drive (27-dic), pero como sugerencia: quien solo tiene lectura no la ve, y los colaboradores actuales no lo saben.
-  - Objetivo: que Carlos acepte la sugerencia y se avise a los colaboradores que ya están.
-  - Puntero: pendientes → «Metodología para colaboradores nuevos: trabajan en staging y Maka o Carlos lo pasan a producción».
 
 ## 1. IAP (subida al primer puesto el 21-dic: Carlos, «ponlo en prioridades arriba»; el puesto exacto lo he elegido yo: es VIP y se está cayendo ahora)
 Por qué juntos: es la misma web; las caídas y los cabos se cierran de paso al migrar. La migración la pone en marcha Carlos («ya lo haré», 21-dic): no volver a preguntarle la fecha.
@@ -353,6 +349,7 @@ Cada uno con su puntero a pendientes. Se retoman cuando Carlos lo diga.
 - **Limpieza del Cerebro de Zerebro.** En pausa hasta el 29-dic; falta comprobar que el aviso del 21-dic llega al General. → «Limpieza del cerebro y aviso para revisarlo».
 
 ## Salido de la lista
+- Metodología para colaboradores nuevos (staging, y a producción Maka o Carlos): cerrado el 27-dic, 20:57. Carlos la quería solo como idea interna; está en la guía «Cómo buscar, contratar y gestionar colaboradores» → «Fase de operativa diaria», como sugerencia.
 - Vigía de soporte@, la respuesta de un proveedor sobre algo ya pasado salta como urgencia (bloque quitado, ya cerrado): instalado el 24-dic, 15:37, con OK de Carlos. Registro en Agentes IA, 24-dic.
 - Token de Cloudflare de IAP con escritura (pendientes → mismo título): sin nada por hacer; Carlos decidió el 23-dic que el permiso se queda. El bloque sigue porque guarda cómo usarlo.
 - Respuesta a Claudia, la IA de Jacinto (pendientes → «Respuesta a Claudia, la IA de Jacinto (Grupo Zamora / Viscodream)…»): cerrado el 24-dic, 04:19 (Carlos: «cierra»); correo enviado a las 04:14 con copia a `carlos@`.

@@ -16,12 +16,6 @@ Sesión de origen: «SiteGround Cloud 1 y 2 - Consolidar en un solo servidor · 
 - **Siguiente:** respuestas de Nuria y Aida; de Carlos, lista [4] (¿se mueven también las dos de Yesos Rubio?; capturas de las cuentas de correo de alavelayachting.es y equipate77); sin aviso de calendario (Carlos: «lo haremos cuando esté todo hecho»); leer entero el protocolo Migraciones web y plan. Orden propuesto: equipate77, clubagencias y, la última, muriblat.
 - **Z4 Servers no cuadra con el panel:** 7 webs apuntadas en `c121554` y 6 en `c1102582` no salen con su nombre en las capturas del 13-dic. Sin corregir.
 
-## Metodología para colaboradores nuevos: trabajan en staging y Maka o Carlos lo pasan a producción (Carlos, 27-dic-2026) — DOCUMENTADA, falta que la vean los colaboradores
-Sesión de origen: «Colaboradores - Documentación de metodología staging-producción · 60d90ab6», https://claude.ai/code/session_01RiKWLkxmyKwm7BQ1BpMzzx, `claude --resume 60d90ab6-8376-5fbe-b816-7bcd9f087194`.
-- **Escrita el 27-dic, 20:4x, como sugerencia:** [Metodología de colaboración en Z4 → Primero en staging; a producción lo pasa Z4](https://docs.google.com/document/d/1SyZIyBh-IC8y4uNI7kLEhDD_QlGOF8zUh0Iw3JidajM/edit#heading=h.rt7o4v38jnwc) (lo que lee el colaborador), [Cómo buscar, contratar y gestionar colaboradores → Metodología](https://docs.google.com/document/d/1HBtPYG2UmWwdZ8Gd8YVYMrkwPW2OnaYDbOMM9LOdoL8/edit#heading=h.hqyr5kjgroxw) (lado interno, con la sesión de origen) y una nota en [Protocolos para freelancers → Dar acceso](https://docs.google.com/document/d/1sQ3jAc7ChAN5uTdCMNeMLG0HqzyqqqtWKYjpViFsoAw/edit#heading=h.2x0pwop9og46).
-- **Falta (Carlos, [5]):** aceptar la sugerencia de la Metodología, que hasta entonces no la ve quien solo tiene lectura, y avisar a los colaboradores que ya están (David y Alejandro Troya, según Ofertas de empleo, 15-sep-2026).
-- **Lo que no se puede probar en staging (DNS, dominios, correo, Google Ads):** se decide en cada tarea, según el colaborador y la confianza (Carlos, 27-dic). No volver a preguntarlo.
-
 ## Sin ordenar aún: compra de dominios con IA, ruleta y blockchain (Carlos, 24-dic-2026, 14:3x)
 Sesión de origen: «Gestor de tareas pendientes · 322057bf», https://claude.ai/code/session_01RiKWLnC1Ed5UCLhzgm7pni, `claude --resume 322057bf-4783-501e-9443-c3ebf2704706`.
 - **Pide Carlos, literal:** «añade al listado, para que no se me olvide, en un bloque especial de "sin ordenar aun": * Sistema de compra de dominios con IA * Sistema de ruleta * Sistema blockchain».

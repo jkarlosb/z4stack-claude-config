@@ -1,6 +1,6 @@
 # Tarea: Metodología para colaboradores - staging y paso a producción
 - Chat: «Colaboradores - Documentación de metodología staging-producción · 60d90ab6», https://claude.ai/code/session_01RiKWLkxmyKwm7BQ1BpMzzx, `claude --resume 60d90ab6-8376-5fbe-b816-7bcd9f087194`
-- Actualizado: 2026-12-27 20:40. Último «Qué necesito de ti»: [5].
+- Actualizado: 2026-12-27 20:57. Último «Qué necesito de ti»: [6].
 
 ## Objetivo
 Decir a Carlos en qué documento de Drive dejar esta metodología y, con su OK al sitio y al texto, escribirla (cita literal y documentos leídos: pendientes → «Metodología para colaboradores nuevos»).
@@ -13,11 +13,11 @@ Decir a Carlos en qué documento de Drive dejar esta metodología y, con su OK a
 
 ## Hecho
 - Aviso instalado y comprobado con una lectura real sin acceso (20:28): sale con el texto nuevo. Commit 8481e61.
-- **Escrito en Drive (20:4x), como sugerencia y comprobado:** [Metodología](https://docs.google.com/document/d/1SyZIyBh-IC8y4uNI7kLEhDD_QlGOF8zUh0Iw3JidajM/edit#heading=h.rt7o4v38jnwc), [guía interna](https://docs.google.com/document/d/1HBtPYG2UmWwdZ8Gd8YVYMrkwPW2OnaYDbOMM9LOdoL8/edit#heading=h.hqyr5kjgroxw) y nota en [Protocolos para freelancers](https://docs.google.com/document/d/1sQ3jAc7ChAN5uTdCMNeMLG0HqzyqqqtWKYjpViFsoAw/edit#heading=h.2x0pwop9og46). En la Metodología no va la línea de sesión, porque la leen personas de fuera; está en la guía interna. Camino: Índice General → guía interna → Metodología.
+- 20:4x: escrito como norma en tres documentos; **mal entendido**. Carlos (20:57): «ese documento es para el colaborador, yo quiero dejar eso documentaod como IDEA a nivel interno»; avisar a los colaboradores, «Olvidate de eso»; tarea de acelerar stagings, «No hace falta».
+- **Queda solo la IDEA**, como sugerencia, en «Cómo buscar, contratar y gestionar colaboradores» → «Fase de operativa diaria». Fuera de la Metodología y de Protocolos para freelancers (comprobado).
 - Leídos los documentos con acceso (lista en pendientes). RRHH, Ofertas y Temas legales: títulos, búsqueda amplia (colaborador, freelance, staging, producción, pruebas…) y sus apartados de colaboradores; no enteros.
 
-## Siguiente paso
-1. Cuando Carlos acepte la sugerencia y se avise a los colaboradores: quitar el bloque de pendientes, prioridades y estado, y cerrar.
+## Estado: TAREA HECHA (27-dic)
 
 ## Espera a Carlos
-- Aceptar la sugerencia de la Metodología y decidir quién avisa a los colaboradores actuales.
+- Solo el OK a la regla de `z4-google-docs` (errores.md, 27-dic, «encargo ampliado sin confirmarlo»).
