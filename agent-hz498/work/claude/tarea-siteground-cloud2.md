@@ -13,6 +13,7 @@ Cloud 2 (`c1102582.sgvps.net`, 34.175.84.82) vacío y cancelado **antes del cobr
 ## Aprobado por Carlos
 - 27-dic, ~20:0x: pasar ya las webs del 2 al 1 y dejar de pagar el 2; equipate77 «Muevela, no quiero perder dinero»; las nuriad «Son basura».
 - 27-dic, 20:2x (a la lista [2]): (1) aviso de calendario: «No hace falta, lo haremos cuando esté todo hecho, con calma y sensatez» → sin aviso. (2) borrar: «Esperamos a confirmar lo de Alavela. No hace falta ninguna copia al drive.» → **no borrar nada todavía**; cuando se borre, sin copia en Drive. (3) preguntar a Nuria por Yesos Rubio: «Sí, hazlo»; cree que es un tema raro por el Kit Digital (la web se movió a nuestro servidor hasta cobrar el kit; al cobrarlo, a su servidor y fuera) y pide revisar antes el [historial de Yesos Rubio](https://docs.google.com/document/d/1PQxdpooRMXxxy3ZDrWOTh26rbugXy29_WRPmaDgv3_0/edit?tab=t.0#heading=h.aobhd8eth63i). (4) firma: sin contestar.
+- 27-dic, ~20:5x (a la lista [4]): (1) mover también yesosrubio.com y el cubicaje al Cloud 1, salvo que Nuria diga otra cosa: «Sí». (2) capturas de correo pasadas: **alavelayachting.es, sin cuentas**; **equipate77.com, 3 cuentas: info@ (33 MB), test-odoo@ y no-reply@ (0 MB)**; pedidos@ no es una cuenta.
 - Alavela: confirmar al 100 % cuál es su web y cuál la nuestra, por qué el .es está en SiteGround, si el .es está activo y si el kit está cobrado; hay conflicto con el cliente. Revisar historial, correos y preguntar a Aida y Nuria. Fuentes que dio: [documento](https://docs.google.com/document/d/1b4ny6tIYhmOkMmT35ZDgzY_jeTyMzzKbuNtCvGMdq6E/edit?tab=t.0) y el correo final en PDF (`~/.claude/uploads/b7894b34-…/bd1eddee-Correo_de_Z4…pdf`; «no hay más emails ni comunicaciones después»).
 
 ## Hecho
@@ -27,11 +28,13 @@ Cloud 2 (`c1102582.sgvps.net`, 34.175.84.82) vacío y cancelado **antes del cobr
   - **Alavela:** el staging no tiene nada posterior a la copia del 14-jul; la .com, más nueva.
   - **clubagencias:** el usuario «Pedro» entró el 22-dic-2026. DNS: equipate77 y clubagencias en Cloudflare; muriblat en ns1/ns2.siteground.net.
 
+- 27-dic, 21:00-21:02: leídos los apartados de Migraciones web que tocan SiteGround; plan escrito en `plan-siteground-cloud2.md` (PROPUESTA). Peticiones por día en `~/work/agent-hz498/20261227-cloud2/carga-*.txt`.
+
 ## Siguiente paso exacto
-1. Esperar las respuestas del tema 1454 y, con ellas, proponer a Carlos qué se hace con cada web. Si no aclaran el kit, pedirle acceso a los documentos de arriba.
-2. Capturas que se piden a Carlos (lista [4]): cuentas de correo de alavelayachting.es y de equipate77 en Site Tools.
-3. Leer entero [Migraciones web](https://docs.google.com/document/d/1nTrFYUfn0PGmAVBxnqNR_J7pSmQ5MigSsD1-cvWYsRk); inventario; plan por web con vuelta atrás y OK.
-4. Al final: documentar en el [historial de SiteGround](https://docs.google.com/document/d/17m6if4ig2iqf9c7M8gk8w6tXaq5hDlu8BRfV4TiwcTI/edit) y en el de cada web; Z4 Servers.
+1. Respuesta de SiteGround (la pregunta Carlos): si es la vía A, rehacer el plan con ella; si no, vía B, empezando por el cubicaje como ensayo.
+2. Memoria de los dos Clouds (capturas) antes de mover nada.
+3. Respuestas de Nuria y Aida (tema 1454): Alavela y Yesos Rubio.
+4. Al final: documentar en el [historial de SiteGround](https://docs.google.com/document/d/17m6if4ig2iqf9c7M8gk8w6tXaq5hDlu8BRfV4TiwcTI/edit) y en el de cada web; Z4 Servers; borrar lo aprobado; quitar la renovación del Cloud 2.
 
 ## Espera a Carlos
-- Lista [4], 27-dic: (1) mover también yesosrubio.com y el cubicaje al Cloud 1 si Nuria no dice lo contrario; (2) dos capturas de cuentas de correo (alavelayachting.es y equipate77).
+- Lista [5], 27-dic: (1) enviar el texto al soporte de SiteGround; (2) capturas del uso de memoria de los dos Clouds; (3) OK al orden y a la fecha (movidas hacia el 8-ene).

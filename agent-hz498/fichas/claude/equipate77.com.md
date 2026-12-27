@@ -16,7 +16,7 @@ Cómo está la web HOY. El historial vive en Drive y aquí solo se enlaza. Cada 
 ## Servidor y acceso
 - SiteGround Cloud 2 (`c1102582.sgvps.net`, 34.175.84.82). Pasa al Cloud 1 antes del 23-ene-2027: `~/work/.claude/tarea-siteground-cloud2.md`.
 - Entrada: principal `web-sg-todas` de la CA, llave `z4-siteground-ca`. Cloudflare delante.
-- Correo en SiteGround: buzones info@ y pedidos@ (20-dic). El antibots de SiteGround corta las peticiones con UA de navegador desde agent-hz498 (520): no es una caída.
+- Correo en SiteGround: cuentas info@ (33 MB), no-reply@ y test-odoo@; pedidos@ no es una cuenta (captura de Carlos, 27-dic). El antibots de SiteGround corta las peticiones con UA de navegador desde agent-hz498 (520): no es una caída.
 
 - WordPress 7.2, PHP 8.2.37; 9,2 GB de web (7 de uploads) y 946 MB de base de datos (27-dic). Último pedido, 13-nov-2025. Solid avisa de software vulnerable (27-dic, sin mirar cuál).
 

@@ -19,7 +19,7 @@ Cómo está la web HOY. El historial vive en Drive y aquí solo se enlaza. Cada 
 - Entrada: principal `web-sg-todas` de la CA, llave `z4-siteground-ca`.
 
 ## Staging
-- alavelayachting.z4st.com, en el Cloud 2 (`c1102582.sgvps.net`), en mantenimiento (27-dic). En el mismo Cloud hay un alavelayachting.es que es un WordPress vacío del 20-abr-2026, sin acceso de Claude.
+- alavelayachting.z4st.com, en el Cloud 2 (`c1102582.sgvps.net`), en mantenimiento (27-dic). En el mismo Cloud hay un alavelayachting.es que es un WordPress vacío del 20-abr-2026, sin cuentas de correo (captura de Carlos, 27-dic) y sin acceso de Claude.
 
 - Por dentro (27-dic): último cambio de contenido, 11-jun-2026; última entrada, 14-jul-2026, el día de la copia. La .com es más nueva (contenido hasta el 21-dic-2026): en el staging no hay nada posterior que se pierda.
 
