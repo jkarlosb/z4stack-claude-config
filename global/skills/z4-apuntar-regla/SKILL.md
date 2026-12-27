@@ -1,11 +1,12 @@
 ---
 name: z4-apuntar-regla
-description: Decidir dónde se apunta una regla o instrucción nueva de Z4 (CLAUDE.md global, Zentralita, skill, work, servidor, telegram.md, hechos, pendientes o memoria) y enseñar el cambio con su diff y el porqué del sitio. Úsala siempre antes de escribir, mover o proponer una regla - cuando Carlos, Aida o Nuria digan «apunta que…», «a partir de ahora…», «es una regla», o cuando la regla sea idea tuya, también la medida que propones tras un error tuyo.
+description: Decidir dónde se apunta una regla o instrucción nueva de Z4 (CLAUDE.md global, Zentralita, skill, work, servidor, telegram.md, hechos, pendientes o memoria) y enseñar el cambio con su diff y el porqué del sitio. Úsala siempre antes de escribir, mover o proponer una regla - cuando Carlos, Aida o Nuria digan «apunta que…», «a partir de ahora…», «es una regla», o cuando la regla sea idea tuya, también la medida que propones tras un error tuyo. También antes de contestar dónde está algo en el Cerebro de Zerebro, cómo me acuerdo de algo o si falta una regla, una skill o un hook.
 ---
 
 # Antes de apuntar una regla
 **Decido el sitio, enseño en una frase qué cambia, el diff y el porqué del sitio, y escribo la regla solo con el OK de Carlos**, la proponga quien la proponga (Carlos, Aida, Nuria o yo; global, D, 20-dic-2026). (Carlos, 17-dic-2026: «siempre tienes que reflexionar dónde apuntarlo… y decírmelo para que te dé el OK»; pedí el OK a una regla de Aida sin decir bien dónde iba. Del 19 al 20-dic-2026 se escribía sin esperar el OK.) La sección «Pendiente» de una skill no es una regla: se apunta sin OK.
 
+0. **Antes de nada, el mapa:** `~/claude-config/scripts/z4-cerebro-donde.py <tema>` (y sus sinónimos). Dice dónde vive ya ese tema en todas las capas. La respuesta sale de su tabla. (26-dic-2026: dije cómo se recuerda documentar sin mirar los hooks, y `z4-hook-fichas` ya lo hacía.)
 1. **Sitios, repásalos todos:**
    - CLAUDE.md global: lo leen todas las sesiones de Zerebro, también las `tg-*`, en cada mensaje. Solo lo que no tiene un momento claro que lo active.
    - Skill `z4-*`: lo que sí tiene un disparador claro. Es la opción por defecto: el global ya es demasiado largo (Carlos, 17-dic-2026).
