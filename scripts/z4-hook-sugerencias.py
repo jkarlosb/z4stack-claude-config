@@ -18,6 +18,8 @@ Hasta el 24-dic-2026 el aviso de «sin acceso» no saltaba nunca (0 avisos en 77
 el patrón no reconocía «Document not found or unavailable». Un fallo llega por PostToolUseFailure (texto en `error`)
 y, medido ese día, también por PostToolUse: el aviso sale dos veces. Se dejan los dos, porque la documentación de
 Claude Code solo garantiza el segundo para «some failed calls».
+El 27-dic-2026 el aviso no salió con «Item not found», el texto del conector de Drive, y recomendé un sitio para
+documentar sin haber abierto el documento (Carlos: «No decidas ni me recomiendes si no has visto todo»).
 Nunca bloquea: solo añade contexto. Si algo falla, sale con 0 sin decir nada.
 """
 import json
@@ -34,7 +36,9 @@ LECTOR = ("⚠ AVISO z4-hook-sugerencias: este Google Doc lo has leído SIN SUGE
           "que te comparta ESE ARCHIVO como Comentador, no la carpeta: en las unidades compartidas una carpeta "
           "solo te da lector. " + SKILL + ".")
 SIN_ACCESO = ("⚠ AVISO z4-hook-sugerencias: no tienes acceso a este documento. Pide a Carlos (nunca a Aida) que "
-              "te comparta ESE ARCHIVO como Comentador, no la carpeta ni como lector. " + SKILL + ".")
+              "te comparta ESE ARCHIVO como Comentador, no la carpeta ni como lector. Hasta leerlo, NO recomiendes ni "
+              "decidas nada que dependa de él, tampoco avisando de que no lo has leído: di qué falta y para. "
+              + SKILL + ".")
 RECORDATORIO = ("Recordatorio z4-hook-sugerencias: read_file_content y la descarga no enseñan las sugerencias "
                 "ni avisan si eres lectora. Si es un Google Doc y vas a basar en él una respuesta o una decisión, "
                 "read_doc una vez y mira suggestionsViewMode. " + SKILL + ".")
@@ -48,7 +52,7 @@ GIGANTE = ("⚠ AVISO z4-hook-sugerencias: el conector no puede abrir este docum
 NO_ABRE = re.compile(r"timed? ?out|currently unavailable|DEADLINE_EXCEEDED|connection (?:closed|reset)|\b50[0234]\b", re.I)
 ID = re.compile(r"[\w-]{20,80}")
 SIN_PERMISO = re.compile(r"PERMISSION_DENIED|Document not found or unavailable|does not have permission|insufficient ?permissions?|"
-                         r"\b403\b|NOT_FOUND|File not found|Requested entity was not found", re.I)
+                         r"\b403\b|NOT_FOUND|(?:File|Item) not found|Requested entity was not found", re.I)
 MODO = re.compile(r'\\*"suggestionsViewMode\\*"\s*:\s*\\*"([A-Z_]+)')
 FICHERO = re.compile(r"(/[^\s\"']+/tool-results/[^\s\"']+\.txt)")
 
