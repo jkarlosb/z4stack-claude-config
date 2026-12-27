@@ -1,0 +1,101 @@
+#!/bin/bash
+# z4-vigila-vps-ovh — avisa por Telegram cuando OVH tiene VPS-1 o VPS-2 (gama 2027) con Linux en Europa,
+# sin Reino Unido ni Irlanda. Corre como agent en agent-hz498, sin root, sin claves y sin IA.
+#
+# Historia: del 6 al 9-dic-2026 corrió en staging-hz499 (root, correo a tech@, cada hora); se quitó el 14-dic.
+# Carlos, 27-dic-2026: activarlo otra vez, con el mismo filtro y en agent-hz498 en vez de staging.
+# Cambia: avisa en el General del grupo del equipo con mención a Carlos (como los demás vigías), cada 10 min
+# (el stock del 7-dic duró menos de 2 h), solo cuando aparece algo que no estaba, y avisa si no puede consultar.
+#
+# Uso: z4-vigila-vps-ovh [--prueba]   (--prueba: dice qué hay libre; no envía ni guarda nada)
+# API pública de OVH, sin autenticar. Lo que cuenta es linuxStatus, no status.
+# Estado (~/.local/state/z4-vigila-vps-ovh): libres (lo ya avisado; si se agota y vuelve, avisa otra vez),
+#   fallo (desde cuándo falla la consulta), fallo-avisado.
+# Registro: journalctl --user -u z4-vigila-vps-ovh
+# Instalar: install -m 755 z4-vigila-vps-ovh ~/.local/bin/ ; install -m 644 z4-vigila-vps-ovh.{service,timer}
+#   ~/.config/systemd/user/ ; systemctl --user daemon-reload && systemctl --user enable --now z4-vigila-vps-ovh.timer
+# Parar: systemctl --user disable --now z4-vigila-vps-ovh.timer (para quitarlo del todo, borrar además esos tres ficheros y el estado)
+set -euo pipefail
+
+API=https://eu.api.ovh.com/v1/vps/order/rule/datacenter
+PLANES="vps-2027-model1 vps-2027-model2 vps-2027-model1.LZ vps-2027-model2.LZ"
+# Centros de datos que no interesan (Carlos, 8-dic-2026): Erith, Londres (eu-west-eri) y Dublín (eu-west-lz-dln).
+EXCLUIDOS="eu-west-eri eu-west-lz-dln"
+DIR=${Z4_VPS_ESTADO:-$HOME/.local/state/z4-vigila-vps-ovh}
+BANDEJA=${Z4_VPS_BANDEJA:-/srv/z4-bandeja}
+FICHA=20261227-2000-stock-vps-ovh
+GRUPO=-1005910514077   # grupo del equipo; sin thread_id = General
+FALLO_H=6
+
+consulta() { curl -sS --fail --max-time 30 "$API?ovhSubsidiary=ES&planCode=$1"; }
+
+# Escribe «plan centro» por línea. Falla si la API no responde o si un plan viene sin centros de datos (nombre cambiado).
+busca_libres() {
+  local plan json
+  for plan in $PLANES; do
+    json=$(consulta "$plan") || return 1
+    jq -e '.datacenters | length > 0' <<<"$json" >/dev/null || return 1
+    jq -r --arg p "$plan" --arg x "$EXCLUIDOS" '.datacenters[]
+      | select((.code | startswith("eu-")) and .linuxStatus == "available")
+      | select(.code as $c | ($x | split(" ") | index($c)) == null)
+      | "\($p) \(.code)"' <<<"$json" || return 1
+  done
+}
+
+envia() {
+  local ficha=$BANDEJA/$FICHA.md f
+  f=$BANDEJA/$FICHA-aviso-$(date +%Y%m%d-%H%M%S).md
+  if [ ! -e "$ficha" ]; then
+    printf -- '---\nchat_id: %s\npide: vigilante de stock de VPS de OVH (automático, z4-vigila-vps-ovh)\n---\n\n## Qué pide\nFicha fija para los avisos de z4-vigila-vps-ovh. No es una tarea: no la abras ni la cierres.\n' "$GRUPO" > "$ficha"
+    chmod 664 "$ficha"
+  fi
+  printf '%s\n' "$1" > "$f"
+  chmod 664 "$f"
+  sudo -n -u tg_puerta /usr/local/bin/z4-telegram-enviar "$FICHA" "$f"
+}
+
+legible() {
+  sed -E 's/^vps-2027-model1(\.LZ)? /• VPS-1\1 en /; s/^vps-2027-model2(\.LZ)? /• VPS-2\1 en /; s/\.LZ en / (Local Zone) en /' <<<"$1"
+}
+
+fallo() {
+  echo "ERROR: no he podido consultar el stock en la API de OVH" >&2
+  [ -s "$DIR/fallo" ] || date +%s > "$DIR/fallo"
+  if [ ! -e "$DIR/fallo-avisado" ] && [ $(( $(date +%s) - $(cat "$DIR/fallo") )) -ge $((FALLO_H * 3600)) ]; then
+    envia "⚠️ @carlosbernardez Llevo más de $FALLO_H horas sin poder consultar el stock de VPS de OVH. Mientras siga así, no puedo avisar si sale alguno. Decídselo a Claudina." \
+      && touch "$DIR/fallo-avisado"
+  fi
+  exit 1
+}
+
+principal() {
+  local libres nuevos
+  if [ "${1:-}" = --prueba ]; then
+    libres=$(busca_libres) || { echo "ERROR: la API de OVH no responde bien" >&2; exit 1; }
+    echo "Libres con Linux en Europa (sin $EXCLUIDOS): ${libres:-ninguno}"
+    exit 0
+  fi
+  umask 077; mkdir -p "$DIR"; touch "$DIR/libres"
+  exec 9> "$DIR/lock"; flock -n 9 || exit 0
+
+  libres=$(busca_libres) || fallo
+  libres=$(sort <<<"$libres" | sed '/^$/d')
+  rm -f "$DIR/fallo" "$DIR/fallo-avisado"
+
+  nuevos=$(comm -13 "$DIR/libres" <(printf '%s\n' "$libres" | sed '/^$/d'))
+  if [ -n "$nuevos" ]; then
+    # Si el envío falla, no se apunta: se reintenta en la siguiente pasada.
+    envia "🟢 @carlosbernardez OVH tiene VPS libres con Linux en Europa ($(date '+%d/%m, %H:%M')):
+
+$(legible "$libres")
+
+Suelen durar poco (el del 7-dic, menos de 2 horas). Pedido: https://www.ovhcloud.com/es-es/vps/
+
+Compruebo cada 10 minutos; si se agotan y vuelven, aviso otra vez. Para dejar de vigilar, decídselo a Claudina."
+    echo "Aviso enviado: $(tr '\n' ';' <<<"$libres")"
+  fi
+  if [ -n "$libres" ]; then printf '%s\n' "$libres"; fi > "$DIR/libres.tmp"
+  mv "$DIR/libres.tmp" "$DIR/libres"
+}
+
+if [ "${BASH_SOURCE[0]}" = "$0" ]; then principal "$@"; fi

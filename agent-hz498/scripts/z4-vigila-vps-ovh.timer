@@ -1,0 +1,10 @@
+# Lanza el vigilante de stock de VPS de OVH cada 10 minutos (minuto 7, segundo 20, para no coincidir con los otros vigías).
+[Unit]
+Description=Z4: stock de VPS-1 y VPS-2 de OVH en Europa, cada 10 minutos
+
+[Timer]
+OnCalendar=*:7/10:20
+AccuracySec=5s
+
+[Install]
+WantedBy=timers.target
