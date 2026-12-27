@@ -23,6 +23,7 @@ Llevar la lista de pendientes y su orden (`.claude/prioridades.md`), apuntar lo 
 - 24-dic: reabierta la tarea del correo de Dinahosting con el OK de Carlos (qn19); vigía de soporte@ corregido e instalado (2354a05). Falta que Carlos escriba «cierra» en su tema de Telegram.
 - 27-dic: Carlos retoma Zecretario y Asana en su chat del 21-dic (0c57475d, seguía abierto); enlace pasado.
 - 27-dic: reabierto el chat «SiteGround panel… (ticket 5191488) · f39f9f5b» (tmux `chat-f39f9f5b`).
+- 27-dic, 21:0x: reabierta la tarea `20261224-0157-caida-corner-salud` para la respuesta de SiteGround al ticket 5196599.
 
 ## Siguiente paso
 Ninguno en marcha: esperar lo que pida Carlos.
