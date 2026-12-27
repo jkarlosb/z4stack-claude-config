@@ -17,13 +17,14 @@ Sesión de origen: «SiteGround Cloud 1 y 2 - Consolidar en un solo servidor · 
 - **Contraseñas a la vista en Drive (vistas el 27-dic, sin copiarlas aquí):** Migraciones web → «Migración a dinahosting» (FTP y base de datos de calcaolowcost.es y parte de la de Dinahosting) y EMAILS → «Migración con imapsync» (buzones de sellink.es y viraliza369.com). Espera el OK de Carlos para quitarlas; sin comprobar si siguen valiendo.
 - **Z4 Servers no cuadra con el panel:** 7 webs apuntadas en `c121554` y 6 en `c1102582` no salen con su nombre en las capturas del 13-dic. Sin corregir.
 
-## Inicio de sesión de Claude en agent-hz498: caduca entre el 30-dic-2026 y el 2-ene-2027 (visto el 27-dic-2026, 21:40)
+## Inicio de sesión de Claude en agent-hz498: renovado el de Zerebro (27-dic); falta el de Zentralita, antes del 2-ene-2027
 Sesión de origen: «SiteGround Cloud 1 y 2 - Consolidar en un solo servidor · b7894b34», https://claude.ai/code/session_01RiKWLo3Bhc24RzhDEugexb, `claude --resume b7894b34`.
-- **Fechas** (`claude auth status --text`, usuario `agent`): «Sign-in ends: between 2026-12-30 and 2027-01-02 (2027-01-02T23:16:31.090Z)». Corregido el 27-dic, 22:4x: antes ponía solo la fecha final. **Hacerlo antes del 30-dic.**
+- **Zerebro (`agent`):** renovado por Carlos el 27-dic, 23:09; ahora, entre el 22 y el 25-ene-2027 (antes, entre el 30-dic y el 2-ene).
+- **Zentralita (`telegram_agent`):** entre el 2 y el 5-ene-2027 (dato que pasó Carlos el 27-dic). Falta renovarlo.
 - **Por qué** ([documentación oficial](https://code.claude.com/docs/en/authentication)): cada inicio de sesión tiene un final fijo; «Using Claude Code doesn't extend the login». Al caducar, «a Remote Control session that outlives the login disconnects until you sign in again». No dice cuánto dura en total ni qué pasa con las sesiones abiertas al renovar.
 - **`claude setup-token` (un año) no sirve aquí:** «It can't establish Remote Control sessions or fetch claude.ai connectors».
-- Zentralita es otro usuario (`telegram_agent`), con su propio inicio de sesión: su fecha, sin mirar (Claude no puede leerla).
-- **Siguiente:** Carlos mira la fecha de Zentralita y renueva los que toquen con `claude auth login`; Claude comprueba la fecha nueva. Propuesto a Carlos (lista [9]): aviso automático 5 días antes, con un vigía pequeño propio (`z4-claude-version-vigia` no encaja: solo mira versiones y avisa abriendo un chat, que no se abriría con la sesión caducada).
+- **Vigía `z4-login-vigia`** (OK de Carlos, 27-dic: «Sí, A»): instalado el 27-dic, 23:14, cada día a las 10:12; avisa 5 y 2 días antes en el General, con mención a Carlos. La fecha de Zentralita no la puede leer: va a mano en `~/.local/state/z4-login-vigia/fecha-telegram_agent` (hoy, 2027-01-02).
+- **Siguiente:** Carlos renueva el de Zentralita y pasa la fecha nueva; Claude la cambia en ese fichero y se cierra este bloque.
 
 ## Formato de las respuestas: documento para compartir con cualquier IA y sacarlo del global (Carlos, 27-dic-2026, 22:5x)
 Sesión de origen: «Formato de salida de respuestas · c25f91ba», https://claude.ai/code/session_01RiKWLjSNrSZu8Kb89H7uee, `claude --resume c25f91ba-3745-51bb-be29-3f32c150cf2a`.

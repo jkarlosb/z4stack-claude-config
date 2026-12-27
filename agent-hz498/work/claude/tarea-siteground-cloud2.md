@@ -43,4 +43,4 @@ Cloud 2 (`c1102582.sgvps.net`, 34.175.84.82) vacío y cancelado **antes del cobr
 4. Al final: historial de cada web y Z4 Servers; borrar lo aprobado; cancelar el Cloud 2, con OK aparte.
 
 ## Espera a Carlos
-- Lista [9], 27-dic: renovar el inicio de sesión de Claude antes del 30-dic y mirar el de Zentralita; vigía de esa caducidad (pendientes → «Inicio de sesión de Claude…»).
+- Lista [10], 27-dic: instalar `z4-hook-proveedor` afinado (saltaba al contar algo pasado); renovar el inicio de sesión de Zentralita antes del 2-ene; línea del vigía `z4-login-vigia` en la skill `z4-avisos`.
