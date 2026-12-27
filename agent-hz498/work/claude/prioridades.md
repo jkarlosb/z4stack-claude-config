@@ -340,7 +340,6 @@ Cada uno con su puntero a pendientes. Se retoman cuando Carlos lo diga.
 - **Auditoría de `z4-firma`** (Carlos: «ya te diré»). Problema: el script con el que firmas vive en el repo donde escribe Claude. Objetivo: que no pueda cambiar qué se firma y, además, poder firmar un acceso que empiece a una hora determinada (Carlos, 21-dic). → «IMPORTANTE: auditoría de `z4-firma`».
 - **Documentos de agent-claudina por mover.** Problema: los documentos que crea Claude se quedan en su Mi unidad. Objetivo: avisarte al llegar a 10 y moverlos en lote (van 6). → «Documentos de agent-claudina por mover a la unidad compartida».
 - **Hook de encargos duplicados.** Lo instalas tú; ya está preparado. → «Autorizar a Claude por Telegram con seguridad» → «19-dic, 04:03-04:19».
-- **Horas futuras en `z4-gdocs-entrada.py`.** Problema: nadie vigila las horas de lo que se escribe en Docs. Objetivo: que el script pare con una hora futura. → «`z4-gdocs-entrada.py`: rechazar horas futuras…».
 - **Navegador para Claude.** Problema: el reCAPTCHA impide a Claude entrar en paneles. La VM la descartaste el 15-dic. → «Navegador para Claude».
 - **Correo de clientes y prioridades con Claude.** El plan tiene tu OK y está sin montar. → «Correo de clientes y prioridades con Claude».
 - **Plataforma de hosting para todas las webs.** Una web por máquina, con copias cada hora y recuperación. Nada contratado. → «Plataforma de hosting…».
