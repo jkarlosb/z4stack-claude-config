@@ -304,10 +304,10 @@ Por qué juntos: todo son ficheros de `~/work` y `claude-config`.
   - Problema: 1.058 $ a precio de API en 7 días y el límite semanal en aviso.
   - Objetivo: que Carlos decida qué medidas se aplican (de la A a la F; a Carlos le gusta la A) y documentarlo en el Historial de agentes de IA.
   - Puntero: pendientes → «Reducir el consumo de Claude: decidir qué medidas se aplican».
-- **«Todo pasa por protocolos y todo queda registrado»** (añadido el 23-dic al final del grupo; en curso en el chat «Cerebro de Zerebro - Protocolos y documentación en Z4 · 4f7acbde»; el puesto no se pregunta mientras se esté haciendo: Carlos, 24-dic).
-  - Problema: el principio no está al inicio del global: está repartido en seis secciones, y no hay inventario de qué protocolo tiene skill.
-  - Objetivo: un bloque ★ corto al inicio (hecho el 24-dic) y, después, un inventario completo de protocolos y una skill por cada uno grande.
-  - Puntero: pendientes → ««Todo pasa por protocolos y todo queda registrado»…».
+- **Medir cuántas tareas acaban sin documentar en Drive** (OK de Carlos el 27-dic; queda de «Todo pasa por protocolos», cerrado el 27-dic, 21:29; puesto elegido por Claude: antes del recorte del global, que depende de este dato).
+  - Problema: solo las webs en las que Claude entra por SSH tienen un control automático que obligue a documentar; en lo demás depende de que se acuerde, y no se sabe cuánto falla.
+  - Objetivo: la cifra de los últimos 14 días, para decidir si hace falta un hook de cierre general y una skill `z4-documentar`.
+  - Puntero: pendientes → «Todo pasa por protocolos y todo queda registrado», última línea.
 - **Propuesta de Nuria: si quien puso una regla pide saltársela, ¿manda su petición?** (añadido el 24-dic, 09:3x, al final del grupo; propuesto a Carlos en tg-muriblat-copia-blog-20261223-1636).
   - Problema: con Carlos y Aida de vacaciones, la regla 6 de `z4-respuestas-clientes` (OK de Aida o Carlos a cada correo) dejó parada la justificación de Muriblat, aunque Aida había pedido enviarla a primera hora.
   - Objetivo: que Carlos decida si la regla 6 cambia y cómo.

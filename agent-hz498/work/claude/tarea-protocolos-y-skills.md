@@ -1,4 +1,4 @@
-# Tarea: todo por protocolos, inventario de protocolos y una skill por protocolo
+# Tarea (HECHA, 27-dic-2026): todo por protocolos, inventario de protocolos y una skill por protocolo
 
 Chat: «Cerebro de Zerebro - Protocolos y documentación en Z4 · 4f7acbde», https://claude.ai/code/session_01RiKWLkqPyuUu6L3Q5cDTTJ (`claude --resume 4f7acbde-6c41-5b12-8b80-4dab0a4e652e`). Fichero creado el 24-dic-2026, 15:50, tras la primera compactación. Último «Qué necesito de ti»: **[13]**.
 Protocolo de Drive: no existe (son instrucciones de Claude). Skills: `z4-apuntar-regla` (antes de cada cambio de instrucciones) y `z4-google-docs`. Detalle con cifras y enlaces: `pendientes.md` → «Todo pasa por protocolos y todo queda registrado».
@@ -49,11 +49,13 @@ Dentro: regla, inventario (títulos del Índice y de dentro de los documentos), 
 
 - 25-dic, 05:52: leídos en Ciclo de vida web (se abre con `read_doc`) preparar proyecto, CDN, servidor y stack, primer acceso, configuración, copias, revisión, comprobaciones finales, WPO, seguridad y antes de poner online; a medias dominios y dar acceso; sin leer cuentas de email, tienda, multiidioma, menús del back office y lo antiguo. En z4stack, la Opción 2 entera. No sus enlaces.
 
-## Espera a Carlos ([13])
-1. OK a crear la skill `z4-web-nueva`. Texto entero: `~/work/agent-hz498/20261224-protocolos/propuestas-13.md`.
+- 27-dic, 21:28, respuestas a [13]: «1. OK» y «2. A» (contraseñas: nunca en un correo, siempre por sheet cifrado; las plantillas no se tocan). Creada `z4-web-nueva`; hoja y CSV al día («Índice» F277 y F352; «Apartados», columna de skills en 10 documentos, sin releer los títulos); `apartados.py` junta ahora todas las skills de un documento; entrada del 27-dic en el Historial de agentes de IA (sugerencia). **Tanda de skills terminada.**
+
+## Espera a Carlos
+Nada.
 
 ## Siguiente paso exacto
-Con el OK: crear `~/.claude/skills/z4-web-nueva/SKILL.md`, `sync.sh`, hoja («Índice», columna F, y CSV): F277 «z4-baja-web (solo la baja), z4-web-nueva» y F352 añadir `z4-web-nueva`; frase en la entrada del 25-dic del Historial (quitando «Falta: crear web.»). Después, recargar «Apartados» de la hoja, de una vez. Y el recorte del global, en otro chat con relevo.
+Tarea cerrada. Lo que queda es otra tarea, en un chat nuevo: medir cuántas tareas acaban sin documentar en Drive (`pendientes.md` → «Todo pasa por protocolos…», última línea). El recorte del global va en su propio chat, en el orden que dio Carlos el 27-dic (`prioridades.md` → «Mejoras a partir de MCP y «code mode»»).
 
 ## Cuidado
 - 4 títulos dudosos (BASH, Servicio técnico, EMAILS y Fidelización de clientes): en la hoja con OK de Carlos; no mostrarlos en el chat.
