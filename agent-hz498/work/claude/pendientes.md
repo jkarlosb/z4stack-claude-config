@@ -17,6 +17,11 @@ Sesión de origen: «SiteGround Cloud 1 y 2 - Consolidar en un solo servidor · 
 - **Contraseñas a la vista en Drive (vistas el 27-dic, sin copiarlas aquí):** Migraciones web → «Migración a dinahosting» (FTP y base de datos de calcaolowcost.es y parte de la de Dinahosting) y EMAILS → «Migración con imapsync» (buzones de sellink.es y viraliza369.com). Espera el OK de Carlos para quitarlas; sin comprobar si siguen valiendo.
 - **Z4 Servers no cuadra con el panel:** 7 webs apuntadas en `c121554` y 6 en `c1102582` no salen con su nombre en las capturas del 13-dic. Sin corregir.
 
+## Inicio de sesión de Claude en agent-hz498: caduca el 2-ene-2027, 23:16 UTC (visto el 27-dic-2026, 21:40)
+Sesión de origen: «SiteGround Cloud 1 y 2 - Consolidar en un solo servidor · b7894b34», https://claude.ai/code/session_01RiKWLo3Bhc24RzhDEugexb, `claude --resume b7894b34`.
+- Dato de `claude auth status` (`loginExpiresAt`), usuario `agent`. El aviso de Claude Code dice que usarlo no mueve la fecha. Si caduca, Zerebro deja de contestar en los chats y en las tareas de Telegram. Zentralita es otro usuario (`telegram_agent`): su fecha, sin mirar.
+- **Siguiente:** Carlos renueva con `claude auth login` como `agent` antes del 2-ene (propuesto en la lista [8]). Después, comprobar la fecha nueva y si hace falta un aviso fijo.
+
 ## Sin ordenar aún: compra de dominios con IA, ruleta y blockchain (Carlos, 24-dic-2026, 14:3x)
 Sesión de origen: «Gestor de tareas pendientes · 322057bf», https://claude.ai/code/session_01RiKWLnC1Ed5UCLhzgm7pni, `claude --resume 322057bf-4783-501e-9443-c3ebf2704706`.
 - **Pide Carlos, literal:** «añade al listado, para que no se me olvide, en un bloque especial de "sin ordenar aun": * Sistema de compra de dominios con IA * Sistema de ruleta * Sistema blockchain».
