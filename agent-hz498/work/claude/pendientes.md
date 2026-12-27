@@ -25,6 +25,14 @@ Sesión de origen: «SiteGround Cloud 1 y 2 - Consolidar en un solo servidor · 
 - Zentralita es otro usuario (`telegram_agent`), con su propio inicio de sesión: su fecha, sin mirar (Claude no puede leerla).
 - **Siguiente:** Carlos mira la fecha de Zentralita y renueva los que toquen con `claude auth login`; Claude comprueba la fecha nueva. Propuesto a Carlos (lista [9]): aviso automático 5 días antes, con un vigía pequeño propio (`z4-claude-version-vigia` no encaja: solo mira versiones y avisa abriendo un chat, que no se abriría con la sesión caducada).
 
+## Formato de las respuestas: documento para compartir con cualquier IA y sacarlo del global (Carlos, 27-dic-2026, 22:5x)
+Sesión de origen: «Formato de salida de respuestas · c25f91ba», https://claude.ai/code/session_01RiKWLjSNrSZu8Kb89H7uee, `claude --resume c25f91ba-3745-51bb-be29-3f32c150cf2a`.
+- **Hecho (27-dic, 22:5x; OK de Carlos, «1. OK sí»):** bloques con letra, números solo para las preguntas y opciones en minúscula (global, J; commit ab453e1).
+- **Pide Carlos:** documento nuevo solo para el formato, «que pueda compartir con cualquier IA como contexto»; una skill con el enlace al documento, para aligerar el global, con «una descripcion que no puedas eludir»; antes, investigar la mejor forma y decirle si se equivoca.
+- **Medido (27-dic, 22:55):** skill con descripción obligatoria, 5 de 5 cargada; estilo de salida (`~/.claude/output-styles`), 5 de 5 aplicado (`claude -p`, Opus 5.6, un solo mensaje por chat; 4,33 $). Transcripts desde el 18-dic: `z4-google-docs` cargada a tiempo en 70 de 75 chats; `z4-apuntar-regla`, en 33 de 48 (recuento aproximado).
+- **Propuesto, espera a Carlos ([2] de ese chat):** documento sí; la regla, en un estilo de salida en lugar de una skill. Falta comprobar que lo cogen los chats de la app y las `tg-*`, y el reparto de la sección J.
+- **Al cerrar:** documentar en Agentes IA el cambio de letras y lo que se decida. Último «Qué necesito de ti» usado: [2].
+
 ## Sin ordenar aún: compra de dominios con IA, ruleta y blockchain (Carlos, 24-dic-2026, 14:3x)
 Sesión de origen: «Gestor de tareas pendientes · 322057bf», https://claude.ai/code/session_01RiKWLnC1Ed5UCLhzgm7pni, `claude --resume 322057bf-4783-501e-9443-c3ebf2704706`.
 - **Pide Carlos, literal:** «añade al listado, para que no se me olvide, en un bloque especial de "sin ordenar aun": * Sistema de compra de dominios con IA * Sistema de ruleta * Sistema blockchain».
