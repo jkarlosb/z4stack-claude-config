@@ -1,6 +1,6 @@
 # Tarea: que `z4-gdocs-entrada.py` envíe él mismo a Google Docs
 - Chat: «Google Docs script - Que envíe él mismo las entradas · 92aa80b5», https://claude.ai/code/session_01RiKWLjwzZvd5xPCex42U6B, `claude --resume 92aa80b5-6ae3-5d2e-aa53-6aa7a364ae6b`
-- Creado el 27-dic-2026, 21:41. Último «Qué necesito de ti» usado: [3].
+- Creado el 27-dic-2026, 21:41. Último «Qué necesito de ti» usado: [4].
 - Protocolo de Drive: no existe (herramienta interna). Skills: `z4-google-docs`, `z4-probar-scripts`.
 
 ## Objetivo
@@ -36,7 +36,13 @@ Piloto con la cuenta de servicio aprobado el 15-dic, con la «puerta» antes; do
 - Hasta entonces, las entradas se envían como siempre (lote en la llamada). No poner `z4_entrada`.
 
 ## Siguiente paso exacto
-Esperar la respuesta de Carlos a qn3 (esperar a una versión que lo corrija, recomendado, o que el hook apruebe sus lotes). Con una versión 2.1.353 o posterior en marcha: repetir la llamada con la entrada corta y la larga.
+Esperar la respuesta de Carlos a qn4: que el hook apruebe sus lotes solo en los documentos de una lista de root (recomendado), o retirarlo. **Esperar a otra versión ya no es la vía.**
+
+## Prueba con la 2.1.358 (27-dic, 23:07-23:08; Carlos: «instala la nueva versión, no?»)
+- `claude install 2.1.358` (solo usuario agent; ni Zentralita ni los chats abiertos). El actualizador volvió solo a la 2.1.352 en menos de 2 min, por el canal «stable». No hay nada que deshacer.
+- `claude -p`, entrada corta (15 peticiones): entró a la primera; quedó bien en el documento.
+- Sesión interactiva, entrada larga (288 peticiones): **rechazada** con el mismo mensaje, y «too long to quote». Sin separar si decide el tamaño o el tipo de sesión.
+- Error mío: dije que la opción de cambiar de versión afectaba a todas las sesiones y a Zentralita sin comprobarlo.
 
 ## Pasos de antes (hecha la instalación)
 Carlos instala (copia congelada en `/usr/local/sbin/z4/gdocs-20261227/`). Después: comprobar `cmp` con el commit, probar en un documento de prueba (llamada con `z4_entrada`, ver si llega el lote y si el modo auto la rechaza), y luego la skill `z4-google-docs` (con OK), Agentes IA y quitar «Pendiente» de la skill.
