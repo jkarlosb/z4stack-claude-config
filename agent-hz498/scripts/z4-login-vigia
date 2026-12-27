@@ -1,0 +1,104 @@
+#!/bin/bash
+# z4-login-vigia — avisa por Telegram antes de que caduque el inicio de sesión de Claude en agent-hz498.
+# Corre como agent, sin root, sin claves y sin IA: sigue avisando aunque la sesión ya haya caducado. No borra nada.
+#
+# Por qué (OK de Carlos, 27-dic-2026): cada inicio de sesión dura unas 4 semanas y usarlo no lo alarga. Si caduca, los
+# chats de la app se desconectan. Se vio por casualidad 3 días antes.
+#
+# Qué mira, una vez al día: la PRIMERA de las dos fechas de «Sign-in ends: between A and B» (desde A puede caducar).
+#   - agent (Zerebro): claude auth status --text.
+#   - telegram_agent (Zentralita): agent no puede leer su sesión; la fecha A va a mano en $DIR/fecha-telegram_agent
+#     (AAAA-MM-DD). Al renovarla, Carlos la pasa por el chat y Claude la cambia ahí.
+# Avisa una vez a los 5 días y otra a los 2, en el General del grupo del equipo con mención a Carlos. Si la fecha cambia
+# (renovado), empieza de nuevo. Si lleva 2 días sin poder leer una fecha, también avisa, una vez.
+#
+# Uso: z4-login-vigia [--prueba]   (--prueba: dice qué ve y qué enviaría; no envía ni guarda nada)
+# Estado (~/.local/state/z4-login-vigia): avisado-<usuario> («fecha nivel»), fallo-<usuario> (desde cuándo falla;
+#   vacío = no falla), fallo-avisado-<usuario>. Registro: journalctl --user -u z4-login-vigia
+# Instalar: install -m 755 z4-login-vigia ~/.local/bin/ ; install -m 644 z4-login-vigia.{service,timer} ~/.config/systemd/user/ ;
+#   systemctl --user daemon-reload && systemctl --user enable --now z4-login-vigia.timer
+# Parar: systemctl --user disable --now z4-login-vigia.timer (para quitarlo del todo, borrar además esos tres ficheros y el estado)
+set -euo pipefail
+
+DIR=${Z4_LOGIN_ESTADO:-$HOME/.local/state/z4-login-vigia}
+BANDEJA=${Z4_LOGIN_BANDEJA:-/srv/z4-bandeja}
+CLAUDE=${Z4_LOGIN_CLAUDE:-$HOME/.local/bin/claude}
+FICHA=20261227-2315-login-claude
+GRUPO=-1005910514077   # grupo del equipo; sin thread_id = General
+FALLO_H=47
+PRUEBA=0
+
+hoy() { date +%F; }
+manda() { sudo -n -u tg_puerta /usr/local/bin/z4-telegram-enviar "$1" "$2"; }
+
+envia() {
+  local ficha=$BANDEJA/$FICHA.md f
+  if [ "$PRUEBA" = 1 ]; then printf 'ENVIARÍA:\n%s\n' "$1"; return 0; fi
+  f=$BANDEJA/$FICHA-aviso-$(date +%Y%m%d-%H%M%S)-$2.md
+  if [ ! -e "$ficha" ]; then
+    printf -- '---\nchat_id: %s\npide: vigía del inicio de sesión de Claude (automático, z4-login-vigia)\n---\n\n## Qué pide\nFicha fija para los avisos de z4-login-vigia. No es una tarea: no abre sesión.\n' "$GRUPO" > "$ficha"
+    chmod 664 "$ficha"
+  fi
+  printf '%s\n' "$1" > "$f"
+  chmod 664 "$f"
+  manda "$FICHA" "$f"
+}
+
+lee() { cat "$DIR/$1" 2>/dev/null || true; }
+apunta() { [ "$PRUEBA" = 1 ] || printf '%s\n' "$2" > "$DIR/$1"; }
+
+# Primera fecha en la que puede caducar. Falla si no hay fecha o no es válida.
+fecha_de() {
+  local f
+  if [ "$1" = agent ]; then
+    f=$(timeout 60 "$CLAUDE" auth status --text 2>/dev/null | grep -i '^ *Sign-in ends' | grep -oE '[0-9]{4}-[0-9]{2}-[0-9]{2}' | head -1) || return 1
+  else
+    f=$(head -1 "$DIR/fecha-$1" 2>/dev/null) || return 1
+  fi
+  [[ $f =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]] && date -d "$f" +%F 2>/dev/null
+}
+
+revisa() {   # USUARIO NOMBRE ORDEN
+  local u=$1 nombre=$2 orden=$3 f dias nivel previo desde plazo
+  if ! f=$(fecha_de "$u"); then
+    echo "$u: no se puede leer la fecha"
+    desde=$(lee "fallo-$u")
+    if [ -z "$desde" ]; then
+      apunta "fallo-$u" "$(date +%s)"
+    elif [ -z "$(lee "fallo-avisado-$u")" ] && [ $(( $(date +%s) - desde )) -ge $((FALLO_H * 3600)) ]; then
+      envia "⚠️ @carlosbernardez Llevo 2 días sin poder leer cuándo caduca el inicio de sesión de Claude de $nombre en agent-hz498. Puede que ya haya caducado. Para renovarlo: ssh agent-hz498 y después
+
+$orden" "$u" || return 1
+      apunta "fallo-avisado-$u" 1
+    fi
+    return 0
+  fi
+  if [ -n "$(lee "fallo-$u")" ]; then apunta "fallo-$u" ""; apunta "fallo-avisado-$u" ""; fi
+  dias=$(( ($(date -u -d "$f" +%s) - $(date -u -d "$(hoy)" +%s)) / 86400 ))
+  echo "$u: puede caducar desde el $f (faltan $dias días)"
+  if [ "$dias" -le 2 ]; then nivel=2; elif [ "$dias" -le 5 ]; then nivel=5; else return 0; fi
+  previo=$(lee "avisado-$u")
+  if [ "$previo" = "$f $nivel" ] || [ "$previo" = "$f 2" ]; then return 0; fi
+  if [ "$dias" -gt 1 ]; then plazo="desde el $(date -d "$f" +%d/%m), dentro de $dias días"
+  elif [ "$dias" -eq 1 ]; then plazo="desde mañana"
+  else plazo="en cualquier momento (desde el $(date -d "$f" +%d/%m))"; fi
+  envia "🔑 @carlosbernardez El inicio de sesión de Claude de $nombre en agent-hz498 puede caducar $plazo. Si caduca, deja de contestar. Para renovarlo, cuando no haya tareas en marcha: ssh agent-hz498 y después
+
+$orden
+
+El código, si lo pide, va en esa terminal, nunca en Telegram." "$u" || return 1
+  apunta "avisado-$u" "$f $nivel"
+}
+
+principal() {
+  local mal=0
+  case "${1:-}" in --prueba) PRUEBA=1 ;; "") ;; *) echo "Uso: z4-login-vigia [--prueba]" >&2; return 2 ;; esac
+  mkdir -p "$DIR"
+  revisa agent Zerebro "sudo -u agent -H bash -lc 'cd ~ && claude auth login'" || mal=1
+  revisa telegram_agent Zentralita "sudo -u telegram_agent -H bash -lc 'cd ~ && claude auth login'
+
+Después, pásale a Zerebro la fecha nueva: sudo -u telegram_agent -H bash -lc 'cd ~ && claude auth status --text' | grep -i ends" || mal=1
+  return "$mal"
+}
+
+if [ "${BASH_SOURCE[0]}" = "$0" ]; then principal "$@"; fi

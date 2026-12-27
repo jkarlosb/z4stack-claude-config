@@ -1,0 +1,8 @@
+# Una pasada de z4-login-vigia. Ver la cabecera del script.
+[Unit]
+Description=Z4: ¿caduca pronto el inicio de sesión de Claude?
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/bin/z4-login-vigia
+TimeoutStartSec=5min

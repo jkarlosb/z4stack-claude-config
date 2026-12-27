@@ -1,0 +1,11 @@
+# Una vez al día a las 10:12, hora del servidor (Madrid). Persistent: si estaba apagado, mira al arrancar.
+[Unit]
+Description=Z4: caducidad del inicio de sesión de Claude, cada día
+
+[Timer]
+OnCalendar=*-*-* 10:12:00
+AccuracySec=1min
+Persistent=true
+
+[Install]
+WantedBy=timers.target
