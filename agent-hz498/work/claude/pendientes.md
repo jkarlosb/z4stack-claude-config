@@ -2,6 +2,15 @@
 
 Plan completo: `staging-hz499/.claude/pendientes.md` → «Alta de `agent-hz498`…» → «6-dic, 03:40» (vía libre de Carlos, pasos 6-9). Aquí, solo lo abierto (limpieza del 14-dic: lo cerrado está en los historiales que se nombran en cada bloque).
 
+## SiteGround: ¿pagar dos Cloud o pasar las webs del 2 al 1? (Carlos, 27-dic-2026, 19:4x) — ESPERA SU DECISIÓN Y LAS FACTURAS
+Sesión de origen: «SiteGround Cloud 1 y 2 - Consolidar en un solo servidor · b7894b34», https://claude.ai/code/session_01RiKWLo3Bhc24RzhDEugexb, `claude --resume b7894b34`.
+- **Pide Carlos, literal:** «si tiene sentido pagar dos servers o es mejro migrar las del 2 al 1 y dejar de pagar el 2. Busca info, precios, facturas y si no tinees me las pides y te las adjunto».
+- **Coste (calculado, sin factura):** Cloud 1, 148 €/mes; Cloud 2, 112 €/mes; sin IVA. Tarifa: 80 € base (4 CPU, 8 GB, 40 GB), 8 € por núcleo o GB de RAM, 4 € por 10 GB de disco; reproduce exactos los 156 y 136 € de ene-2025. Facturas: ni en Drive ni en el Gmail de z4agente@; pedidas a Carlos.
+- **Datos (panel, 13-dic, 24 h):** Cloud 2, 12 sitios, 11.142 s de CPU, el 88 % de equipate77.com; sin ella, 1.317 s, un 1 % de lo visible del Cloud 1 (126.175 s, 16 de 21 sitios). En el Cloud 1, cornersalud.com y doncopion.es son el 49 % de lo visible.
+- **Recomendado (estructural, decide Carlos):** quedarse con uno, pero el último paso: primero salen Corner Salud y doncopion.es del Cloud 1 (sus dos bloques «Migrar…»), después se limpia el Cloud 2 (equipate77, copias, 5 `nuriad2x.sg-host.com` sin identificar), se pasa el resto al 1 y se cancela antes de un día 28. El disco de SiteGround no se puede reducir.
+- **Ojo al mover:** muriblat.com tiene DNS y correo (info@, no-reply@) en el Cloud 2 desde el 23-dic.
+- **Z4 Servers no cuadra con el panel:** 7 webs apuntadas en `c121554` y 6 en `c1102582` no salen con su nombre en las capturas del 13-dic. Sin corregir.
+
 ## Metodología para colaboradores nuevos: trabajan en staging y Maka o Carlos lo pasan a producción (Carlos, 27-dic-2026, 19:2x) — FALTA DOCUMENTARLA EN DRIVE
 Sesión de origen: «Colaboradores - Documentación de metodología staging-producción · 60d90ab6», https://claude.ai/code/session_01RiKWLkxmyKwm7BQ1BpMzzx, `claude --resume 60d90ab6-8376-5fbe-b816-7bcd9f087194`.
 - **Carlos, literal:** «Necesitamos encontrar alguien que haga estas cosas en staging, y luego yo o Maka revisamos bien y pasamos a prod. Las chicas ya están buscando gente. Pero es importante que no se me olvide esta metodología. La clave son stagings rápidos, y obligar al desarrollador a hacerlo en staging y documentar cómo se lleva a producción, para luego llevarlo Maka o yo. Da igual que sea PR o una web poco importante.»
