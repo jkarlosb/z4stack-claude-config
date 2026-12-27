@@ -76,6 +76,7 @@ Por qué juntos: la misma unidad y las mismas cuentas.
   - Problema: las credenciales que suben las copias están en las webs y en sus servidores, y valen para toda la unidad: una web infectada podría leer o borrar las copias de todas.
   - Objetivo: una estrategia para que ninguna web pueda leer ni borrar copias, y decidir si staging-hz499 es el sitio desde el que subirlas.
   - Puntero: pendientes → «Copias de las webs a Drive: que una web infectada no pueda tocarlas».
+  - Incluye, para otro momento (Carlos, 27-dic): que las copias que Claude sube a mano salgan de agent-hz498 y no pasen por staging-hz499.
 - **Limpieza y rotación.**
   - Problema: la unidad «Backups webs» tiene ocupados 11 de 12 TB (dato de Carlos, 20-dic) y todavía no se rota nada. Además, hay webs activas sin copia reciente.
   - Objetivo: aplicar la regla de retención que ya está aprobada, para liberar espacio sin perder la última copia buena de cada web, y que toda web activa suba copia.
