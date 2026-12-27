@@ -1,0 +1,26 @@
+# Ficha: muriblat.com
+<!-- z4-ficha (lo leen los hooks)
+nombres: muriblat.com, muriblat.z4st.com, muriblat
+ssh: z4-muriblat-z4st-com-hz509
+-->
+Cómo está la web HOY. El historial vive en Drive y aquí solo se enlaza. Cada dato lleva la fecha en que se comprobó. Sin contraseñas ni tokens.
+
+**Revisada:** 27-dic-2026, 20:46 (documentación, desde fuera y por dentro en solo lectura).
+
+## Qué es
+- Web nueva de Muriblat (contacto: Tamy). Kit Digital: sitio web y presencia avanzada. **Es la web REAL**, aunque en el panel de SiteGround saliera como «muriblat.z4st.com» (cambio de dominio principal, 10 al 14-dic-2026).
+- La antigua, muriblat.es, está en otro servidor (35.181.65.149), no en SiteGround (23-dic).
+
+## Documentos
+- [Muriblat](https://docs.google.com/document/d/1V4DUz_Pxl7An0S5FFyN8jM5j499uQhdqqCyneV11PVY/edit) (ficha técnica e historial)
+
+## Servidor y acceso
+- SiteGround Cloud 2 (`c1102582.sgvps.net`, 34.175.84.82). Pasa al Cloud 1 antes del 23-ene-2027: `~/work/.claude/tarea-siteground-cloud2.md`.
+- Entrada: principal `web-sg-todas` de la CA, llave `z4-siteground-ca`.
+- Dominio en OVH; **DNS y correo en SiteGround**: buzones info@ y no-reply@ (23-dic-2026). Al mover la web hay que mover también los dos.
+
+- WordPress 7.2, PHP 8.2.37; 854 MB de web y 129 MB de base de datos (27-dic).
+
+## Qué no tocar
+- Producción: nada que cambie sin OK de Carlos. Justificación del Kit Digital enviada a Tamy el 24-dic, sin firmar: la web tiene que seguir en línea.
+- A la clienta no se le escribe sin el OK de Aida o de Carlos.

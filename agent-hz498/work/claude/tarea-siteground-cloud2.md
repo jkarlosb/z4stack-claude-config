@@ -21,11 +21,17 @@ Cloud 2 (`c1102582.sgvps.net`, 34.175.84.82) vacío y cancelado **antes del cobr
 - 27-dic, 20:30: visto qué sirve el Cloud 2 para sus 12 sitios (petición directa a 34.175.84.82): equipate77, clubagencias («Web en mantenimiento»), muriblat y yesosrubio.com, la web real; yesosrubio.myz4.com y alavelayachting.z4st.com, mantenimiento; alavelayachting.es, WordPress vacío («My WordPress», creado el 20-abr-2026, 11:53); nuriad23 «Plugins», 24 Dolibarr, 25 en construcción, 26 vhost por defecto, 28 sin título.
 - Leídos: PDF de Alavela entero; de los historiales de Alavela y Yesos Rubio, los apartados de dominio, hosting, kit y las entradas de 2026 (no enteros); entero, «Presencia Avanzada» de Alavela. Sin acceso: ficha comercial de Nikolay (1nuElYuV…), subsanación (1Wxzixc-…), pago de la Fase I (13c9ZLGY…) y los tres del kit de Yesos (18ikvbr2…, 15H7_L2V…, 1TR3yZF3…).
 
+- 27-dic, 20:41-20:46: **inventario por dentro, solo lectura** (certificado `web-sg-todas` de 20:38 a 21:09; Carlos: «entres en todas las webs que necesites»). Salidas en `~/work/agent-hz498/20261227-cloud2/`; resumen en las 6 fichas de `~/work/fichas/.claude/`.
+  - **Tamaño real a mover:** equipate77 9,2 GB + 0,95 de BD; clubagencias 1,3 + 0,66; muriblat 0,85 + 0,13; si se añaden, yesosrubio.com 0,98 + 0,18 y cubicaje 0,68 + 0,02. Sin contar buzones. Cloud 1: 47 GB libres de 183 (75 %). El resto de cada cuenta son copias de UpdraftPlus apartadas el 16-dic (clubagencias 6,8 GB, equipate77 1, muriblat 0,3, yesos 2,6, staging de Alavela 2,1).
+  - **Yesos Rubio:** la web se usa (visitas y formularios hasta el 26-dic); el cubicaje, nunca (0 pedidos, rutas y vehículos).
+  - **Alavela:** el staging no tiene nada posterior a la copia del 14-jul; la .com, más nueva.
+  - **clubagencias:** el usuario «Pedro» entró el 22-dic-2026. DNS: equipate77 y clubagencias en Cloudflare; muriblat en ns1/ns2.siteground.net.
+
 ## Siguiente paso exacto
 1. Esperar las respuestas del tema 1454 y, con ellas, proponer a Carlos qué se hace con cada web. Si no aclaran el kit, pedirle acceso a los documentos de arriba.
-2. Con la firma, inventario en solo lectura.
+2. Capturas que se piden a Carlos (lista [4]): cuentas de correo de alavelayachting.es y de equipate77 en Site Tools.
 3. Leer entero [Migraciones web](https://docs.google.com/document/d/1nTrFYUfn0PGmAVBxnqNR_J7pSmQ5MigSsD1-cvWYsRk); inventario; plan por web con vuelta atrás y OK.
 4. Al final: documentar en el [historial de SiteGround](https://docs.google.com/document/d/17m6if4ig2iqf9c7M8gk8w6tXaq5hDlu8BRfV4TiwcTI/edit) y en el de cada web; Z4 Servers.
 
 ## Espera a Carlos
-- Firma `web-sg-todas +30m` para el inventario (lista [2], punto 4).
+- Lista [4], 27-dic: (1) mover también yesosrubio.com y el cubicaje al Cloud 1 si Nuria no dice lo contrario; (2) dos capturas de cuentas de correo (alavelayachting.es y equipate77).
