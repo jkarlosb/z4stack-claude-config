@@ -27,3 +27,6 @@ description: Registro y cierre de un incidente en la web de un cliente (caída, 
   2. Después, **el detalle técnico**: cronología con horas, causa (lo comprobado separado de lo deducido; p. ej. «se recuperó sola antes de las reglas»), qué se cambió y cómo se deshace, capturas insertadas en la propia entrada (sección N), lo pendiente y el «Resumen» final.
   3. **Aviso al equipo por Telegram** con el enlace a la entrada, en dos o tres líneas sin jerga (`.claude/telegram.md` de agent-hz498).
   4. **Guardar el estado** (sección P): el siguiente paso en los pendientes y `sync.sh`. Chat nuevo, con su primer mensaje, solo si lo que sigue es otra tarea (desde el 19-dic-2026; antes, siempre relevo y cerrar la sesión).
+
+## Pendiente
+- **Próxima caída del Cloud 1 de SiteGround (c121554): recordar a Carlos, en el primer mensaje,** las recomendaciones de SiteGround que dejó para más adelante: Standard PHP en vez de UltraFast y Auto-Scale o más CPU y RAM (Carlos, 27-dic-2026: «no las vamos a hacer por el momento. Si se cae de nuevo recuérdamelo»). Detalle: pendientes de agent-hz498 → «Caída del Cloud 1 de SiteGround del 24-dic» e [Historial de SiteGround, entrada del 27 dic](https://docs.google.com/document/d/17m6if4ig2iqf9c7M8gk8w6tXaq5hDlu8BRfV4TiwcTI/edit?tab=t.0#heading=h.xr7cmboqj7pl). Se quita cuando se le haya recordado.
