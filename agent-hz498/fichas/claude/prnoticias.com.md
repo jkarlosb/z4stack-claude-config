@@ -33,6 +33,7 @@ Cómo está la web HOY. El historial, los hardcodeos y los pasos de mantenimient
 
 ## Staging
 - `staging-hz499`, VPS de OVH con 4 CPU y 8 GB. Alias `staging-hz499`, `-web` y `-root`. Los contenedores no pueden enviar correo. No es una copia exacta de producción.
+- **Contenedores parados desde el 27-dic, 20:15:** solo se encienden para usar la web (con root y firma; órdenes en `~/work/staging-hz499/CLAUDE.md`, regla 8).
 - También pasan por él las subidas de copias a Drive de otras webs.
 
 ## Formularios, correo y medición

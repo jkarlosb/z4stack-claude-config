@@ -38,6 +38,7 @@ Staging de prnoticias.com (nombre clave **`staging-hz499`**; lo identifica tambi
    - `rm -rf` fuera de `testweb/screenshots/`.
 6. **Secretos:** no imprimas `rclone.conf`, el `.env` completo ni la clave de PageSpeed.
 7. **Guardar el estado:** sección P del global. Aquí solo reglas y un Estado corto; respaldo en `claude-config` (`agent-hz498/staging-hz499/`) con `sync.sh`.
+8. **Contenedores parados salvo cuando se use la web** (Carlos, 27-dic-2026). Antes de usarla: `docker start db ocache web server`; al terminar, `docker stop -t 120` de `server`, `web`, `ocache` y, al final, `db`. Los dos, con root y firma de Carlos.
 
 ## Estado (14-dic-2026)
 - **Pendientes:** `.claude/pendientes.md`. Léelo al empezar una tarea nueva o cuando Carlos diga «Lee el Estado».

@@ -63,13 +63,6 @@ Sesión de origen: tarea de Telegram `20261217-0734-correo-pr`, https://claude.a
 - **Mejoras sin pedir del stack de correo** (solo si se piden): pasar `send-email.sh` y `check-certs.sh` a `curl` con la credencial de `/etc/z4/alertas-smtp.conf` (hay que reconstruir las imágenes, que no traen `curl`); la espera al montaje de Drive en `do-backup.sh` hace 1 reintento en vez de 10 (el contador empieza en 10); `check-certs.sh` no avisa si `certbot` falla o devuelve varios certificados; nada avisa si `backups` se cae (healthchecks.io lo cubriría).
 - Bots (SQLi en `?amp=`, paginación profunda) → bloquear en Cloudflare. `user_hit_count` (ManageWP) y `_eael_post_view_count` escriben en cada visita.
 
-## Contenedores parados salvo cuando se use la web (Carlos, 27-dic-2026)
-Apuntado el 27-dic, 19:56; chat «Seguridad de uploads a Drive · be0590a7», https://claude.ai/code/session_01RiKWLjDRykxnYvCmw9uceN, `claude --resume be0590a7-f196-5e12-8aa9-be5de56d2ffe`.
-- **Pide Carlos:** «para los contenedores de staging. Solo los necesitamos activos cuando vayamos a usar la web».
-- **Espera la firma `root-staging`.** En marcha hoy: 4 (por el compose, `server`, `web`, `ocache` y `db`), todos `unless-stopped`: parados con `docker stop` siguen parados tras un reinicio. Orden: `docker ps` antes; `docker stop -t 120` de `server`, `web`, `ocache` y, al final, `db` (MySQL con 2 GB de buffer: más margen que los 10 s por defecto); `docker ps -a` después. Deshacer: `docker start db ocache web server`.
-- Parados no funcionan la web de staging, `z4-wp` ni `z4-wp-copia`; `z4-drive.sh` sí (usa su propio contenedor).
-- **Después:** ficha de prnoticias.com (apartado Staging), doc del servidor de staging y, con OK de Carlos, la regla en `staging-hz499/CLAUDE.md`.
-
 ## `z4-evidencias.sh` y `z4-drive.sh`
 - v11 (cambios 1–20 y A–G) probada en las dos fases y con commit (hechos).
 - **Cambios aprobados el 23-nov para después del mantenimiento de producción** (proponer cada uno con diff numerado, esperar el «sí», probar en staging, commit y pull en prod; documentarlos en el [doc de `z4-evidencias.sh`](https://docs.google.com/document/d/1J34OePEoH2tUfTZE8YTCFBBwrcbWJFG2/edit)):
