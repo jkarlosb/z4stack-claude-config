@@ -2,13 +2,16 @@
 
 Plan completo: `staging-hz499/.claude/pendientes.md` → «Alta de `agent-hz498`…» → «6-dic, 03:40» (vía libre de Carlos, pasos 6-9). Aquí, solo lo abierto (limpieza del 14-dic: lo cerrado está en los historiales que se nombran en cada bloque).
 
-## SiteGround: ¿pagar dos Cloud o pasar las webs del 2 al 1? (Carlos, 27-dic-2026, 19:4x) — ESPERA SU DECISIÓN Y LAS FACTURAS
+## SiteGround: pasar las webs del Cloud 2 al 1 y cancelar el 2 (Carlos, 27-dic-2026, 19:4x; decidido el 27-dic, 20:0x) — ANTES DEL COBRO DEL 23-ENE-2027
 Sesión de origen: «SiteGround Cloud 1 y 2 - Consolidar en un solo servidor · b7894b34», https://claude.ai/code/session_01RiKWLo3Bhc24RzhDEugexb, `claude --resume b7894b34`.
-- **Pide Carlos, literal:** «si tiene sentido pagar dos servers o es mejro migrar las del 2 al 1 y dejar de pagar el 2. Busca info, precios, facturas y si no tinees me las pides y te las adjunto».
-- **Coste (calculado, sin factura):** Cloud 1, 148 €/mes; Cloud 2, 112 €/mes; sin IVA. Tarifa: 80 € base (4 CPU, 8 GB, 40 GB), 8 € por núcleo o GB de RAM, 4 € por 10 GB de disco; reproduce exactos los 156 y 136 € de ene-2025. Facturas: ni en Drive ni en el Gmail de z4agente@; pedidas a Carlos.
-- **Datos (panel, 13-dic, 24 h):** Cloud 2, 12 sitios, 11.142 s de CPU, el 88 % de equipate77.com; sin ella, 1.317 s, un 1 % de lo visible del Cloud 1 (126.175 s, 16 de 21 sitios). En el Cloud 1, cornersalud.com y doncopion.es son el 49 % de lo visible.
-- **Recomendado (estructural, decide Carlos):** quedarse con uno, pero el último paso: primero salen Corner Salud y doncopion.es del Cloud 1 (sus dos bloques «Migrar…»), después se limpia el Cloud 2 (equipate77, copias, 5 `nuriad2x.sg-host.com` sin identificar), se pasa el resto al 1 y se cancela antes de un día 28. El disco de SiteGround no se puede reducir.
-- **Ojo al mover:** muriblat.com tiene DNS y correo (info@, no-reply@) en el Cloud 2 desde el 23-dic.
+- **Decide Carlos, literal:** «Quiero pasarlas ya porque son pocas y no me importan»; equipate77: «Muevela, no quiero perder dinero»; las nuriad: «Son basura»; Yesos Rubio: «hay que preguntar porque lo mismo no siguen»; Corner Salud: «te lo diré yo cuando pueda, así que olvídate ahora» (no volver a preguntarlo).
+- **Coste (facturas 5000782 del 4-dic y 5030142 del 23-dic):** Cloud 1, 148 € + IVA = 179,08 €; Cloud 2, 112 € + IVA = 135,52 €. Al cancelar el 2: 148 €/mes, ahorro 112 €/mes (1.344 €/año), sin IVA. +8 €/mes por cada GB de RAM, si hiciera falta.
+- **Fechas:** se cobra 5 días antes de vencer. Cloud 2: cobrado el 23-dic, siguiente el 23-ene. Cloud 1: siguiente el 4-ene. Cancelar el 2 antes del 23-ene.
+- **Se mueven:** equipate77.com (correo en SiteGround), clubagencias.com (correo en IONOS), muriblat.com (DNS y correo en SiteGround). **OJO: en la captura del 13-dic sale como «muriblat.z4st.com», pero es la web REAL de la clienta** (Nuria cambió el dominio principal, 10 al 14-dic): no borrar.
+- **Por preguntar:** yesosrubio.com y yesosrubio.myz4.com (cubicaje). Webs dice «YA NO ES CLIENTE»; la web está en línea, correo en Google.
+- **Propuesto borrar, con copia antes en Drive (espera OK):** alavelayachting.z4st.com (staging), alavelayachting.es (antigua; el dominio apunta a otro servidor), nuriad23 (FacturaScripts, abre «Plugins» sin contraseña), nuriad24 (Dolibarr 19.0.3), nuriad25 (vacía), nuriad26 (sin DNS), nuriad28 (hubmarine.es, baja en jun-2025).
+- **Disco:** entran unos 32 GB tal cual, unos 19 sin copias viejas; el Cloud 1 tenía 46 GB libres el 16-dic. No hace falta ampliar. El SSD no se puede reducir después.
+- **Siguiente:** OK de Carlos al borrado y su firma `web-sg-todas`; leer entero el protocolo Migraciones web; inventario y plan. Orden propuesto: equipate77, clubagencias y, la última, muriblat.
 - **Z4 Servers no cuadra con el panel:** 7 webs apuntadas en `c121554` y 6 en `c1102582` no salen con su nombre en las capturas del 13-dic. Sin corregir.
 
 ## Metodología para colaboradores nuevos: trabajan en staging y Maka o Carlos lo pasan a producción (Carlos, 27-dic-2026, 19:2x) — FALTA DOCUMENTARLA EN DRIVE
