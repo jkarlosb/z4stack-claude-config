@@ -94,8 +94,8 @@ Por qué juntos: es el mismo riesgo (si cae el servidor de Claude, se pierde tod
 - Puntero: pendientes → «Copia de seguridad automática de la documentación de Drive».
 
 ## 5 bis. Zecretario y Asana (Carlos, 21-dic: «Ponlo por las de arriba, creo que es prioritario»; el puesto exacto lo he elegido yo, por confirmar)
-- Problema: Carlos tiene una lista interminable de tareas en Asana, de empresa y personales, y ningún agente trabaja para él. En pausa hasta que tenga un hueco.
-- Objetivo: ordenar primero su Asana sin agentes y después probar dos semanas a Zecretario, su asistente privado, que solo propone.
+- Problema: Carlos tiene una lista interminable de tareas en Asana, de empresa y personales, y ningún agente trabaja para él. Retomado el 27-dic en su chat.
+- Objetivo: decidir cómo se implementa Zecretario, su asistente privado, que solo propone, y que le ayude ya a organizar Asana (Carlos, 27-dic).
 - Puntero: pendientes → «Zecretario, Asana y visión global de los agentes».
 
 ## Con fecha (lo llevan sus sesiones; puestos confirmados por Carlos el 20-dic)

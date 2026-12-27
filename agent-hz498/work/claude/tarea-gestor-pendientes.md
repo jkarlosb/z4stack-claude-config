@@ -21,6 +21,7 @@ Llevar la lista de pendientes y su orden (`.claude/prioridades.md`), apuntar lo 
 - 22-dic: línea de modelo y esfuerzo en `z4-recuperar-chat` («la última versión de Opus», no estricta).
 - 24-dic: bloque «Sin ordenar aún» en la lista (compra de dominios con IA, ruleta, blockchain); falta que Carlos diga problema, objetivo y puesto.
 - 24-dic: reabierta la tarea del correo de Dinahosting con el OK de Carlos (qn19); vigía de soporte@ corregido e instalado (2354a05). Falta que Carlos escriba «cierra» en su tema de Telegram.
+- 27-dic: Carlos retoma Zecretario y Asana en su chat del 21-dic (0c57475d, seguía abierto); enlace pasado.
 
 ## Siguiente paso
 Ninguno en marcha: esperar lo que pida Carlos.
