@@ -36,7 +36,10 @@ del PNG / ancho del PNG). El PNG tiene que estar compartido como «cualquiera co
 
 Uso:
   z4-gdocs-entrada.py ENTRADA.md --doc ID --at INDICE --revision REV --sesion "TÍTULO|URL|ID"
-                      [--tab t.0] [--editar] [--img 1=ID:ALTO_PT ...] [--fecha AAAA-MM-DD [--fecha-futura]] > args.json
+                      [--tab t.0] [--editar] [--img 1=ID:ALTO_PT ...] [--fecha AAAA-MM-DD [--fecha-futura]]
+                      [--hora-futura] > args.json
+Se para si el texto trae una hora de hoy que aún no ha llegado (OK de Carlos, 20-dic-2026), con la fecha
+delante en la misma línea (¤ cuenta como --fecha); --hora-futura lo permite, solo para un plazo.
 --at es el índice donde empieza el párrafo delante del cual va la entrada (p. ej. el startIndex
 del H2 más reciente del historial, sacado con docs_index.py outline). La salida es el JSON con
 documentId, requests y writeControl para pasar tal cual a update_doc.
@@ -276,6 +279,8 @@ def main():
                     help="fecha del chip que sustituye a ¤ (por defecto, hoy en Madrid; nunca futura)")
     ap.add_argument("--fecha-futura", action="store_true",
                     help="permite un --fecha posterior a hoy (solo para un plazo, nunca para un hecho)")
+    ap.add_argument("--hora-futura", action="store_true",
+                    help="permite una hora de hoy que aún no ha llegado (solo para un plazo, nunca para un hecho)")
     ap.add_argument("--sesion", required=True, metavar="TÍTULO|URL|ID_LOCAL",
                     help="sesión de origen (obligatoria; CLAUDE.md global, sección O)")
     a = ap.parse_args()
@@ -303,6 +308,11 @@ def main():
     md = open(a.entrada, encoding="utf-8").read()
     for n, literal, _ in z4_fechas.futuras(md, hoy):
         print(f"Aviso: fecha futura en la línea {n} de la entrada: {literal} (¿plazo o error?)", file=sys.stderr)
+    horas = z4_fechas.horas_futuras(md.replace("¤", a.fecha))
+    if horas and not a.hora_futura:
+        sys.exit(f"Hora futura en la entrada (ahora son las {z4_fechas.ahora():%H:%M}, hora de Madrid). Las horas salen "
+                 "de `date`; si es un plazo, añade --hora-futura:\n"
+                 + "\n".join(f"  línea {n}, {literal}: {linea.strip()[:160]}" for n, literal, linea in horas))
     sys.stdout.reconfigure(encoding="utf-8")  # algunos servidores tienen locale ISO-8859-1
     json.dump(construye(md, a.doc, a.at, a.revision, a.tab, sesion, a.editar, imgs, a.fecha), sys.stdout, ensure_ascii=False)
     print()
