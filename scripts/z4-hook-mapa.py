@@ -6,10 +6,14 @@ contesté sobre MCP sin ver que pendientes.md ya tenía el criterio del 8-dic y 
 
 Si la respuesta recomienda algo (la etiqueta obligatoria «Tipo: reversible» o «Tipo: estructural») y en este chat no
 se ha usado z4-cerebro-donde.py con un tema, devuelve la respuesta. UNA vez por chat: si ya avisó, calla.
+
+Y si recomienda y no lleva la línea «Sin comprobar:», la devuelve también, cada vez (OK de Carlos, 28-dic-2026): tercer
+«dato sin comprobar contado como seguro» en cuatro días; el 27-dic puse como pega de una opción que cambiar de versión
+de Claude Code tocaba todas las sesiones y Zentralita, sin mirarlo, y era falso.
 - `stop_hook_active`: deja terminar siempre; no puede entrar en bucle.
 - Solo para el usuario `agent` (Zerebro): Zentralita comparte la política de /etc/claude-code.
 - Si algo falla, deja terminar sin decir nada.
-Límites: no sabe si el tema buscado era el bueno; no ve una recomendación sin etiqueta; el buscador no mira Drive.
+Límites: no sabe si la línea «Sin comprobar:» es verdad ni si está completa; tampoco si el tema buscado era el bueno; no ve una recomendación sin etiqueta; el buscador no mira Drive.
 Instalador: agent-hz498/scripts/z4-instala-hook-mapa.sh.
 """
 import json
@@ -19,15 +23,17 @@ import re
 import sys
 
 MARCA = "z4-hook-mapa:"
+MARCA_DATOS = "z4-hook-mapa (datos):"  # distinta: que este aviso no cuente como «ya se avisó» del otro
+SIN_COMPROBAR = re.compile(r"\bsin comprobar\b[\s*_]*:", re.I)
 ETIQUETA = re.compile(r"\bTipo:[\s*_]*(?:reversible|estructural)\b", re.I)
 BUSCADO = re.compile(r"z4-cerebro-donde\.py[\"']?\s+(?:--(?:max|capa)[ =]\S+\s+)*[^\s\-|;&<>)]")
 
 
-def recomienda(t):
-    """La etiqueta, fuera de código, citas (>) y texto entre « »."""
+def limpia(t):
+    """La respuesta sin código, citas (>) ni texto entre « »."""
     t = re.sub(r"```.*?(?:```|\Z)", " ", t, flags=re.S)
     t = "\n".join(x for x in t.split("\n") if not x.lstrip().startswith(">"))
-    return bool(ETIQUETA.search(re.sub(r"`[^`\n]*`|«[^»]*»", " ", t)))
+    return re.sub(r"`[^`\n]*`|«[^»]*»", " ", t)
 
 
 def resuelto(ruta):
@@ -54,10 +60,22 @@ def resuelto(ruta):
 
 
 def revisa(d):
-    if d.get("stop_hook_active") or not recomienda(d.get("last_assistant_message") or ""):
+    t = limpia(d.get("last_assistant_message") or "")
+    if d.get("stop_hook_active") or not ETIQUETA.search(t):
         return None
-    if resuelto(d["transcript_path"]):
-        return None
+    avisos = []
+    if not SIN_COMPROBAR.search(t):
+        avisos.append(MARCA_DATOS + " recomiendas algo y falta la línea «Sin comprobar:». Repasa cada pega, ventaja, "
+                      "coste y consecuencia que has escrito, también de las opciones descartadas: ¿con qué lo has "
+                      "comprobado? Lo que se pueda mirar ahora, míralo y, si era falso, corrígelo lo primero. Después "
+                      "escribe solo la línea «**Sin comprobar:** …» con lo que quede supuesto (o «nada», si todo está "
+                      "comprobado, diciendo con qué), sin repetir la respuesta.")
+    if not resuelto(d["transcript_path"]):
+        avisos.append(aviso_mapa())
+    return "\n\n".join(avisos) or None
+
+
+def aviso_mapa():
     return (MARCA + " recomiendas algo y en este chat no has mirado si ya estaba analizado o decidido. Ejecuta "
             "`~/claude-config/scripts/z4-cerebro-donde.py <tema> <sinónimo>…` con el tema de la pregunta de Carlos (no "
             "solo los nombres propios) y lee enteras las líneas que toquen, sin cortarlas. Si algo cambia o completa la "
