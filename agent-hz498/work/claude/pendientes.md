@@ -2,6 +2,12 @@
 
 Plan completo: `staging-hz499/.claude/pendientes.md` → «Alta de `agent-hz498`…» → «6-dic, 03:40» (vía libre de Carlos, pasos 6-9). Aquí, solo lo abierto (limpieza del 14-dic: lo cerrado está en los historiales que se nombran en cada bloque).
 
+## Metodología para colaboradores nuevos: trabajan en staging y Maka o Carlos lo pasan a producción (Carlos, 27-dic-2026, 19:2x) — FALTA DOCUMENTARLA EN DRIVE
+Sesión de origen: «Colaboradores - Documentación de metodología staging-producción · 60d90ab6», https://claude.ai/code/session_01RiKWLkxmyKwm7BQ1BpMzzx, `claude --resume 60d90ab6-8376-5fbe-b816-7bcd9f087194`.
+- **Carlos, literal:** «Necesitamos encontrar alguien que haga estas cosas en staging, y luego yo o Maka revisamos bien y pasamos a prod. Las chicas ya están buscando gente. Pero es importante que no se me olvide esta metodología. La clave son stagings rápidos, y obligar al desarrollador a hacerlo en staging y documentar cómo se lleva a producción, para luego llevarlo Maka o yo. Da igual que sea PR o una web poco importante.»
+- **Preguntó dónde documentarla.** Propuesto (sin respuesta aún): el texto, en [Protocolos e instrucciones de trabajo para freelancers](https://docs.google.com/document/d/1sQ3jAc7ChAN5uTdCMNeMLG0HqzyqqqtWKYjpViFsoAw/edit) (cuelga del Índice → Dpto. RRHH → Protocolos), y enlaces desde [Cómo buscar, contratar y gestionar colaboradores](https://docs.google.com/document/d/1HBtPYG2UmWwdZ8Gd8YVYMrkwPW2OnaYDbOMM9LOdoL8/edit) y desde la regla 4 de «Reglas operativas no negociables» del [Manual operativo](https://docs.google.com/document/d/17UVYP1Zsx83epmH96uxidTJx1MHdJsIfiKD6pn03vs8/edit?tab=t.0#heading=h.1fh03evdgz6e).
+- **Bloqueo:** Claude no puede abrir los dos primeros ni [Desarrollos a medida](https://docs.google.com/document/d/1HSWka_JCQwYjcAqeB5wauCffLidp1p7pptE1dJIyzYk/edit) («Item not found»); hace falta comentador de cada archivo.
+
 ## Sin ordenar aún: compra de dominios con IA, ruleta y blockchain (Carlos, 24-dic-2026, 14:3x)
 Sesión de origen: «Gestor de tareas pendientes · 322057bf», https://claude.ai/code/session_01RiKWLnC1Ed5UCLhzgm7pni, `claude --resume 322057bf-4783-501e-9443-c3ebf2704706`.
 - **Pide Carlos, literal:** «añade al listado, para que no se me olvide, en un bloque especial de "sin ordenar aun": * Sistema de compra de dominios con IA * Sistema de ruleta * Sistema blockchain».
