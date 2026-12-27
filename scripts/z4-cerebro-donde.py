@@ -32,7 +32,9 @@ Límites: busca palabras, no ideas (prueba con varios sinónimos); no mira Drive
 instalado en otros servidores; un hook cuyo script no se puede leer sale en «No he podido leer».
 """
 import argparse
+import contextlib
 import glob
+import io
 import json
 import os
 import re
@@ -42,7 +44,8 @@ import unicodedata
 
 CASA = os.environ.get("Z4_CEREBRO_CASA") or os.path.expanduser("~")  # solo la autoprueba la cambia
 ETC = os.environ.get("Z4_CEREBRO_ETC") or "/etc/claude-code"
-ORDEN = ["global", "proyecto", "skills", "hooks", "scripts", "memoria", "estado", "zentralita"]
+# Lo ya analizado o decidido (estado), lo primero: con «| head» se perdía justo eso (27-dic-2026).
+ORDEN = ["estado", "global", "proyecto", "memoria", "hooks", "scripts", "zentralita", "skills"]
 DE_TEXTO = {"global", "proyecto", "skills", "memoria", "estado", "zentralita"}
 ANCHO = 170
 
@@ -113,57 +116,81 @@ def corto(f):
     return f.replace(CASA + os.sep, "~/")
 
 
+def por_bloques(f, hits, maximo):
+    """Agrupa las líneas por su título «## »: primero los bloques que más hablan del tema."""
+    with open(f, encoding="utf-8", errors="replace") as h:
+        titulos = [(n, l.strip("# \n")) for n, l in enumerate(h, 1) if re.match(r"##? ", l)]
+    bloques = {}
+    for n, _ in hits:
+        previos = [t for t in titulos if t[0] <= n]
+        bloques.setdefault(previos[-1] if previos else (1, "(sin título)"), []).append(n)
+    orden = sorted(bloques.items(), key=lambda b: (-len(b[1]), b[0][0]))
+    ver = orden if not maximo else orden[:maximo * 2]
+    for (_, titulo), nums in ver:
+        print("    «%s» (%d): líneas %s" % (titulo[:ANCHO], len(nums),
+                                           ", ".join(map(str, nums[:12])) + (" …" if len(nums) > 12 else "")))
+    if len(orden) > len(ver):
+        print("    … y %d bloques más (--max 0 para verlos)" % (len(orden) - len(ver)))
+    print("    Ábrelos antes de decir que algo no está analizado o decidido.")
+
+
 def buscar(temas, maximo, solo):
     rx = re.compile("|".join("(?:%s)" % plano(t) for t in temas))
     sin_leer, resumen = [], {}
     por_capa = capas_de_ficheros()
-    for capa in ORDEN:
-        if solo and capa not in solo:
-            continue
-        print("\n== %s" % capa.upper())
-        n_fich = n_lin = 0
-        if capa == "hooks":
-            hooks = hooks_instalados(sin_leer)
-            for a, evento, matcher, orden, scripts in hooks:
-                en_orden = bool(rx.search(plano(orden + " " + matcher)))
-                dentro = []
-                for s in scripts:
-                    if os.path.isfile(s):
-                        dentro += [n for n, _ in lineas_con(s, rx, sin_leer)]
-                    else:
-                        sin_leer.append("%s (script del hook %s de %s: no existe o no se ve)"
-                                        % (s, evento, os.path.basename(a)))
-                if en_orden or dentro:
+    detalle = io.StringIO()  # el resumen va delante del detalle: así no se pierde si se corta la salida
+    with contextlib.redirect_stdout(detalle):
+        for capa in ORDEN:
+            if solo and capa not in solo:
+                continue
+            print("\n== %s" % capa.upper())
+            n_fich = n_lin = 0
+            if capa == "hooks":
+                hooks = hooks_instalados(sin_leer)
+                for a, evento, matcher, orden, scripts in hooks:
+                    en_orden = bool(rx.search(plano(orden + " " + matcher)))
+                    dentro = []
+                    for s in scripts:
+                        if os.path.isfile(s):
+                            dentro += [n for n, _ in lineas_con(s, rx, sin_leer)]
+                        else:
+                            sin_leer.append("%s (script del hook %s de %s: no existe o no se ve)"
+                                            % (s, evento, os.path.basename(a)))
+                    if en_orden or dentro:
+                        n_fich += 1
+                        n_lin += len(dentro)
+                        nombre = os.path.basename(scripts[-1]) if scripts else orden[:60]
+                        print("  %s · %s [%s] · %s · %d líneas del script lo nombran%s"
+                              % (os.path.basename(a), evento, matcher[:50], nombre, len(dentro),
+                                 " · sale en la orden" if en_orden else ""))
+                print("  (%d hooks instalados en total; %d tocan el tema)" % (len(hooks), n_fich))
+            else:
+                for f in por_capa[capa]:
+                    hits = lineas_con(f, rx, sin_leer)
+                    if not hits:
+                        continue
                     n_fich += 1
-                    n_lin += len(dentro)
-                    nombre = os.path.basename(scripts[-1]) if scripts else orden[:60]
-                    print("  %s · %s [%s] · %s · %d líneas del script lo nombran%s"
-                          % (os.path.basename(a), evento, matcher[:50], nombre, len(dentro),
-                             " · sale en la orden" if en_orden else ""))
-            print("  (%d hooks instalados en total; %d tocan el tema)" % (len(hooks), n_fich))
-        else:
-            for f in por_capa[capa]:
-                hits = lineas_con(f, rx, sin_leer)
-                if not hits:
-                    continue
-                n_fich += 1
-                n_lin += len(hits)
-                if capa in DE_TEXTO:
-                    print("  %s (%d)" % (corto(f), len(hits)))
-                    for n, l in (hits if not maximo else hits[:maximo]):
-                        print("    %d: %s" % (n, l.strip()[:ANCHO]))
-                    if maximo and len(hits) > maximo:
-                        print("    … y %d más (--max 0 para verlas)" % (len(hits) - maximo))
-                else:
-                    nums = ", ".join(str(n) for n, _ in hits[:12]) + (" …" if len(hits) > 12 else "")
-                    print("  %s (%d): líneas %s" % (corto(f), len(hits), nums))
-            print("  (%d ficheros mirados; %d con el tema)" % (len(por_capa[capa]), n_fich))
-        resumen[capa] = (n_fich, n_lin)
+                    n_lin += len(hits)
+                    if capa in DE_TEXTO:
+                        print("  %s (%d)" % (corto(f), len(hits)))
+                        if capa == "estado" and maximo and len(hits) > maximo:
+                            por_bloques(f, hits, maximo)
+                            continue
+                        for n, l in (hits if not maximo else hits[:maximo]):
+                            print("    %d: %s" % (n, l.strip()[:ANCHO]))
+                        if maximo and len(hits) > maximo:
+                            print("    … y %d más (--max 0 para verlas)" % (len(hits) - maximo))
+                    else:
+                        nums = ", ".join(str(n) for n, _ in hits[:12]) + (" …" if len(hits) > 12 else "")
+                        print("  %s (%d): líneas %s" % (corto(f), len(hits), nums))
+                print("  (%d ficheros mirados; %d con el tema)" % (len(por_capa[capa]), n_fich))
+            resumen[capa] = (n_fich, n_lin)
     print("\n== RESUMEN: «%s»" % "» o «".join(temas))
     for capa in ORDEN:
         if capa in resumen:
             print("  %-11s %3d %s, %4d líneas" % (capa, resumen[capa][0],
                                                  "hooks" if capa == "hooks" else "ficheros", resumen[capa][1]))
+    print(detalle.getvalue(), end="")
     if sin_leer:
         print("\n== NO HE PODIDO LEER (el mapa no los cubre)")
         for s in sorted(set(sin_leer)):
@@ -230,6 +257,18 @@ def autoprueba():
             solo, _ = buscar(["DOCUMENTACION"], 5, {"global"})
         if solo != {"global": (1, 1)}:
             fallos.append("--capa o tildes y mayúsculas: %s" % solo)
+    with tempfile.TemporaryDirectory() as t:  # lo decidido sale lo primero y por bloques, el que más habla delante
+        CASA, ETC = os.path.join(t, "casa"), os.path.join(t, "etc")
+        f = os.path.join(CASA, "work/.claude/pendientes.md")
+        os.makedirs(os.path.dirname(f))
+        with open(f, "w", encoding="utf-8") as h:
+            h.write("## Poco\ntema\n## Mucho\n" + "tema\n" * 6)
+        s = io.StringIO()
+        with contextlib.redirect_stdout(s):
+            buscar(["tema"], 5, None)
+        s = s.getvalue()
+        if not -1 < s.find("== RESUMEN") < s.find("== ESTADO") < s.find("«Mucho» (6)") < s.find("«Poco» (1)") < s.find("== GLOBAL"):
+            fallos.append("el resumen y los bloques del estado no salen los primeros")
     if fallos:
         print("AUTOPRUEBA: FALLA\n  " + "\n  ".join(fallos))
         return 1
