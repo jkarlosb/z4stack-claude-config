@@ -20,4 +20,4 @@ Montar Zecretario (agente IA privado de Carlos, en un VPS aparte) para ordenar s
 Contestar «¿qué modelo es el mejor para Zecretario, de ChatGPT o de Claude?» pensando sus competencias: verificar en fuentes oficiales los modelos que cita ChatGPT (Claude Opus 5.6, GPT-6.3 Astra), precios, planes y aislamiento. Decisión estructural: mapa, datos y vuelta atrás. Después, el VPS (decide Carlos cuál).
 
 ## Espera a Carlos
-- Nada abierto ahora mismo, salvo la respuesta del modelo (la debo yo).
+- Modelo (lista [5], 27-dic): recomendado GPT-6.3 Astra en Codex con su ChatGPT Plus (cuenta separada de Zerebro, voz nativa, ya pagado), prueba de 20 casos también con Opus 5.6 por una vía que no sea la cuenta Max de Zerebro. Verificado: Opus 5.6 y Sonnet 5.6 salieron el 21-dic ($4/$20 y $2/$10 por millón); GPT-6.3 Astra, el 11-dic ($8/$40). Con su decisión, documentarlo en el doc de Zecretario.
