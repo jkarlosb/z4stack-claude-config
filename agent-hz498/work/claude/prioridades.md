@@ -312,9 +312,10 @@ Por qué juntos: todo son ficheros de `~/work` y `claude-config`.
   - Problema: con Carlos y Aida de vacaciones, la regla 6 de `z4-respuestas-clientes` (OK de Aida o Carlos a cada correo) dejó parada la justificación de Muriblat, aunque Aida había pedido enviarla a primera hora.
   - Objetivo: que Carlos decida si la regla 6 cambia y cómo.
   - Puntero: pendientes → «Propuesta de Nuria para Carlos: si quien puso una regla pide algo que la salta…».
-- **Mejoras a partir de MCP y «code mode»** (27-dic; al final de su grupo, el puesto lo decide Carlos).
+- **Mejoras a partir de MCP y «code mode»** (27-dic; al final de su grupo; orden entre ellas, OK de Carlos el 27-dic, qn9).
   - Problema: Claude reescribe a mano lo que ya prepara un script para Google Docs, y el CLAUDE.md global crece sin freno.
   - Objetivo: menos gasto y reglas que se cumplan solas, sin perder ninguna.
+  - Orden: 1.º que `z4-gdocs-entrada.py` envíe él mismo a Google Docs; 2.º pruebas del Cerebro de Zerebro; 3.º recorte del CLAUDE.md global; 4.º «regla de dos» antes de crear cada agente y skills y MCP de terceros solo revisados (Zeguridad).
   - Puntero: pendientes → «MCP y «code mode»: mejoras propuestas, sin decidir (27-dic-2026)».
 
 ## 17. Agente comercial: que aprenda de nuestras respuestas y aconseje (Carlos, 20-dic: «posición baja»; no es urgente)
