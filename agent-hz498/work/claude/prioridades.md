@@ -24,8 +24,8 @@ Va arriba para que se vea, no porque sea prioritario. Falta que Carlos diga de c
   - Objetivo: que cada web tenga su ficha al día y que sea imposible trabajar en ella sin leerla ni cerrar sin revisarla.
   - Puntero: pendientes → «Una ficha por web, con hooks que obliguen a leerla y a ponerla al día».
 - **Metodología para colaboradores nuevos: staging y paso a producción por Maka o Carlos** (Carlos, 27-dic; la lleva el chat «Colaboradores - Documentación de metodología staging-producción · 60d90ab6»).
-  - Problema: se está buscando gente y la forma de trabajar que quiere Carlos no está escrita donde la vea quien contrata.
-  - Objetivo: que quede en Drive antes de que entre el primero.
+  - Problema: ya está escrita en Drive (27-dic), pero como sugerencia: quien solo tiene lectura no la ve, y los colaboradores actuales no lo saben.
+  - Objetivo: que Carlos acepte la sugerencia y se avise a los colaboradores que ya están.
   - Puntero: pendientes → «Metodología para colaboradores nuevos: trabajan en staging y Maka o Carlos lo pasan a producción».
 
 ## 1. IAP (subida al primer puesto el 21-dic: Carlos, «ponlo en prioridades arriba»; el puesto exacto lo he elegido yo: es VIP y se está cayendo ahora)
