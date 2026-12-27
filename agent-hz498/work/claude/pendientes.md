@@ -1017,6 +1017,12 @@ Sesión «Acceso y permisos diagnósticos», https://claude.ai/code/session_01Ri
 - **Carlos (13-dic) sobre la política:** vale como base, hay que definirla mejor; no descarta proveedores gestionados y bien llevados como SiteGround, ahora que opera Claude; **lo que marca los pasos estratégicos es la capacidad y eficiencia para crear stagings y restaurar una web desde su copia en una emergencia**. Por eso, antes de cerrar la política: script de restauración y clonado, y medir tiempos reales.
 - **Siguiente:** queda detrás del acceso a todas las webs (bloque «Acceso de Claude a todos los servidores…»). Luego, inventario de copias, script de restauración y clonado, medir tiempos y política definitiva. La prueba en DigitalOcean, en espera (Carlos, 12-dic): será el primer ensayo del script; la llave temporal `~/.ssh/z4-prueba-tunel-do` se queda hasta entonces (sigue en su sitio, comprobado el 14-dic).
 
+## MCP y «code mode»: mejoras propuestas, sin decidir (27-dic-2026)
+- **Sesión:** «Agentes IA y MCP - ¿murió MCP?… · e828ce2b», https://claude.ai/code/session_01RiKWLnvMvsSk4TvjUw8KEG, `claude --resume e828ce2b-b668-573a-8e64-a6d9df14f8ec`.
+- **Documentado (27-dic, sugerencia):** [Agentes IA → «¿Ha muerto MCP?»](https://docs.google.com/document/d/1ZICqQ_DnyNSl8lPTvXpEElSV5Y6vWB9pK7h9sBOA6z4/edit?tab=t.0#heading=h.t631bq4t3szr), con la opinión, cuándo usar MCP, las cifras y las fuentes. Borrador: `agent-hz498/20261227-mcp-y-code-mode/entrada-agentes-ia.md`.
+- **Esperan a Carlos (sin puesto en prioridades):** (1) que `z4-gdocs-entrada.py` escriba solo en Docs (554 envíos y 2,4 M de caracteres reescritos a mano del 6 al 27-dic; sin comprobar si puede como sugerencia y con qué cuenta); (2) retomar el recorte del CLAUDE.md global pasando reglas a controles automáticos (`propuesta-recorte-global.md`); (3) pruebas del Cerebro de Zerebro con 10-20 errores reales; (4) contar la «regla de dos» antes de crear cada agente y skills y MCP de terceros solo revisados (Zeguridad).
+- **Error abierto de la misma sesión:** `errores.md`, «mapa incompleto antes de recomendar» del 25-dic.
+
 ## Más adelante: dar de alta otros agentes IA por rol (idea de Carlos, 8-dic-2026)
 - **Cuándo:** solo si hace falta otro agente en otro servidor, como con hz498, y quizá de otro proveedor (p. ej. ChatGPT). No es para ahora.
 - **Objetivo:** que dar de alta un agente sea asignarle un rol, sin ir documento a documento ni pensar si cada documento es privado. Cada rol tiene sus documentos y sus reglas, y al conectarse el agente ya sabe qué hacer. La baja, en un solo sitio.
