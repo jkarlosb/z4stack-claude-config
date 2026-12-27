@@ -8,6 +8,8 @@ Chat: «SiteGround Cloud 1 y 2 - Consolidar en un solo servidor · b7894b34», h
 - **Otra vía, apuntada por Maka el 30-may-2025** (documento Siteground → «Migración de webs de cloud a gogeek…»): el soporte de SG pasaba gratis las webs del Cloud 2 a GoGeek. Pega, según él: la web está caída desde que la mueven hasta que se cambia la IP; una por día. Sin constancia de que se hiciera (calcaolowcost.es se fue a Dinahosting el 10-jun-2025). No es para clubagencias. Reserva, si el método de Maka falla.
 - Correo, según EMAILS → «Migración con thunderbird (recomendado 2023 - sobretodo de SG a SG)» y Servidores → 06/10/2023: los buzones no viajan; servidor nuevo `c121554.sgvps.net`. Afecta a equipate77 y muriblat. Crear buzones y copiar mensajes ANTES de cambiar los MX.
 
+- **Respuesta del asistente de SiteGround (la pasó Carlos el 27-dic, 22:4x; es su IA y remite a un representante):** no hay opción documentada en el panel para mover sitios entre los dos Clouds; «Transferir la propiedad» no sirve; su traslado manual no garantiza buzones, DNS ni certificados y puede tardar 5 días laborables. El dominio no puede apuntar a los dos a la vez. Aconseja **no crear ni tocar la zona DNS del dominio en el segundo Cloud sin plan de conmutación** (importa en muriblat, con DNS y correo allí, y en el correo de equipate77) y cuenta hasta 72 h de propagación. No aclara lo del ensayo: buzones al cambiar el dominio, duración del corte y vuelta atrás.
+
 ## Orden (de menos a más riesgo)
 1. yesosrubio.myz4.com (nadie la usa: es el ensayo). 2. equipate77.com. 3. yesosrubio.com. 4. clubagencias.com. 5. muriblat.com (DNS y correo en SiteGround; Kit sin firmar).
 Todas movidas hacia el 8-ene-2027, para dejar las originales intactas dos semanas antes del 23-ene.

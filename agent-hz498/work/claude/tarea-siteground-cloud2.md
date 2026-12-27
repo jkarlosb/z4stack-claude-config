@@ -34,15 +34,13 @@ Cloud 2 (`c1102582.sgvps.net`, 34.175.84.82) vacío y cancelado **antes del cobr
 - 27-dic, 21:00-21:02: leídos los apartados de Migraciones web que tocan SiteGround; plan escrito en `plan-siteground-cloud2.md` (PROPUESTA). Peticiones por día en `~/work/agent-hz498/20261227-cloud2/carga-*.txt`.
 - 27-dic, 21:22-21:26: **encontrado cómo lo hace Maka** (dominio temporal + UpdraftPlus; y su nota del 30-may-2025 sobre el soporte de SG) y plan rehecho. Entrada en el [historial de SiteGround](https://docs.google.com/document/d/17m6if4ig2iqf9c7M8gk8w6tXaq5hDlu8BRfV4TiwcTI/edit) (sugerencia, 27-dic), sin capturas: el modo automático bloqueó hacerlas públicas. Subidas y privadas en la Mi unidad de agent-claudina: Cloud 2 `1-34WaPHbKCpmftx1pevbufc2xW8IMY9D` (1269×2000), Cloud 1 `1DG31e-bvbry7QMZIoraVzQU79yOE8Nk8` (1225×2000); en la entrada pone «Capturas: pendientes de insertar aquí». Después, a la papelera.
 - 27-dic, 21:35: **método revisado: esqueleto de Maka (dominio temporal, probar, cambiar dominio, original intacto) y copia por SSH en vez de UpdraftPlus** (UpdraftPlus, reserva). Skill: `~/.claude/skills/z4-migracion-web/siteground.md`. Hallazgo: SG no deja elegir un dominio temporal suyo al cambiar el principal (solo al crear el sitio; https://www.siteground.com/kb/change-domain-name), y no documenta qué pasa con los buzones: lo prueba el ensayo.
-- 27-dic, 21:38: aviso automático hecho y probado, **sin instalar**: `claude-config/scripts/z4-hook-proveedor.py` y `agent-hz498/scripts/z4-instala-hook-proveedor.sh`. Con las 1.937 respuestas del 6 al 27-dic: habría saltado en 12 chats de 304, con la de hoy dentro.
+- 27-dic, 22:42: aviso `z4-hook-proveedor` instalado por Carlos y comprobado; error cerrado en `errores.md`. Respuesta del asistente de SiteGround, en el plan: no cambia el método.
 
 ## Siguiente paso exacto
-1. Carlos instala el aviso (lista [8]); comprobarlo y cerrar la línea de `errores.md`.
-2. Después, los puntos guardados: contraseñas a la vista, capturas, escalado de RAM y freno de bots.
-3. Ensayo con el cubicaje: sitio nuevo con dominio temporal en el Cloud 1 y CA de Claude (Carlos o Nuria, panel) y firma nueva (la de `web-sg-todas` caducó a las 21:09).
-4. Respuestas de Nuria y Aida (tema 1454): Alavela y Yesos Rubio.
-5. Al final: historial de cada web y Z4 Servers; borrar lo aprobado; cancelar el Cloud 2, con OK aparte.
+1. Puntos guardados, de uno en uno: escalado de RAM del Cloud 1, freno de bots (equipate77 y yesosrubio.com), contraseñas a la vista (Migraciones web y EMAILS) y hacer públicas un momento las dos capturas.
+2. Ensayo con el cubicaje: sitio nuevo con dominio temporal en el Cloud 1 y CA de Claude (Carlos o Nuria, panel) y firma nueva (la de `web-sg-todas` caducó a las 21:09).
+3. Respuestas de Nuria y Aida (tema 1454): Alavela y Yesos Rubio.
+4. Al final: historial de cada web y Z4 Servers; borrar lo aprobado; cancelar el Cloud 2, con OK aparte.
 
 ## Espera a Carlos
-- Lista [8], 27-dic (sustituye a la [7]): (1) instalar el aviso «preguntar a un proveedor»; (2) texto de la skill (`siteground.md`).
-- Guardado hasta cerrar el error: escalado automático de RAM en el Cloud 1; freno de bots en equipate77 y yesosrubio.com; quitar las contraseñas a la vista en Migraciones web y EMAILS; hacer públicas un momento las dos capturas.
+- Lista [9], 27-dic: renovar el inicio de sesión de Claude antes del 30-dic y mirar el de Zentralita; vigía de esa caducidad (pendientes → «Inicio de sesión de Claude…»).
