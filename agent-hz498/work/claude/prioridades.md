@@ -23,6 +23,10 @@ Va arriba para que se vea, no porque sea prioritario. Falta que Carlos diga de c
   - Problema: se entra en las webs sin leer su documentación y a veces no queda escrito lo que cambia.
   - Objetivo: que cada web tenga su ficha al día y que sea imposible trabajar en ella sin leerla ni cerrar sin revisarla.
   - Puntero: pendientes → «Una ficha por web, con hooks que obliguen a leerla y a ponerla al día».
+- **Metodología para colaboradores nuevos: staging y paso a producción por Maka o Carlos** (Carlos, 27-dic; la lleva el chat «Colaboradores - Documentación de metodología staging-producción · 60d90ab6»).
+  - Problema: se está buscando gente y la forma de trabajar que quiere Carlos no está escrita donde la vea quien contrata.
+  - Objetivo: que quede en Drive antes de que entre el primero.
+  - Puntero: pendientes → «Metodología para colaboradores nuevos: trabajan en staging y Maka o Carlos lo pasan a producción».
 
 ## 1. IAP (subida al primer puesto el 21-dic: Carlos, «ponlo en prioridades arriba»; el puesto exacto lo he elegido yo: es VIP y se está cayendo ahora)
 Por qué juntos: es la misma web; las caídas y los cabos se cierran de paso al migrar. La migración la pone en marcha Carlos («ya lo haré», 21-dic): no volver a preguntarle la fecha.
