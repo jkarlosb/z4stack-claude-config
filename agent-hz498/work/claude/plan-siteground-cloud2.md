@@ -10,7 +10,7 @@ Chat: «SiteGround Cloud 1 y 2 - Consolidar en un solo servidor · b7894b34», h
 Todas movidas hacia el 8-ene-2027, para dejar las originales intactas dos semanas antes del 23-ene.
 
 ## Pasos por web (vía B)
-1. Memoria del Cloud 1 medida antes (capturas de Carlos). Copia de ficheros y base de datos fuera de la web.
+1. Memoria del Cloud 2 (captura de Carlos), sumada a los 5,5 GB del Cloud 1. Copia de ficheros y base de datos fuera de la web.
 2. Sitio nuevo en el Cloud 1 con dominio temporal y WordPress vacío, misma versión de PHP (Carlos o Nuria, en el panel); CA de Claude en ese sitio.
 3. Copia en tubería entre los dos sitios, sin escribir en agent-hz498; sin copias de UpdraftPlus ni cachés. Importar la base de datos.
 4. Probar con el dominio temporal: páginas (z4-web-paginas.py), panel, captcha. Con los avisos de correo apagados.
@@ -26,6 +26,9 @@ Todas movidas hacia el 8-ene-2027, para dejar las originales intactas dos semana
 
 ## Riesgo principal: la memoria del Cloud 1
 Caídas del 21, 24 y 26-dic, con Corner Salud (VIP) dentro. El 24-dic la memoria pasó de 5,5 a 8,5 GB de 9. Las cinco webs suman entre 4.900 y 9.000 peticiones al día que no son imágenes, CSS ni JS (registros del 24 al 27-dic; equipate77, unas 4.000). Memoria que gastan hoy en el Cloud 2: sin medir. Añadir RAM: +8 €/mes por GB.
+- **Ya analizado (pendientes, bloques de las caídas y «Migrar…»):** el Cloud 1 trabaja en unos 5,5 GB de 9; las caídas del 21 y del 24-dic coincidieron con picos de bots (doncopion.es, POST al carrito; artesaniaarabar.es, GET a páginas), no con el uso normal; la del 26, sin causa. Carlos (22-dic): doncopion.es y Corner Salud salen del Cloud 1, sin prisa.
+- **Consecuencia:** equipate77 y yesosrubio.com también llevan WooCommerce, el mismo punto de entrada que doncopion.es. Propuesta: poner en las dos, al moverlas, el freno `z4-carrito-solo-web.php` (código en `claude-config/doncopion-2020-hz427/scripts/`), probando antes una compra en equipate77. No frena los GET.
+- Cancelar el Cloud 2 quita una de las opciones apuntadas para Corner Salud (pasarla al Cloud 2).
 
 ## Fuera del protocolo
 | Qué dice | Qué se propone | Por qué |

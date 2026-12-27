@@ -32,9 +32,9 @@ Cloud 2 (`c1102582.sgvps.net`, 34.175.84.82) vacío y cancelado **antes del cobr
 
 ## Siguiente paso exacto
 1. Respuesta de SiteGround (la pregunta Carlos): si es la vía A, rehacer el plan con ella; si no, vía B, empezando por el cubicaje como ensayo.
-2. Memoria de los dos Clouds (capturas) antes de mover nada.
+2. Memoria del Cloud 2 (captura) antes de mover nada; la del Cloud 1 ya consta (5,5 GB de 9 en uso normal, 24-dic).
 3. Respuestas de Nuria y Aida (tema 1454): Alavela y Yesos Rubio.
 4. Al final: documentar en el [historial de SiteGround](https://docs.google.com/document/d/17m6if4ig2iqf9c7M8gk8w6tXaq5hDlu8BRfV4TiwcTI/edit) y en el de cada web; Z4 Servers; borrar lo aprobado; quitar la renovación del Cloud 2.
 
 ## Espera a Carlos
-- Lista [5], 27-dic: (1) enviar el texto al soporte de SiteGround; (2) capturas del uso de memoria de los dos Clouds; (3) OK al orden y a la fecha (movidas hacia el 8-ene).
+- Lista [6], 27-dic (sustituye a la [5]): (1) enviar el texto al soporte de SiteGround; (2) captura del uso de memoria del Cloud 2; (3) OK al orden, a la fecha (movidas hacia el 8-ene) y a los cuatro cambios; (4) freno de bots en equipate77 y yesosrubio.com al moverlas.
