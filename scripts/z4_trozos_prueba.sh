@@ -118,3 +118,23 @@ ok "servidor nuevo: sale solo en --trozos" '[ -n "$hn" ]'
 ./sync.sh --si "docs: servidor nuevo" --trozos "$hn" >/dev/null 2>&1
 ok "servidor nuevo: se sube" 'rem srv/nuevo-srv/CLAUDE.md | grep -q "cerebro del nuevo"'
 ok "carpeta de trabajo sin cerebro: no entra" '! ./sync.sh --trozos 2>&1 | grep -q "srv/trabajo"'
+
+# Estilos de salida (28-dic-2026), en un entorno limpio: se respaldan los z4-*, por trozos y con la subida completa,
+# y se restauran si faltan.
+export HOME=$T/home2; E=$HOME/.claude/output-styles; mkdir -p "$E" "$HOME/.claude/skills/z4-a" "$HOME/w"
+git init -q --bare "$T/remoto2.git"; git clone -q "$T/remoto2.git" "$HOME/claude-config" 2>/dev/null
+cd "$HOME/claude-config" || exit 1; mkdir -p scripts srv global
+cp "$O/sync.sh" .; cp "$O"/scripts/z4_trozos.py "$O"/scripts/z4_fechas.py "$O"/scripts/z4_proyectos.py "$O"/scripts/z4_prioridades.py scripts/
+echo srv > .servidor; printf '.servidor\n__pycache__/\n' > .gitignore; echo "w $HOME/w" > srv/proyectos.txt
+echo regla > "$HOME/.claude/CLAUDE.md"; echo '{}' > "$HOME/.claude/settings.json"; echo skill > "$HOME/.claude/skills/z4-a/SKILL.md"; echo pro > "$HOME/w/CLAUDE.md"
+cp "$HOME/.claude/CLAUDE.md" "$HOME/.claude/settings.json" global/; git add -A; git commit -qm base; git push -q origin main
+completa(){ local h; h=$(./sync.sh 2>/dev/null | sed -n 's/^Huella: //p'); ./sync.sh --si "$1" --huella "$h" 2>&1; git fetch -q; }
+completa inicio > /dev/null
+echo 'ESTILO uno' > "$E/z4-formato.md"; echo 'ajeno' > "$E/otro.md"
+./sync.sh --si "feat: estilo" --trozos "$(hash 'ESTILO uno')" > /dev/null 2>&1; git fetch -q
+ok "estilo nuevo: se sube por trozos" 'rem global/output-styles/z4-formato.md | grep -q "ESTILO uno"'
+echo 'ESTILO dos' >> "$E/z4-formato.md"; out=$(completa "docs: estilo")
+ok "estilo cambiado: entra en la subida completa" 'grep -q "Hecho y subido" <<< "$out" && rem global/output-styles/z4-formato.md | grep -q "ESTILO dos"'
+ok "un estilo que no es z4-* no se sube" '! rem global/output-styles/otro.md > /dev/null 2>&1'
+rm "$E/z4-formato.md"
+ok "estilo que falta aquí: el modo prueba propone restaurarlo" 'grep -q "Cambia en el servidor: $E/z4-formato.md" <<< "$(./sync.sh 2>/dev/null)"'

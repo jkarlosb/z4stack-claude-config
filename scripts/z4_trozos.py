@@ -79,6 +79,7 @@ def respaldados(rev):
     for f in ("CLAUDE.md", "settings.json"):
         suelto(f"global/{f}", CASA / ".claude" / f)
     carpeta("global/skills", CASA / ".claude/skills", lambda n: n.startswith("z4-"))
+    carpeta("global/output-styles", CASA / ".claude/output-styles", lambda n: n.startswith("z4-"))
     s = (R / ".servidor").read_text().strip()
     # La misma lista que sync.sh (scripts/z4_proyectos.py; Carlos, 20-dic-2026).
     salida = subprocess.run([sys.executable, "-I", str(R / "scripts/z4_proyectos.py"), str(R)],

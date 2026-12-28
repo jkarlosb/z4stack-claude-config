@@ -7,7 +7,7 @@ que es justo el que obliga a documentar. Antes de decir dónde está algo, cómo
 regla, una skill o un hook: este script, y la respuesta sale de su tabla.
 
 Capas (ninguna se salta; la que no tiene nada sale con 0):
-  global      ~/.claude/CLAUDE.md
+  global      ~/.claude/CLAUDE.md y los estilos de salida (~/.claude/output-styles/*.md)
   proyecto    ~/work/CLAUDE.md y ~/work/*/CLAUDE.md
   skills      ~/.claude/skills/**/*.md
   hooks       /etc/claude-code/managed-settings.json, managed-settings.d/*.json y ~/.claude/settings.json:
@@ -66,7 +66,7 @@ def ficheros(patrones, recursivo=False):
 
 def capas_de_ficheros():
     return {
-        "global": ficheros([".claude/CLAUDE.md"]),
+        "global": ficheros([".claude/CLAUDE.md", ".claude/output-styles/*.md"]),
         "proyecto": ficheros(["work/CLAUDE.md", "work/*/CLAUDE.md"]),
         "skills": ficheros([".claude/skills/**/*.md"], recursivo=True),
         "scripts": ficheros(["claude-config/scripts/*", "claude-config/*/scripts/**", "claude-config/*.sh"],

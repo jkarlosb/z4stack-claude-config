@@ -96,7 +96,7 @@ trap 'rm -rf "$TMP"' EXIT
 
 # Rutas que respalda este script; nada fuera de ellas se añade, se deshace ni se comprueba.
 P=(global/CLAUDE.md global/settings.json)
-if [ -d global/skills ]; then P+=(global/skills); fi   # git falla con una ruta que no existe
+for x in skills output-styles; do if [ -d "global/$x" ]; then P+=("global/$x"); fi; done   # git falla con una ruta que no existe
 while read -r carpeta _; do
   case "$carpeta" in ''|'#'*) continue ;; esac
   P+=("$S/$carpeta/CLAUDE.md" "$S/$carpeta/memory" "$S/$carpeta/claude")
@@ -135,12 +135,13 @@ a_local() {
   fi
 }
 
-# global/: CLAUDE.md, settings.json y las skills personales z4-* (~/.claude/skills/z4-*/, todos sus
+# global/: CLAUDE.md, settings.json, los estilos de salida (~/.claude/output-styles/z4-*) y las skills personales z4-* (~/.claude/skills/z4-*/, todos sus
 # ficheros; las demás, como synced/ de claude.ai, no se tocan). Una skill nueva aquí sube al repo y
 # una del repo que falta aquí se instala: para borrar una skill, bórrala aquí y en global/skills/.
 mapfile -t G < <({ printf '%s\n' CLAUDE.md settings.json
   for b in ~/.claude global; do
     if [ -d "$b/skills" ]; then (cd "$b" && find skills -path 'skills/z4-*' -type f); fi
+    if [ -d "$b/output-styles" ]; then (cd "$b" && find output-styles -path 'output-styles/z4-*' -type f); fi
   done; } | sort -u)
 for f in "${G[@]}"; do
   l=~/.claude/$f
@@ -178,7 +179,9 @@ for f in "${G[@]}"; do
   cp "$m" "$r"
 done
 # Si la primera skill acaba de llegar al repo, global/skills entra ahora en lo respaldado.
-if [ -d global/skills ] && [[ " ${P[*]} " != *" global/skills "* ]]; then P+=(global/skills); fi
+for x in skills output-styles; do
+  if [ -d "global/$x" ] && [[ " ${P[*]} " != *" global/$x "* ]]; then P+=("global/$x"); fi
+done
 
 while read -r carpeta ruta; do
   case "$carpeta" in ''|'#'*) continue ;; esac
@@ -269,6 +272,8 @@ fi
 # o el push fallaran, la siguiente ejecución daría por borrado lo que no llegó a subirse.
 mkdir -p "$BASE"
 cp global/CLAUDE.md global/settings.json "$BASE/"
-rm -rf "$BASE/skills"
-if [ -d global/skills ]; then cp -r global/skills "$BASE/"; fi
+for x in skills output-styles; do
+  rm -rf "${BASE:?}/$x"
+  if [ -d "global/$x" ]; then cp -r "global/$x" "$BASE/"; fi
+done
 echo "Hecho y subido: $(git log -1 --format='%h %s')"
