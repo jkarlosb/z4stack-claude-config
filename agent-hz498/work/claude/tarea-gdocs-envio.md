@@ -1,6 +1,6 @@
 # Tarea: que `z4-gdocs-entrada.py` envíe él mismo a Google Docs
 - Chat: «Google Docs script - Que envíe él mismo las entradas · 92aa80b5», https://claude.ai/code/session_01RiKWLjwzZvd5xPCex42U6B, `claude --resume 92aa80b5-6ae3-5d2e-aa53-6aa7a364ae6b`
-- Creado el 27-dic-2026, 21:41. Último «Qué necesito de ti» usado: [4].
+- Creado el 27-dic-2026, 21:41. Último «Qué necesito de ti» usado: [5].
 - Protocolo de Drive: no existe (herramienta interna). Skills: `z4-google-docs`, `z4-probar-scripts`.
 
 ## Objetivo
@@ -34,6 +34,10 @@ Piloto con la cuenta de servicio aprobado el 15-dic, con la «puerta» antes; do
 - **El hook cambia la llamada del conector de claude.ai (comprobado: 15 peticiones puestas).** El modo auto de la 2.1.352 la rechaza: «a hook changed this call's input after auto mode reviewed it». No llegó nada al documento. No se reintentó.
 - La 2.1.353 dice corregirlo. Sin comprobar: que con ella pase y que la revisión cubra el lote.
 - Hasta entonces, las entradas se envían como siempre (lote en la llamada). No poner `z4_entrada`.
+
+## Error abierto (28-dic, 00:59), antes de seguir con el hook de Docs
+- `z4-hook-mapa` devuelve la recomendación sin «Sin comprobar:» (commit 0001b2b; OK de Carlos). Falta: instalación (copia en `/usr/local/sbin/z4/mapa-20261228/`) y su OK a añadir la línea al global, junto a la etiqueta «Tipo:» (qn5). Medido: 173 recomendaciones en 7 días, 11 con la línea.
+- Después, cerrar en `errores.md` y preguntar lo de qn4 sobre el hook de Docs.
 
 ## Siguiente paso exacto
 Esperar la respuesta de Carlos a qn4: que el hook apruebe sus lotes solo en los documentos de una lista de root (recomendado), o retirarlo. **Esperar a otra versión ya no es la vía.**
