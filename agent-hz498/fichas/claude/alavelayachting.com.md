@@ -21,7 +21,8 @@ Cómo está la web HOY. El historial vive en Drive y aquí solo se enlaza. Cada 
 ## Staging
 - alavelayachting.z4st.com, en el Cloud 2 (`c1102582.sgvps.net`), en mantenimiento (27-dic). En el mismo Cloud hay un alavelayachting.es que es un WordPress vacío del 20-abr-2026, sin cuentas de correo (captura de Carlos, 27-dic) y sin acceso de Claude.
 
-- Por dentro (27-dic): último cambio de contenido, 11-jun-2026; última entrada, 14-jul-2026, el día de la copia. La .com es más nueva (contenido hasta el 21-dic-2026): en el staging no hay nada posterior que se pierda.
+- Por dentro (27-dic): último cambio de contenido, 11-jun-2026; última entrada, 14-jul-2026, el día de la copia. La .com es más nueva (contenido hasta el 21-dic-2026): en el staging no hay nada posterior que se pierda. Nuria no lo necesita para las justificaciones (28-dic).
+- **Kit Digital (Nuria, 28-dic):** subsanación de accesibilidad entregada el 21-dic; cobrada la fase I de Presencia Avanzada y de Gestión de Procesos; Sitio Web, en revisión; faltan las 3 justificaciones de la fase II (tope, 17-feb-2027). red.es revisa la .com.
 
 ## Copias
 - En Drive: 14-jul-2026 (staging) y 17-dic-2026 (la .com, antes de la accesibilidad).
