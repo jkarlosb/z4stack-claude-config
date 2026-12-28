@@ -305,7 +305,7 @@ Por qué juntos: todo son ficheros de `~/work` y `claude-config`.
   - Problema: 1.058 $ a precio de API en 7 días y el límite semanal en aviso.
   - Objetivo: que Carlos decida qué medidas se aplican (de la A a la F; a Carlos le gusta la A) y documentarlo en el Historial de agentes de IA.
   - Puntero: pendientes → «Reducir el consumo de Claude: decidir qué medidas se aplican».
-- **Medir cuántas tareas acaban sin documentar en Drive** (OK de Carlos el 27-dic; queda de «Todo pasa por protocolos», cerrado el 27-dic, 21:29; puesto elegido por Claude: antes del recorte del global, que depende de este dato).
+- **Repetir el 10-ene-2027 la medida de cuántas tareas acaban sin documentar en Drive** (la primera, hecha el 27-dic; aviso programado; OK de Carlos el 27 y el 28-dic; queda de «Todo pasa por protocolos», cerrado el 27-dic, 21:29; puesto elegido por Claude: antes del recorte del global, que depende de este dato).
   - Problema: solo las webs en las que Claude entra por SSH tienen un control automático que obligue a documentar; en lo demás depende de que se acuerde, y no se sabe cuánto falla.
   - Objetivo: la cifra de los últimos 14 días, para decidir si hace falta un hook de cierre general y una skill `z4-documentar`.
   - Puntero: pendientes → «Todo pasa por protocolos y todo queda registrado», última línea.
