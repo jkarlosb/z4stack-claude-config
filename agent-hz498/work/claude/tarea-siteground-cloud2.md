@@ -36,6 +36,8 @@ Cloud 2 (`c1102582.sgvps.net`, 34.175.84.82) vacío y cancelado **antes del cobr
 - 27-dic, 21:35: **método revisado: esqueleto de Maka (dominio temporal, probar, cambiar dominio, original intacto) y copia por SSH en vez de UpdraftPlus** (UpdraftPlus, reserva). Skill: `~/.claude/skills/z4-migracion-web/siteground.md`. Hallazgo: SG no deja elegir un dominio temporal suyo al cambiar el principal (solo al crear el sitio; https://www.siteground.com/kb/change-domain-name), y no documenta qué pasa con los buzones: lo prueba el ensayo.
 - 27-dic, 22:42: aviso `z4-hook-proveedor` instalado por Carlos y comprobado; error cerrado en `errores.md`. Respuesta del asistente de SiteGround, en el plan: no cambia el método.
 
+- 28-dic, 01:04: Carlos aprueba (chat a39f6ebf) el freno por carga en equipate77 y yesosrubio.com al moverlas; en Yesos, mejor con Cloudflare, y si es mu-plugin se quita al entregar la web. En el plan; falta su decisión sobre la regla de Cloudflare (qn24 de ese chat).
+
 ## Siguiente paso exacto
 1. Puntos guardados, de uno en uno: escalado de RAM del Cloud 1, freno de bots (equipate77 y yesosrubio.com), contraseñas a la vista (Migraciones web y EMAILS) y hacer públicas un momento las dos capturas.
 2. Ensayo con el cubicaje: sitio nuevo con dominio temporal en el Cloud 1 y CA de Claude (Carlos o Nuria, panel) y firma nueva (la de `web-sg-todas` caducó a las 21:09).
