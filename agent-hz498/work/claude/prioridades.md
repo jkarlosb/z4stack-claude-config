@@ -282,6 +282,10 @@ Por qué juntos: cada servidor tiene su lista y su orden; una sesión por servid
 
 ## 16. Mantenimiento del Cerebro de Zerebro
 Por qué juntos: todo son ficheros de `~/work` y `claude-config`.
+- **Partir `pendientes.md` en un fichero por tarea y un índice corto** (Carlos, 29-dic: «A ahora»; primero del grupo, puesto elegido por Claude).
+  - Problema: es a la vez lista e historial (687.000 caracteres, 83 bloques) y cuesta leerlo y encontrar lo abierto.
+  - Objetivo: que cada chat lea solo su tarea. Después, Asana solo para lo que espera a una persona, con cuenta propia de Claude que no vea lo de Carlos.
+  - Puntero: pendientes → «Revisión: cómo trabajamos frente a lo que recomiendan Anthropic y los profesionales».
 - **Forma de trabajar: cerrar la tarea.**
   - Problema: está toda hecha y documentada, pero falta ver en real que las compactaciones automáticas funcionan (chats a 367k, `tg-*` a 400k, chats parados) y que un chat sin fichero de tarea lo crea al compactarse (hook cambiado el 23-dic).
   - Objetivo: medirlo hacia el 2-ene-2027 y cerrar la tarea. Partir `pendientes.md`: aparcado por Carlos.

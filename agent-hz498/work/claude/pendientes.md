@@ -28,7 +28,7 @@ Sesión de origen: «Formato de salida de respuestas · c25f91ba», https://clau
 - **Decidido por Carlos ([10], 29-dic):** «1. A ahora y c (con tu cuenta propia que no ve mis cosas) despues. Zecretario es otra cosa que no tiene que ver. Zecretario lleva mis propias tareas, en general.»
   - **A, ahora:** partir `pendientes.md` en un fichero por tarea y un índice corto. Primero el plan (quién lee el fichero, fases, vuelta atrás), en el chat «Gestor de tareas pendientes · 322057bf»; nada se mueve sin su OK. Medido el 29-dic: 687.000 caracteres, 83 bloques, 10 suman el 53 %.
   - **C, después:** Asana solo para lo que espera a una persona, con cuenta propia de Claude que no vea las cosas de Carlos. No depende de Zecretario. Por mirar: límite de usuarios del plan.
-  - **«2. B»:** preparar el permiso fijo para `sync.sh`, enseñando antes el diff y lo que dejaría de revisarse.
+  - **«2. B»:** preparar el permiso fijo para `sync.sh`. Preparado: entrada en `autoMode.environment` de `~/.claude/settings.json` que declara de confianza el repo `claude-config`; no salta la revisión de secretos. Diff enseñado en [11]: espera su OK.
 
 ## Formato de las respuestas: documento para compartir con cualquier IA y sacarlo del global (Carlos, 27-dic-2026, 22:5x) — CERRADO el 29-dic-2026 (el bloque puede salir de pendientes en la próxima limpieza)
 Sesión de origen: «Formato de salida de respuestas · c25f91ba», https://claude.ai/code/session_01RiKWLjSNrSZu8Kb89H7uee, `claude --resume c25f91ba-3745-51bb-be29-3f32c150cf2a`.
@@ -41,7 +41,7 @@ Sesión de origen: «Formato de salida de respuestas · c25f91ba», https://clau
 - **Carlos ([3], 28-dic, ~01:00: «1. Sí, ok», «2. Ok»):** reparto en dos fases y pasos como «Paso 1, Paso 2». **Fase 1, activada el 28-dic:** estilo `z4-formato` puesto en `settings.json` (solo chats nuevos), con la J entera en el global. Subida y probada el 29-dic (747b420); falta verla en una `tg-*` de verdad. Detalle y siguiente paso: `.claude/tarea-formato-respuestas.md`.
 - **Fase 2, hecha el 29-dic, 13:46** («Hazlo ya y avisa a los chats abiertos»): J del global recortada, chats avisados y regla de avisar siempre en `z4-apuntar-regla`, punto 5 (OK de Carlos, [6]).
 - **`sync.sh` y la copia local de `claude-config`: arreglado el 29-dic**, 13:43-13:52 (restaura, no deja nada a medias y la rama ya no se separa de GitHub). La copia previa se borra sola el 5-ene-2027 (temporizador `z4-borra-copia-claude-config-20270105`).
-- Último «Qué necesito de ti» usado: [6].
+- Subido todo a GitHub el 29-dic, 17:55 (cea7793), con OK de Carlos. Último «Qué necesito de ti» usado: [11].
 
 ## Sin ordenar aún: compra de dominios con IA, ruleta y blockchain (Carlos, 24-dic-2026, 14:3x)
 Sesión de origen: «Gestor de tareas pendientes · 322057bf», https://claude.ai/code/session_01RiKWLnC1Ed5UCLhzgm7pni, `claude --resume 322057bf-4783-501e-9443-c3ebf2704706`.
