@@ -46,4 +46,4 @@ Cloud 2 (`c1102582.sgvps.net`, 34.175.84.82) vacío y cancelado **antes del cobr
 4. Al final: historial de cada web y Z4 Servers; cancelar el Cloud 2, con OK aparte.
 
 ## Espera a Carlos
-- Nada bloqueante (firma recibida, 29-dic, 14:07; último «Qué necesito de ti»: [21]). RAM: escalado activado (29-dic, 17:58; tope 11 GB).
+- Nada bloqueante (firma recibida, 29-dic, 14:07; último «Qué necesito de ti»: [22]). RAM: escalado activado (29-dic, 17:58; tope 11 GB).
