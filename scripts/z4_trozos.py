@@ -22,7 +22,7 @@ la posición: si otra sesión escribe en otro sitio no cambia; si alguien toca e
 sube nada. El commit se monta en un índice temporal encima de lo que hay en GitHub: no toca los
 ficheros del servidor ni los del repo. (Carlos, 15 y 17-dic-2026: cada sesión, lo suyo.)
 """
-import argparse, difflib, hashlib, os, re, shutil, subprocess, sys, tempfile
+import argparse, difflib, fcntl, hashlib, os, re, shutil, subprocess, sys, tempfile
 from pathlib import Path
 
 R = Path(__file__).resolve().parent.parent
@@ -192,11 +192,29 @@ def lista(rev):
     cs = sin_subir(rev)
     for c, m in cs:
         print(f"== Commit sin subir {c[:7]} · {m}")
+    rama = texto("rev-parse", "--abbrev-ref", "HEAD@{upstream}")
+    a, _ = separada(rama)
+    if a > len(cs):       # commits ya subidos que siguen aquí: la rama no avanza
+        print(aviso_separada(rama, "Se arregla sola en la próxima subida; si este aviso sigue después, no."))
     print(f"\n{len(ts)} trozos y {len(cs)} commits sin subir. Enséñale a Carlos solo los tuyos; con su OK:\n"
           '  sync.sh --si "tipo: mensaje" --trozos <hash,hash> [--commits <hash,hash>]')
 
 
 PENDIENTES = re.compile(r"[^/]+/[^/]+/claude/pendientes\.md")
+
+
+def rehaz(c, punta):
+    """El commit c puesto encima de punta, sin tocar los ficheros. ValueError si choca."""
+    if texto("rev-parse", f"{c}^") == punta:
+        return c
+    arbol = git("merge-tree", "--write-tree", f"--merge-base={c}^", punta, c, ok=(0, 1))
+    if subprocess.run(["git", "-C", str(R), "cat-file", "-e", arbol.decode().splitlines()[0]]).returncode or \
+       b"CONFLICT" in arbol:
+        raise ValueError(c)
+    n, e, d = texto("log", "-1", "--format=%an%n%ae%n%aI", c).splitlines()
+    return texto("commit-tree", arbol.decode().splitlines()[0], "-p", punta, "-F", "-",
+                 entrada=git("log", "-1", "--format=%B", c),
+                 env={"GIT_AUTHOR_NAME": n, "GIT_AUTHOR_EMAIL": e, "GIT_AUTHOR_DATE": d})
 
 
 def monta(rev, mensaje, elegidos, commits, solo_pendientes=False, hora_ok=False):
@@ -210,17 +228,10 @@ def monta(rev, mensaje, elegidos, commits, solo_pendientes=False, hora_ok=False)
             fin(f"el commit {c} no está entre los que faltan por subir")
         sel.append(m[0])
     for c in sorted(sel, key=pend.index):
-        if texto("rev-parse", f"{c}^") == punta:
-            punta = c
-            continue
-        arbol = git("merge-tree", "--write-tree", f"--merge-base={c}^", punta, c, ok=(0, 1))
-        if subprocess.run(["git", "-C", str(R), "cat-file", "-e", arbol.decode().splitlines()[0]]).returncode or \
-           b"CONFLICT" in arbol:
+        try:
+            punta = rehaz(c, punta)
+        except ValueError:
             fin(f"el commit {c[:7]} choca con lo que hay en GitHub o depende de otro sin subir")
-        n, e, d = texto("log", "-1", "--format=%an%n%ae%n%aI", c).splitlines()
-        punta = texto("commit-tree", arbol.decode().splitlines()[0], "-p", punta, "-F", "-",
-                      entrada=git("log", "-1", "--format=%B", c),
-                      env={"GIT_AUTHOR_NAME": n, "GIT_AUTHOR_EMAIL": e, "GIT_AUTHOR_DATE": d})
     subidos = {}
     if elegidos:
         lineas = {}                     # hash → None (el trozo entero) o las líneas elegidas
@@ -296,6 +307,51 @@ def monta(rev, mensaje, elegidos, commits, solo_pendientes=False, hora_ok=False)
     return punta, subidos
 
 
+def separada(rama):
+    """(commits de aquí que no están en la rama de GitHub, los que faltan por traer)."""
+    return tuple(int(x) for x in texto("rev-list", "--left-right", "--count", f"HEAD...{rama}").split())
+
+
+def aviso_separada(rama, motivo):
+    a, b = separada(rama)
+    return (f"== ⚠ RAMA SEPARADA DE GITHUB: {R} tiene {a} commits propios y le faltan {b}. {motivo}\n"
+            "   No lo dejes pasar: díselo a Carlos en esta respuesta y arréglalo (hace falta para restaurar).")
+
+
+def al_dia(rama):
+    """Deja la rama local encima de GitHub, con los commits aún sin subir detrás. Devuelve None o por qué no ha podido.
+
+    Los commits se suben rehechos (commit-tree) y el original se quedaba en la rama local, así que un
+    «merge --ff-only» no podía avanzar y fallaba callado: del 18 al 29-dic-2026 la rama llegó a 119 commits
+    propios y más de 770 por traer sin que nadie lo dijera (Carlos: «es importante que esté todo siempre
+    sincronizado»). «reset --keep» no pisa cambios sin commit de otra sesión: si los hay en un fichero que
+    cambia, se niega. Los commits sin subir se rehacen sin tocar los ficheros (merge-tree)."""
+    with open(R / ".git" / "z4-al-dia.lock", "w") as cerrojo:
+        fcntl.flock(cerrojo, fcntl.LOCK_EX)
+        antes, punta = texto("rev-parse", "HEAD"), texto("rev-parse", rama)
+        if antes == punta:
+            return None
+        if texto("rev-list", "--merges", f"{rama}..HEAD"):
+            return "Hay un merge local: hay que mirarlo a mano."
+        for c, m in sin_subir(rama):
+            try:
+                punta = rehaz(c, punta)
+            except ValueError:
+                return f"El commit sin subir {c[:7]} ({m}) choca con GitHub."
+        if antes == punta:
+            return None
+        if texto("rev-parse", "HEAD") != antes:
+            return "Otra sesión ha hecho un commit a la vez; se arregla en la próxima subida."
+        p = subprocess.run(["git", "-C", str(R), "reset", "-q", "--keep", punta], capture_output=True, text=True)
+        if p.returncode:
+            return f"git no ha querido avanzar: {p.stderr.strip()}"
+        previo = texto("rev-parse", "HEAD@{1}")
+        if previo != antes:             # un commit ha entrado justo en medio: se vuelve a él
+            git("reset", "-q", "--keep", previo)
+            return "Otra sesión ha hecho un commit a la vez; se arregla en la próxima subida."
+    return None
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--si", metavar="MENSAJE")
@@ -337,8 +393,9 @@ def main():
             else:
                 f.parent.mkdir(parents=True, exist_ok=True)
                 f.write_bytes(cont)
-    # Pone al día el repo local si se puede sin tocar nada de nadie; si no, lo hace el próximo sync.sh.
-    subprocess.run(["git", "-C", str(R), "merge", "-q", "--ff-only", rama], capture_output=True)
+    problema = al_dia(rama)
+    if problema:
+        print(aviso_separada(rama, problema))
     quedan = len(trozos(texto("rev-parse", rama))[0])
     print(f"Quedan {quedan} trozos de otras sesiones sin subir (siguen en el servidor)." if quedan else "No queda nada sin subir.")
     print(f"Hecho y subido: {texto('log', '-1', '--format=%h %s', nuevo)}")

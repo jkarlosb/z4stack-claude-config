@@ -145,3 +145,44 @@ echo 'regla nueva' >> "$HOME/.claude/CLAUDE.md"; out=$(./sync.sh --si "docs: x" 
 ok "restaurar: si algo cambia después del modo prueba, se para y no toca nada" 'grep -q "^ALTO" <<< "$out" && [ ! -e "$E/z4-formato.md" ]'
 out=$(completa "docs: restaura")
 ok "restaurar: el estilo que faltaba vuelve igual que en el repo" 'grep -q "Hecho y subido\|sin cambios" <<< "$out" && rem global/output-styles/z4-formato.md | cmp -s - "$E/z4-formato.md"'
+
+# La rama local no se separa de GitHub (29-dic-2026): lo que se sube rehecho sustituye al commit local.
+lr(){ git rev-list --left-right --count HEAD...origin/main | tr '\t' ' '; }
+completa "docs: al día" > /dev/null
+echo uno > scripts/a.txt; git add scripts/a.txt; git commit -qm "feat: a"; ca=$(git rev-parse --short HEAD)
+echo dos > scripts/b.txt; git add scripts/b.txt; git commit -qm "feat: b"
+echo 'MIO rama' >> "$HOME/w/CLAUDE.md"
+out=$(./sync.sh --si "docs: con commit" --trozos "$(hash 'MIO rama')" --commits "$ca" 2>&1)
+ok "rama: tras subir un commit y un trozo, solo queda delante el commit sin subir" '[ "$(lr)" = "1 0" ] && [ "$(git log -1 --format=%s)" = "feat: b" ]'
+ok "rama: los ficheros siguen y el repo está limpio" '[ "$(cat scripts/a.txt scripts/b.txt | tr "\n" " ")" = "uno dos " ] && [ -z "$(git status --porcelain)" ]'
+ok "rama: sin aviso, y «Hecho y subido» sigue siendo la última línea" '! grep -q "RAMA SEPARADA" <<< "$out" && tail -1 <<< "$out" | grep -q "^Hecho y subido"'
+./sync.sh --si "feat: b" --commits "$(git rev-parse --short HEAD)" > /dev/null 2>&1
+ok "rama: subido todo, idéntica a GitHub" '[ "$(lr)" = "0 0" ]'
+otro(){ rm -rf "$T/otro"; git clone -q "$T/remoto2.git" "$T/otro"; (cd "$T/otro" && echo "$2" > "$1" && git add "$1" && git commit -qm "otro servidor" && git push -q); }
+otro scripts/a.txt "remoto"; echo "sin commit de otra sesión" > scripts/a.txt; echo 'MIO dos' >> "$HOME/w/CLAUDE.md"
+out=$(./sync.sh --si "docs: x" --trozos "$(hash 'MIO dos')" 2>&1)
+ok "rama: no pisa un cambio sin commit de otra sesión, y avisa" 'grep -q "RAMA SEPARADA" <<< "$out" && [ "$(cat scripts/a.txt)" = "sin commit de otra sesión" ] && grep -q "^Hecho y subido" <<< "$out"'
+git checkout -q -- scripts/a.txt; otro scripts/nuevo.txt "remoto"; echo "sin seguimiento" > scripts/nuevo.txt; echo 'MIO tres' >> "$HOME/w/CLAUDE.md"
+out=$(./sync.sh --si "docs: x" --trozos "$(hash 'MIO tres')" 2>&1)
+ok "rama: tampoco pisa un fichero sin seguimiento" '[ "$(cat scripts/nuevo.txt)" = "sin seguimiento" ] && grep -q "RAMA SEPARADA" <<< "$out"'
+rm scripts/nuevo.txt; echo 'MIO cuatro' >> "$HOME/w/CLAUDE.md"; ./sync.sh --si "docs: x" --trozos "$(hash 'MIO cuatro')" > /dev/null 2>&1
+ok "rama: quitado el estorbo, la siguiente subida la pone al día" '[ "$(lr)" = "0 0" ] && [ "$(cat scripts/nuevo.txt)" = remoto ]'
+echo choca > scripts/a.txt; git commit -qm "fix: choca" -- scripts/a.txt; otro scripts/a.txt "remoto 2"; echo 'MIO cinco' >> "$HOME/w/CLAUDE.md"; h0=$(git rev-parse HEAD)
+out=$(./sync.sh --si "docs: x" --trozos "$(hash 'MIO cinco')" 2>&1)
+ok "rama: si un commit sin subir choca, no se mueve y avisa" 'grep -q "RAMA SEPARADA.*" <<< "$out" && grep -q choca <<< "$out" && [ "$(git rev-parse HEAD)" = "$h0" ]'
+git reset -q --hard origin/main
+
+# sync.sh completo: un proyecto sin CLAUDE.md no lo rompe, y si se corta no deja nada a medias.
+mkdir -p "$HOME/f/.claude"; echo "FICHA uno" > "$HOME/f/.claude/web.md"; echo "f $HOME/f" >> srv/proyectos.txt; git commit -qm "chore: f" -- srv/proyectos.txt
+out=$(completa "docs: ficha")
+ok "completo: un proyecto sin CLAUDE.md se sube" 'grep -q "Hecho y subido" <<< "$out" && rem srv/f/claude/web.md | grep -q "FICHA uno"'
+echo "FICHA dos" >> "$HOME/f/.claude/web.md"; echo 'MIO seis' >> "$HOME/w/CLAUDE.md"
+mkdir -p "$T/falso"; printf '#!/bin/sh\nexit 7\n' > "$T/falso/rsync"; chmod +x "$T/falso/rsync"
+out=$(PATH=$T/falso:$PATH ./sync.sh 2>&1); e=$?
+ok "completo: si algo falla a mitad, sale con error y el repo queda limpio" '[ "$e" = 7 ] && grep -q "cortado a mitad" <<< "$out" && [ -z "$(git status --porcelain)" ]'
+printf '#!/bin/sh\nkill -TERM $PPID; sleep 1\n' > "$T/falso/rsync"; PATH=$T/falso:$PATH ./sync.sh > /dev/null 2>&1; sleep 1
+ok "completo: si lo matan a mitad, el repo queda limpio" '[ -z "$(git status --porcelain)" ]'
+./sync.sh 2>/dev/null | head -1 > /dev/null; sleep 1
+ok "completo: cortado por un «| head», el repo queda limpio" '[ -z "$(git status --porcelain)" ]'
+out=$(completa "docs: ficha dos")
+ok "completo: después de todo eso, sigue subiendo" 'grep -q "Hecho y subido" <<< "$out" && rem srv/f/claude/web.md | grep -q "FICHA dos"'

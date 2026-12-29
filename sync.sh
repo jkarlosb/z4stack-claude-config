@@ -92,7 +92,26 @@ PROY=$(python3 -I scripts/z4_proyectos.py "$R") || { echo "Falla scripts/z4_proy
 MENSAJE=${MENSAJE:-"chore($S): actualiza configuración de Claude Code"}
 BASE=.git/z4-base
 TMP=$(mktemp -d)
-trap 'rm -rf "$TMP"' EXIT
+# Si algo falla o se corta a mitad, el repo vuelve a como estaba: nada a medio preparar. (29-dic-2026: una ejecución
+# del 18-dic dejó 9 ficheros preparados y, desde entonces, sync.sh se paraba siempre y nadie lo vio.)
+EN_MARCHA=0
+deshaz_repo() {
+  git reset -q -- "${P[@]}"
+  local enhead; mapfile -t enhead < <(git ls-tree -r --name-only HEAD -- "${P[@]}")
+  [ "${#enhead[@]}" = 0 ] || git checkout -q HEAD -- "${enhead[@]}"
+  git clean -fdq -- "${P[@]}"
+}
+al_salir() {
+  local e=$?
+  trap - EXIT
+  if [ "$EN_MARCHA" = 1 ]; then
+    deshaz_repo || true
+    echo "ERROR: sync.sh se ha cortado a mitad (salida $e). El repo está como antes; no se ha subido nada." >&2 || true
+  fi
+  rm -rf "$TMP"
+  exit "$e"
+}
+trap al_salir EXIT
 
 # Rutas que respalda este script; nada fuera de ellas se añade, se deshace ni se comprueba.
 P=(global/CLAUDE.md global/settings.json)
@@ -112,6 +131,7 @@ if [ -n "$otros" ]; then
   printf '%s\n' "$otros"
 fi
 git pull -q --rebase --autostash
+EN_MARCHA=1
 
 CAMBIOS_LOCALES=0
 # Deja en $1 (archivo del servidor) el contenido de $2. En modo prueba solo enseña el diff.
@@ -219,6 +239,12 @@ while read -r carpeta ruta; do
   fi
 done <<< "$PROY"
 
+# Un proyecto puede no tener CLAUDE.md (las fichas): git add falla con una ruta que no existe ni aquí ni en el repo.
+existe=()
+for x in "${P[@]}"; do
+  if [ -e "$x" ] || [ -n "$(git ls-tree --name-only HEAD -- "$x")" ]; then existe+=("$x"); fi
+done
+P=("${existe[@]}")
 git add -A -- "${P[@]}"
 if git diff --cached --quiet; then
   echo "== Repo: sin cambios"
@@ -244,10 +270,8 @@ huella=$( { cat "$TMP/locales" 2>/dev/null || true; git diff --cached --full-ind
 
 if [ "$SI" = 0 ]; then
   echo "Huella: $huella"
-  git reset -q -- "${P[@]}"
-  mapfile -t enhead < <(git ls-tree -r --name-only HEAD -- "${P[@]}")
-  [ "${#enhead[@]}" = 0 ] || git checkout -q HEAD -- "${enhead[@]}"
-  git clean -fdq -- "${P[@]}"
+  deshaz_repo
+  EN_MARCHA=0
   [ "$CAMBIOS_LOCALES" = 0 ] && echo "== Servidor: sin cambios"
   echo "Modo prueba: no se ha tocado nada. Para aplicarlo, con el OK de Carlos a este cambio: $0 --si [\"mensaje\"] --huella $huella"
   exit 0
@@ -255,12 +279,14 @@ fi
 
 if [ "$huella" != "$HUELLA" ]; then
   echo "ALTO: la huella ha cambiado entre la comprobación y el commit ($huella, no $HUELLA); no se sube nada." >&2
-  git reset -q -- "${P[@]}"
+  deshaz_repo
+  EN_MARCHA=0
   exit 1
 fi
 if ! git diff --cached --quiet; then
   git commit -q -m "$MENSAJE"
 fi
+EN_MARCHA=0   # desde aquí hay commit: ya no hay nada que deshacer
 git push -q || { git pull -q --rebase --autostash && git push -q; }
 # Comprueba que el remoto tiene de verdad lo mismo que el repo local.
 git fetch -q
