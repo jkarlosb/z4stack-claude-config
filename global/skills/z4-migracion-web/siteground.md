@@ -1,5 +1,5 @@
 # De un SiteGround a otro (dos Cloud o planes de la misma cuenta)
-(Carlos, 27-dic-2026. **Sin ensayar todavía:** el primer uso es el ensayo con yesosrubio.myz4.com; lo que falle se corrige aquí y, ya probado, se lleva a Migraciones web.)
+(Carlos, 27-dic-2026. **Sin ensayar todavía:** el primer uso es el ensayo con equipate77.com; lo que falle se corrige aquí y, ya probado, se lleva a Migraciones web.)
 
 **Protocolo (leerlo entero):** [Migración pasando por un dominio temporal](https://docs.google.com/document/d/1nTrFYUfn0PGmAVBxnqNR_J7pSmQ5MigSsD1-cvWYsRk/edit#heading=h.3t3vssk0jh75), de Maka. Correo: [Migración con Thunderbird, de SG a SG](https://docs.google.com/document/d/1veqo-IutKniFk6ne_SuH_3wdbxSbclm1Kxp6M6uk0Mo/edit#heading=h.33th8msrbwpa). No hace falta preguntar a SiteGround cómo se hace.
 

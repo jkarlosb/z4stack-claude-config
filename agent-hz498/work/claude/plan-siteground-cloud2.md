@@ -11,7 +11,8 @@ Chat: «SiteGround Cloud 1 y 2 - Consolidar en un solo servidor · b7894b34», h
 - **Respuesta del asistente de SiteGround (la pasó Carlos el 27-dic, 22:4x; es su IA y remite a un representante):** no hay opción documentada en el panel para mover sitios entre los dos Clouds; «Transferir la propiedad» no sirve; su traslado manual no garantiza buzones, DNS ni certificados y puede tardar 5 días laborables. El dominio no puede apuntar a los dos a la vez. Aconseja **no crear ni tocar la zona DNS del dominio en el segundo Cloud sin plan de conmutación** (importa en muriblat, con DNS y correo allí, y en el correo de equipate77) y cuenta hasta 72 h de propagación. No aclara lo del ensayo: buzones al cambiar el dominio, duración del corte y vuelta atrás.
 
 ## Orden (de menos a más riesgo)
-1. yesosrubio.myz4.com (nadie la usa: es el ensayo). 2. equipate77.com. 3. yesosrubio.com. 4. clubagencias.com. 5. muriblat.com (DNS y correo en SiteGround; Kit sin firmar).
+**Desde el 29-dic (Carlos): el ensayo es equipate77.com (es de Z4, sin cliente) y las dos de Yesos Rubio van las últimas, si es que se mueven.** Orden propuesto, por confirmar: 1. equipate77.com. 2. muriblat.com (DNS y correo en SiteGround; Kit sin firmar). 3. clubagencias.com. 4. yesosrubio.com y yesosrubio.myz4.com, o solo su copia en Drive.
+(Antes, 27-dic: cubicaje de ensayo, equipate77, yesosrubio.com, clubagencias y muriblat.)
 Todas movidas hacia el 8-ene-2027, para dejar las originales intactas dos semanas antes del 23-ene.
 
 ## Pasos por web
@@ -21,7 +22,7 @@ Todas movidas hacia el 8-ene-2027, para dejar las originales intactas dos semana
 4. Probar con el dominio temporal: páginas (z4-web-paginas.py), panel, captcha. Sin correos, sin cron y sin indexar.
 5. Corte: congelar la edición, última copia de la base de datos y de lo cambiado, soltar el dominio en el sitio viejo y ponerlo en el nuevo, buzones, certificado, HTTPS forzado, IP en Cloudflare (Carlos).
 6. Después: formulario y correo (un envío), Analytics, cachés, licencias, monitor de Site24x7, cron, Z4 Servers e historial.
-**Vuelta atrás:** volver a poner la IP 34.175.84.82; el original no se toca hasta cancelar. Si el dominio hay que quitarlo del sitio viejo para usarlo en el nuevo, la vuelta atrás incluye devolvérselo: por eso se ensaya con el cubicaje. El ensayo aclara además qué pasa con los buzones del sitio viejo y cuánto dura el corte: SiteGround no lo documenta.
+**Vuelta atrás:** volver a poner la IP 34.175.84.82; el original no se toca hasta cancelar. Si el dominio hay que quitarlo del sitio viejo para usarlo en el nuevo, la vuelta atrás incluye devolvérselo: por eso se ensaya antes con equipate77. El ensayo aclara además qué pasa con los buzones del sitio viejo y cuánto dura el corte: SiteGround no lo documenta.
 
 ## Lo propio de cada una
 - equipate77: cerrar pedidos durante el corte; buzones info@ (33 MB), no-reply@ y test-odoo@; MX en SiteGround.
@@ -34,7 +35,7 @@ Caídas del 21, 24 y 26-dic, con Corner Salud (VIP) dentro. El 24-dic la memoria
 - **Ya analizado (pendientes, bloques de las caídas y «Migrar…»):** el Cloud 1 trabaja en unos 5,5 GB de 9; las caídas del 21 y del 24-dic coincidieron con picos de bots (doncopion.es, POST al carrito; artesaniaarabar.es, GET a páginas), no con el uso normal; la del 26, sin causa. Carlos (22-dic): doncopion.es y Corner Salud salen del Cloud 1, sin prisa.
 - **Consecuencia:** equipate77 y yesosrubio.com también llevan WooCommerce, el mismo punto de entrada que doncopion.es. Propuesta: poner en las dos, al moverlas, el freno `z4-carrito-solo-web.php` (código en `claude-config/doncopion-2020-hz427/scripts/`), probando antes una compra en equipate77. No frena los GET.
 - **Freno por carga, aprobado para este plan (Carlos, 28-dic, 01:04, en el chat tg-20261224-0157-caida-corner-salud · a39f6ebf; comprobado en su transcript):** «Ok, pero recuerda que cuando entreguemos la web a yesos, hay que quitar ese mu-plugin. Es más si se peude hacer con cloudflare en Yesos mejor, ya me dices». Es `z4-freno-carga.php` (skill `z4-bots-web`, leerla antes), en equipate77 y yesosrubio.com al moverlas, midiendo antes y después y con OK web a web.
-  - **yesosrubio.com: con Cloudflare, sin mu-plugin (Carlos, 28-dic, 01:3x, mismo chat: «a. Lo miro mañana lo de CF»).** En el corte: nube naranja en `www` y una regla que pida la comprobación a las visitas desde centros de datos (Hetzner, OVH, DigitalOcean, Contabo), dejando pasar bots verificados, 54.38.78.60 y Site24x7. Carlos mira en qué cuenta de Cloudflare está la zona. Nada que quitar al entregar la web.
+  - **yesosrubio.com: con Cloudflare, sin mu-plugin (Carlos, 28-dic, 01:3x, mismo chat: «a. Lo miro mañana lo de CF»).** En el corte: nube naranja en `www` y una regla que pida la comprobación a las visitas desde centros de datos (Hetzner, OVH, DigitalOcean, Contabo), dejando pasar bots verificados, 54.38.78.60 y Site24x7. La zona está en la cuenta de Cloudflare `tech@` (Carlos, 29-dic). Nada que quitar al entregar la web.
   - **equipate77: con el freno por carga; excluir su página de acceso y la URL que vigile Site24x7** (en artesaniaarabar.es rechazaba las ráfagas del monitor). Usar la versión corregida (`~/work/agent-hz498/20261224-caida-cloud1-sg/z4-freno-carga-v1.1.php`), cuando Carlos la apruebe en ese chat. Si lleva además la regla de Cloudflare, sin decidir.
   - El otro freno (`z4-carrito-solo-web.php`) sigue sin OK de Carlos.
 - Cancelar el Cloud 2 quita una de las opciones apuntadas para Corner Salud (pasarla al Cloud 2).

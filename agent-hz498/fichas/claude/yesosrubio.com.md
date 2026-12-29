@@ -9,7 +9,7 @@ Cómo está la web HOY. El historial vive en Drive y aquí solo se enlaza. Cada 
 
 ## Qué es
 - Web de Yesos Rubio (contacto: María José). WordPress con Elementor y WooCommerce. Kit Digital: sitio web, comercio electrónico y gestión de procesos.
-- Z4 Servers la da como «YA NO ES CLIENTE», pero hay trabajo hasta el 17-sept-2026 en su historial. **Confirmado por Nuria (28-dic, tema 1454): ya no es cliente; el Kit Digital está cobrado entero.** El hosting sigue siendo nuestro y no se les cobra; en Z4 Servers consta como suyo.
+- Z4 Servers la da como «YA NO ES CLIENTE», pero hay trabajo hasta el 17-sept-2026 en su historial. **Confirmado por Nuria (28-dic, tema 1454): ya no es cliente; el Kit Digital está cobrado entero.** El hosting sigue siendo nuestro y no se les cobra; en Z4 Servers consta como suyo. Desde el 29-dic, Aida y Nuria hablan con el cliente: que lo pague o se la lleve (tema de Telegram 1491).
 
 - En uso (27-dic): unas 650-870 visitas al mes de abril a noviembre; 67 envíos del formulario desde el 1-sep, 57 con enlaces o cirílico (parecen spam); los avisos salen a direcciones de yesosrubio.com y alguno a z4studios.com. Sin pedidos de WooCommerce. Última entrada guardada del usuario del cliente: 22-sep-2026 (mínimo: puede haber otras).
 - WordPress 7.2, PHP 8.2.37; 984 MB de web y 177 MB de base de datos.
@@ -21,7 +21,7 @@ Cómo está la web HOY. El historial vive en Drive y aquí solo se enlaza. Cada 
 ## Servidor y acceso
 - SiteGround Cloud 2 (`c1102582.sgvps.net`, 34.175.84.82), desde el 3-mar-2026 (antes, hosting del cliente en CDMON). Se vacía antes del 23-ene-2027: `~/work/.claude/tarea-siteground-cloud2.md`.
 - Entrada: principal `web-sg-todas` de la CA, llave `z4-siteground-ca`.
-- DNS en Cloudflare; correo en Google (27-dic). `www` apunta directo a 34.175.84.82, sin Cloudflare.
+- DNS en Cloudflare, cuenta `tech@` (Carlos, 29-dic); correo en Google (27-dic). `www` apunta directo a 34.175.84.82, sin Cloudflare.
 
 ## Copias
 - En Drive, la última es del 26-ene-2026. UpdraftPlus, en el propio hosting (17-dic).

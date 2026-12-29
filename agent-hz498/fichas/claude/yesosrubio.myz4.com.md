@@ -8,7 +8,7 @@ Cómo está la web HOY. El historial vive en Drive y aquí solo se enlaza. Cada 
 **Revisada:** 27-dic-2026, 20:46 (documentación, desde fuera y por dentro en solo lectura).
 
 ## Qué es
-- WordPress de Z4 con el plugin propio «Z4 Cubicaje y Rutas», hecho para Yesos Rubio (gestión de procesos del Kit Digital). La web es de Z4, no del cliente; idea de cobrarla al mes (Carlos, 16-mar-2026); no pagan nada por ella y ya no son clientes (Nuria, 28-dic-2026). Prioridad 450 en Z4 Servers.
+- WordPress de Z4 con el plugin propio «Z4 Cubicaje y Rutas», hecho para Yesos Rubio (gestión de procesos del Kit Digital). La web es de Z4, no del cliente; idea de cobrarla al mes (Carlos, 16-mar-2026); no pagan nada por ella y ya no son clientes (Nuria, 28-dic-2026). Prioridad 450 en Z4 Servers. Si el cliente no la paga al mes, se quita (Carlos, 29-dic; tema de Telegram 1491).
 - La parte pública, en mantenimiento a propósito desde el 18-mar-2026.
 
 - **Sin usar (27-dic):** 0 pedidos, 0 rutas y 0 vehículos; los contadores de pedidos y rutas siguen en 1. Desde junio, solo 3 entradas al panel, todas el 22-sep-2026 (z4studios y yesosrubio, con 2 minutos de diferencia).

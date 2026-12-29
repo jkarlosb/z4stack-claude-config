@@ -89,7 +89,6 @@ Por qué juntos: es el mismo riesgo (si cae el servidor de Claude, se pierde tod
   - Problema: la copia avisaba cada noche de «1224 MiB» que no eran reales y su retención no borraba nada. La corrección está instalada desde el 22-dic, pero falta verla en una copia real.
   - Objetivo: ver que la copia de las 03:41 del 23-dic no avisa y cerrar.
   - Puntero: pendientes → «Copia de agent-hz498: falso aviso de tamaño y retención que no borra».
-- **Renovar el inicio de sesión de Claude de Zentralita antes del 2-ene-2027** (el de Zerebro, renovado el 27-dic). Si caduca, Zentralita deja de contestar en Telegram; se renueva con una orden de Carlos. → pendientes «Inicio de sesión de Claude en agent-hz498: renovado el de Zerebro (27-dic); falta el de Zentralita, antes del 2-ene-2027».
 
 ## 5. Copia de seguridad automática de la documentación de Drive (puesto de Carlos, 21-dic, qn11)
 - Problema: toda la documentación de Z4 vive solo en Google Drive; si se pierde o se borra, no hay otra copia que conozcamos.
