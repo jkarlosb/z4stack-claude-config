@@ -27,7 +27,7 @@ Protocolo de Drive: aún no hay. Si el tema vuelve, proponer a Carlos crear uno 
 5. **Zentralita**: `claude-config/agent-hz498/telegram/centralita/CLAUDE.md`, «Caídas que no son urgencia» (General y tarea solo si se pide). **Desde el 20-dic-2026 no lleva lista de webs** (commit bda281b): remite a `no-urgente.txt`, así que un cambio de nivel no se le pasa ni necesita instalación (Carlos: «¿por qué no vale con decírtelo y tú cambias un fichero con la lista y ya está?»). Solo se toca si cambia cómo se avisa (grupo, tema, tarea).
 6. **Vigía de soporte@**: `~/.config/z4-soporte/clientes.txt` (prioridad por cliente: Pedro y Lucas, máxima).
 
-Al terminar: decir a Carlos qué sitio no cuadraba con qué, qué se ha cambiado y cómo se deshace, y apuntar lo que quede en `~/work/.claude/pendientes.md`.
+Al terminar: decir a Carlos qué sitio no cuadraba con qué, qué se ha cambiado y cómo se deshace, y apuntar lo que quede en su `~/work/.claude/pendientes-<nombre>.md` (o en uno nuevo con su punto en `prioridades.md`).
 
 ## Foto del 19-dic-2026 (02:3x)
 - VIP en el vigía: Prnoticias, Website - prnoticias.com, SSL - prnoticias.com, Agencia IAP, Corner Salud, Z4 STUDIOS y Dolibarr (añadido el 19-dic).
