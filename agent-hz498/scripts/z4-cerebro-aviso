@@ -9,13 +9,15 @@
 # Deshacer: systemctl --user disable --now z4-cerebro-aviso.timer; rm ~/.local/bin/z4-cerebro-aviso
 #   ~/.config/systemd/user/z4-cerebro-aviso.{service,timer}; la ficha /srv/z4-bandeja/<FICHA>.md se puede dejar.
 # Qué mira:
-#   - Tamaño de cada pendientes.md (el general y los de cada servidor, según proyectos.txt): umbral UMBRAL_GENERAL / UMBRAL_SERVIDOR.
+#   - Tamaño de los pendientes de cada proyecto (el general y los de cada servidor, según proyectos.txt): umbral
+#     UMBRAL_GENERAL / UMBRAL_SERVIDOR. Desde el 29-dic-2026 cuentan juntos pendientes.md (el buzón) y los
+#     pendientes-<nombre>.md de cada tarea (tarea-partir-pendientes.md).
 #   - Tamaño del CLAUDE.md global y de cada proyecto: aviso oficial de Claude Code a partir de 40.000 caracteres por fichero.
-#   - Bloques «## …» de cada pendientes.md cuya fecha más nueva tiene más de DIAS_PARADO días (fechas tipo «13-dic» o «13-dic-2026»).
+#   - Bloques «## …» de esos ficheros cuya fecha más nueva tiene más de DIAS_PARADO días (fechas tipo «13-dic» o «13-dic-2026»).
 #   - Apuntes de «Desde Telegram» sin ordenar.
 # Uso: z4-cerebro-aviso [--simula] [--forzar]   (--simula: imprime el mensaje y no envía; --forzar: aunque no toque esta semana)
 # Envío: sudo -u tg_puerta /usr/local/bin/z4-telegram-enviar <FICHA> <texto>, como los vigías. Si nada pasa de umbral, no envía.
-import datetime, os, re, subprocess, sys
+import datetime, glob, os, re, subprocess, sys
 
 HOME = '/home/agent'
 PROYECTOS = f'{HOME}/claude-config/agent-hz498/proyectos.txt'
@@ -59,8 +61,11 @@ for nombre, ruta in proyectos():
     if os.path.isfile(cm) and (n := len(open(cm, encoding='utf-8').read())) > UMBRAL_CLAUDEMD:
         avisos.append(f'• CLAUDE.md de {nombre}: {n:,} caracteres'.replace(',', '.'))
     p = os.path.join(ruta, '.claude', 'pendientes.md')
-    if not os.path.isfile(p): continue
-    texto = open(p, encoding='utf-8').read()
+    pend = [f for f in [p] + sorted(glob.glob(os.path.join(ruta, '.claude', 'pendientes-*.md')))
+            if os.path.isfile(f) and not os.path.islink(f)]
+    if not pend: continue
+    # Cada fichero acaba en salto de línea para que un bloque no se pegue al título del siguiente.
+    texto = ''.join(t if t.endswith('\n') else t + '\n' for t in (open(f, encoding='utf-8').read() for f in pend))
     umbral = UMBRAL_GENERAL if nombre == 'work' else UMBRAL_SERVIDOR
     etiqueta = 'general' if nombre == 'work' else nombre
     tam = len(texto.encode())
