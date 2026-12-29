@@ -1,6 +1,7 @@
 # Tarea: que `z4-gdocs-entrada.py` envíe él mismo a Google Docs
 - Chat: «Google Docs script - Que envíe él mismo las entradas · 92aa80b5», https://claude.ai/code/session_01RiKWLjwzZvd5xPCex42U6B, `claude --resume 92aa80b5-6ae3-5d2e-aa53-6aa7a364ae6b`
 - Creado el 27-dic-2026, 21:41. Último «Qué necesito de ti» usado: [7].
+- Formato: leer ~/.claude/output-styles/z4-formato.md al retomar o tras compactar.
 - Protocolo de Drive: no existe (herramienta interna). Skills: `z4-google-docs`, `z4-probar-scripts`.
 
 ## Objetivo
