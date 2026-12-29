@@ -19,3 +19,4 @@ description: Decidir dónde se apunta una regla o instrucción nueva de Z4 (CLAU
    - Al enseñar el diff, las cifras: líneas y caracteres, antes y después.
 3. **Al enseñarla:** el diff, quién tiene que cumplirla (Zerebro, Zentralita o los dos), el sitio elegido y por qué no los otros que encajaban.
 4. **Después:** `sync.sh` (sección P del global). Si es una skill, probar en una sesión nueva que se activa.
+5. **Un cambio aprobado se aplica ya y se avisa a los chats abiertos** (Carlos, 29-dic-2026: «Hazlo ya y avisa a los chats abiertos, y hazlo asi siempre, tenemos que avanzar»). No se espera a que se cierren. `ListAgents` y `SendMessage` a los que les afecte: qué cambia, qué fichero leer y que lo apunten en su fichero de tarea, que es lo que se relee tras compactar; que no hagan nada más ni contesten.

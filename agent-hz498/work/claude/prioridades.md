@@ -318,7 +318,7 @@ Por qué juntos: todo son ficheros de `~/work` y `claude-config`.
   - Orden: ~~1.º que `z4-gdocs-entrada.py` envíe él mismo a Google Docs~~ (cerrado el 29-dic: no se hace); 2.º pruebas del Cerebro de Zerebro; 3.º recorte del CLAUDE.md global; 4.º «regla de dos» antes de crear cada agente y skills y MCP de terceros solo revisados (Zeguridad).
   - Puntero: pendientes → «MCP y «code mode»: mejoras propuestas, sin decidir (27-dic-2026)».
 
-- **Formato de las respuestas: documento propio y fuera del global** (27-dic; puesto elegido por Claude, al final del grupo; adelanta parte del recorte del global).
+- ~~**Formato de las respuestas: documento propio y fuera del global**~~ (cerrado el 29-dic: hecho; adelanta parte del recorte del global).
   - Problema: el formato solo está en la sección J del global, que ya es demasiado largo, y no se puede pasar a otra IA.
   - Objetivo: un documento para compartir y la regla en un sitio que se aplique siempre sin alargar el global.
   - Puntero: pendientes → «Formato de las respuestas: documento para compartir con cualquier IA y sacarlo del global».
