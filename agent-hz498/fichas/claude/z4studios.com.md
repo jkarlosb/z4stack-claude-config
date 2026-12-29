@@ -54,6 +54,7 @@ Cómo está la web HOY. El historial, los hardcodeos y los pasos de mantenimient
 - `wp db export` necesita `--skip-ssl-verify-server-cert`.
 
 ## Últimos cambios
+- 29-dic, 13:22: quitada de root la llave antigua de Maka (root no entra por SSH) y borrados dos temporales de Claude; la web no se toca → [Sysadmin](https://docs.google.com/document/d/1Vqnx6rYYz3pYUHXPTNcvDStk4iK35OlV-d-QlMhRgbg/edit?tab=t.0#heading=h.3hjt7w2qhq9r)
 - 25-dic: desactivada la copia de la base de datos de Solid Security → [historial](https://docs.google.com/document/d/1_qWvjwbbAtdW3PzLUEmNSz7Z9YyG-mxzaHgrqzzg5Wo/edit#heading=h.jhf43wd0e8jh)
 - 24-dic, 17:28-17:45: disco al 52 %, copia de ficheros semanal y alerta de disco → [Sysadmin](https://docs.google.com/document/d/1Vqnx6rYYz3pYUHXPTNcvDStk4iK35OlV-d-QlMhRgbg/edit#heading=h.y1arxvx31lxz)
 - 24-dic: copias a Drive y fuera del servidor (disco del 82 al 62 %), PHP a 4 procesos → [Sysadmin](https://docs.google.com/document/d/1Vqnx6rYYz3pYUHXPTNcvDStk4iK35OlV-d-QlMhRgbg/edit#heading=h.qqljam4op2wg)
