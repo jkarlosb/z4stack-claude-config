@@ -116,6 +116,11 @@ Por qué juntos: es el mismo riesgo (si cae el servidor de Claude, se pierde tod
 - Objetivo: mover las que se quedan al Cloud 1 y cancelar el 2 antes de esa fecha (lo lleva el chat «SiteGround Cloud 1 y 2 - Consolidar en un solo servidor · b7894b34»; `.claude/tarea-siteground-cloud2.md`).
 - Puntero: pendientes-siteground-cloud-2-al-1.md → «SiteGround: pasar las webs del Cloud 2 al 1 y cancelar el 2…».
 
+### 7 ter. Protocolo de migraciones que se entienda y se siga (Carlos, 29-dic; puesto elegido por Claude: junto a la migración que lo estrena)
+- Problema: el documento Migraciones web mezcla épocas y métodos que se contradicen, y cada migración se hace a medias entre él, notas sueltas y la skill.
+- Objetivo: un protocolo claro, con un camino por tipo de migración, enlazado desde el Índice General, y que el corte de equipate77 sea su primer uso.
+- Puntero: pendientes-protocolo-de-migraciones.md → «Protocolo de migraciones que se entienda y se siga»; `.claude/tarea-protocolo-migraciones.md`.
+
 ## 8. Acceso de Claude a todas las webs (subido por Carlos el 20-dic, qn4 y qn5)
 Por qué juntos: Z4 Servers es la lista de webs que hay que recorrer.
 - **Acceso de Claude a todas las webs** (prioridad de Carlos del 14-dic; sin leer entero, 86 KB).

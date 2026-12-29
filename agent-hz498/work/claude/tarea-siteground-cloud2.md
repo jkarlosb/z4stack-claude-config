@@ -46,4 +46,4 @@ Cloud 2 (`c1102582.sgvps.net`, 34.175.84.82) vacío y cancelado **antes del cobr
 4. Al final: historial de cada web y Z4 Servers; cancelar el Cloud 2, con OK aparte.
 
 ## Espera a Carlos
-- qn24 (29-dic, 20:2x), contestada (última lista: [26]): ver el final de `pendientes-siteground-cloud-2-al-1.md`. wp-config entero, hecho. **Correo de Yesos PARADO: sin precios aprobados no sale.** Siguiente: preparar el corte de equipate77 y preguntar cuándo.
+- Lista [27] (29-dic, 21:3x): abrir el chat del protocolo y OK al cambio de `siteground.md` (wp-config entero). Correo de Yesos, enviado a Aida (tema 1491); decide ella. Siguiente: preparar el corte de equipate77 y preguntar cuándo.
