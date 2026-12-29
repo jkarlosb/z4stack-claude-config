@@ -46,4 +46,4 @@ Cloud 2 (`c1102582.sgvps.net`, 34.175.84.82) vacío y cancelado **antes del cobr
 4. Al final: historial de cada web y Z4 Servers; cancelar el Cloud 2, con OK aparte.
 
 ## Espera a Carlos
-- Lista [23] (29-dic, 19:2x): 1 captura de RAM; 2 pasar 3 claves del wp-config (bloquea el corte); 3 buzones; 4 línea utf8mb4 en la skill; Yesos: 5 Aida desde el 7-ene, 6 cubicaje, 7 traslado, 8 texto del correo.
+- qn23 (29-dic), contestada: ver el final de `pendientes-siteground-cloud-2-al-1.md`. 3 ajustes del wp-config y skill, hechos. Correo de Yesos, en el tema 1491 (Aida). Siguiente: preparar el corte de equipate77 y preguntar cuándo.

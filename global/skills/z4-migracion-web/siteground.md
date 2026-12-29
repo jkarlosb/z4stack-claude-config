@@ -12,7 +12,7 @@
 **Quién hace qué.** Carlos o Nuria, en el panel (Claude no entra: reCAPTCHA): crear el sitio con WordPress vacío y la misma versión de PHP, poner la CA de Claude, cambiar los dominios, crear buzones y certificado. Carlos: la firma y la IP en Cloudflare. Claude: lo demás.
 
 1. **Antes:** memoria y disco del Cloud de destino; tamaño, PHP, cron, DNS y buzones; copia de ficheros y base de datos fuera de la web.
-2. **Primera copia, de noche y de una en una:** `ssh <viejo> 'tar …' | ssh <nuevo> 'tar …'`, sin escribir en agent-hz498 y con límite de velocidad. Fuera: cachés, copias (`updraft`, `ai1wm-backups`…) y `wp-config.php`. La base de datos, igual, con `wp db export -` y `wp db import -`.
+2. **Primera copia, de noche y de una en una:** `ssh <viejo> 'tar …' | ssh <nuevo> 'tar …'`, sin escribir en agent-hz498 y con límite de velocidad. Fuera: cachés, copias (`updraft`, `ai1wm-backups`…) y `wp-config.php`. La base de datos, igual, con `wp db export -` y `wp db import -`, las dos con `--default-character-set=utf8mb4`: sin eso los emoticonos llegan como «?» y las filas cuadran igual (equipate77, 29-dic-2026). Comparar con `CHECKSUM TABLE`, no solo contando filas.
 3. **`wp-config.php` nuevo:** ajustar el prefijo de tablas y pasar las constantes propias de la web. Leer solo los nombres de las constantes; con las claves, OK de Carlos.
 4. **Antes de abrir la copia:** sin correos (mu-plugin que los corte), `DISABLE_WP_CRON` y sin indexar. Una tienda copiada puede escribir a clientes o cobrar.
 5. **Comparar:** número, tamaño y suma de ficheros; filas por tabla; páginas de `z4-web-paginas.py`; panel y captcha.
