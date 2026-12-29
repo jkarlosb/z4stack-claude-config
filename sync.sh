@@ -119,7 +119,8 @@ a_local() {
   if cmp -s "$1" "$2"; then return 0; fi
   CAMBIOS_LOCALES=1
   echo "== Cambia en el servidor: $1"
-  diff -uN "$1" "$2" | tee -a "$TMP/locales" || true
+  # Etiquetas fijas: sin ellas, la cabecera lleva la ruta temporal y la hora, y la huella cambia en cada ejecución.
+  diff -uN --label "$1" --label "$1 (repo)" "$1" "$2" | tee -a "$TMP/locales" || true
   if [ "$SI" = 1 ]; then
     mkdir -p "$(dirname "$1")"
     # Barrera 2: copia con fecha antes de escribir; se guardan las 20 últimas de cada fichero.

@@ -138,3 +138,10 @@ ok "estilo cambiado: entra en la subida completa" 'grep -q "Hecho y subido" <<< 
 ok "un estilo que no es z4-* no se sube" '! rem global/output-styles/otro.md > /dev/null 2>&1'
 rm "$E/z4-formato.md"
 ok "estilo que falta aquí: el modo prueba propone restaurarlo" 'grep -q "Cambia en el servidor: $E/z4-formato.md" <<< "$(./sync.sh 2>/dev/null)"'
+# Restaurar de verdad (29-dic-2026): la huella no puede depender de la carpeta temporal ni de la hora.
+h1=$(./sync.sh 2>/dev/null | sed -n 's/^Huella: //p'); sleep 1; h2=$(./sync.sh 2>/dev/null | sed -n 's/^Huella: //p')
+ok "restaurar: la huella es la misma en dos ejecuciones seguidas" '[ -n "$h1" ] && [ "$h1" = "$h2" ]'
+echo 'regla nueva' >> "$HOME/.claude/CLAUDE.md"; out=$(./sync.sh --si "docs: x" --huella "$h1" 2>&1)
+ok "restaurar: si algo cambia después del modo prueba, se para y no toca nada" 'grep -q "^ALTO" <<< "$out" && [ ! -e "$E/z4-formato.md" ]'
+out=$(completa "docs: restaura")
+ok "restaurar: el estilo que faltaba vuelve igual que en el repo" 'grep -q "Hecho y subido\|sin cambios" <<< "$out" && rem global/output-styles/z4-formato.md | cmp -s - "$E/z4-formato.md"'
