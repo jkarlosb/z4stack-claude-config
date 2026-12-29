@@ -1,6 +1,6 @@
 # Tarea: partir `pendientes.md` en un fichero por tarea y un índice corto
 
-Chat: por abrir (plan preparado en «Gestor de tareas pendientes», https://claude.ai/code/session_01RiKWLnC1Ed5UCLhzgm7pni, el 29-dic-2026). Al abrirlo, poner aquí su título, enlace e id local.
+Chat: «Partir pendientes.md - un fichero por tarea · c78a6551», https://claude.ai/code/session_01RiKWLjGAvo3SHXTq1X7xhS, `claude --resume c78a6551-ca92-4668-adc7-21d91b8fc47a` (abierto el 29-dic-2026, 18:14). Plan preparado en «Gestor de tareas pendientes», https://claude.ai/code/session_01RiKWLnC1Ed5UCLhzgm7pni.
 Formato: leer ~/.claude/output-styles/z4-formato.md al retomar o tras compactar.
 
 ## Objetivo
@@ -38,6 +38,11 @@ Que cada chat lea y escriba solo su tarea. Encargo de Carlos (29-dic): «A ahora
 4. El resto, sin ningún chat trabajando y sin trozos de pendientes por subir (el 29-dic queda 1 de Telegram, del 22-dic: 70260769). Copia con sha256, partir, unir en una carpeta de prueba y comparar; si no es idéntico, parar. Un solo commit.
 5. Avisar a los chats abiertos. Diff de las instrucciones a Carlos. Documentar en Agentes IA (sugerencia).
 6. Una semana después, volver a medir: bloques sueltos en el buzón, ficheros sin punto en la lista y tamaño de los mayores.
+
+## Hecho (chat c78a6551)
+- **Paso 1, hecho (29-dic, 18:1x-18:2x):** 5 commits en `claude-config`: `z4_trozos.py` (`--pendientes` acepta `pendientes-<nombre>.md` y no sube borrados; 60/60 pruebas, las nuevas fallan con la versión vieja), `z4_prioridades.py`, `z4-cerebro-aviso`, `z4-pendientes` y `z4-pendientes-partir.py` (+ `-prueba.sh`, 45/45, dos veces; `-nombres.tsv`, 9 nombres a mano). Con el formato de hoy, prioridades, aviso y `z4-pendientes` dan lo mismo que antes (comparado con lo real).
+- **Lector que el plan no tenía:** `z4-claude-version-vigia` (manda leer `pendientes.md`): pasa a `prioridades.md` y `pendientes*.md`.
+- **Visto al ensayar:** 22 bloques no tienen en `prioridades.md` un puntero «pendientes → «título»» (se nombran de otras formas): sus punteros van a mano en el paso 4, en el mismo commit. Hay dos apartados «Desde Telegram»: los dos se quedan en el buzón.
 
 ## Vuelta atrás
 `z4-pendientes-partir.py unir`: rehace `pendientes.md` con lo que se haya escrito después, en el orden de una lista que guarda `partir`, y devuelve los punteros antiguos a `prioridades.md`. No `git revert`: perdería lo escrito desde el reparto.
