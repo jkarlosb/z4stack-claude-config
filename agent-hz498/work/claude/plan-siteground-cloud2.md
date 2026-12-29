@@ -11,7 +11,7 @@ Chat: «SiteGround Cloud 1 y 2 - Consolidar en un solo servidor · b7894b34», h
 - **Respuesta del asistente de SiteGround (la pasó Carlos el 27-dic, 22:4x; es su IA y remite a un representante):** no hay opción documentada en el panel para mover sitios entre los dos Clouds; «Transferir la propiedad» no sirve; su traslado manual no garantiza buzones, DNS ni certificados y puede tardar 5 días laborables. El dominio no puede apuntar a los dos a la vez. Aconseja **no crear ni tocar la zona DNS del dominio en el segundo Cloud sin plan de conmutación** (importa en muriblat, con DNS y correo allí, y en el correo de equipate77) y cuenta hasta 72 h de propagación. No aclara lo del ensayo: buzones al cambiar el dominio, duración del corte y vuelta atrás.
 
 ## Orden (de menos a más riesgo)
-**Desde el 29-dic (Carlos): el ensayo es equipate77.com (es de Z4, sin cliente) y las dos de Yesos Rubio van las últimas, si es que se mueven.** Orden propuesto, por confirmar: 1. equipate77.com. 2. muriblat.com (DNS y correo en SiteGround; Kit sin firmar). 3. clubagencias.com. 4. yesosrubio.com y yesosrubio.myz4.com, o solo su copia en Drive.
+**Desde el 29-dic (Carlos): el ensayo es equipate77.com (es de Z4, sin cliente) y las dos de Yesos Rubio van las últimas, si es que se mueven.** Orden (OK de Carlos, 29-dic): 1. equipate77.com. 2. muriblat.com (DNS y correo en SiteGround; Kit sin firmar). 3. clubagencias.com. 4. yesosrubio.com y yesosrubio.myz4.com, o solo su copia en Drive.
 (Antes, 27-dic: cubicaje de ensayo, equipate77, yesosrubio.com, clubagencias y muriblat.)
 Todas movidas hacia el 8-ene-2027, para dejar las originales intactas dos semanas antes del 23-ene.
 

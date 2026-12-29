@@ -1,5 +1,6 @@
 # Tarea: pasar las webs del Cloud 2 de SiteGround al Cloud 1 y cancelar el 2
 Chat: «SiteGround Cloud 1 y 2 - Consolidar en un solo servidor · b7894b34» — https://claude.ai/code/session_01RiKWLo3Bhc24RzhDEugexb — id local `b7894b34-f45c-54e1-8360-a54d11b91ebf`. Creado el 27-dic-2026. Detalle: primer bloque de `pendientes.md`; cobros en `hechos.md`.
+Formato: leer `~/.claude/output-styles/z4-formato.md` al retomar o tras compactar.
 
 ## Objetivo
 Cloud 2 (`c1102582.sgvps.net`, 34.175.84.82) vacío y cancelado **antes del cobro del 23-ene-2027**. Se queda el Cloud 1 (`c121554.sgvps.net`, 34.175.236.67): 148 €/mes sin IVA (179,08 con IVA); ahorro 112 €/mes sin IVA.
@@ -32,8 +33,6 @@ Cloud 2 (`c1102582.sgvps.net`, 34.175.84.82) vacío y cancelado **antes del cobr
 
 - 27-dic, 21:22-21:26: **encontrado cómo lo hace Maka** (dominio temporal + UpdraftPlus; y su nota del 30-may-2025 sobre el soporte de SG) y plan rehecho. Entrada en el [historial de SiteGround](https://docs.google.com/document/d/17m6if4ig2iqf9c7M8gk8w6tXaq5hDlu8BRfV4TiwcTI/edit) (sugerencia, 27-dic), sin capturas: el modo automático bloqueó hacerlas públicas. Subidas y privadas en la Mi unidad de agent-claudina: Cloud 2 `1-34WaPHbKCpmftx1pevbufc2xW8IMY9D` (1269×2000), Cloud 1 `1DG31e-bvbry7QMZIoraVzQU79yOE8Nk8` (1225×2000); en la entrada pone «Capturas: pendientes de insertar aquí». Después, a la papelera.
 - 27-dic, 21:35: **método revisado: esqueleto de Maka (dominio temporal, probar, cambiar dominio, original intacto) y copia por SSH en vez de UpdraftPlus** (UpdraftPlus, reserva). Skill: `~/.claude/skills/z4-migracion-web/siteground.md`. Hallazgo: SG no deja elegir un dominio temporal suyo al cambiar el principal (solo al crear el sitio; https://www.siteground.com/kb/change-domain-name), y no documenta qué pasa con los buzones: lo prueba el ensayo.
-- Respuesta del asistente de SiteGround (27-dic), en el plan: no cambia el método.
-
 - 28-dic, 01:04: Carlos aprueba (chat a39f6ebf) el freno por carga en equipate77 y yesosrubio.com al moverlas; en Yesos, con Cloudflare y sin mu-plugin (01:3x). Detalle en el plan. Yesos está en la cuenta de Cloudflare `tech@` (Carlos, 29-dic).
 
 - **28-dic, 14:05, Nuria (tema 1454):** Yesos Rubio ya no es cliente; el kit está hecho y cobrado entero; por el cubicaje no pagan ni le consta que deban; nadie sabía que el hosting es nuestro (solo está en el documento de Maka) y no hay tarea para pedir renovación. Lo llevó Aida. **Alavela (Nuria, 14:15):** subsanación entregada el 21; fase I cobrada en Presencia Avanzada y Gestión de Procesos, Sitio Web en revisión; faltan las 3 justificaciones de la fase II (tope, 17-feb-2027); red.es revisa la .com; no necesita la copia de pruebas; del .es vacío, no sabe quién lo creó y supone que se puede borrar. Aida, sin contestar.
@@ -47,4 +46,4 @@ Cloud 2 (`c1102582.sgvps.net`, 34.175.84.82) vacío y cancelado **antes del cobr
 4. Al final: historial de cada web y Z4 Servers; cancelar el Cloud 2, con OK aparte.
 
 ## Espera a Carlos
-- Lista [14], 29-dic: crear el sitio nuevo de equipate77; escalado de RAM del Cloud 1; orden nuevo (equipate77, muriblat, clubagencias, Yesos).
+- Lista [16], 29-dic: sitio nuevo de equipate77 (lo está creando; faltan dominio temporal y usuario SSH). RAM: se decide tras la copia, avisa Carlos. Orden: OK.
