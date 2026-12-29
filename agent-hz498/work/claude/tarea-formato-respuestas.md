@@ -34,4 +34,4 @@ Que el formato de las respuestas se aplique siempre, se pueda pasar a cualquier 
 - Formato visto en dos `tg-*` de verdad (`d6d1f47c` y `784fbc63`, 29-dic): bloques con letra y preguntas numeradas.
 
 ## Cerrada (29-dic-2026)
-Todo subido a GitHub el 29-dic, 17:55 (cea7793; «3. sí» de Carlos, [10]). Queda el OK al permiso fijo de `sync.sh` ([11]; pendientes → «Revisión: cómo trabajamos…»). Partir `pendientes.md` va en el chat «Gestor de tareas pendientes · 322057bf». El 5-ene-2027, a las 10:23, un temporizador de agent-hz498 borra solo `agent-hz498/20261229-claude-config-copia/`, si el repo está sano. Anular: `systemctl --user disable --now z4-borra-copia-claude-config-20270105.timer`.
+Todo subido a GitHub el 29-dic, 17:55 (cea7793; «3. sí» de Carlos, [10]). Permiso fijo de `sync.sh`, puesto con OK de Carlos ([11]); control de secretos en `sync.sh`, «No hace falta». Partir `pendientes.md` va en el chat «Gestor de tareas pendientes · 322057bf». El 5-ene-2027, a las 10:23, un temporizador de agent-hz498 borra solo `agent-hz498/20261229-claude-config-copia/`, si el repo está sano. Anular: `systemctl --user disable --now z4-borra-copia-claude-config-20270105.timer`.

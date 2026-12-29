@@ -17,5 +17,11 @@
   },
   "skillOverrides": {
     "auto-mode-setup": "off"
+  },
+  "autoMode": {
+    "environment": [
+      "$defaults",
+      "Source control: el repositorio privado de GitHub jkarlosb/z4stack-claude-config es de confianza. Es la copia de seguridad de las instrucciones, notas y scripts de Claude de Z4 Studios; su clon está en ~/claude-config y se sube con ~/claude-config/sync.sh. Nunca debe contener secretos ni conversaciones."
+    ]
   }
 }
