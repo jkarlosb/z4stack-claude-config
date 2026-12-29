@@ -78,6 +78,19 @@ echo cod3 > scripts/tres.sh; git add scripts/tres.sh; git commit -qm "feat: tres
 ok "--pendientes con --commits, con --si o sin --trozos: no sube" '[ $e1 -ne 0 ] && [ $e2 -ne 0 ] && [ $e3 -ne 0 ] && [ "$r0" = "$(git ls-remote "$T/remoto.git" main)" ]'
 ./sync.sh --pendientes "docs: pendientes" --trozos "$p1" 2>&1 | tail -1
 ok "--pendientes sube un trozo de pendientes y nada más" 'rem srv/w/claude/pendientes.md | grep -q "MIO pend" && ! rem srv/w/claude/hechos.md 2>/dev/null && ! rem global/skills/z4-b/SKILL.md | grep -q "MIA skill" && ! rem scripts/tres.sh 2>/dev/null'
+# Un fichero por tarea (29-dic-2026): --pendientes vale para pendientes-<nombre>.md, no para otros nombres ni para borrar
+printf '## Tarea x\nMIO tarea x\n' > "$HOME/w/.claude/pendientes-tarea-x.md"; printf 'MIO raro\n' > "$HOME/w/.claude/pendientes-Raro.md"
+px=$(hash 'MIO tarea x'); pr=$(hash 'MIO raro'); r0=$(git ls-remote "$T/remoto.git" main)
+./sync.sh --pendientes "docs: raro" --trozos "$pr" >/dev/null 2>&1; e=$?
+ok "--pendientes rechaza un nombre que no es pendientes-<minúsculas y guiones>.md" '[ $e -ne 0 ] && [ "$r0" = "$(git ls-remote "$T/remoto.git" main)" ]'
+rm "$HOME/w/.claude/pendientes-Raro.md"
+./sync.sh --pendientes "docs: tarea x" --trozos "$px" 2>&1 | tail -1
+ok "--pendientes sube un fichero nuevo de tarea" 'rem srv/w/claude/pendientes-tarea-x.md | grep -q "MIO tarea x"'
+rm "$HOME/w/.claude/pendientes-tarea-x.md"; pb=$(hash 'MIO tarea x'); r0=$(git ls-remote "$T/remoto.git" main)
+out=$(./sync.sh --pendientes "docs: borra" --trozos "$pb" 2>&1); e=$?
+ok "--pendientes no sube el borrado de un fichero de tarea" '[ $e -ne 0 ] && grep -q "no sube el borrado" <<<"$out" && [ "$r0" = "$(git ls-remote "$T/remoto.git" main)" ]'
+./sync.sh --si "chore: borra tarea x" --trozos "$pb" >/dev/null 2>&1
+ok "con --si (OK de Carlos), el borrado sí sube" '! rem srv/w/claude/pendientes-tarea-x.md >/dev/null 2>&1'
 # --trozos h:N en un trozo que también cambia líneas (Carlos, 18-dic-2026, opción B): emparejar por parecido
 sed -i 's/^pendiente 12$/pendiente 12 AJENA cambiada/' "$P"; sed -i '/^pendiente 12 AJENA cambiada$/a MIO pegado' "$P"
 t1=$(hash 'MIO pegado'); ./sync.sh --trozos | grep -q '(para :N: sustituyen a una «-» +1↔-1; nuevas +2)'; e=$?

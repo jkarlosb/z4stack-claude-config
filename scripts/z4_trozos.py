@@ -11,7 +11,9 @@
                                                 vieja. Una «+» elegida sin pareja en un trozo con «-» sin
                                                 pareja se rechaza (no se sabe si sustituye a una).
   --solo-pendientes                             (sync.sh --pendientes) se niega si algún trozo no es de un
-                                                <servidor>/<proyecto>/claude/pendientes.md o si hay --commits:
+                                                <servidor>/<proyecto>/claude/pendientes.md o pendientes-<nombre>.md
+                                                (uno por tarea desde el 29-dic-2026), si borra uno de esos ficheros
+                                                (borrar va con OK de Carlos) o si hay --commits:
                                                 esos se suben sin OK de Carlos (Carlos, 18-dic-2026)
                                                 y se para si una línea añadida lleva una hora de hoy posterior a
                                                 ahora (un hecho nunca la lleva; 19-dic-2026: «04:1x» a las 03:53).
@@ -200,7 +202,7 @@ def lista(rev):
           '  sync.sh --si "tipo: mensaje" --trozos <hash,hash> [--commits <hash,hash>]')
 
 
-PENDIENTES = re.compile(r"[^/]+/[^/]+/claude/pendientes\.md")
+PENDIENTES = re.compile(r"[^/]+/[^/]+/claude/pendientes(-[a-z0-9]+(-[a-z0-9]+)*)?\.md")
 
 
 def rehaz(c, punta):
@@ -252,6 +254,10 @@ def monta(rev, mensaje, elegidos, commits, solo_pendientes=False, hora_ok=False)
             if otros:
                 fin(f"--pendientes solo sube trozos de un .claude/pendientes.md de proyecto; estos no lo son: "
                     f"{', '.join(otros)}.\nEsos se enseñan a Carlos y, con su OK, van con --si.")
+            borrados = sorted(repo for repo, d in datos.items() if set(d[3]) & elegidos and d[4])
+            if borrados:
+                fin(f"--pendientes no sube el borrado de un fichero: {', '.join(borrados)}.\n"
+                    "Borrar necesita el OK de Carlos; con él, va con --si.")
             nuevas = []
             for h, _, _, pone in ts:
                 if h in elegidos:
