@@ -1,0 +1,3 @@
+## Token de Cloudflare de IAP con escritura (Carlos, 18-dic-2026)
+Sesión de origen: la misma de arriba. `~/.config/z4/cloudflare-iap-lectura` (zona internationalacademicprograms.es, cuenta tech@): lectura de zona y analítica + **WAF Edit**, sin caducidad, solo desde 54.38.78.60 y 141.227.152.85; **sin** permiso de vaciar la caché. Carlos: «déjalo de momento por si lo necesitas»; antes de usarlo, preguntarle (regla del global, H). **Carlos (23-dic): el WAF Edit se queda, «prefiero que puedas editarlo cuando se necesite»; antes de cualquier cambio o acceso, su OK. No volver a proponer quitarlo.** Regla creada con él: «z4 IAP 18-dic bucle admin-ajax» (bloquea `action=get_attachment_comments`; deshacer: desactivarla en Security → WAF → Custom rules).
+

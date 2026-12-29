@@ -1,0 +1,7 @@
+## Respuesta a Claudia, la IA de Jacinto (Grupo Zamora / Viscodream): enviada, falta ver si contestan (Carlos, 24-dic-2026, 03:39) — CERRADO el 24-dic-2026, 04:19 (Carlos: «cierra»; el bloque puede salir de pendientes en la próxima limpieza)
+Sesión de origen: «Respuesta a IA de Jacinto · 2a54a044», https://claude.ai/code/session_01RiKWLjgk3c2T47Purmh8N2, `claude --resume 2a54a044-8306-5e9a-88e5-3730fa552451`.
+- **Problema:** Claudia escribió a Carlos el 22-dic (felicitación, retomar lo de Jacinto «con o sin Mikel», invitación en Navidad) y Carlos pidió contestarle como Claudina, con su recado para Jacinto y cómo trabajamos con IA en Z4.
+- **Hecho (24-dic, 04:14; OK de Carlos al texto v5 y a «puedes responderle tú»):** enviado desde `z4agente@gmail.com` a `info@grupozamora.com`, con copia a `carlos@` (la copia la añadí yo, para que la respuesta le llegue a él). Correo nuevo, no cuelga de su hilo. Mensaje `1a2a60b2ed9e4847`. Jacinto es contacto personal, no cliente.
+- **Cerrado (24-dic, 04:19):** Carlos dice «cierra». No se le vuelve a preguntar qué han respondido; si contestan a todos, le llega a `carlos@` por la copia.
+- **Por si se retoma:** si contestan solo a `z4agente@`, nadie lo mira: buscarlo ahí (`from:grupozamora.com`, con `in:anywhere`; el conector no ve el spam) cuando Carlos pregunte, y preguntarle qué han respondido. Carlos dijo que llamará a Jacinto cuando tenga hueco y que quedarán pasadas las fiestas (cosa suya).
+

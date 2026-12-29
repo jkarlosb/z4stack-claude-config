@@ -23,7 +23,7 @@ Se leen con sugerencias (skill `z4-google-docs`). Si uno no se abre, pido a Carl
 
 ## 2. Del cliente
 - Su documento «Servicio SEM» (lista en el Protocolo SEM), su ficha interna (inversión por meses y **temporada alta y baja**) y su historial web (cambios en los formularios).
-- `grep` del cliente y de «SEM» en `~/work/.claude/pendientes.md`.
+- `grep` del cliente y de «SEM» en `~/work/.claude/pendientes*.md`.
 
 ## 3. Comparar leads o conversiones: siempre así
 - **Cada formulario por separado** y sin las pruebas de Z4 (`@z4studios`, `z4agente`). Mirar si alguno ha cambiado de uso (un boletín que pasa a ser de contacto).

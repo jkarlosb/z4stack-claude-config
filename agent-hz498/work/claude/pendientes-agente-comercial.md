@@ -1,0 +1,12 @@
+## Agente comercial: aprende de nuestras respuestas y aconseja (Carlos, 20-dic-2026)
+- **Problema:** las respuestas a clientes y leads las escribe el equipo; Claude solo propone en algunos casos y no aprende de lo que al final se envía.
+- **Objetivo (Carlos, 20-dic, 14:4x, literal):** «Seguimos de momento con una persona enviando, pero quiero que el agente vaya aprendiendo de nuestras respuestas y forma de trabajar y nos vaya ayudando y aconsejando respuestas. Así iremos viendo si las respuestas que nos aconseja están alineadas o no y si van mejorando. Una vez estén alineadas, podremos hacer pruebas para conectarle con el chat de empresa (o WhatsApp) para primeras consultas de leads en primeros estados de interés o preguntas (FAQ) y más adelante ya veremos si le damos otras competencias más importantes, como hablar con clientes más grandes, o cerrar ventas. No es urgente». Prioridad: baja. Misma sesión.
+- **Fases (recomendación, sin decidir):**
+  1. **Asistido (hoy):** Claude propone, una persona envía. Añadir: guardar cada par «propuesta de Claude / texto enviado» y medir cuánto se parecen (qué se cambió y por qué). Es lo que dirá si «están alineadas». La base ya existe: vigía de soporte@ (respuesta sugerida) y skill `z4-respuestas-clientes`.
+  2. **En sombra para leads:** el agente redacta la respuesta a las consultas del chat o WhatsApp y nadie la envía; se compara con la real.
+  3. **Autónomo solo en FAQ de leads:** aquí ya es un **agente aparte** (identidad propia), que solo tenga lo que se le puede decir a un lead: servicios, tarifas públicas y preguntas frecuentes. Nada de clientes, historiales, incidentes ni estrategia. Con paso a una persona siempre a mano y lista de lo que nunca hace (precios a medida, plazos, promesas, temas legales).
+  4. Clientes grandes o cerrar ventas: decisión aparte, más adelante.
+- **Por qué agente aparte en la fase 3:** ForcedLeak (Salesforce Agentforce, sep-2025): un texto escondido en un formulario de lead hizo que el agente sacara datos del CRM. Un agente que lee lo que escribe cualquiera no puede tener datos internos al alcance.
+- **No cambia:** el «Nunca» de soporte@ (ni responder, ni reenviar, ni enviar).
+- **Siguiente paso exacto (cuando toque):** proponer a Carlos dónde se guardan los pares propuesta/enviado (el texto enviado desde soporte@ ya llega a z4agente@) y cómo se mide el parecido; después, de dónde salen las consultas de leads (chat de la web, WhatsApp).
+

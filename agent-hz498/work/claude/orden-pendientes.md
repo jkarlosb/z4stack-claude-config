@@ -3,86 +3,94 @@
 Lo escribe y lo lee `z4-pendientes-partir.py` (unir, la vuelta atrás). No se edita a mano.
 «F» = bloque que está en su fichero; «B» = bloque que sigue en el buzón (pendientes.md).
 
-B SiteGround: pasar las webs del Cloud 2 al 1 y cancelar el 2 (Carlos, 27-dic-2026, 19:4x; decidido el 27-dic, 20:0x) — ANTES DEL COBRO DEL 23-ENE-2027
-B Revisión: cómo trabajamos frente a lo que recomiendan Anthropic y los profesionales (29-dic-2026, 14:09; pedida por Carlos)
-B Formato de las respuestas: documento para compartir con cualquier IA y sacarlo del global (Carlos, 27-dic-2026, 22:5x) — CERRADO el 29-dic-2026 (el bloque puede salir de pendientes en la próxima limpieza)
-B Sin ordenar aún: compra de dominios con IA, ruleta y blockchain (Carlos, 24-dic-2026, 14:3x)
-B Propuesta de Nuria para Carlos: si quien puso una regla pide algo que la salta, ¿manda su petición? (Nuria, 24-dic-2026, 09:29; tarea `20261223-1636-muriblat-copia-blog`)
-B Respuesta a Claudia, la IA de Jacinto (Grupo Zamora / Viscodream): enviada, falta ver si contestan (Carlos, 24-dic-2026, 03:39) — CERRADO el 24-dic-2026, 04:19 (Carlos: «cierra»; el bloque puede salir de pendientes en la próxima limpieza)
-B «Todo pasa por protocolos y todo queda registrado»: subirlo al inicio del global y una skill por protocolo grande (Carlos, 23-dic-2026, 22:21)
-B Zentralita deja de pasar mensajes a las tareas mientras espera un permiso (Carlos, 23-dic-2026, 17:2x: «me parece bastante grave, ¿cómo lo solucionamos? en otra sesión si quieres») — EN OTRA SESIÓN
-B Protocolo del correo corporativo gratis de los clientes de web: dejarlo claro en Drive y en una skill (Carlos, 23-dic-2026, 16:48; tarea `20261223-1648-z4-protocolo-correo-clientes`)
-B Caída del Cloud 1 de SiteGround del 26-dic (22:09-22:24), Corner Salud (VIP) y todas las del Cloud: tercera en seis días, causa sin saber; tarea ABIERTA (`20261226-2213-caida-corner-salud`, sesión tg-caida-corner-salud-20261226-2213 · ef3e2a9e)
-B Caída del Cloud 1 de SiteGround del 24-dic (01:55-02:36), Corner Salud (VIP) y todas las del Cloud: sin memoria, causa probable un pico de bots en artesaniaarabar.es; tarea CERRADA el 24-dic, 05:5x, falta la respuesta de SiteGround (tarea `20261224-0157-caida-corner-salud`)
-B Caída del Cloud 1 de SiteGround del 21-dic (16:56-17:24), Corner Salud (VIP) y otras: causa probable, un bot de carrito en doncopion.es: CERRADA el 23-dic-2026 con un freno dentro de la web (tarea `20261221-1703-caida-corner-salud`)
-B Migrar Corner Salud (VIP) fuera del Cloud 1 de SiteGround: destino por decidir (Carlos, 22-dic-2026, 14:11; tarea `20261222-1411-corner-salud-migracion`)
-B Llevar un cambio de z4stack a todos los servidores: lista de versiones y script (OK de Carlos, 22-dic-2026, 18:20)
-B Migrar doncopion.es fuera del Cloud 1 de SiteGround, a un servidor con z4stack (Carlos, 22-dic-2026, 18:03; sin prisa)
-B Reducir el consumo de Claude: decidir qué medidas se aplican (Carlos, 20-dic-2026, 20:4x: «prefiero decidir en otro día… ya lo miraremos»)
-B Vigía de caídas: de momento, solo las VIP en URGENCIAS (Carlos, 20-dic-2026, 21:0x; vía libre reglas Z4)
-B Caída de engineerproyectosenergeticos.com del 20-dic (20:56-21:07): cerrada sin documentar en historial (tarea `20261220-2056-caida-engineerproyectosenergeticos-c`)
-B Caída corta de IAP del 20-dic (09:05-09:10) y segunda del mismo día (16:56-16:59) — ESPERA A CARLOS
+F pendientes-siteground-cloud-2-al-1.md
+F pendientes-revision-frente-a-anthropic-y-profesionales.md
+F pendientes-formato-de-las-respuestas.md
+F pendientes-sin-ordenar-aun.md
+F pendientes-propuesta-de-nuria-para-carlos.md
+F pendientes-respuesta-a-claudia-la-ia-de-jacinto.md
+F pendientes-todo-pasa-por-protocolos-y-todo-queda.md
+F pendientes-zentralita-deja-de-pasar-mensajes-a-las.md
+F pendientes-protocolo-del-correo-corporativo-gratis-de.md
+F pendientes-caida-del-cloud-1-de-siteground-del-26-dic.md
+F pendientes-caida-del-cloud-1-de-siteground-del-24-dic.md
+F pendientes-caida-del-cloud-1-de-siteground-del-21-dic.md
+F pendientes-migrar-corner-salud.md
+F pendientes-llevar-un-cambio-de-z4stack-a-todos-los.md
+F pendientes-migrar-doncopion-es-fuera-del-cloud-1-de.md
+F pendientes-reducir-el-consumo-de-claude.md
+F pendientes-vigia-de-caidas.md
+F pendientes-caida-de-engineerproyectosenergeticos-com-del.md
+F pendientes-caida-corta-de-iap-del-20-dic.md
 F pendientes-z4-caida-comprobar-esperar.md
-B Copia de agent-hz498: falso aviso de tamaño y retención que no borra (Carlos, 22-dic-2026, 13:39: «que lo mire y diagnostique Zerebro») — FALTA VER LA COPIA DEL 23-DIC
-B Copia de seguridad de agent-hz498: no tiene ninguna (Carlos, 20-dic-2026, hacia las 15:00: «creo que no tiene copia, y deberíamos hacerla… prioridad alta») — CERRADO (20-dic)
-B Permisos de escritura: qué necesita OK de Carlos en el Cerebro de Zerebro y en los documentos (Carlos, 20-dic-2026, 14:5x) — CERRADO (20-dic)
-B `z4-gdocs-entrada.py`: rechazar horas futuras en el texto (OK de Carlos, 20-dic-2026, qn9 punto 2) — HECHO (27-dic)
-B Blog El Cerebro de Aparicio (pr-blogelcerebrodeaparicio-hz438): después de la caída del 19-20 dic (tarea `20261219-1258-caida-blog-el-cerebro-de-aparicio`)
-B Control del gasto en subagentes y modelo (Carlos, 19-dic-2026, 23:09) — CERRADO el 20-dic-2026, 02:47 (Carlos: «da igual, no es importante, cierra» sobre el formato del título; el bloque puede salir de pendientes en la próxima limpieza)
-B Títulos en Google Docs: color y fuentes del estilo del documento, siempre (Carlos, 19-dic-2026, 22:54)
-B Claude Code 2.1.352: revisar más a fondo lo que salió del aviso del vigía (Carlos, 19-dic-2026, 21:45)
-B Avisos de Solid Security → Telegram → parches con OK de Carlos (encargo del 11-dic-2026; respuestas del 18-dic)
-B Acceso de Claude a GA4 y GTM de IAP (Carlos, 19-dic-2026, 21:0x; chat «IAP parches - fallos explotables sin login · 78975076»)
+F pendientes-copia-de-agent-hz498.md
+F pendientes-copia-de-seguridad-de-agent-hz498.md
+F pendientes-permisos-de-escritura.md
+F pendientes-z4-gdocs-entrada-py.md
+F pendientes-blog-el-cerebro-de-aparicio.md
+F pendientes-control-del-gasto-en-subagentes-y-modelo.md
+F pendientes-titulos-en-google-docs.md
+F pendientes-claude-code-2-1-352.md
+F pendientes-avisos-de-solid-security-telegram-parches-con.md
+F pendientes-acceso-de-claude-a-ga4-y-gtm-de-iap.md
 F pendientes-copias-de-antes-de-un-parche.md
-B Máximo de tareas `tg-*` y seguridad de las cuentas del equipo (Carlos, 18-dic-2026)
-B Nueva forma de trabajar: menos relevos, respuestas por bloques y autonomía en organización (Carlos, 19-dic-2026)
-B IMPORTANTE: auditoría de `z4-firma` (Carlos, 15-dic-2026; cuándo, lo dice Carlos)
-B Autorizar a Claude por Telegram con seguridad (Carlos, 18-dic-2026)
-B Zentralita: instalar la corrección de artesaniaarabar.es en su lista de webs (Carlos, OK del 22-dic-2026)
-B Zentralita: comprobación automática de sus reglas antes de instalar (Carlos, 18-dic-2026)
-B Sugerencias invisibles en Google Docs con permiso de lector (Carlos, 18-dic-2026, 18:22: «es importante… quizá con cuenta de servicio… hay que estudiarlo»; tarea `20261218-1822-z4-sugerencias-docs-google`)
-B alavelayachting.com: subsanación de accesibilidad para red.es (Nuria por Telegram, 17-dic-2026) — ENTREGA: martes 22-dic-2026
-B Una ficha por web, con hooks que obliguen a leerla y a ponerla al día (Carlos, 24-dic-2026)
-B Limpieza y rotación de copias en Drive, unidad «Backups webs» (Carlos, 16-dic-2026)
-B Tareas de Telegram en pausa y tareas hermanas (Carlos, 14-dic-2026; tarea `20261214-1452-z4-tareas-en-pausa`)
-B equipate77: web propia de Z4, portada en caché 22 días y origen con 520 (Carlos, 20-dic-2026)
-B Documentos de agent-claudina por mover a la unidad compartida (Carlos, 20-dic-2026: avisarle al llegar a 10, para hacerlos en lote)
-B Token de Cloudflare de IAP con escritura (Carlos, 18-dic-2026)
-B Sesiones tg-* paradas en un menú de Claude Code: vigía `z4-menu-vigia` (Carlos, 18-dic-2026)
-B Preguntas sueltas de sesiones archivadas (Carlos, 18-dic-2026)
-B Filosofía de Z4 frente a Cultura de empresa (Carlos, 11 y 14-dic-2026)
-B Limpieza del cerebro y aviso para revisarlo (Carlos, 14-dic-2026): hecho, quedan cabos
-B Captcha y documento de clubagencias (Carlos, 15-dic-2026; tarea `20261215-1130-correo-lucas-aparicio-e-contenidos-sa`)
-B Incidente: llaves SSH de hosting expuestas por el panel de SiteGround de Holaducha (Carlos, 14-dic-2026)
-B Próxima sesión (relevo del 7-dic-2026, noche): por orden, de uno en uno
-B SEM de IAP: mejoras por hacer (lista viva; Carlos, 22-dic-2026)
-B Migración de IAP a iap-hz512 (tarea `20261210-1233-iap-migracion-z4stack`)
-B Credenciales de z4stack que han estado a la vista (13-dic-2026; tarea `20261210-1233-iap-migracion-z4stack`)
-B Incidente de PR del 12-dic-2026: caída por scraper (15:19-15:42)
-B Contingencia y mudanza a agent-hz511 (10-dic-2026)
-B Acceso de Claude a todos los servidores y documentación (8-dic-2026)
-B Firewall de SSH con lista de IPs (en vez de VPN) en los servidores (Carlos, 11-dic-2026; aparcado el 18-dic: «lo vemos más adelante»; desaparcado el 21-dic)
-B Navegador para Claude (aparcado; Carlos, 15-dic-2026)
-B Correo de clientes y prioridades con Claude (9-dic-2026)
-B Vigía de webs caídas con Site24x7 (10-dic-2026)
-B Niveles de acceso de Claude, acceso de diagnóstico a PR y Z4 Servers al día (Carlos, 17-dic-2026)
-B Z4 Servers como fuente de la verdad de webs y servidores (Carlos, 10-dic-2026)
-B Plataforma de hosting para todas las webs (10 y 11-dic-2026)
-B MCP y «code mode»: mejoras propuestas, sin decidir (27-dic-2026)
-B Más adelante: dar de alta otros agentes IA por rol (idea de Carlos, 8-dic-2026)
-B Skills de SEO y SEM para Zerebro (Carlos, 20-dic-2026)
-B Agente contable: facturación mensual, Holded, Airtable y gestoría (Carlos, 20-dic-2026)
-B Agente comercial: aprende de nuestras respuestas y aconseja (Carlos, 20-dic-2026)
-B Zecretario, Asana y visión global de los agentes (Carlos, 21-dic-2026)
+F pendientes-maximo-de-tareas-tg-y-seguridad-de-las.md
+F pendientes-nueva-forma-de-trabajar.md
+F pendientes-auditoria-z4-firma.md
+F pendientes-autorizar-a-claude-por-telegram-con-seguridad.md
+F pendientes-zentralita-artesaniaarabar.md
+F pendientes-zentralita-comprobar-reglas-antes-de-instalar.md
+F pendientes-sugerencias-invisibles-en-google-docs-con.md
+F pendientes-alavelayachting-com.md
+F pendientes-una-ficha-por-web-con-hooks-que-obliguen-a.md
+F pendientes-limpieza-y-rotacion-de-copias-en-drive-unidad.md
+F pendientes-tareas-de-telegram-en-pausa-y-tareas-hermanas.md
+F pendientes-equipate77.md
+F pendientes-documentos-de-agent-claudina-por-mover-a-la.md
+F pendientes-token-de-cloudflare-de-iap-con-escritura.md
+F pendientes-sesiones-tg-paradas-en-un-menu-de-claude-code.md
+F pendientes-preguntas-sueltas-de-sesiones-archivadas.md
+F pendientes-filosofia-de-z4-frente-a-cultura-de-empresa.md
+F pendientes-limpieza-del-cerebro-y-aviso-para-revisarlo.md
+F pendientes-captcha-y-documento-de-clubagencias.md
+F pendientes-incidente-llaves-ssh-holaducha.md
+F pendientes-proxima-sesion-relevo-7-dic.md
+F pendientes-sem-de-iap.md
+F pendientes-migracion-de-iap-a-iap-hz512.md
+F pendientes-credenciales-de-z4stack-que-han-estado-a-la.md
+F pendientes-incidente-de-pr-del-12-dic-2026.md
+F pendientes-contingencia-y-mudanza-a-agent-hz511.md
+F pendientes-acceso-de-claude-a-todos-los-servidores-y.md
+F pendientes-firewall-de-ssh-con-lista-de-ips.md
+F pendientes-navegador-para-claude.md
+F pendientes-correo-de-clientes-y-prioridades-con-claude.md
+F pendientes-vigia-de-webs-caidas-con-site24x7.md
+F pendientes-niveles-de-acceso-de-claude-acceso-de.md
+F pendientes-z4-servers-como-fuente-de-la-verdad-de-webs-y.md
+F pendientes-plataforma-de-hosting-para-todas-las-webs.md
+F pendientes-mcp-y-code-mode.md
+F pendientes-otros-agentes-ia-por-rol.md
+F pendientes-skills-de-seo-y-sem-para-zerebro.md
+F pendientes-agente-contable.md
+F pendientes-agente-comercial.md
+F pendientes-zecretario-asana-y-vision-global-de-los.md
 F pendientes-zeguridad.md
-B Copias de las webs a Drive: que una web infectada no pueda tocarlas (Carlos, 21-dic-2026)
-B Copia de seguridad automática de la documentación de Drive (Carlos, 21-dic-2026)
-B Gestor de contraseñas para Z4: decidir si se usa y cuál (Carlos, 21-dic-2026)
-B Idea, sin decidir: ver los ficheros del servidor desde la app de claude.ai (Carlos, 17-dic-2026)
-B Alta de agent-hz498: avance (6-dic-2026)
-B Plan y decisiones del alta (movido de staging-hz499 el 6-dic)
-B Copia de cada web dada de baja, sin datos personales (Carlos, 21-dic-2026; prioridad baja)
-B Baja del hosting de ANKA (ankalog.es, `ankalog-es-hz504`, Dinahosting) (Aida, 17-dic-2026; tarea `20261217-1150-anka-baja-hosting`)
+F pendientes-copias-de-las-webs-a-drive.md
+F pendientes-copia-de-seguridad-automatica-de-la.md
+F pendientes-gestor-de-contrasenas-para-z4.md
+F pendientes-ver-ficheros-del-servidor-desde-claude-ai.md
+F pendientes-alta-de-agent-hz498.md
+F pendientes-plan-y-decisiones-del-alta.md
+F pendientes-copia-de-cada-web-dada-de-baja-sin-datos.md
+F pendientes-baja-del-hosting-de-anka.md
 B Desde Telegram (lo apunta la centralita; lo ordena Claude)
-B Cada sesión sube solo lo suyo a `claude-config` (Carlos, 15 y 17-dic-2026)
+F pendientes-cada-sesion-sube-solo-lo-suyo-a-claude-config.md
 B Desde Telegram (lo apunta la centralita; lo ordena Claude)
+
+<!-- entrada antigua -->
+# Pendientes — agent-hz498
+
+Plan completo: `staging-hz499/.claude/pendientes.md` → «Alta de `agent-hz498`…» → «6-dic, 03:40» (vía libre de Carlos, pasos 6-9). Aquí, solo lo abierto (limpieza del 14-dic: lo cerrado está en los historiales que se nombran en cada bloque).
+
+
+<!-- fin de la entrada antigua -->

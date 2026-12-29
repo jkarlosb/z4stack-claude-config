@@ -34,6 +34,6 @@ Al terminar: decir a Carlos qué sitio no cuadraba con qué, qué se ha cambiado
 - No urgentes: Android Foros, iPad Foros, PS4 Foros, Smart TV Foros, www.foroipod.com, XOF (Xbox One Foros), Windows Foros y Tizen Foros (sin monitor aún), iOSXtreme, Smart TV Noticias, Gestion@, Díaz Aparicio - Despacho de abogados, Profesionales Farmaceuticos y El Correo del Orinoco. Añadidos el 20-dic-2026 (Carlos): BLOG El Cerebro de Aparicio y El Cerebro de Aparicio (la web principal).
 - Webs con Hosting ✓ en Z4 Servers sin monitor: Windows Foros, Tizen Foros y clubagencias.com (Carlos: «sin duda sí»; encargados a Nuria para el lunes 21-dic); Z4 Cubicaje, xthefirst.com, xpramerican.com, xthelastuniverse.com, ankalog.es (de baja el 4-ene-2027) y Beagle (prioridad 0): lo que diga Nuria (Carlos, 19-dic-2026).
 
-## Pendiente (el detalle, en `~/work/.claude/pendientes.md`; al cerrarlo, quita la línea)
+## Pendiente (el detalle, en `~/work/.claude/pendientes.md`, el buzón; al cerrarlo, quita la línea)
 - Monitores que faltan y su nivel (bloque «Desde Telegram», 18-dic, 12:40 → «En marcha (19-dic…)»).
 - Idea, sin decidir: un script que compare Z4 Servers, los monitores y las dos listas, en lugar de hacerlo a mano.

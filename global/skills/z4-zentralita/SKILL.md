@@ -19,7 +19,7 @@ description: Todo lo de Zentralita (la centralita de Telegram, usuario telegram_
 ## Cambiar sus reglas o el bot e instalarlo
 1. Cambio en el repo y **commit** (solo lo tuyo: hay otras sesiones tocando `centralita/CLAUDE.md`; regla «Varias sesiones» de `~/work/CLAUDE.md`).
 2. **Antes de pedir la instalación, lo que Zentralita tiene y el commit no** (regla «Reglas nuevas por Telegram» de su CLAUDE.md: se las pasa a Zerebro):
-   a. Busca en `~/work/.claude/pendientes.md` las reglas que haya pasado desde la última instalación (fecha de `/usr/local/lib/z4-telegram/commit-instalado`).
+   a. Busca en el buzón (`~/work/.claude/pendientes.md`, «Desde Telegram») y con `grep` en los `pendientes-*.md` las reglas que haya pasado desde la última instalación (fecha de `/usr/local/lib/z4-telegram/commit-instalado`).
    b. Pregúntale por `SendMessage` qué tiene en su CLAUDE.md que no esté en el commit: lo añadido o cambiado desde esa fecha, con el texto literal.
    c. Pásalo al commit.
    El `cmp` con `centralita-CLAUDE.md.instalado` no sirve para esto: compara con la última instalación, no con su copia viva (18-dic-2026).
@@ -36,5 +36,5 @@ description: Todo lo de Zentralita (la centralita de Telegram, usuario telegram_
 - **18-dic-2026:** le dije a Carlos «Zentralita no había apuntado nada por su cuenta» por un `cmp` con el `.instalado`. La instalación se paró por su regla de caídas que no son urgencia, que estaba en `pendientes.md` (12:40-12:42), y le pedí reinstalar sin reconocer el error. Lo que tenga ella se saca de pendientes y de su respuesta (paso 2), nunca del `.instalado`.
 - **20-dic-2026:** le dije a Carlos «escribe 1 en su tema» de una tarea sin tema (la ficha no llevaba `thread_id`: habla en el General); escribió en «Cerebro [id: 308]» y Zentralita no supo a qué respondía. **Antes de decirle a Carlos dónde contestar, mira el `thread_id` de la ficha:** si lo tiene, el título del tema con su `[id: N]`; si no, «en el General, pulsa Responder en el mensaje «🛠 Claudina · tarea <tarea>» de las <hora> y escribe…».
 
-## Pendiente (el detalle, en `~/work/.claude/pendientes.md`; al cerrarlo, quita la línea)
-- Comprobación automática de sus reglas vivas antes de instalar, en lugar de preguntarle (bloque «Zentralita: comprobación automática…», 18-dic-2026).
+## Pendiente (el detalle, en el `~/work/.claude/pendientes-*.md` que nombra cada línea; al cerrarlo, quita la línea)
+- Comprobación automática de sus reglas vivas antes de instalar, en lugar de preguntarle (`pendientes-zentralita-comprobar-reglas-antes-de-instalar.md`, 18-dic-2026).
