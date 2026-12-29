@@ -3,6 +3,7 @@
   "autoCompactWindow": 400000,
   "autoUpdatesChannel": "stable",
   "theme": "dark",
+  "outputStyle": "z4-formato",
   "remoteControlAtStartup": true,
   "agentPushNotifEnabled": true,
   "permissions": {
