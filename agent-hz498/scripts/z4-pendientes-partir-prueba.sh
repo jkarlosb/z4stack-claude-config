@@ -14,8 +14,10 @@ s(){ sha256sum < "$1" | cut -c1-64; }
 # Copia de lo real (una foto: si otro chat escribe a la vez, da igual, la prueba usa la copia)
 W=$T/work; mkdir -p "$W/.claude"; cp "$ORIG/pendientes.md" "$ORIG/prioridades.md" "$ORIG/estado.md" "$W/.claude/"
 cp -r "$W/.claude" "$T/original"
-# z4-pendientes con la carpeta cambiada: el viejo (instalado) y el nuevo (repo)
-sed "s#^PEND=/home/agent/work/.claude/pendientes.md#PEND=$W/.claude/pendientes.md#" /usr/local/bin/z4-pendientes > "$T/pend-viejo"
+# z4-pendientes con la carpeta cambiada: el viejo (el instalado hasta el 29-dic-2026, commit c677854; desde las 20:00 de
+# ese día el instalado ya es el nuevo) y el nuevo (repo). Con los pendientes ya partidos, pasar de origen la copia de antes.
+git -C "$R" show c677854:agent-hz498/telegram/z4-pendientes \
+  | sed "s#^PEND=/home/agent/work/.claude/pendientes.md#PEND=$W/.claude/pendientes.md#" > "$T/pend-viejo"
 sed "s#^DIR=/home/agent/work/.claude#DIR=$W/.claude#" "$R/agent-hz498/telegram/z4-pendientes" > "$T/pend-nuevo"
 ok "z4-pendientes: las copias de prueba apuntan a la carpeta temporal" 'grep -q "^PEND=$W" "$T/pend-viejo" && grep -q "^DIR=$W" "$T/pend-nuevo"'
 # z4-cerebro-aviso con HOME falso: solo el proyecto work, apuntando a la copia
@@ -51,7 +53,7 @@ ok "z4_prioridades: sin avisos" '[ -z "$(prio "$R/scripts/z4_prioridades.py")" ]
 ok "z4-pendientes buscar: lo encuentra en su fichero" 'bash "$T/pend-nuevo" buscar Zeguridad 2>/dev/null | grep -q "^pendientes-zeguridad.md:1: ## Zeguridad"'
 ok "z4-pendientes buscar: mismo recuento que antes" '[ "$(bash "$T/pend-nuevo" buscar Zeguridad 2>/dev/null | head -1)" = "$antes_buscar" ]'
 ok "z4-pendientes ver: sale el título del fichero nuevo" 'bash "$T/pend-nuevo" ver | grep -q "^pendientes-zeguridad.md:1:## Zeguridad"'
-ok "z4-cerebro-aviso: los mismos avisos que antes" '[ "$(aviso "$T/aviso")" = "$antes_aviso" ]'
+ok "z4-cerebro-aviso: los mismos avisos que antes, salvo el tamaño (se mide por fichero)" '[ "$(aviso "$T/aviso" | grep -v "^• Pendientes general")" = "$(grep -v "^• Pendientes general" <<< "$antes_aviso")" ]'
 out=$(p partir --work "$W" --solo "Zeguridad" 2>&1); e=$?
 ok "partir otra vez el mismo: no queda, se niega" '[ $e -ne 0 ]'
 
@@ -86,6 +88,7 @@ echo "   comprobar: $(tail -1 "$T/comp")"; grep '^MAL' "$T/comp" | sed 's/^/   /
 ok "z4_prioridades: nada en el buzón fuera de Telegram" '! prio "$R/scripts/z4_prioridades.py" | grep -q "bloque en el buzón"'
 ok "z4-cerebro-aviso: los mismos avisos, salvo el tamaño y el apunte de Telegram de la prueba" '[ "$(aviso "$T/aviso" | grep -v "^• Pendientes general\|de Telegram sin ordenar")" = "$(grep -v "^• Pendientes general\|de Telegram sin ordenar" <<< "$antes_aviso")" ]'
 tg(){ grep -o "^• [0-9]* apuntes\? de Telegram" | awk '{n+=$2} END {print n+0}'; }
+ok "z4-cerebro-aviso: el umbral por fichero (avisa del mayor, con su nombre, y no del buzón)" 'aviso "$T/aviso" | grep -q "^• Pendientes general, pendientes-acceso-de-claude-a-todos-los-servidores-y.md: " && ! aviso "$T/aviso" | grep -q "^• Pendientes general: "'
 ok "z4-cerebro-aviso: cuenta el apunte nuevo de Telegram" '[ "$(aviso "$T/aviso" | tg)" = "$(( $(tg <<< "$antes_aviso") + 1 ))" ]'
 ok "z4-pendientes buscar: mismo recuento que con el original (y lo de después)" '[ "$(bash "$T/pend-nuevo" buscar "Cloud 1" 2>/dev/null | head -1 | grep -o "^Coincidencias: [0-9]*")" = "Coincidencias: $(grep -ci "cloud 1" "$esperado")" ]'
 bash "$T/pend-nuevo" apuntar "Prueba: apunte con el buzón nuevo" >/dev/null
