@@ -13,8 +13,6 @@ Chat «Cerebro de Zerebro - Medir tareas sin documentar en Drive · 2e095d6f», 
 - 29-dic: [foros](https://docs.google.com/document/d/1uo1ZHLdv-rKdJSwC4iSSr00uArIJipLSxftchEAuT1g/edit?tab=t.0#heading=h.jitysllnmbnu); 8 líneas con contraseñas tachadas como sugerencia en ese documento; llave de Maka y dos temporales fuera de z4studios-com-hz455 (copia en `/root/z4-llave-maka-root-20261229/`); regla en la skill `z4-google-docs`; «Resuelto» en las entradas de z4studios-com-hz455 y Agentes IA.
 - 29-dic, error mío: 7 caracteres de 3 contraseñas de MySQL de los foros salieron en la salida del chat (`errores.md`).
 
-## Siguiente paso
-Con la respuesta de Carlos a [3], cerrar el error y este chat. La medida del 10-ene va en un chat nuevo (el aviso trae el mensaje).
-
-## Espera a Carlos (último «Qué necesito de ti»: [3])
-Hook que tape claves en la salida; si se comprueba en foros-hz470 que las contraseñas tachadas siguen en uso.
+## Cerrada (29-dic-2026, 13:4x)
+Respuesta de Carlos a [3]: «1. No hace falta… Apuntalo para no volver a preguntarmelo» (hook que tape claves, descartado: `errores.md`); «2. OK» (sugerencias de contraseñas); «3. Sin cambiar». Los foros no son prioridad (`prioridades.md`).
+Queda solo la medida del 10-ene-2027, en un chat nuevo (el aviso trae el mensaje).

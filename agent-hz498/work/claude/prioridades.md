@@ -267,7 +267,7 @@ Por qué juntos: el mismo método, una web detrás de otra (Carlos, 20-dic: «va
 
 ## 15. Listas de cada servidor
 Por qué juntos: cada servidor tiene su lista y su orden; una sesión por servidor.
-- **foros-hz470.**
+- **foros-hz470.** **No son prioridad: no molestar a Carlos con ellos** (29-dic-2026: «los foros me importan poco, no son prioridad y si me molestas con ellos cuando hay otras tareas prioritarias perdemos tiempo y foco de el objetivo de Z4 que es ganar dinero»; chat «Cerebro de Zerebro - Medir tareas sin documentar en Drive · 2e095d6f»). Sus dudas y pendientes se quedan en su fichero y no van en «Qué necesito de ti» de otras tareas; se tratan cuando Carlos pregunte por ellos.
   - Problema: tiene pendientes con un orden acordado con Carlos el 1-dic: 21 (administradores dormidos y menores), después 10, 11, 17 y 18, y luego 12.
   - Objetivo: seguir ese orden.
   - Puntero: `foros-hz470/.claude/pendientes.md`.
