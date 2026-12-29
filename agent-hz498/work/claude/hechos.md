@@ -55,3 +55,6 @@ Sesión de origen de la medición: «Autorizar Claude por Telegram con seguridad
 - simocaravaning.es: ya no es cliente, y sus contraseñas del protocolo de Ciclo de vida web no están en uso.
 - **Renovación automática (Carlos, 20-dic-2026):** los VPS de OVH agent-hz511 (vence el 9-ene) e iap-hz512 (13-ene) y el Hosting Cloud de SiteGround (9-ene) se renuevan solos. No hace falta avisar de esos vencimientos; chat «Listado de tareas pendientes · 322057bf», https://claude.ai/code/session_01RiKWLnC1Ed5UCLhzgm7pni, id local `322057bf-4783-501e-9443-c3ebf2704706`.
 - **Cobros de SiteGround (facturas, 27-dic-2026; chat b7894b34):** mes a mes y 5 días antes de vencer. Cloud 1 (`c121554`), el 4 de cada mes, 179,08 € con IVA; Cloud 2 (`c1102582`), el 23, 135,52 €. Para no pagar un mes más hay que cancelar antes del día de cobro, no del de vencimiento.
+
+## Disponibilidad del equipo
+- **Aida, de vacaciones hasta el 7-ene-2027:** solo mencionarla en urgencias (lo dijo ella el 23-dic-2026, 18:40, tema de Muriblat). Apuntado el 29-dic-2026, sesión `tg-20261218-1728-z4-seguridad-cuentas-passkeys`, `claude --resume 784fbc63-ff11-531c-95e2-fb92353b60fb`.
