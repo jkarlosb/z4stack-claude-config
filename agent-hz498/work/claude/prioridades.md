@@ -37,7 +37,7 @@ Por qué juntos: es la misma web; las caídas y los cabos se cierran de paso al 
 - **IAP, cabos del parche del 19-dic.**
   - Problema: Google Ads no apunta los envíos del formulario de contacto («Configuración errónea», 0 en 30 días; visto por Aida el 21-dic), falta saber por qué, y que las reseñas se ven bien (Nuria); la copia del parche sigue en el hosting.
   - Objetivo: cerrar esas dos comprobaciones y borrar la copia el 18-ene-2027, con OK de Carlos.
-  - Puntero: `.claude/tarea-iap-parches.md` y pendientes → «Copias de antes de un parche…».
+  - Puntero: `.claude/tarea-iap-parches.md` y pendientes-copias-de-antes-de-un-parche.md → «Copias de antes de un parche…».
 - **SEM de IAP: mejoras por hacer** (añadido el 22-dic; el puesto lo he elegido yo, al final del grupo).
   - Problema: los anuncios de Display gastan sin traer formularios y salen en aplicaciones de citas y webs dudosas.
   - Objetivo: juntar lo que se vaya viendo, hacer un plan y decidir entonces cuándo y quién lo ejecuta (Carlos, 22-dic).
@@ -152,7 +152,7 @@ Por qué juntos: el mismo patrón (skill ligada a un protocolo de Drive y acceso
 - **Zeguridad** (Carlos, 21-dic: tarea aparte, cuando Zecretario funcione, Zerebro haga SEO y SEM y haya agente contable).
   - Problema: nadie vigila a los agentes en conjunto, y cada uno nuevo suma riesgo.
   - Objetivo: cubrirlo con scripts y vigías (permisos, registros y corte de acceso), no con otro agente permanente.
-  - Puntero: pendientes → «Zeguridad: funciones de seguridad de los agentes».
+  - Puntero: pendientes-zeguridad.md → «Zeguridad: funciones de seguridad de los agentes».
 
 ## 10. Vigías y Zentralita
 Por qué juntos: los mismos scripts y una sola instalación con `z4-tg-instalar`.
@@ -189,7 +189,7 @@ Por qué juntos: los mismos scripts y una sola instalación con `z4-tg-instalar`
 - **`z4-caida-comprobar --esperar`** (añadido el 20-dic, 22:5x; al final del grupo 9: Carlos, 20-dic, «donde quieras, decide tú»).
   - Problema: en la caída de IAP de las 22:14 un bucle improvisado no vio la vuelta (302) y el aviso salió 14 min tarde.
   - Objetivo: un modo que repita la comprobación completa hasta «FUNCIONA» y avise.
-  - Puntero: pendientes → «`z4-caida-comprobar --esperar`…».
+  - Puntero: pendientes-z4-caida-comprobar-esperar.md → «`z4-caida-comprobar --esperar`…».
 - **Vigía de OVH Email Pro: cerrar la prueba y los flecos** (añadido el 21-dic al final del grupo; lo lleva «Emails de incidentes OVH · 80ae6a12»).
   - Problema: los formularios de IAP, Corner Salud, Holaducha, Reformado Hogar y Z4 salen por OVH Email Pro; si falla, se pierden leads. El vigía ya está instalado, pero falta probarlo de verdad con Telegram.
   - Objetivo: cerrar esa prueba y que Carlos decida la regla para Zentralita y el latido en Site24x7.

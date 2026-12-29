@@ -1,0 +1,4 @@
+## Copias de antes de un parche: ¿30 días y dónde? (Carlos, 19-dic-2026, qn9 punto 16)
+- Carlos propone «dejarlas siempre 30 días». Choca con el global (O): «Copias de seguridad: en Drive; en el hosting, solo las webs. En el servidor, como mucho una o varias copias de BD que ocupen poco.» Preguntado (qn10). Mientras, `~/z4-parches-20261219/` (390 MB) sigue en el hosting de IAP, fuera de la web y con permisos 700.
+- **Decidido (Carlos, 19-dic-2026, qn10 «19. B»): 30 días en el hosting, como excepción** («esta web tiene copias de seguridad y además la vamos a migrar»). **Borrar `~/z4-parches-20261219/` el lunes 18-ene-2027** (o antes, si se da de baja el hosting de Dinahosting tras la migración): SSH del panel y certificado corto `web-iap-dinahosting`; antes, OK de Carlos. Regla general «copias de antes de un parche: 30 días» → al procedimiento de parches cuando pase a protocolo (bloque de Solid), con la skill `z4-apuntar-regla`.
+
