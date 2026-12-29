@@ -40,10 +40,10 @@ Cloud 2 (`c1102582.sgvps.net`, 34.175.84.82) vacío y cancelado **antes del cobr
 - **29-dic, 13:3x, Carlos (a la lista [13]):** Yesos: «Hay que hacer algo. Explicaselo muy bien a Nuria y a Aida y abre tarea […] la dejamos para la última y dependiendo lo que digan Nuria y Aida, y el cliente, decidimos si migrarla o quedarnos solo con una copia en drive y listo (de ambas webs)». Ensayo: «No [con el cubicaje] […] hagamoslo con otra web que sepamos que hay que migrar, como E77 u otra que veas mejor». Tarea enviada a las 13:33: tema 1491, `/srv/z4-bandeja/20261229-1333-yesosrubio-hosting.md`.
 
 ## Siguiente paso exacto
-1. Ensayo con **equipate77** (de Z4, sin cliente; tiene buzones). Sitio nuevo hecho (29-dic, 14:04): `nuriad29.sg-host.com`, alias `equipate77-nuevo-hz508`, PHP 8.2.37, con la CA. Certificado `web-equipate77` hasta el 30-dic a las 04:07. **Copia completa hecha el 29-dic, 17:50-18:10** y comprobada: ficheros y filas iguales, 60 páginas de 60 (detalle: historial de SiteGround, 29-dic, y `~/work/agent-hz498/20261229-equipate77-nuevo/`). **Falta para el corte:** claves del wp-config, buzones y pasos con Carlos; el cuándo lo decide él. A la skill (con OK): `utf8mb4` al volcar.
+1. Ensayo con **equipate77** (de Z4, sin cliente; tiene buzones). Sitio nuevo hecho (29-dic, 14:04): `nuriad29.sg-host.com`, alias `equipate77-nuevo-hz508`, PHP 8.2.37, con la CA. Certificado `web-equipate77` hasta el 30-dic a las 04:07. **Copia completa hecha el 29-dic, 17:50-18:10** y comprobada: ficheros y filas iguales, 60 páginas de 60 (detalle: historial de SiteGround, 29-dic, y `~/work/agent-hz498/20261229-equipate77-nuevo/`). **Falta para el corte:** buzones y pasos con Carlos; el cuándo lo decide él.
 2. Respuestas de Nuria y Aida en el tema 1491 (fin de los 12 meses del kit, quién habla con el cliente, precios).
 3. De uno en uno: freno de bots de equipate77, contraseñas a la vista (Migraciones web y EMAILS) y hacer públicas un momento las dos capturas.
 4. Al final: historial de cada web y Z4 Servers; cancelar el Cloud 2, con OK aparte.
 
 ## Espera a Carlos
-- qn23 (29-dic), contestada: ver el final de `pendientes-siteground-cloud-2-al-1.md`. 3 ajustes del wp-config y skill, hechos. Correo de Yesos, en el tema 1491 (Aida). Siguiente: preparar el corte de equipate77 y preguntar cuándo.
+- qn24 (29-dic, 20:2x), contestada (última lista: [25]): ver el final de `pendientes-siteground-cloud-2-al-1.md`. wp-config entero, hecho. **Correo de Yesos PARADO: sin precios aprobados no sale.** Siguiente: preparar el corte de equipate77 y preguntar cuándo.
