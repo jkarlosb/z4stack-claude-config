@@ -186,3 +186,8 @@ ok "completo: si lo matan a mitad, el repo queda limpio" '[ -z "$(git status --p
 ok "completo: cortado por un «| head», el repo queda limpio" '[ -z "$(git status --porcelain)" ]'
 out=$(completa "docs: ficha dos")
 ok "completo: después de todo eso, sigue subiendo" 'grep -q "Hecho y subido" <<< "$out" && rem srv/f/claude/web.md | grep -q "FICHA dos"'
+flock .git/z4-al-dia.lock sleep 3 & sleep 0.3; t0=$SECONDS; h=$(./sync.sh 2>/dev/null | grep -c '^Huella'); wait
+ok "completo: espera su turno si otra subida está moviendo la rama" '[ "$h" = 1 ] && [ $((SECONDS-t0)) -ge 2 ]'
+for i in 1 2 3 4 5 6; do echo "MIO vez $i" >> "$HOME/w/CLAUDE.md"; ./sync.sh --si "docs: $i" --trozos "$(hash "MIO vez $i")" > "$T/t$i" 2>&1; done & 
+bien=0; for i in 1 2 3 4 5 6; do ./sync.sh > "$T/c$i" 2>&1; grep -q '^Huella' "$T/c$i" && bien=$((bien+1)); done; wait
+ok "completo y por trozos a la vez: los dos acaban bien" '[ "$bien" = 6 ] && [ "$(cat "$T"/t? | grep -c "^Hecho y subido")" = 6 ] && [ "$(lr)" = "0 0" ] && [ -z "$(git status --porcelain)" ]'

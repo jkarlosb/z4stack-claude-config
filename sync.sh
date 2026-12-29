@@ -120,6 +120,9 @@ while read -r carpeta _; do
   case "$carpeta" in ''|'#'*) continue ;; esac
   P+=("$S/$carpeta/CLAUDE.md" "$S/$carpeta/memory" "$S/$carpeta/claude")
 done <<< "$PROY"
+# Turno con z4_trozos.py (al_dia), que mueve la rama al subir: a la vez, uno falla a mitad. Se suelta al salir.
+exec 9> .git/z4-al-dia.lock
+flock -w 120 9 || { echo "Otra subida lleva más de 2 minutos en marcha; no se ha tocado nada. Repite la orden." >&2; exit 1; }
 if [ -n "$(git status --porcelain -- "${P[@]}")" ]; then
   echo "Hay cambios sin commit en lo que respalda sync.sh (no debería); revísalos antes:" >&2
   git status --short -- "${P[@]}" >&2
