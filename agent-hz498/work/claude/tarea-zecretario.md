@@ -1,7 +1,7 @@
 # Tarea: Zecretario (asistente privado de Carlos) y Asana
 Chat: «Agentes IA arquitectura - visión global y Asana · 0c57475d» — https://claude.ai/code/session_01RiKWLnM3DgW6LHZDNtpTVf — `claude --resume 0c57475d-1ace-530b-a860-0c3bab1e7d25`
 Formato: leer ~/.claude/output-styles/z4-formato.md al retomar o tras compactar.
-Pendientes: `.claude/pendientes.md` → «Zecretario, Asana y visión global de los agentes». Documento: [Zecretario (agente IA)](https://docs.google.com/document/d/1eeXG4igTjcc70XKPacF1N19xY9hIVoeasOxld8hNUQQ/edit) (comentador: todo como sugerencia).
+Pendientes: `.claude/pendientes-zecretario-asana-y-vision-global-de-los.md` (desde el 29-dic, partido de `pendientes.md`). Documento: [Zecretario (agente IA)](https://docs.google.com/document/d/1eeXG4igTjcc70XKPacF1N19xY9hIVoeasOxld8hNUQQ/edit) (comentador: todo como sugerencia).
 
 ## Objetivo
 Montar Zecretario (agente IA privado de Carlos, en un VPS aparte) para ordenar su Asana (empresa y personal en la misma cuenta) y, más adelante, su calendario.
