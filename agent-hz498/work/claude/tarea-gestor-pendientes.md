@@ -12,6 +12,7 @@ Llevar la lista de pendientes y su orden (`.claude/prioridades.md`), apuntar lo 
 - Lo obvio no se pregunta (22-dic): un bloque ya cerrado y con su registro en Drive se quita y se cuenta; si el puesto le da igual, lo elijo yo.
 - Cada punto empieza por el problema y el objetivo, en una o dos frases (20-dic). Las tareas van agrupadas; ninguna se queda fuera (20-dic).
 - «Ábreme la tarea X»: skill `z4-recuperar-chat`. Chat nuevo, con `z4-abre-chat.sh` (pone el id en el título; última versión de Opus en alto por defecto). Tareas `tg-*`: leer antes el último mensaje de su ficha.
+- Desde el 29-dic (20:0x), cada bloque vive en `.claude/pendientes-<nombre>.md`; `pendientes.md` es solo el buzón de Telegram. Tarea nueva = fichero nuevo y su punto en `prioridades.md`. Buscar un bloque: `grep -l '^## <título>' .claude/pendientes-*.md`, y leerlo de disco antes de editarlo.
 - Al cambiar la lista: `python3 ~/claude-config/scripts/z4_prioridades.py` (0 sin puntero) y `sync.sh --trozos`, solo lo mío.
 
 ## Aprobado y hecho
@@ -26,7 +27,7 @@ Llevar la lista de pendientes y su orden (`.claude/prioridades.md`), apuntar lo 
 - 27-dic: Carlos retoma Zecretario y Asana en su chat del 21-dic (0c57475d, seguía abierto); enlace pasado.
 - 27-dic: reabierto el chat «SiteGround panel… (ticket 5191488) · f39f9f5b» (tmux `chat-f39f9f5b`).
 - 27-dic, 21:0x: reabierta la tarea `20261224-0157-caida-corner-salud` para la respuesta de SiteGround al ticket 5196599.
-- 29-dic: plan para partir `pendientes.md` en `.claude/tarea-partir-pendientes.md`; OK de Carlos con vía libre ([21]) y un solo índice, `prioridades.md`. Lo ejecuta otro chat (enlace en ese fichero), no este.
+- 29-dic: plan para partir `pendientes.md` en `.claude/tarea-partir-pendientes.md`; OK de Carlos con vía libre ([21]) y un solo índice, `prioridades.md`. Lo ejecuta otro chat (enlace en ese fichero), no este. Partido el 29-dic (55406d9), comprobado desde aquí a las 20:08: 81 ficheros, `z4_prioridades.py` sin avisos.
 
 ## Siguiente paso
 Ninguno en marcha: esperar lo que pida Carlos.
