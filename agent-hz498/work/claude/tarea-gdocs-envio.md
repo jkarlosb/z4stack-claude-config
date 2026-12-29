@@ -31,7 +31,7 @@ Piloto con la cuenta de servicio aprobado el 15-dic, con la «puerta» antes; do
 
 ## Instalado y prueba real (27-dic, 22:46-22:47)
 - Instalado por Carlos (22:46); los tres ficheros, iguales a GitHub (`cmp`).
-- Documento de prueba (OK de Carlos): https://docs.google.com/document/d/1GdcyoHOXvOkdmucvxsnbAACRJcFjwatjOqOCHWJAUQc/edit (Mi unidad de agent-claudina@, Carlos editor). **Borrarlo al terminar.** Entradas de prueba: `corta.md` y `larga.md` del scratchpad (se pueden rehacer).
+- Documento de prueba (OK de Carlos): https://docs.google.com/document/d/1GdcyoHOXvOkdmucvxsnbAACRJcFjwatjOqOCHWJAUQc/edit (Mi unidad de agent-claudina@, Carlos editor). Borrado el 29-dic. Entradas de prueba: `corta.md` y `larga.md` del scratchpad (se pueden rehacer).
 - **El hook cambia la llamada del conector de claude.ai (comprobado: 15 peticiones puestas).** El modo auto de la 2.1.352 la rechaza: «a hook changed this call's input after auto mode reviewed it». No llegó nada al documento. No se reintentó.
 - La 2.1.353 dice corregirlo. Sin comprobar: que con ella pase y que la revisión cubra el lote.
 - Hasta entonces, las entradas se envían como siempre (lote en la llamada). No poner `z4_entrada`.
@@ -46,8 +46,11 @@ Piloto con la cuenta de servicio aprobado el 15-dic, con la «puerta» antes; do
 - Guía de Anthropic (4-nov-2025, leída el 29-dic): https://www.anthropic.com/engineering/code-execution-with-mcp. La vía de fondo es que un código llame al conector («code mode»), con su coste de aislamiento.
 - Recomendado en qn7: dejar de construir; seguir copiando el lote; el hook queda instalado sin usar y se retira junto con otra instalación de root; retomar cuando «code mode» sea estable (pendientes → «MCP y «code mode»»).
 
-## Siguiente paso exacto
-Esperar la respuesta de Carlos a qn7. Si dice sí: cerrar (pendientes, estado, skill `z4-google-docs` «Pendiente», Agentes IA, borrar el documento de prueba con su OK). Si no contesta: se sigue copiando el lote; no usar `z4_entrada`.
+## Cerrada (29-dic-2026, 13:58)
+- Carlos (qn7): «OK, por favor deja documentada el problema, la decisión y el porqué. Y cierra, borra docu de prueba, etc.»
+- No se automatiza: Claude sigue copiando el lote; hook instalado sin usar. Documentado en Agentes IA (sugerencia, comprobada: 70 párrafos): https://docs.google.com/document/d/1ZICqQ_DnyNSl8lPTvXpEElSV5Y6vWB9pK7h9sBOA6z4/edit?tab=t.0#heading=h.eos8qnak6aba. Borrador: `agent-hz498/20261229-gdocs-envio/entrada-agentes-ia.md`.
+- Documento de prueba, en la papelera de Drive (agent-claudina@).
+- Siguiente paso: nada en este chat. Lo que queda, en pendientes → «MCP y «code mode»».
 
 ## Prueba con la 2.1.358 (27-dic, 23:07-23:08; Carlos: «instala la nueva versión, no?»)
 - `claude install 2.1.358` (solo usuario agent; ni Zentralita ni los chats abiertos). El actualizador volvió solo a la 2.1.352 en menos de 2 min, por el canal «stable». No hay nada que deshacer.

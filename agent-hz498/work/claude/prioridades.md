@@ -313,9 +313,9 @@ Por qué juntos: todo son ficheros de `~/work` y `claude-config`.
   - Objetivo: que Carlos decida si la regla 6 cambia y cómo.
   - Puntero: pendientes → «Propuesta de Nuria para Carlos: si quien puso una regla pide algo que la salta…».
 - **Mejoras a partir de MCP y «code mode»** (27-dic; al final de su grupo; orden entre ellas, OK de Carlos el 27-dic, qn9).
-  - Problema: Claude reescribe a mano lo que ya prepara un script para Google Docs, y el CLAUDE.md global crece sin freno.
+  - Problema: el CLAUDE.md global crece sin freno y no hay pruebas que digan si las reglas se cumplen.
   - Objetivo: menos gasto y reglas que se cumplan solas, sin perder ninguna.
-  - Orden: 1.º que `z4-gdocs-entrada.py` envíe él mismo a Google Docs; 2.º pruebas del Cerebro de Zerebro; 3.º recorte del CLAUDE.md global; 4.º «regla de dos» antes de crear cada agente y skills y MCP de terceros solo revisados (Zeguridad).
+  - Orden: ~~1.º que `z4-gdocs-entrada.py` envíe él mismo a Google Docs~~ (cerrado el 29-dic: no se hace); 2.º pruebas del Cerebro de Zerebro; 3.º recorte del CLAUDE.md global; 4.º «regla de dos» antes de crear cada agente y skills y MCP de terceros solo revisados (Zeguridad).
   - Puntero: pendientes → «MCP y «code mode»: mejoras propuestas, sin decidir (27-dic-2026)».
 
 - **Formato de las respuestas: documento propio y fuera del global** (27-dic; puesto elegido por Claude, al final del grupo; adelanta parte del recorte del global).

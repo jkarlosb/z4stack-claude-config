@@ -43,4 +43,4 @@ description: Convenciones de Z4 para leer o escribir en Google Docs (historiales
 - Mover contenido de un documento a otro (o separar un proyecto en su propio documento): [mover-contenido.md](mover-contenido.md).
 
 ## Pendiente
-- Enviar las entradas sin copiar el lote (hook `z4-hook-gdocs`, hecho y sin instalar): pendientes de agent-hz498 → «MCP y «code mode»: mejoras propuestas», punto (1). Se quita al cerrarlo.
+- Nada.
