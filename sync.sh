@@ -133,7 +133,13 @@ if [ -n "$otros" ]; then
   echo "== Cambios sin commit de otras sesiones (no se tocan ni se suben):"
   printf '%s\n' "$otros"
 fi
-git pull -q --rebase --autostash
+# Como «git pull --rebase --autostash», pero sin FETCH_HEAD, que otra subida a la vez puede pisar.
+trae() {
+  local i
+  for i in 1 2 3; do git fetch -q && break; [ "$i" = 3 ] && return 1; sleep 1; done
+  git rebase -q --autostash '@{u}'
+}
+trae
 EN_MARCHA=1
 
 CAMBIOS_LOCALES=0
@@ -290,7 +296,7 @@ if ! git diff --cached --quiet; then
   git commit -q -m "$MENSAJE"
 fi
 EN_MARCHA=0   # desde aquí hay commit: ya no hay nada que deshacer
-git push -q || { git pull -q --rebase --autostash && git push -q; }
+git push -q || { trae && git push -q; }
 # Comprueba que el remoto tiene de verdad lo mismo que el repo local.
 git fetch -q
 if [ "$(git rev-parse HEAD)" != "$(git rev-parse '@{u}')" ] || [ -n "$(git status --porcelain -- "${P[@]}")" ]; then
