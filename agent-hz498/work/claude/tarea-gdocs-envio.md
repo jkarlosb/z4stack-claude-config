@@ -1,6 +1,6 @@
 # Tarea: que `z4-gdocs-entrada.py` envíe él mismo a Google Docs
 - Chat: «Google Docs script - Que envíe él mismo las entradas · 92aa80b5», https://claude.ai/code/session_01RiKWLjwzZvd5xPCex42U6B, `claude --resume 92aa80b5-6ae3-5d2e-aa53-6aa7a364ae6b`
-- Creado el 27-dic-2026, 21:41. Último «Qué necesito de ti» usado: [6].
+- Creado el 27-dic-2026, 21:41. Último «Qué necesito de ti» usado: [7].
 - Protocolo de Drive: no existe (herramienta interna). Skills: `z4-google-docs`, `z4-probar-scripts`.
 
 ## Objetivo
@@ -39,8 +39,14 @@ Piloto con la cuenta de servicio aprobado el 15-dic, con la «puerta» antes; do
 - `z4-hook-mapa` pide la línea «Sin comprobar:» (commit 0001b2b): instalado y comprobado. Frase añadida al global (OK de Carlos, 29-dic). Medido antes: 173 recomendaciones en 7 días, 11 con la línea.
 - Lo de qn4 sobre el hook de Docs se pregunta en qn6.
 
+## Carlos descarta la lista (29-dic, 13:41)
+- «yo no voy a estar haciendo eso, es más trabajo para mí… Debes ahorrarme trabajo, no darme más»; pide pensarlo de nuevo: qué harían las grandes empresas y los profesionales.
+- Medido (29-dic): del lote de la entrada larga (50 KB, 288 peticiones), el 84 % es formato; envío medio, 5,9 KB (≈0,09 $). El hook lleva copias propias del script: cada cambio del script obliga a Carlos a reinstalar (línea 10 del instalador).
+- Guía de Anthropic (4-nov-2025, leída el 29-dic): https://www.anthropic.com/engineering/code-execution-with-mcp. La vía de fondo es que un código llame al conector («code mode»), con su coste de aislamiento.
+- Recomendado en qn7: dejar de construir; seguir copiando el lote; el hook queda instalado sin usar y se retira junto con otra instalación de root; retomar cuando «code mode» sea estable (pendientes → «MCP y «code mode»»).
+
 ## Siguiente paso exacto
-Esperar la respuesta de Carlos a qn6: que el hook apruebe sus lotes solo en los documentos de una lista de root (recomendado), o retirarlo. **Esperar a otra versión ya no es la vía.**
+Esperar la respuesta de Carlos a qn7. Si dice sí: cerrar (pendientes, estado, skill `z4-google-docs` «Pendiente», Agentes IA, borrar el documento de prueba con su OK). Si no contesta: se sigue copiando el lote; no usar `z4_entrada`.
 
 ## Prueba con la 2.1.358 (27-dic, 23:07-23:08; Carlos: «instala la nueva versión, no?»)
 - `claude install 2.1.358` (solo usuario agent; ni Zentralita ni los chats abiertos). El actualizador volvió solo a la 2.1.352 en menos de 2 min, por el canal «stable». No hay nada que deshacer.
