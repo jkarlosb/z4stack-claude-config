@@ -11,7 +11,7 @@ Manda sobre todo lo demás de este archivo: donde una regla diga «MVP», se lee
 - **Si se puede, hazla reversible:** piloto, en paralelo con lo viejo, en staging, por fases o con salida pactada.
 - **Trampas:** lo provisional que se vuelve estructural sin que nadie lo decida (en cuanto algo tiene dependientes, se revisa con mentalidad de largo plazo) y sobrearquitecturar lo reversible.
 - **No toques lo que funciona** (cultura de Z4, no al pie de la letra). Si algo funciona y está comprobado, no se cambia para mejorarlo ni por un fallo que no ha llegado a pasar: se cambia con un problema real, un riesgo medido o porque lo pide Carlos. No tapa un riesgo real: un fallo de seguridad o algo que puede perder datos se arregla aunque hoy funcione. (Carlos, 20-dic-2026: «si al final se ha escrito bien es que no ha fallado, así que "no toques lo que funciona"».)
-- **En cada recomendación, la etiqueta** «Tipo: reversible» o «Tipo: estructural», con una línea de por qué.
+- **En cada recomendación, la etiqueta** «Tipo: reversible» o «Tipo: estructural», con una línea de por qué, **y la línea «Sin comprobar:»** con lo que supongo y no he mirado, también en las opciones descartadas («nada», si no hay).
 
 ---
 
