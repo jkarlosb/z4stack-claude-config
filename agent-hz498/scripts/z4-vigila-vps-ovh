@@ -4,7 +4,7 @@
 #
 # Historia: del 6 al 9-dic-2026 corrió en staging-hz499 (root, correo a tech@, cada hora); se quitó el 14-dic.
 # Carlos, 27-dic-2026: activarlo otra vez, con el mismo filtro y en agent-hz498 en vez de staging.
-# Cambia: avisa en el General del grupo del equipo con mención a Carlos (como los demás vigías), cada 10 min
+# Cambia: avisa en el General del grupo del equipo con mención a Carlos y, desde el 29-dic-2026, a Nuria (lo pidió Carlos), cada 10 min
 # (el stock del 7-dic duró menos de 2 h), solo cuando aparece algo que no estaba, y avisa si no puede consultar.
 #
 # Uso: z4-vigila-vps-ovh [--prueba]   (--prueba: dice qué hay libre; no envía ni guarda nada)
@@ -85,7 +85,7 @@ principal() {
   nuevos=$(comm -13 "$DIR/libres" <(printf '%s\n' "$libres" | sed '/^$/d'))
   if [ -n "$nuevos" ]; then
     # Si el envío falla, no se apunta: se reintenta en la siguiente pasada.
-    envia "🟢 @carlosbernardez OVH tiene VPS libres con Linux en Europa ($(date '+%d/%m, %H:%M')):
+    envia "🟢 @carlosbernardez @ndiaz OVH tiene VPS libres con Linux en Europa ($(date '+%d/%m, %H:%M')):
 
 $(legible "$libres")
 
