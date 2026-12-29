@@ -20,3 +20,4 @@ Sesión de origen: «SiteGround Cloud 1 y 2 - Consolidar en un solo servidor · 
 - **Hecho, 20:23:** wp-config.php de equipate77 copiado entero (solo cambian los datos de la base de datos; copia previa `~/wp-config.php.bck-20261229-3` en el sitio nuevo). Temporizador de la copia, borrado. Notas en Drive (sugerencias): MySQL → «Exportar base de datos (dump)», Migraciones web → «Migración pasando por un dominio temporal» y el historial de SiteGround.
 - **Para el corte:** devolver `mu-plugins/0-worker.php` (ManageWP) y borrar `wp_auto_login_…php`, si Carlos da el OK.
 - **Contraseña de root de MySQL a la vista** en el documento de MySQL, apartado de los binlogs (3 órdenes de mysqldump con --flush-logs), vista el 29-dic: esperar a Carlos para taparla.
+- **29-dic, 20:29, Nuria (tema 1491):** «el precio del hosting es sin IVA». Falta el importe nuevo; pedido otra vez en el tema.
