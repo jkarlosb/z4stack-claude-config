@@ -1,7 +1,7 @@
 # Ficha: equipate77.com
 <!-- z4-ficha (lo leen los hooks)
 nombres: equipate77.com, equipate77, equipate 77
-ssh: equipate77-hz487
+ssh: equipate77-hz487, equipate77-nuevo-hz508
 -->
 Cómo está la web HOY. El historial vive en Drive y aquí solo se enlaza. Cada dato lleva la fecha en que se comprobó. Sin contraseñas ni tokens.
 
@@ -15,6 +15,7 @@ Cómo está la web HOY. El historial vive en Drive y aquí solo se enlaza. Cada 
 
 ## Servidor y acceso
 - SiteGround Cloud 2 (`c1102582.sgvps.net`, 34.175.84.82). Pasa al Cloud 1 antes del 23-ene-2027: `~/work/.claude/tarea-siteground-cloud2.md`.
+- **Sitio nuevo (ensayo, creado por Carlos el 29-dic-2026):** `nuriad29.sg-host.com`, Cloud 1 (`c121554.sgvps.net`, 34.175.236.67), usuario `u48-zdeu0zznkawm`, alias `equipate77-nuevo-hz508`; PHP 8.2.37, WordPress 7.2 vacío. **No es una «nuriad» de las que sobran: no borrar.**
 - Entrada: principal `web-sg-todas` de la CA, llave `z4-siteground-ca`. Cloudflare delante.
 - Correo en SiteGround: cuentas info@ (33 MB), no-reply@ y test-odoo@; pedidos@ no es una cuenta (captura de Carlos, 27-dic). El antibots de SiteGround corta las peticiones con UA de navegador desde agent-hz498 (520): no es una caída.
 
