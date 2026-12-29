@@ -4,7 +4,9 @@ Chat: por abrir (plan preparado en «Gestor de tareas pendientes», https://clau
 Formato: leer ~/.claude/output-styles/z4-formato.md al retomar o tras compactar.
 
 ## Objetivo
-Que cada chat lea y escriba solo su tarea. Encargo de Carlos (29-dic): «A ahora». **Estado: PLAN SIN OK. Nada movido.**
+Que cada chat lea y escriba solo su tarea. Encargo de Carlos (29-dic): «A ahora». **OK de Carlos el 29-dic ([21]): «1. ok, via libre reglas z4».** Nada movido todavía.
+**Cambio de diseño, mismo mensaje, literal:** «con el reparto hecho priordiades.md y pendientes.md serían casi lo mismo. prioridades.md ya es un índice, con mi orden, el problema, el objetivo y dónde está el detalle. pendientes.md quedaría como una lista de títulos con su fichero. Dicho esto, reflexiona y toma la mejor decisión». **Decidido (Claude): un solo índice, `prioridades.md`.**
+**Alcance de la vía libre:** este reparto, en agent-hz498. Sigue necesitando a Carlos: instalar `z4-pendientes` (root), el OK con diff a cada cambio de instrucciones (global, skills, CLAUDE.md) y cualquier borrado. Al terminar, resumen y dudas aplazadas.
 
 ## Medido el 29-dic
 - `~/work/.claude/pendientes.md`: 688.547 caracteres, 83 bloques; 26 KB el 7-dic, 700 KB el 29-dic. 10 bloques suman el 52 %.
@@ -14,18 +16,20 @@ Que cada chat lea y escriba solo su tarea. Encargo de Carlos (29-dic): «A ahora
 
 ## Diseño
 - Ficheros planos `.claude/pendientes-<nombre>.md`, con el bloque tal cual (título incluido). No en subcarpeta: `sync.sh` y `z4_trozos.py` no suben subcarpetas de `.claude`.
-- `pendientes.md` = índice: el mismo título «## …» y debajo `→ pendientes-<nombre>.md`. Así siguen valiendo los punteros «pendientes → «título»» (72 en prioridades.md, 28 en estado.md, y en skills y fichas). «Desde Telegram» (el último bloque) se queda en el índice: es donde apunta Zentralita.
-- `prioridades.md` y los `tarea-*.md`, igual que ahora. Los pendientes de cada servidor (5 ficheros, 67 KB), tampoco se tocan.
+- **`prioridades.md` = único índice.** El orden y los textos no se tocan; solo sus punteros «pendientes → «título»…» pasan a nombrar el fichero (`pendientes-<nombre>.md`), conservando el «→ «apartado»» de detrás. Un bloque sin punto propio en la lista se añade al final de su grupo o en «Salido de la lista».
+- **`pendientes.md` = solo buzón:** 2 o 3 líneas (el índice es `prioridades.md`; una tarea nueva = fichero nuevo y su punto allí; para encontrar un bloque por su título, `grep -l '^## <título>' pendientes-*.md`) y, al final, «Desde Telegram», donde apunta Zentralita. Sin lista de títulos.
+- Los punteros de otros sitios (28 en estado.md, y alguno en tarea-*.md, skills y fichas) siguen encontrándose por el título con ese `grep`; los de estado y tareas se pueden cambiar con el mismo script, los de skills van con el diff.
+- Los `tarea-*.md`, igual que ahora. Los pendientes de cada servidor (5 ficheros, 67 KB), tampoco se tocan.
 
 ## Quién lo lee o escribe
 | Qué | Cambio |
 |---|---|
-| `/usr/local/bin/z4-pendientes` (Zentralita: ver, buscar, apuntar; de root) | `buscar` y `ver` tienen que mirar también `pendientes-*.md`; `apuntar`, igual. Lo instala Carlos con `z4-tg-instalar` (reinicia Zentralita) |
+| `/usr/local/bin/z4-pendientes` (Zentralita: ver, buscar, apuntar; de root) | `buscar` tiene que mirar también `pendientes-*.md` (diciendo el fichero) y `ver`, sacar los títulos de ellos; `apuntar`, igual (al buzón). Lo instala Carlos con `z4-tg-instalar` (reinicia Zentralita) |
 | `scripts/z4_trozos.py` (`sync.sh --pendientes`) | la expresión PENDIENTES solo acepta `pendientes.md`; ampliar y añadir prueba |
-| `scripts/z4_prioridades.py` | sigue valiendo (lee títulos); añadir: cada línea del índice con su fichero y al revés, y aviso si hay texto suelto en el índice |
+| `scripts/z4_prioridades.py` | comprobar que cada `pendientes-*.md` está nombrado en el índice, que cada fichero nombrado existe y que en el buzón no hay más bloque que «Desde Telegram» |
 | `~/.local/bin/z4-cerebro-aviso` | mide tamaño y fechas de cada bloque: tiene que leer los ficheros nuevos |
 | `sync.sh` (copia), `z4-cerebro-donde.py`, `z4-hook-horas`, `z4-tarea-fichero` | nada: ya cogen `.claude/*.md`, o solo `tarea-*.md` |
-| Instrucciones que mandan hacer grep en `pendientes.md` (global P, `z4-relevo`, `z4-sem`, `z4-zentralita`) | pasar a `pendientes*.md`, con diff y OK de Carlos |
+| Instrucciones que mandan hacer grep en `pendientes.md` (global P, `z4-relevo`, `z4-sem`, `z4-zentralita`) | pasar a `pendientes*.md`, y «una petición nueva → fichero nuevo y su punto en prioridades», con diff y OK de Carlos |
 
 ## Pasos
 1. Preparar en el repo los 4 cambios de script (que valgan con el formato viejo y el nuevo) y `z4-pendientes-partir.py` (partir, unir, comprobar), con pruebas.
@@ -33,10 +37,10 @@ Que cada chat lea y escriba solo su tarea. Encargo de Carlos (29-dic): «A ahora
 3. Piloto con 3 bloques: subir con `--pendientes`, buscar y apuntar con `z4-pendientes`, `z4_prioridades.py` y `z4-cerebro-aviso --simula`.
 4. El resto, sin ningún chat trabajando y sin trozos de pendientes por subir (el 29-dic queda 1 de Telegram, del 22-dic: 70260769). Copia con sha256, partir, unir en una carpeta de prueba y comparar; si no es idéntico, parar. Un solo commit.
 5. Avisar a los chats abiertos. Diff de las instrucciones a Carlos. Documentar en Agentes IA (sugerencia).
-6. Una semana después, volver a medir: tamaño del índice y texto suelto en él.
+6. Una semana después, volver a medir: bloques sueltos en el buzón, ficheros sin punto en la lista y tamaño de los mayores.
 
 ## Vuelta atrás
-`z4-pendientes-partir.py unir`: rehace `pendientes.md` en el orden del índice, con lo que se haya escrito después. No `git revert`: perdería lo escrito desde el reparto.
+`z4-pendientes-partir.py unir`: rehace `pendientes.md` con lo que se haya escrito después, en el orden de una lista que guarda `partir`, y devuelve los punteros antiguos a `prioridades.md`. No `git revert`: perdería lo escrito desde el reparto.
 
 ## Fuera de esta tarea
 Limpiar los ficheros grandes y sacar los bloques cerrados (9 lo dicen en el título): aparte, uno a uno y con OK de Carlos para cada borrado. Asana para lo que espera a una persona (C de Carlos, después).

@@ -26,7 +26,7 @@ Llevar la lista de pendientes y su orden (`.claude/prioridades.md`), apuntar lo 
 - 27-dic: Carlos retoma Zecretario y Asana en su chat del 21-dic (0c57475d, seguía abierto); enlace pasado.
 - 27-dic: reabierto el chat «SiteGround panel… (ticket 5191488) · f39f9f5b» (tmux `chat-f39f9f5b`).
 - 27-dic, 21:0x: reabierta la tarea `20261224-0157-caida-corner-salud` para la respuesta de SiteGround al ticket 5196599.
-- 29-dic: plan para partir `pendientes.md` en `.claude/tarea-partir-pendientes.md`; espera el OK de Carlos ([21]). Con su OK, chat nuevo para ejecutarlo.
+- 29-dic: plan para partir `pendientes.md` en `.claude/tarea-partir-pendientes.md`; OK de Carlos con vía libre ([21]) y un solo índice, `prioridades.md`. Lo ejecuta otro chat (enlace en ese fichero), no este.
 
 ## Siguiente paso
 Ninguno en marcha: esperar lo que pida Carlos.
