@@ -1,5 +1,5 @@
 # Tarea: acceso de Claude al panel de SiteGround con `z4agente@` (ticket 5191488)
-Chat: «SiteGround panel - acceso de z4agente@ (ticket 5191488) · f39f9f5b» — https://claude.ai/code/session_01RiKWLmvpgLZuWoGRLy7snY — id local `f39f9f5b-7e1c-5e18-ba79-ec09e82d80f5`. Creado el 29-dic-2026, tras compactar (la tarea empezó el 22-dic). Detalle: `pendientes.md` → «Navegador para Claude (aparcado…)» → entrada «22-dic-2026, 14:42 — Panel de SiteGround con `z4agente@`».
+Chat: «SiteGround panel - acceso de z4agente@ (ticket 5191488) · f39f9f5b» — https://claude.ai/code/session_01RiKWLmvpgLZuWoGRLy7snY — id local `f39f9f5b-7e1c-5e18-ba79-ec09e82d80f5`. Creado el 29-dic-2026, tras compactar (la tarea empezó el 22-dic). Detalle: `pendientes-navegador-para-claude.md` (antes en `pendientes.md`, partido el 29-dic) → entrada «22-dic-2026, 14:42 — Panel de SiteGround con `z4agente@`».
 Formato: leer `~/.claude/output-styles/z4-formato.md` al retomar o tras compactar.
 
 ## Objetivo
