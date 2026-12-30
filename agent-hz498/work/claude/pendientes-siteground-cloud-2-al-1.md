@@ -24,4 +24,4 @@ Sesión de origen: «SiteGround Cloud 1 y 2 - Consolidar en un solo servidor · 
 - **29-dic, 20:31, Nuria (tema 1491):** hosting con la subida del IPC, 205 €/año sin IVA. Correo con 205 €/año + IVA y 49 €/mes + IVA enseñado a Carlos en la lista [26]; no se pasa a Aida sin su OK.
 - **29-dic, 21:29, Carlos (qn26), literal:** «OK, pero la decisión final la toma Aida, mencionala». Correo de Yesos Rubio (205 €/año + IVA y 49 €/mes + IVA) enviado a Aida en el tema 1491 (respuesta-6). Espera a Aida; si el 8-ene no hay novedad, recordárselo.
 - **Protocolo de migraciones:** tarea aparte (`tarea-protocolo-migraciones.md`). Este chat no toca el protocolo; lo que descubra va a «Hallazgos de otros chats» de `pendientes-protocolo-de-migraciones.md`.
-- **Espera OK de Carlos (lista [27]):** cambio de `siteground.md` (skill `z4-migracion-web`) para copiar `wp-config.php` entero.
+- **30-dic, 03:0x, Carlos (qn27):** chat del protocolo, «a» (abierto con Fable: 954dead2); `siteground.md` con `wp-config.php` entero, «OK» (aplicado); sugerencias de MySQL: «ya lo haré, no hay prisa, no te preocupes por eso» → no volver a pedirlo.
