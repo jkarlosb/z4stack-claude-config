@@ -15,7 +15,8 @@ import argparse, importlib.util, os, sys, urllib.error
 CLAVE = os.path.expanduser('~/.config/z4/google-lector-docs.json')
 CUENTA = 'claudina-lector-docs@backups-automaticos-38732.iam.gserviceaccount.com'
 TEXTO = 'textRun(content,suggestedInsertionIds,suggestedDeletionIds)'
-PARRAFO = f'paragraph(paragraphStyle(namedStyleType,headingId),bullet/nestingLevel,elements({TEXTO},richLink/richLinkProperties))'
+PARRAFO = (f'paragraph(paragraphStyle(namedStyleType,headingId),bullet/nestingLevel,elements({TEXTO},richLink/richLinkProperties,'
+           'dateElement/dateElementProperties(displayText,timestamp),person/personProperties(name,email)))')
 CAMPOS = ('documentId,title,suggestionsViewMode,tabs(tabProperties(tabId,title),childTabs/tabProperties/tabId,'
           f'documentTab/body/content({PARRAFO},table/tableRows/tableCells/content/{PARRAFO}))')
 
@@ -33,6 +34,12 @@ def texto(p, marcas):
             s += c
         elif r:
             s += r['richLinkProperties'].get('title') or r['richLinkProperties'].get('uri', '')
+        elif 'dateElement' in e:  # chips de fecha: sin esto, un título «27 jul 2026 (Maka)» salía «(Maka)» (30-dic-2026)
+            f = e['dateElement'].get('dateElementProperties', {})
+            s += f.get('timestamp', '')[:10] or f.get('displayText', '')
+        elif 'person' in e:
+            f = e['person'].get('personProperties', {})
+            s += '@' + (f.get('name') or f.get('email', ''))
     return s
 
 
