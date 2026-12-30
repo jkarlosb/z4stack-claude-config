@@ -17,7 +17,9 @@ Un solo script para cuatro momentos (hook_event_name):
   PreToolUse (Bash)     si la orden entra por SSH en una web y su ficha no ha llegado a este chat (o a este subagente),
                         rechaza la orden UNA vez y da la ficha. En una caída no rechaza: la da junto al resultado.
                         Si el servidor no tiene ficha, lo dice una vez.
-  Stop                  si se ha entrado con -web, -root o -admin (o se han subido ficheros) y la ficha no ha cambiado
+  Stop                  si la respuesta nombra una web y su ficha no ha llegado a este chat, la devuelve UNA vez con la
+                        ficha (Carlos, 30-dic-2026: le pregunté qué era yesosrubio.myz4.com y estaba en su ficha).
+                        Si se ha entrado con -web, -root o -admin (o se han subido ficheros) y la ficha no ha cambiado
                         ni la respuesta dice «Ficha: revisada, sin cambios» (o «Ficha: no aplica»), la devuelve UNA vez.
   SessionStart compact  tras compactar, las fichas dejan de contar como leídas.
 También apunta (PreToolUse de update_doc) si se ha escrito en algún Google Doc, para recordarlo al acabar.
@@ -256,6 +258,24 @@ def al_entrar(e, est, fs):
                                    "permissionDecisionReason": texto}}
 
 
+def al_nombrar(e, est, fs):
+    """La web la nombra la respuesta, no Carlos: su ficha, si no ha llegado a este chat."""
+    mensaje = e.get("last_assistant_message") or ""
+    if e.get("stop_hook_active") or est.d.get("caida") or not isinstance(mensaje, str):
+        return None
+    mensaje = re.sub(r"```.*?(?:```|\Z)|`[^`\n]*`|https?://[^\s)>]+", " ", mensaje, flags=re.S)
+    dadas = est.dadas("")
+    webs = [w for w, f in fs.items() if w not in dadas and any(nombra(mensaje, n) for n in f["nombres"])]
+    if not webs:
+        return None
+    texto, _ = junta(webs, fs, "[z4-ficha] Tu respuesta nombra " + ", ".join(webs) + " y su ficha no había llegado a este "
+                     "chat. Compárala: si algo de lo que dices o preguntas no cuadra o ya está en ella, corrígelo ahora; "
+                     "si todo cuadra, termina sin repetir la respuesta.")
+    for w in webs:
+        dadas[w] = time.time()
+    return {"decision": "block", "reason": texto}
+
+
 def al_acabar(e, est, fs):
     tocadas = est.d.get("tocadas") or {}
     if not tocadas:
@@ -291,7 +311,10 @@ def main():
             est.d["dadas"], est.d["sin_ficha"] = {}, []
     else:
         paso = {"UserPromptSubmit": al_hablar, "PreToolUse": al_entrar, "Stop": al_acabar}.get(suceso)
-        r = paso(e, est, fichas()) if paso else None
+        fs = fichas()
+        r = paso(e, est, fs) if paso else None
+        if suceso == "Stop" and not r:
+            r = al_nombrar(e, est, fs)
     est.guarda()
     if r:
         print(json.dumps(r, ensure_ascii=False))
