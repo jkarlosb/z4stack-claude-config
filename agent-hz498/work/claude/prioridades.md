@@ -182,6 +182,7 @@ Por qué juntos: los mismos scripts y una sola instalación con `z4-tg-instalar`
   - Problema: Solid avisa de plugins vulnerables a tech@, y nadie los mira. Desde el 20-dic, 04:15, los correos entrantes a tech@ ya llegan a z4agente@: Carlos creó la regla en «Routing»; antes solo estaba en «Compliance», que copiaba los salientes. Lo comprobé con su correo «test 2». Desde entonces llegan avisos reales a z4agente@ (comprobado el 20-dic, 20:0x: resúmenes diarios de cornersalud.com, que es VIP, equipate77 y somoslievre, y escaneos de issapsicologia). Pero nadie los lee todavía.
   - Objetivo: montar el vigía `z4-solid-vigia`, que ya tiene OK. Avisa por Telegram de las vulnerabilidades nuevas y pide OK para parchear.
   - Puntero: pendientes-avisos-de-solid-security-telegram-parches-con.md → «Avisos de Solid Security…» → «Diseño acordado (11-dic)» y «Siguiente paso».
+  - Hecho (30-dic-2026, 04:06): vigía instalado y funcionando (línea «Vigía de avisos de Solid Security» de `estado.md`). Queda de este punto: parchear lo grave en Corner Salud y PR, y la regla de mantenimientos, que esperan a Carlos (`.claude/tarea-solid-avisos-parches.md`).
 - **Avisos que se pierden en Zentralita.**
   - Problema: `z4-tarea` dio por entregados avisos que no llegaron (ANKA, 18-dic: Nuria esperó 4 h) y el vigía no abrió la tarea de la caída de IAP del 18-dic.
   - Objetivo: averiguar por qué y arreglarlo.
