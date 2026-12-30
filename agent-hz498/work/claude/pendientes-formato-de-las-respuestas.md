@@ -10,4 +10,5 @@ Sesión de origen: «Formato de salida de respuestas · c25f91ba», https://clau
 - **Fase 2, hecha el 29-dic, 13:46** («Hazlo ya y avisa a los chats abiertos»): J del global recortada, chats avisados y regla de avisar siempre en `z4-apuntar-regla`, punto 5 (OK de Carlos, [6]).
 - **`sync.sh` y la copia local de `claude-config`: arreglado el 29-dic**, 13:43-13:52 (restaura, no deja nada a medias y la rama ya no se separa de GitHub). La copia previa se borra sola el 5-ene-2027 (temporizador `z4-borra-copia-claude-config-20270105`).
 - Subido todo a GitHub el 29-dic, 17:55 (cea7793), con OK de Carlos. Último «Qué necesito de ti» usado: [11].
+- **Añadido (30-dic, 15:37; «ok via libre reglas z4 y cierra»):** «Resume preguntas» y letras de bloque corridas en todo el chat, en `z4-formato.md`, en el documento de Drive (edición directa, con entrada en su Historial) y en la cabecera del fichero de tarea (`z4-relevo`). Sesión: «Reglas de formato Z4 · c3c1c57b», https://claude.ai/code/session_01RiKWLnRuudFXr4dtJQXmK2, `claude --resume c3c1c57b-1643-5066-a230-d737a79771ce`. Último «Qué necesito de ti» de ese chat: [1]; última letra: C.
 
