@@ -1,7 +1,7 @@
 # Tarea: avisos de Solid Security - vigía, parches de lo grave y regla de mantenimientos
 
 Chat: «Avisos Solid - Correos de software vulnerable y parches · 026a0a77», https://claude.ai/code/session_01RiKWLo3v6x4cg7QkfVS3j4, `claude --resume 026a0a77-26b1-5a9d-8b99-ac80333e6a2a`. Abierto el 30-dic-2026, 03:10.
-Formato: leer `~/.claude/output-styles/z4-formato.md` al retomar o tras compactar. Última lista: [13]; la siguiente es [14]. Última letra de bloque: AJ; el siguiente bloque es AK y las letras ya no vuelven a A en este chat (regla del 30-dic-2026).
+Formato: leer `~/.claude/output-styles/z4-formato.md` al retomar o tras compactar. Última lista: [14]; la siguiente es [15]. Última letra de bloque: AN; el siguiente bloque es AO y las letras ya no vuelven a A en este chat (regla del 30-dic-2026).
 Detalle anterior: `pendientes-avisos-de-solid-security-telegram-parches-con.md`. Carpeta de trabajo: `~/work/agent-hz498/20261230-0335-cornersalud-parche/` (salidas `.raw`, certificados, borradores de Drive).
 
 ## Objetivo
@@ -13,8 +13,7 @@ Detalle anterior: `pendientes-avisos-de-solid-security-telegram-parches-con.md`.
 ## Lo que manda ahora: respuestas de Carlos del 30-dic-2026, ~14:20
 - 7: en las webs que no mandan avisos (z4studios.com, Don Copión, Decoflor, El Cerebro de Aparicio, NoroesteSalud, clubagencias…), **entrar y cambiar el correo de avisos de Solid a tech@**.
 - 8: regla: nivel 1 (🔴 en VIP, parche en 24-48 h) OK; **nivel 2 (🔴 en web con mantenimiento), en 1 semana**; nivel 3 (resto, mantenimiento normal) OK; **Aida y Nuria pueden dar el OK**. **Webs sin mantenimiento (solo hosting): no se hace nada; como mucho se avisa al cliente y él decide con bolsa de horas o contratando mantenimiento; lo deciden Aida y Nuria.**
-- **Siguiente tarea, en este mismo chat, al terminar estos puntos:** investigar a fondo la mejor forma de mantener una web (profesionales top, guías, recomendaciones, y mi opinión e inferencias para Z4). Carlos se plantea si mantener por vulnerabilidad sustituye al mantenimiento cada X meses y si hace falta actualizar plugins sin vulnerabilidad.
-
+- La investigación de cómo mantener una web, que pidió ahí, está hecha: `informe-mantenimiento.md` (carpeta de trabajo).
 
 ## Hecho (30-dic, hasta las 14:35; detalle en el historial de Corner Salud y en Agentes IA)
 - Vigía instalado a las 04:06 (`claude-config/agent-hz498/scripts/z4-solid-vigia` + `.service` + `.timer`; cada hora, minuto 43; ajustes en `~/.config/z4-solid/`); resumen por web desde las 13:44 (commit 0e271d4).
@@ -52,12 +51,13 @@ Cerrar una imagen pública de Drive: `~/claude-config/scripts/z4-drive-cerrar.py
 - **Hecho (19:11-19:23):** NoroesteSalud y staging2.cornersalud.com en WordPress 6.9.12; tareas programadas de NoroesteSalud y Decoflor en marcha; escritorio de NoroesteSalud. Copias en el hosting: `~/z4-copias/20261230-{wp-6912,cron,functions}/`. **No borrar la de Decoflor sin guardar antes su registro de actividad.** Detalle y deshacer: Historial de SiteGround y Documentación Interna de Decoflor (30 dic), y fichas nuevas de las dos webs.
 - **Vigía `z4-wp-version-vigia`** (lunes 09:26). Su primer aviso (19:28) fue falso en Holaducha y El Correo del Orinoco (caché): tienen 6.9.12 y 6.7.12. Corregido a las 20:41 (script, General y Drive). Sin parche solo ISSA (6.7.3, sin mantenimiento).
 - **Lista [12] (20:3x): 1 y 2 firmas, 3 «a», 4 «OK».** Maka, sin rol en z4studios.com (20:36). Fila en `z4-avisos`. Holaducha no necesitaba actualizarse. Alta en el Orinoco: **sin empezar**, porque la pregunta partía del dato falso.
-- **Holaducha, visto en solo lectura:** tareas paradas desde el 9-jun-2025 (mismo `object-cache.php`; riesgos ya mirados, sin UpdraftPlus que quitar), administradores alain@ (7) y alejandro@ (6), `wp-config-backup.php` en la carpeta pública. Certificado `holaducha-2031-cert.pub` hasta las 21:01; `./sghola.sh holaducha`.
+- **Lista [13] (21:33): «1. OK, a» y «2. a».** Holaducha **hecha** (21:35-21:37): tareas en marcha, alain@ (7) y alejandro@ (6) sin rol, `wp-config-backup.php` fuera de lo público. Detalle y deshacer: su ficha. **Falta la entrada en Drive** (`d-hola.md`): «Permission denied» por sugerencias sin aceptar; insistir a Carlos en cada respuesta.
+- **El Correo del Orinoco (`pr-elcorreodelorinoco-hz442`), alta preparada y sin hacer:** `orinoco-alta/` y `orinoco-pegar.txt` (probados en local), llave y alias en `~/.ssh`. Ficha creada. Después del alta: `z4-alta-logs.sh`, restos de Yago y Maka, Z4 Servers, tabla de `work/CLAUDE.md` y HZ442.
 - Mantenimiento: en marcha la opción (a), prueba de tres meses; hay que medir las horas; las frecuencias las fija Carlos después. Síntesis: `informe-mantenimiento.md`.
 - Seis errores míos en `errores.md`.
 
 ## Siguiente paso
-1. Lo que conteste Carlos a la [13]. 2. Nuria (temas 1554 y 1584). 3. Una línea con enlace en el historial de cada web tocada (Decoflor, hecha). 4. Plan de PR con órdenes. 5. Plugins graves de Corner Salud antes del 6-ene. 6. Decoflor: comprobar que bajan las llamadas a wp-cron.php (eran 3.000-5.000 al día).
+1. Lo que conteste Carlos a la [14]. 2. Nuria (temas 1554 y 1584). 3. Plan de PR con órdenes. 4. Plugins graves de Corner Salud antes del 6-ene. 5. Una línea con enlace en el historial de NoroesteSalud. 6. Decoflor: comprobar que bajan las llamadas a wp-cron.php (eran 3.000-5.000 al día).
 
-## Espera a Carlos (lista [13])
-Holaducha (tareas, dos cuentas y fichero) y si se hace igualmente el alta de Claude en El Correo del Orinoco.
+## Espera a Carlos (lista [14])
+1 (AM) aceptar las sugerencias de Hola Ducha. 2 (AM) informe semanal de Holaducha. 3 (AN) lanzar el alta del Orinoco y firmar.
