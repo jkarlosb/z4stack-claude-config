@@ -3,7 +3,7 @@
     "DISABLE_AUTOUPDATER": "1"
   },
   "permissions": {
-    "defaultMode": "default",
+    "defaultMode": "dontAsk",
     "allow": [
       "Read(~/trabajo/**)",
       "Edit(~/trabajo/**)",
