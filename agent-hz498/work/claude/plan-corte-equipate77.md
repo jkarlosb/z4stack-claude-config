@@ -50,3 +50,5 @@ Medido el 30-dic, 14:44: el servidor nuevo, pidiéndole equipate77.com, devuelve
 3. Congelar, última copia, abrir el puente a todos. Vuelta atrás: quitar la ruta.
 4. Sin prisa: soltar y poner el dominio en el panel (la hora de espera ya no se ve), certificado, IP, quitar el puente. Vuelta atrás desde aquí: puente hacia el viejo por su subdominio.
 Por comprobar: que el aparcado siga al cambiar el dominio principal; antibots de SiteGround ante el puente; cachés; plan Free (100.000 peticiones/día, 10 ms de CPU). muriblat: DNS en SiteGround, antes hay que pasarlo a Cloudflare con sus registros de correo.
+- **30-dic, 15:40: código preparado, sin instalar en ningún sitio:** `~/work/agent-hz498/20261230-puente-equipate77/` (`puente.js`, `wp-config-puente.php`, `prueba_puente.py`). Lógica probada en local con respuestas simuladas (9 casos) y la parte de wp-config en PHP 8.2 (4 casos). No cubre: Cloudflare de verdad, antibots ni cachés de SiteGround. El `.htaccess` de la copia no tiene reglas que dependan del dominio.
+- 30-dic, 15:3x: el chat 954dead2 dice que Carlos eligió allí el puente («OK a»). Dato; el OK para hacerlo se espera aquí (lista [33]).
