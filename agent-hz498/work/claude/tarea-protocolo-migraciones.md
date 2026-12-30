@@ -36,7 +36,7 @@ Que quien migre una web (Claude, Aida, Nuria, Maka) encuentre desde el Índice G
 - 9. «OK sí»: guion de copia tras el corte de equipate77, con muriblat de primera prueba.
 
 ## Fase 2, hecho (30-dic-2026, 03:36-03:44)
-- **Creado: [Protocolo de migración de webs](https://docs.google.com/document/d/1Bo5gOtsx87HFUmUby-6q_NipNL1-WpW4rGPE-AXEZa8/edit)** (Mi unidad de agent-claudina@; carlos.b@ editor, nuria.d@ y aida.s@ comentadoras). Apartados 0-2, camino 1 entero, fichas F1-F10; caminos 3-5 con lo que ya existe y qué cambia; **camino 2 en redacción**. Fuente: `~/work/agent-hz498/20261229-protocolo-migraciones/protocolo.md`.
+- **Creado: [Protocolo de migración de webs](https://docs.google.com/document/d/1Bo5gOtsx87HFUmUby-6q_NipNL1-WpW4rGPE-AXEZa8/edit)** (Mi unidad de agent-claudina@; carlos.b@ editor, nuria.d@ y aida.s@ comentadoras). Apartados 0-2, camino 1 entero, fichas F1-F10; caminos 3-5 con lo que ya existe y qué cambia; camino 2: manda a los protocolos de Carlos. Fuente: `~/work/agent-hz498/20261229-protocolo-migraciones/protocolo.md`.
 - **Cambia respecto a la propuesta aprobada (decírselo a Carlos):** el orden 2.1→2.4 perdía las protecciones al poner el wp-config.php copiado; ahora se prepara aparte con ellas y se pone de una vez después de la base de datos (el 2.5 se funde en el 2.4). Nuevo 1.5 (certificado antes) y 4.4/4.5, sin ensayar.
 - Como sugerencia y comprobado: dos líneas y un cambio de texto en el Índice General; cuatro avisos en Migraciones web (inicio y tres apartados); contraseñas sustituidas por «CONTRASEÑA» en EMAILS (12, imapsync) y Migraciones web (3, dinahosting). Siguen en el texto hasta que Carlos acepte, y después en el historial de versiones.
 
@@ -47,8 +47,7 @@ Que quien migre una web (Claude, Aida, Nuria, Maka) encuentre desde el Índice G
 
 ## Fase 3, hecho (30-dic, 13:48-14:00)
 - 57 enlaces internos arreglados (iban a marcadores inexistentes) y comprobados. Revisor nuevo: `~/claude-config/scripts/z4-gdocs-revisa.py`. Para llevar cambios de `protocolo.md` al Doc: `sincroniza.py` (misma carpeta).
-- Camino 1 repasado con la ayuda oficial de SiteGround: segundo subdominio para la vuelta atrás (no se puede volver al dominio temporal), hasta 1 h para reutilizar un dominio, volcado antes del 4.3, buzones después del 4.4, correo que envía la web, cachés, monitor e intrusión. Todo entre «[[ No validado Z4:» y «]]»: lo valida Carlos cuando quiera. Avisado el chat b7894b34, que corta hoy.
-- Camino 2: ya no es «en redacción»: manda a los protocolos de Carlos, en su orden.
+- Camino 1 repasado con la ayuda oficial de SiteGround: segundo subdominio para la vuelta atrás (no se puede volver al dominio temporal), hasta 1 h para reutilizar un dominio, volcado antes del 4.3, buzones después del 4.4, correo que envía la web, cachés, monitor e intrusión. Todo entre «[[ No validado Z4:» y «]]»: lo valida Carlos cuando quiera.
 - Entrada en Agentes IA. Inventario al día. Wiki: título e índice, en dos sitios (sugerencia).
 
 ## Respuesta de Carlos a la lista [3] (30-dic, ~14:43)
@@ -59,3 +58,4 @@ Que quien migre una web (Claude, Aida, Nuria, Maka) encuentre desde el Índice G
 2. Enlace del registro, puesto en «Usos de este protocolo» (30-dic). b7894b34 pasará si van envío real, panel, compra y ManageWP: cerrar entonces esa línea. Y los tiempos de muriblat (DNS en SiteGround).
 3. Tras el corte de muriblat: su `copia.sh`, a claude-config; y recorte de la skill, con diff.
 4. Camino 2, tras el corte y antes de Corner Salud y doncopion.es: con Carlos, paso a paso, sobre sus protocolos; leer antes Mantenimiento web en z4stack (bare metal), BASH, Docker, HZ492, DNS y WEB & WORDPRESS.
+5. Al volver al Doc: «Chats IA usados» tras el título y el índice (skill `z4-google-docs`, 30-dic).
