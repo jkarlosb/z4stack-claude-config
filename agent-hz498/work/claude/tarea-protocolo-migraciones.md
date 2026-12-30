@@ -49,14 +49,14 @@ Que quien migre una web (Claude, Aida, Nuria, Maka) encuentre desde el Índice G
 - 57 enlaces internos arreglados (iban a marcadores inexistentes) y comprobados. Revisor nuevo: `~/claude-config/scripts/z4-gdocs-revisa.py`. Para llevar cambios de `protocolo.md` al Doc: `sincroniza.py` (misma carpeta).
 - Camino 1 repasado con la ayuda oficial de SiteGround: segundo subdominio para la vuelta atrás (no se puede volver al dominio temporal), hasta 1 h para reutilizar un dominio, volcado antes del 4.3, buzones después del 4.4, correo que envía la web, cachés, monitor e intrusión. Todo entre «[[ No validado Z4:» y «]]»: lo valida Carlos cuando quiera. Avisado el chat b7894b34, que corta hoy.
 - Camino 2: ya no es «en redacción»: manda a los protocolos de Carlos, en su orden.
-- Hoja Inventario al día (68 títulos). Wiki de documentación: título e índice, en dos sitios (sugerencia).
+- Entrada en Agentes IA. Inventario al día. Wiki: título e índice, en dos sitios (sugerencia).
 
 ## Respuesta de Carlos a la lista [3] (30-dic, ~14:43)
 «ok, via libre reglas z4», a «¿Añado la línea a la skill de Google Docs y preparamos el ensayo con dos sitios vacíos antes de mover el dominio de equipate77?». Tres minutos antes, en el chat b7894b34: «1. a [seguir hoy, sin ensayo], pero con esto ya sabrás para muriblat como hacerlo de forma transparente como hicimos con IAP, no? […] Transparente. Eso es loq eu hay que hacer siempre.» Lista [4], contestada a las 15:39: «1. OK a» (sin ensayo de sitios vacíos: **equipate77 estrena el puente**); «2. hecho pero no es relevante» (el índice: no pedirle más que lo actualice); «3. ya lo haré cuando quiera, olvidate de eso» (validar: **no volver a pedirlo**).
 - Hecho (14:46): línea en `z4-google-docs`; corte transparente en el protocolo (regla 5, 0.4, 1.6, 4.0, 4.3, 4.6 y 4.9) con un puente de Cloudflare (Worker). SIN ENSAYAR: lo prueba b7894b34 con equipate77.
 
 ## Siguiente paso exacto
-1. Aquí no se espera nada de Carlos.
+1. Chat en pausa: se retoma tras el corte.
 2. Recoger de «Hallazgos de otros chats» lo que salga del corte de equipate77 (código del puente, tiempos), corregir el Camino 1 y añadir la línea en «Usos de este protocolo».
 3. Después: guion de copia (primera prueba, muriblat) y recorte de la skill, con diff.
 4. Camino 2, tras el corte y antes de Corner Salud y doncopion.es: con Carlos, paso a paso, sobre sus protocolos; leer antes Mantenimiento web en z4stack (bare metal), BASH, Docker, HZ492, DNS y WEB & WORDPRESS.
