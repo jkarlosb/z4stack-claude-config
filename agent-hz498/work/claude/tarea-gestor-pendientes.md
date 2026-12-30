@@ -28,6 +28,7 @@ Llevar la lista de pendientes y su orden (`.claude/prioridades.md`), apuntar lo 
 - 27-dic: reabierto el chat «SiteGround panel… (ticket 5191488) · f39f9f5b» (tmux `chat-f39f9f5b`).
 - 27-dic, 21:0x: reabierta la tarea `20261224-0157-caida-corner-salud` para la respuesta de SiteGround al ticket 5196599.
 - 29-dic: plan para partir `pendientes.md` en `.claude/tarea-partir-pendientes.md`; OK de Carlos con vía libre ([21]) y un solo índice, `prioridades.md`. Lo ejecuta otro chat (enlace en ese fichero), no este. Partido el 29-dic (55406d9), comprobado desde aquí a las 20:08: 81 ficheros, `z4_prioridades.py` sin avisos.
+- 30-dic, 13:57: venta de equipate77 encargada a Aida como responsable (tema 933, tarea `20261220-1750-equipate77-correo-venta`). Las respuestas reabren esa tarea, no este chat.
 
 ## Siguiente paso
 Ninguno en marcha: esperar lo que pida Carlos.
