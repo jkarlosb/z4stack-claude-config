@@ -56,7 +56,7 @@ Que quien migre una web (Claude, Aida, Nuria, Maka) encuentre desde el Índice G
 - Hecho (14:46): línea en `z4-google-docs`; corte transparente en el protocolo (regla 5, 0.4, 1.6, 4.0, 4.3, 4.6 y 4.9) con un puente de Cloudflare (Worker). SIN ENSAYAR: lo prueba b7894b34 con equipate77.
 
 ## Siguiente paso exacto
-1. Chat en pausa: se retoma tras el corte.
-2. Recoger de «Hallazgos de otros chats» lo que salga del corte de equipate77 (código del puente, tiempos), corregir el Camino 1 y añadir la línea en «Usos de este protocolo».
+1. En pausa: b7894b34 avisa al acabar el corte (Carlos no hace de mensajero).
+2. Recoger de «Hallazgos de otros chats» lo que salga del corte de equipate77, corregir el Camino 1 y añadir la línea en «Usos de este protocolo».
 3. Después: guion de copia (primera prueba, muriblat) y recorte de la skill, con diff.
 4. Camino 2, tras el corte y antes de Corner Salud y doncopion.es: con Carlos, paso a paso, sobre sus protocolos; leer antes Mantenimiento web en z4stack (bare metal), BASH, Docker, HZ492, DNS y WEB & WORDPRESS.
