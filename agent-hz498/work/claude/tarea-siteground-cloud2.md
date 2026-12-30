@@ -48,4 +48,4 @@ Cloud 2 (`c1102582.sgvps.net`, 34.175.84.82) vacío y cancelado **antes del cobr
 muriblat (buzones: preguntar antes a Carlos), clubagencias (avisar antes a Pedro y Lucas; cambio a mano en Essential Addons), Yesos y cubicaje; cancelar el Cloud 2 con OK aparte.
 
 ## Espera a Carlos
-- Lista [42], última letra de bloque S: **equipate77 en el Cloud 1; la vieja, APAGADA (30-dic, 18:26)**. Espera a Nuria (prueba y buzón viejo). **muriblat: sitio nuevo con acceso, alias `muriblat-nuevo-hz509`**; falta la firma y copiar. Detalle: final de pendientes y de `plan-corte-equipate77.md`.
+- Lista [43], última letra de bloque V: **equipate77 en el Cloud 1; la vieja, APAGADA (30-dic, 18:26)**; espera a Nuria. **muriblat: copiada y comprobada (30-dic, 19:10)**; falta TTL, copia en Drive, prueba de Nuria y corte (propuesto, 4-ene, 10:00). Detalle: final de pendientes.
