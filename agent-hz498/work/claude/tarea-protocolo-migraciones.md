@@ -1,6 +1,6 @@
 # Tarea: un protocolo de migraciones que se entienda y se siga
 Chat: «Protocolo de migraciones - Diseño», https://claude.ai/code/session_01RiKWLo3kBZa3b7zaSXGwBA, `claude --resume 954dead2-015d-4883-a456-3f3241df2cd1` (abierto el 30-dic-2026, 03:00). Tarea creada el 29-dic desde «SiteGround Cloud 1 y 2 - Consolidar en un solo servidor · b7894b34» (https://claude.ai/code/session_01RiKWLo3Bhc24RzhDEugexb, `claude --resume b7894b34-f45c-54e1-8360-a54d11b91ebf`).
-Protocolo actual: [Migraciones web](https://docs.google.com/document/d/1nTrFYUfn0PGmAVBxnqNR_J7pSmQ5MigSsD1-cvWYsRk/edit). Skill: `z4-migracion-web` (SKILL.md y siteground.md). Última lista: [4], contestada; última letra: L.
+Protocolo actual: [Migraciones web](https://docs.google.com/document/d/1nTrFYUfn0PGmAVBxnqNR_J7pSmQ5MigSsD1-cvWYsRk/edit). Skill: `z4-migracion-web` (SKILL.md y siteground.md). Última lista: [4], contestada; última letra: M.
 Formato: leer `~/.claude/output-styles/z4-formato.md` al empezar y tras compactar. Regla nueva (global, D): «Ahorrarle tiempo a Carlos».
 
 ## Objetivo
@@ -55,7 +55,7 @@ Que quien migre una web (Claude, Aida, Nuria, Maka) encuentre desde el Índice G
 «ok, via libre reglas z4», a «¿Añado la línea a la skill de Google Docs y preparamos el ensayo con dos sitios vacíos antes de mover el dominio de equipate77?». Tres minutos antes, en el chat b7894b34: «1. a [seguir hoy, sin ensayo], pero con esto ya sabrás para muriblat como hacerlo de forma transparente como hicimos con IAP, no? […] Transparente. Eso es loq eu hay que hacer siempre.» Lista [4], contestada a las 15:39: «1. OK a» (sin ensayo de sitios vacíos); **a las 15:49, en b7894b34, decidió cortar SIN puente**: «no quiero sobreingenieria»; se cronometra; «2. hecho pero no es relevante» (el índice: no pedirle más que lo actualice); «3. ya lo haré cuando quiera, olvidate de eso» (validar: **no volver a pedirlo**).
 
 ## Siguiente paso exacto
-1. **Hecho (30-dic): corte recogido** (17:18) y, a las 18:31, la prueba de apagado (nuevo 5.2; 5.3 y 5.4 corridos), Elementor, buzones, 1.1 y 1.2. Copias: `protocolo-v4…` y `v5…`.
+1. **Hecho (30-dic): corte recogido** (17:18) y, a las 18:31, la prueba de apagado (nuevo 5.2; 5.3 y 5.4 corridos), Elementor, buzones, 1.1 y 1.2. 19:16, muriblat (0.3, 2.2, 4.0, F2, F5). Copias: `protocolo-v4` a `v6`.
 2. Enlace del registro, puesto en «Usos de este protocolo» (30-dic). b7894b34 pasará si van envío real, panel, compra y ManageWP: cerrar entonces esa línea. Y los tiempos de muriblat (DNS en SiteGround).
-3. Después: guion de copia (primera prueba, muriblat) y recorte de la skill, con diff.
+3. Tras el corte de muriblat: su `copia.sh`, a claude-config; y recorte de la skill, con diff.
 4. Camino 2, tras el corte y antes de Corner Salud y doncopion.es: con Carlos, paso a paso, sobre sus protocolos; leer antes Mantenimiento web en z4stack (bare metal), BASH, Docker, HZ492, DNS y WEB & WORDPRESS.

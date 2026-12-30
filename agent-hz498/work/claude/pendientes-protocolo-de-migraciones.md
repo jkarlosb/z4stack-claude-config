@@ -57,7 +57,9 @@ Sesión de origen: «SiteGround Cloud 1 y 2 - Consolidar en un solo servidor · 
 - [ ] En «Usos de este protocolo», línea de equipate77: resultado de envío real, panel, compra y ManageWP (los pasa b7894b34; esperan la clave de no-reply@ y a Nuria). El enlace al registro ya está (30-dic).
 - [x] Cuatro puntos de b7894b34 (30-dic, 18:26), en el protocolo a las 18:31: prueba de apagado (nuevo 5.2, idea de Carlos; el cierre pasa a 5.4), caché de Elementor (4.7 y 4.8), buzones antiguos (3.3 y F10) y detalle de 1.1 y 1.2.
 - [ ] Sin medir: el corte con el DNS fuera de Cloudflare (muriblat lo tiene en SiteGround; b7894b34 pasa los tiempos), si el nombre del servidor viejo deja de valer para el correo ya con el corte, y qué pasa con el correo que llega antes de crear los buzones.
-- [ ] Guion de copia tras el corte de equipate77, con muriblat de primera prueba (OK de Carlos, 30-dic).
+- [x] Datos de la copia de muriblat (b7894b34, 30-dic, 19:1x), en el protocolo: carpeta de Backups webs (0.3), apartar los ficheros sobrantes (2.2), TTL (4.0 y F5) y guion (F2).
+- [ ] equipate77: ¿sigue en la raíz el `wp_auto_login_*.php` del WordPress vacío? Estaba el 29-dic al acabar la copia y no consta que se apartara. Preguntado a b7894b34 (30-dic); apartarlo, con OK de Carlos.
+- [ ] Guion de copia: hecho por b7894b34 y probado con muriblat (`~/work/agent-hz498/20261230-muriblat-nuevo/copia.sh` + `web.conf`). Falta, tras su corte, pasarlo a `claude-config/agent-hz498/scripts/`, que aparte solo los sobrantes, y cambiar la ruta en F2.
 - [ ] Recorte de la skill tras el corte de equipate77 (OK de Carlos, 30-dic; con diff).
 - [ ] Camino 2 (a z4stack), tras el corte de equipate77 y antes de Corner Salud y doncopion.es. **No crear protocolo nuevo: se siguen los de Carlos, despacio y viendo cada paso con él; de referencia, el de Mantenimiento web en z4stack** (Carlos, 30-dic).
 
