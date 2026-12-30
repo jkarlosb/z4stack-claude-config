@@ -1,0 +1,11 @@
+# Lunes a las 09:26, hora del servidor (Madrid). Persistent: si estaba apagado, mira al arrancar.
+[Unit]
+Description=Z4: versiones de WordPress, cada lunes
+
+[Timer]
+OnCalendar=Mon *-*-* 09:26:00
+AccuracySec=1min
+Persistent=true
+
+[Install]
+WantedBy=timers.target

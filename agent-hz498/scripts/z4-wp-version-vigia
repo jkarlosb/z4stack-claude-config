@@ -1,0 +1,132 @@
+#!/usr/bin/python3 -I
+# z4-wp-version-vigia — una vez por semana mira, desde fuera, qué versión de WordPress enseña cada web de Z4 y avisa
+# por Telegram solo si alguna está en una versión que WordPress.org da por INSEGURA (le falta un parche de seguridad).
+#
+# Por qué (30-dic-2026): NoroesteSalud pasó cinco meses sin el parche de wp2shell (CVE-2026-63030) con mantenimiento
+# contratado. Los correos de Solid no lo decían y sus tareas programadas estaban paradas, así que no se actualizaba sola.
+# Encargo: Carlos, 30-dic-2026 (vía libre a la lista [11], punto 5a: prueba de tres meses de la forma de mantener).
+#
+# Sin IA, sin claves y sin entrar en las webs: como mucho dos visitas por web (portada y, si no basta, /feed/).
+# De dónde sale la versión, por orden: etiqueta «generator», feed (wordpress.org/?v=) y «ver=» de los ficheros de
+# wp-includes. Solo vale si está en la lista oficial. Qué es inseguro lo dice WordPress.org, no este script:
+#   https://api.wordpress.org/core/stable-check/1.0/  (versión -> latest | outdated | insecure)
+# «outdated» NO se avisa: es una rama anterior con todos sus parches; toca en el mantenimiento normal.
+#
+# Lista de webs: la de z4-solid-vigia (~/.config/z4-solid/webs.txt; dominio TAB nombre TAB nivel). vip y normal: se
+# nombran y piden actualizar. sinmant: una línea, para que Aida y Nuria decidan. interna e ignorar: no se miran.
+# Una web que se veía y deja de verse se dice una vez (puede ser un bloqueo o un plugin que oculta la versión).
+# Estado: ~/.local/state/z4-wp-version/estado.json. Registro: journalctl --user -u z4-wp-version-vigia
+#
+# Uso:  z4-wp-version-vigia          pasada real      |  --seco  no envía ni guarda: enseña la tabla y el mensaje
+# Para probar: Z4_WPV_WEBS (fichero), Z4_WPV_ESTADO (carpeta), Z4_WPV_FALSO (JSON {url: texto}, en vez de la red),
+#   Z4_WPV_ENVIAR (orden que sustituye a z4-telegram-enviar; recibe ficha y fichero), Z4_WPV_BANDEJA (carpeta).
+# Instalar (agent, sin sudo):
+#   install -m 755 z4-wp-version-vigia ~/.local/bin/
+#   install -m 644 z4-wp-version-vigia.service z4-wp-version-vigia.timer ~/.config/systemd/user/
+#   systemctl --user daemon-reload && systemctl --user enable --now z4-wp-version-vigia.timer
+# Pararlo: systemctl --user disable --now z4-wp-version-vigia.timer
+# No cubre: versión de PHP, plugins, tareas programadas paradas (hay que entrar en la web) ni webs que ocultan la versión.
+import datetime, json, os, re, subprocess, sys, time, urllib.error, urllib.request
+
+WEBS = os.environ.get('Z4_WPV_WEBS', os.path.expanduser('~/.config/z4-solid/webs.txt'))
+ESTADO = os.environ.get('Z4_WPV_ESTADO', os.path.expanduser('~/.local/state/z4-wp-version'))
+BANDEJA = os.environ.get('Z4_WPV_BANDEJA', '/srv/z4-bandeja')
+ENVIAR = os.environ.get('Z4_WPV_ENVIAR', '')
+FALSO = os.environ.get('Z4_WPV_FALSO', '')
+SECO = '--seco' in sys.argv
+API = 'https://api.wordpress.org/core/stable-check/1.0/'
+FICHA = '20261230-1930-wp-version-avisos'
+GRUPO = '-1005910514077'   # grupo del equipo; sin thread_id = General
+MENCION = '@carlosbernardez'
+UA = 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36'
+
+def pide(url):
+    if FALSO:
+        with open(FALSO, encoding='utf-8') as f: d = json.load(f)
+        if url not in d: raise OSError('sin respuesta (prueba)')
+        return d[url]
+    with urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': UA}), timeout=30) as r:
+        return r.read(3_000_000).decode('utf-8', 'replace')
+
+def lee_webs():
+    with open(WEBS, encoding='utf-8') as f:
+        for l in f:
+            p = [x.strip() for x in l.rstrip('\n').split('\t')]
+            if len(p) >= 3 and not p[0].startswith('#') and p[2] in ('vip', 'normal', 'sinmant'): yield p[0], p[1], p[2]
+
+def version_de(texto, oficiales):
+    for patron in (r'<meta[^>]+content=["\']WordPress (\d+\.\d+(?:\.\d+)?)', r'wordpress\.org/\?v=(\d+\.\d+(?:\.\d+)?)'):
+        for v in re.findall(patron, texto, re.I):
+            if v in oficiales: return v
+    cuenta = {}
+    for ruta, v in re.findall(r'/wp-includes/([^"\'?\s]+)\?(?:[^"\'\s]*&(?:amp;|#038;)?)?ver=(\d+\.\d+(?:\.\d+)?)(?![\d.])', texto):
+        # Las librerías de wp-includes (jQuery…) llevan su propio número: solo cuentan los ficheros con el de WordPress.
+        if re.match(r'(?:css/|blocks/|js/wp-|js/comment-reply)', ruta) and v in oficiales: cuenta[v] = cuenta.get(v, 0) + 1
+    return max(cuenta, key=cuenta.get) if cuenta else None
+
+def mira(dom, oficiales):
+    for url in (f'https://{dom}/', f'https://{dom}/feed/'):
+        try: v = version_de(pide(url), oficiales)
+        except (urllib.error.URLError, OSError, ValueError): v = None
+        if v: return v
+        if not FALSO: time.sleep(1)
+    return None
+
+def envia(texto, t):
+    if SECO: print('[telegram]\n' + texto); return True
+    ficha = f'{BANDEJA}/{FICHA}.md'
+    if not os.path.exists(ficha):
+        with open(ficha, 'w', encoding='utf-8') as f:
+            f.write(f'---\nchat_id: {GRUPO}\npide: vigía de versiones de WordPress (automático, z4-wp-version-vigia)\n---\n\n'
+                    '## Qué pide\nFicha fija para los avisos de z4-wp-version-vigia. No es una tarea: no la abras ni la cierres.\n')
+        os.chmod(ficha, 0o664)
+    f = f'{BANDEJA}/{FICHA}-aviso-{t:%Y%m%d-%H%M%S}.md'
+    with open(f, 'w', encoding='utf-8') as h: h.write(texto + '\n')
+    os.chmod(f, 0o664)
+    orden = [ENVIAR] if ENVIAR else ['sudo', '-n', '-u', 'tg_puerta', '/usr/local/bin/z4-telegram-enviar']
+    try: r = subprocess.run(orden + [FICHA, f], capture_output=True, text=True, timeout=60)
+    except (OSError, subprocess.TimeoutExpired) as e: print(f'ERROR: no he podido enviar: {e}'); return False
+    if r.returncode not in (0, 6): print(f'ERROR: envío, salida {r.returncode}: {(r.stderr or r.stdout)[:300]}')
+    return r.returncode in (0, 6)
+
+def principal():
+    t = datetime.datetime.now()
+    ruta = os.path.join(ESTADO, 'estado.json')
+    try:
+        with open(ruta, encoding='utf-8') as f: antes = json.load(f)
+    except FileNotFoundError: antes = {}
+    try:
+        oficiales = json.loads(pide(API))
+        if len(oficiales) < 100 or 'latest' not in oficiales.values(): raise ValueError('lista incompleta')
+    except (urllib.error.URLError, OSError, ValueError) as e:
+        print(f'ERROR: no puedo leer la lista de WordPress.org: {e}')
+        envia(f'⚠️ {MENCION} Esta semana no he podido comprobar si las webs tienen el WordPress al día '
+              '(no responde la lista de WordPress.org). Decídselo a Claudina.', t)
+        return 1
+    ultima = next(v for v, e in oficiales.items() if e == 'latest')
+    webs = list(lee_webs())
+    if not webs: print('ERROR: la lista de webs está vacía'); return 1
+    ahora, malas, sinmant, perdidas = {}, [], [], []
+    for dom, nombre, nivel in webs:
+        v = mira(dom, oficiales); e = oficiales.get(v, 'no se ve')
+        print(f'{nivel:8} {dom:36} {v or "-":8} {e}')
+        ahora[dom] = v or ''
+        if e == 'insecure': (sinmant if nivel == 'sinmant' else malas).append(('🔴 ' if nivel == 'vip' else '') + f'{nombre} ({v})')
+        elif not v and antes.get(dom): perdidas.append(nombre)
+    ls = []
+    if malas: ls.append(f'{MENCION} A estas webs les falta un parche de seguridad de WordPress: ' + ', '.join(malas) + '. ¿Las actualizo?')
+    if sinmant: ls.append('Sin mantenimiento contratado y con WordPress inseguro (decidís vosotras si se avisa al cliente): ' + ', '.join(sinmant) + '.')
+    if perdidas: ls.append('Ya no puedo ver desde fuera la versión de: ' + ', '.join(perdidas) + '.')
+    # Lo de «sin mantenimiento» solo no basta para escribir cada semana: se dice cuando cambia.
+    clave = '|'.join(sinmant)
+    if malas or perdidas or (sinmant and clave != antes.get('_sinmant')):
+        if not envia(f'🧩 WordPress sin parchear, revisión semanal del {t:%d/%m} (última versión: {ultima}).\n' + '\n'.join('• ' + l for l in ls), t): return 2  # el servicio lo reintenta
+    else: print('Nada que avisar.')
+    if not SECO:
+        os.makedirs(ESTADO, mode=0o700, exist_ok=True)
+        ahora['_sinmant'] = clave
+        with open(ruta + '.tmp', 'w', encoding='utf-8') as f: json.dump(ahora, f, ensure_ascii=False, indent=1)
+        os.replace(ruta + '.tmp', ruta)
+    return 0
+
+if __name__ == '__main__': sys.exit(principal())

@@ -1,0 +1,13 @@
+# Una pasada de z4-wp-version-vigia. Ver la cabecera del script. Sale con 2 si no pudo enviar: se reintenta dos veces.
+[Unit]
+Description=Z4: webs con un WordPress al que le falta un parche de seguridad
+StartLimitIntervalSec=6h
+StartLimitBurst=3
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/bin/z4-wp-version-vigia
+TimeoutStartSec=30min
+Restart=on-failure
+RestartSec=30min
+RestartPreventExitStatus=1
