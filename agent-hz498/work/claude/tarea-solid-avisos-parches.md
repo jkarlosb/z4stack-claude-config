@@ -1,7 +1,7 @@
 # Tarea: avisos de Solid Security - vigía, parches de lo grave y regla de mantenimientos
 
 Chat: «Avisos Solid - Correos de software vulnerable y parches · 026a0a77», https://claude.ai/code/session_01RiKWLo3v6x4cg7QkfVS3j4, `claude --resume 026a0a77-26b1-5a9d-8b99-ac80333e6a2a`. Abierto el 30-dic-2026, 03:10.
-Formato: leer `~/.claude/output-styles/z4-formato.md` al retomar o tras compactar. Última lista: [8]; la siguiente es [9]. Última letra de bloque: M; el siguiente bloque es N y las letras ya no vuelven a A en este chat (regla del 30-dic-2026).
+Formato: leer `~/.claude/output-styles/z4-formato.md` al retomar o tras compactar. Última lista: [9]; la siguiente es [10]. Última letra de bloque: R; el siguiente bloque es S y las letras ya no vuelven a A en este chat (regla del 30-dic-2026).
 Detalle anterior: `pendientes-avisos-de-solid-security-telegram-parches-con.md`. Carpeta de trabajo: `~/work/agent-hz498/20261230-0335-cornersalud-parche/` (salidas `.raw`, certificados, borradores de Drive).
 
 ## Objetivo
@@ -22,22 +22,10 @@ Detalle anterior: `pendientes-avisos-de-solid-security-telegram-parches-con.md`.
 - 09:35: consulta a Nuria y Aida (tema 1554, ficha `/srv/z4-bandeja/20261230-0408-sinmant-fallos-seguridad.md`, dueña esta sesión: **no cerrar este chat**).
 - Skill `z4-avisos` y `telegram.md`: fila y línea del vigía, escritas con OK.
 
-## Hecho el 30-dic por la tarde (15:20-15:40)
-- **Historial de Corner Salud en Drive** (sugerencia, comprobada con outline): [entrada del 30 dic](https://docs.google.com/document/d/1Nbblg1buw6fbs2vwQQaQq10bfSStGzyFDeP20XPy0KI/edit?tab=t.0#heading=h.kbhq97gxboin). Borrador y lote: `entrada-cornersalud-historial.md`, `args-cornersalud.json`.
-- **Error mío (en `errores.md`, abierto):** de madrugada no valoré que `wp-config.php` y `.htaccess` salían modificados a las 02:45. Comprobado a las 15:25 en solo lectura (`intrusion-6/7/8-*.raw`): se reescriben a la vez y con el mismo tamaño (02:45 y 14:46), a las 02:45 solo hubo wp-cron y portada, `.htaccess` con bloques conocidos, `php.ini` inocuo. Conclusión «sin señales» se mantiene; **no se ha abierto `wp-config.php`** (pide OK de Carlos). Hay un `wp-config-backup.php` de 2023 en la raíz. Medida propuesta: script `z4-web-intrusion-mira`.
-- **Freno en `z4-url-publica.sh`** (af4413b): hecho, error del `stat` cerrado.
+## Hecho el 30-dic por la tarde
+- Historial de Corner Salud, freno de `z4-url-publica.sh` (af4413b) y error de la revisión de intrusión: cerrados.
 - **Regla de mantenimientos:** escrita como añadido (15:30) en la entrada del vigía de [Agentes IA](https://docs.google.com/document/d/1ZICqQ_DnyNSl8lPTvXpEElSV5Y6vWB9pK7h9sBOA6z4/edit?tab=t.0#heading=h.60738ma6ly60) y enviada a Nuria en el tema «Webs sin mantenimiento · fallos de seguridad [id: 1554]» (15:31, mensaje 1581; Aida, de vacaciones hasta el 7-ene, sin mención). **No escrita en los protocolos de mantenimiento:** el general es de Maka (externo) y no puedo ver quién lee el de z4stack; pide OK de Carlos.
-- **Punto 7, preparado:** Solid avisa a usuarios de WordPress, no a correos sueltos; en Corner Salud el destinatario es el usuario 1, con correo tech@. Script de solo lectura `solid-mira.sh` (carpeta de trabajo), probado en real en Corner Salud. z4studios.com tiene Solid (ficha). Faltan firmas: `web-sg-todas` y `web-z4studios`. **Ojo: `~/.ssh/z4-siteground-ca-cert.pub` es de otra sesión (equipate77, vale hasta el 31-dic): no pisarlo; el certificado va en la carpeta de trabajo con su `ssh_config`.** No toca clubagencias ni equipate77 (su migración).
 - **PR, preparado a medias:** leída la [ficha de mantenimiento](https://docs.google.com/document/d/1a3Rqp44obFhFRw1PsjxYMiWDIlBhctUtidgDpwk1Sm4/edit#heading=h.xsbmo9n6x1r8): Essential Addons no se actualiza solo; «primero probar, y solo si falla rehacer el hardcodeo» (pestañas de Club Agencias); el código está en EC parte 2, que la cuenta de servicio no puede leer (403). Alternativa sin el documento: sacar el parche comparando la carpeta del plugin en producción con la 6.8.9 original antes de actualizar.
-
-## Siguiente paso exacto (en orden)
-1. Con las firmas de Carlos: ronda de solo lectura con `solid-mira.sh` en todas las webs de SiteGround y en z4studios.com; cambiar solo el caso simple (usuario tech@ existe y no es destinatario, o resumen apagado), con antes y después por web; lo demás, a Carlos con opciones.
-2. PR esta noche, cuando diga la hora: plan con órdenes exactas para que las pegue él dentro del servidor (copia de la carpeta del plugin, parche sacado por comparación, actualizar a 6.8.15, pruebas de Club Agencias, portada, noticia y AMP, vuelta atrás).
-3. Con su OK: regla en el protocolo de mantenimiento; script `z4-web-intrusion-mira`; contar patrones en `wp-config.php` de Corner Salud sin mostrar líneas (pide firma nueva).
-4. Corner Salud: compra de prueba (Nuria o yo con OK; Aida está de vacaciones), resto de plugins graves en una semana, `wp-config-backup.php`, borrar la carpeta Search-Replace-DB.
-5. Respuesta de Nuria en el tema 1554: pasársela a Carlos.
-6. Plan de Agentes IA (documento «Vigías y avisos de Claudina» y archivo anual): espera su OK.
-7. Después: investigación sobre cómo mantener webs (decir antes modelo, agentes y coste).
 
 Regla del global (30-dic): antes de pedirle algo a Carlos, buscar cómo hacerlo yo. Cerrar una imagen pública de Drive: `~/claude-config/scripts/z4-drive-cerrar.py <ID>`.
 
@@ -54,5 +42,16 @@ Regla del global (30-dic): antes de pedirle algo a Carlos, buscar cómo hacerlo 
 - **Corner Salud: /politica-de-privacidad/ da 404** (pie, menú, portada; existía el 7-may-2025). Error mío por no contarlo (`errores.md`, cerrado); anotado en el historial (sugerencia, 17:07). Mirar con wp-cli en cuanto haya firma `web-sg-todas`; no crear ni cambiar nada sin Carlos.
 - Tras instalar los hooks: probarlos en un chat nuevo, fila en Agentes IA → Scripts y cerrar en `errores.md` la fila «preguntar sin buscar antes».
 
-## Espera a Carlos (lista [8])
-- Instalar los hooks; línea en la skill `z4-mantenimiento-web` y apartado en los protocolos (con la regla de mantenimientos; ¿los lee Maka?); documentos de Agentes IA; firmas `web-sg-todas` y `web-z4studios`; script de intrusiones; `wp-config.php` por recuentos; mover `wp-config-backup.php` y `Search-Replace-DB`.
+## 30-dic, desde las 17:10: «Toma las decisiones tú con vía libre reglas z4» (lista [8]) y dos firmas
+- **Solid a tech@:** solo lectura en 15 cuentas de SiteGround y z4studios.com (`solid-sg-*.raw`). Ya avisan a tech@: Corner Salud, El Cerebro, SWA, Viraliza, Alavela, Arabar y Cubicaje. **Decoflor: añadido tech@ (17:16)**, comprobado (el cron de WordPress de esa web sigue parado desde abr-2025, pero Solid escanea y envía); antes `[2,91]`, copia en el hosting `~/z4-copias/20261230-solid-avisos/antes.json`. **Sin usuario tech@, sin tocar:** NoroesteSalud, Prof. Farmacéuticos, Don Copión y Af Naturdevise (van a info@z4studios.com), Muriblat (tech.team@) y z4studios.com (carlos@ y nuria@). Un usuario sin permisos no sirve: el validador de Solid lo quita. Holaducha solo admite `web-holaducha`.
+- **profesionalesfarmaceuticos.com:** el tema `xmax` (`library/ajax.php`) envía con el correo del visitante como remitente e IONOS lo rechaza: 84 desde mayo, el último el 29-dic. Posibles mensajes perdidos. Sin tocar.
+- **Corner Salud:** `Search-Replace-DB` y `wp-config-backup.php` movidos a `~/z4-copias/20261230-retirado-de-publico/`; `wp-config.php` limpio; privacidad en borrador desde el 16-oct (página 3467), sin publicar. Ficha creada.
+- `z4-web-intrusion-mira.sh` hecho y probado; líneas en las skills `z4-mantenimiento-web` y `z4-incidente`; sugerencias en los dos protocolos. Documentos de Agentes IA: los cuatro títulos valen; cada uno se crea con su primera entrada, enlazado desde Agentes IA.
+- «error de correo» que guarda Solid: es antiguo, no indica fallo actual (mirar `wpmailsmtp_debug_events`).
+
+## Siguiente paso
+1. Cuando Carlos instale los hooks: probarlos en un chat nuevo, fila en Agentes IA → Scripts y cerrar «preguntar sin buscar antes» en `errores.md`.
+2. Plan de PR con órdenes. 3. Resto de plugins graves de Corner Salud antes del 6-ene. 4. Respuesta de Nuria (tema 1554). 5. Investigación de mantenimientos (decir antes modelo y coste).
+
+## Espera a Carlos (lista [9])
+Publicar la privacidad de Corner Salud; instalar los hooks; qué hacer con el formulario de Profesionales Farmacéuticos; adónde llega info@z4studios.com y tech.team@; administradores antiguos en las webs.

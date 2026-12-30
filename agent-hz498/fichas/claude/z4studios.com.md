@@ -29,6 +29,7 @@ Cómo está la web HOY. El historial, los hardcodeos y los pasos de mantenimient
 - Base de datos: contenedor `backups`, cada 4 h, a Drive, «Backups webs/z4studios.com» (desde el 19-dic; visto el 24-dic).
 - Ficheros: **los domingos a las 06:00** (desde el 24-dic; antes, el día 2). Primera automática, 27-dic. Hay una del 24-dic a las 04:41, descifrada entera desde Drive (52.465 ficheros). Restaurarla en una web no se ha probado.
 - UpdraftPlus: solo a mano (24-dic). Solid Security ya no copia la base de datos (desactivado el 25-dic); las 18 copias que había, en Drive y borradas de la web (24-dic).
+- Solid Security avisa de los plugins con fallos a carlos@, nuria@ y a los administradores; no a tech@, así que el vigía no ve estos avisos (30-dic).
 
 ## Cachés
 - WP Rocket con Rocket-Nginx y Cloudflare. Purgar los dos. El plugin de Cloudflare 4.14.5 purga todo con `(new \CF\WordPress\Hooks())->purgeCacheEverything()` (10-dic).

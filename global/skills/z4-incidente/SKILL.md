@@ -15,6 +15,8 @@ description: Registro y cierre de un incidente en la web de un cliente (caída, 
 ## Reglas de Claude
 - **Hackeo o sospecha de hackeo:** contener no espera, pero sin borrar ni reiniciar nada, haya vía libre o no. Si Carlos decide guardar pruebas (punto 2 de arriba): snapshot del disco si se puede y copia de logs con hash. Siempre, `stat` antes de leer un fichero sospechoso (sección I del global). Las copias y pruebas, nunca en agent-hz498 ni en otro servidor nuestro (sección H del global, «Lo de riesgo, aislado»). (Carlos, 19 y 24-dic-2026.)
 
+- **«Sin señales de intrusión», solo tras `~/claude-config/scripts/z4-web-intrusion-mira.sh`** y con todas sus «DUDA n» contestadas en la respuesta o en el historial. En un hackeo confirmado, primero las pruebas. (30-dic-2026, Corner Salud: lo dije sin valorar un `wp-config.php` recién modificado.)
+
 - **Caída: nunca «funciona» ni «ha vuelto», ni se cierra, sin `/usr/local/bin/z4-caida-comprobar <web>` con «VEREDICTO: FUNCIONA»** (estado del monitor en Site24x7, su URL exacta y la portada saltándose la caché). Una portada puede salir de la caché de Cloudflare con el servidor caído. (Carlos, 18 y 20-dic-2026: la caída de IAP se dio por buena mirando la portada en caché.) Detalle y excepciones: `.claude/telegram.md` de agent-hz498, «Caídas». (Repensado por Carlos el 20-dic-2026, tras la caída de IAP de las 16:56: se queda como está.) Los registros se leen con `agent`: `/z4/web/logs/web/` y `z4-logs`. No pedir root para leer.
 
 - **Si la causa parece un bot, un aluvión o un ataque: skill `z4-bots-web`** (orden de pasos antes de bloquear, frenos ya probados y lo descartado).

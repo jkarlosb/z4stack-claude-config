@@ -14,6 +14,7 @@ description: Mantenimiento de una web de Z4 (actualizar WordPress, plugins, tema
 **Antes de empezar:**
 - La ficha de la web en `~/work/fichas/.claude/`, si la tiene, y en Drive sus instrucciones propias («Mantenimiento específico» o «Antes de actualizar», con los hardcodeos) y sus últimos mantenimientos.
 - PR: solo con Carlos presente y nunca mientras trabajan los redactores: avisar y esperar confirmación.
+- Qué se actualiza y con qué prisa, y quién da el OK: [regla de mantenimientos](https://docs.google.com/document/d/1ZICqQ_DnyNSl8lPTvXpEElSV5Y6vWB9pK7h9sBOA6z4/edit?tab=t.0#heading=h.60738ma6ly60) (Carlos, 30-dic-2026).
 - Si un plugin tiene un fallo explotable sin login, mirar si ya han entrado antes de actualizar (skill `z4-incidente`).
 
 **Con OK de Carlos, aunque lo pida el protocolo:** cada fase en producción, `apt upgrade`, reiniciar un servidor y borrar copias.
@@ -25,6 +26,7 @@ description: Mantenimiento de una web de Z4 (actualizar WordPress, plugins, tema
 **Lo que se olvida:**
 - Monitor de Site24x7: antes del corte, apuntar la URL que vigila y poner la portada; al reabrir, dejarlo como estaba.
 - `/z4/web.original` guarda lo único que queda de los logs, los binlogs y las copias locales: mirarlo antes de proponer borrarla. (24-nov-2026: se perdieron así.)
+- Revisarla yo con Chromium antes y después, con las mismas páginas: `~/claude-config/scripts/z4-web-paginas.py URL > lista` y `z4-web-revisa.py URL --lista lista --compra <producto> --capturas <carpeta>` (no envía el pedido). Mirar las capturas y contar todo lo que salga MAL. No sustituye formularios, correos ni GTM. (Carlos, 30-dic-2026)
 - Probar el camino del lead: formulario, correo, captcha y GA4/GTM.
 - Si se usó la licencia de JNews en otra web, devolverla a PR.
 - La fecha, en [Z4 Servers](https://docs.google.com/spreadsheets/d/1HcJSjMk8ttA0_Su0g0HFMiUR6ueIJkV5aAyrGouEA7g/edit?gid=0#gid=0) → «Webs», que es la hoja que manda; los protocolos nombran la antigua.

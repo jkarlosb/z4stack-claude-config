@@ -1,0 +1,29 @@
+# Ficha: cornersalud.com
+<!-- z4-ficha (lo leen los hooks)
+nombres: cornersalud.com, corner salud, cornersalud
+ssh: pr-cornersalud-hz446
+-->
+Cómo está la web HOY. El historial vive en Drive y aquí solo se enlaza. Cada dato lleva la fecha en que se comprobó. Sin contraseñas ni tokens.
+
+**Revisada:** 30-dic-2026, 17:19 (por dentro y con Chromium). Primera versión: no recoge todo el historial.
+
+## Qué es
+- **Web VIP** (Lucas Aparicio, E-Contenidos Salud). Clínica de medicina hiperbárica: WordPress, Elementor, JNews y WooCommerce (reservas; pago por transferencia, tarjeta, Bizum y PayPal).
+
+## Documentos
+- [Historial y «Antes de actualizar»](https://docs.google.com/document/d/1Nbblg1buw6fbs2vwQQaQq10bfSStGzyFDeP20XPy0KI/edit?tab=t.0) · caídas compartidas, en el [Historial de SiteGround](https://docs.google.com/document/d/17m6if4ig2iqf9c7M8gk8w6tXaq5hDlu8BRfV4TiwcTI/edit)
+
+## Servidor y acceso
+- SiteGround Cloud 1 (`c121554.sgvps.net`, 34.175.236.67), `~/www/cornersalud.com/public_html`; staging en `~/www/staging2.cornersalud.com`. Entrada: `web-cornersalud` o `web-sg-todas`, llave `z4-siteground-ca`. Sin `/dev/fd` (no vale `<( )` en bash).
+
+## Cómo está
+- Essential Addons 6.8.15 desde el 30-dic (antes 6.6.2); copia en `~/z4-copias/20261230-essential-addons/`, borrar hacia el 30-ene-2027.
+- Retirados de la parte pública el 30-dic, sin borrar: `Search-Replace-DB` y `wp-config-backup.php` → `~/z4-copias/20261230-retirado-de-publico/`.
+- **Política de privacidad en borrador desde el 16-oct-2026 (página 3467): da 404 y la enlazan el pie y el menú.** Publicarla espera el OK de Carlos.
+- Por actualizar (graves sin 🔴): Advanced Ads, Elementor Pro, Go Live Update Urls, WooCommerce, WP Activity Log y WP Rocket.
+- Solid avisa a tech@ (30-dic). `wp-config.php` y `.htaccess` cambian de fecha varias veces al día con el mismo tamaño: lo hace Solid (deducido).
+- `wp-content/ajax-handler.php` es de Advanced Ads Tracking, no un intruso.
+- Medición: G-C44WRPKJCY y GTM-TXKQ3FT.
+
+## Qué no tocar
+- Producción: nada que cambie sin OK de Carlos. El contenido es del cliente.
