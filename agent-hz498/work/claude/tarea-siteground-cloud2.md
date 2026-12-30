@@ -49,4 +49,4 @@ Cloud 2 (`c1102582.sgvps.net`, 34.175.84.82) vacío y cancelado **antes del cobr
 muriblat (buzones: preguntar antes a Carlos), clubagencias (avisar antes a Pedro y Lucas; cambio a mano en Essential Addons), Yesos y cubicaje; cancelar el Cloud 2 con OK aparte.
 
 ## Espera a Carlos
-- Lista [35], última letra de bloque F: CORTE EN MARCHA sin puente, **web congelada desde las 15:52**; hora a hora en `plan-corte-equipate77.md`. Al acabar, SendMessage a 954dead2 (5 puntos en «Hallazgos»). Yesos: decide Aida.
+- Lista [36], última letra de bloque H: CORTE EN MARCHA sin puente, **web congelada desde las 15:52**; hora a hora en `plan-corte-equipate77.md`. Al acabar, SendMessage a 954dead2 (5 puntos en «Hallazgos»). Yesos: decide Aida.
