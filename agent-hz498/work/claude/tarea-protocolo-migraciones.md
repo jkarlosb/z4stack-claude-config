@@ -1,6 +1,6 @@
 # Tarea: un protocolo de migraciones que se entienda y se siga
 Chat: «Protocolo de migraciones - Diseño», https://claude.ai/code/session_01RiKWLo3kBZa3b7zaSXGwBA, `claude --resume 954dead2-015d-4883-a456-3f3241df2cd1` (abierto el 30-dic-2026, 03:00; el título no se pudo poner con `set_session_title`: la herramienta no está en este chat). Tarea creada el 29-dic-2026, 21:30, desde «SiteGround Cloud 1 y 2 - Consolidar en un solo servidor · b7894b34» (https://claude.ai/code/session_01RiKWLo3Bhc24RzhDEugexb, `claude --resume b7894b34-f45c-54e1-8360-a54d11b91ebf`).
-Protocolo actual: [Migraciones web](https://docs.google.com/document/d/1nTrFYUfn0PGmAVBxnqNR_J7pSmQ5MigSsD1-cvWYsRk/edit). Skill: `z4-migracion-web` (SKILL.md y siteground.md). Último «Qué necesito de ti»: [1] (30-dic-2026, 03:1x), sin contestar.
+Protocolo actual: [Migraciones web](https://docs.google.com/document/d/1nTrFYUfn0PGmAVBxnqNR_J7pSmQ5MigSsD1-cvWYsRk/edit). Skill: `z4-migracion-web` (SKILL.md y siteground.md). Último «Qué necesito de ti»: [1], contestada entera.
 Formato: leer `~/.claude/output-styles/z4-formato.md` al empezar y tras compactar.
 
 ## Objetivo
@@ -25,9 +25,17 @@ Que quien migre una web (Claude, Aida, Nuria, Maka) encuentre desde el Índice G
 - **Propuesta entregada a Carlos (lista [1]) y guardada en `~/work/agent-hz498/20261229-protocolo-migraciones/propuesta-fase1.md`:** estructura «a» con tres condiciones, índice, camino 1 (SiteGround a SiteGround) entero y cotejo de los problemas de IAP y equipate77.
 - Copias temporales de los documentos (llevaban contraseñas), borradas con `shred` a las 03:13.
 
-## Espera a Carlos (lista [1], 30-dic)
-1. OK a la estructura. 2. Título. 3. Dónde se crea y desde qué dos puntos del Índice se enlaza. 4. Aviso en Migraciones web y en tres apartados. 5. Tres fallos de contradicciones (correo entre SiteGround, certificado con la nube puesta, `wp db export`). 6. Quién pregunta a Maka y si revisa. 7. Skill: se recorta después del corte de equipate77. 8. Contraseñas a la vista antes de enlazar esos apartados. 9. Guion de copia tras el corte de equipate77 (propuesta). 10. Cambiar el chat a Opus al aprobar.
+## Aprobado por Carlos (respuesta a la lista [1], 30-dic, 03:32; el chat ya está en Opus)
+- 1a. Buzones entre SiteGround (Thunderbird con pocos y pequeños; imapsync con muchos o grandes), literal: «OK en general, pero cuando llegue el caso de E77 y muriblat, preguntame antes, porque es posible que no haga falta hacer migracion». Entendido como la migración de los BUZONES (la pregunta era esa); confirmarlo con él al llegar a cada una. **Va como puerta en el protocolo y en F6.**
+- 1b. «a»: certificado de origen de Cloudflare instalado antes en el sitio nuevo. 1c. «ok»: `wp db export` en SiteGround, `mysqldump` en z4stack, siempre utf8mb4 y comparando sumas.
+- 2. «Ok a con esas condiciones» (estructura a, tres condiciones). 3. «OK» al título «Protocolo de migración de webs».
+- 4. Crear y enlazar en los dos puntos del Índice, con el cambio de texto de «Migración de sitio web», literal: «OK. Pero en cada camino enlaza tb los protocolos que ya existen, ya sea como referncia, como protocol actual o como historico. No quiero que se pierda nada.» **Cada camino lleva un bloque «Protocolos que ya existen» con la etiqueta actual / referencia / histórico.**
+- 5. «Ok» al aviso en Migraciones web y en tres apartados (sugerencia).
+- 6. Maka, literal: «está en otros proyectos de fuera de Z4 y no sabemos cuando podrá volver a ayudarnos, mejor no molestarle excepto en lo que sea absolutamente necesario». No se le pregunta: las tres dudas las aclara el ensayo y van como «sin ensayar». No es revisor.
+- 7. «Ok» a recortar la skill tras el corte de equipate77 (antes, solo la línea del enlace, con diff).
+- 8. «OK, pero no es preocupante para mi»: retirar las contraseñas a la vista de «Migración a dinahosting» e imapsync, como sugerencia. Lo hace este chat; avisar al b7894b34.
+- 9. «OK sí»: guion de copia tras el corte de equipate77, con muriblat de primera prueba.
 
 ## Siguiente paso exacto
-Con el OK de Carlos a [1] y el chat ya en Opus: crear el documento (skill `z4-google-docs`), escribir primero los apartados 0 a 2 y el camino 1, enlazarlo, y pasarlo al chat b7894b34 para el corte de equipate77. Sin su OK no se crea ni se enlaza nada.
+Fase 2 en marcha: leer antes la skill `z4-google-docs` y el apartado «Si eres una IA» de la wiki; crear el documento (skill `z4-google-docs`), escribir primero los apartados 0 a 2 y el camino 1, enlazarlo, y pasarlo al chat b7894b34 para el corte de equipate77. Sin su OK no se crea ni se enlaza nada.
 **Último paso de la fase 2, en el mismo paso que el enlace del Índice General:** actualizar la hoja Inventario de protocolos y skills (pestaña «Índice», su fila con tipo, skill y enlace; «Apartados», sus títulos; «Léeme», recuentos y fecha). Lo pide Carlos el 30-dic, 03:15, en el chat b7894b34, según lo apuntado por ese chat en `pendientes-protocolo-de-migraciones.md`: «cuando crees el nuevo protocolo actualiza ese sheet». La tarea no se cierra sin esto.
