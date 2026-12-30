@@ -10,5 +10,6 @@ Sesión de origen: «equipate77 web propia - documentar y revisar · a79115b0»,
 8. [Alerta de VPS de OVH en Europa (z4-vigila-vps-ovh)](https://docs.google.com/document/d/1OfExTcYMyir7e6FZyCInEyI9QP6pz8ST8gDXZhaeVSs/edit) (27-dic).
 9. [Formato de las respuestas de la IA - Z4](https://docs.google.com/document/d/19spPGdeJma_uBEXMSaXofR8HmJA3b3s8uDKGFBeLjeU/edit) (27-dic).
 10. [Protocolo de migración de webs](https://docs.google.com/document/d/1Bo5gOtsx87HFUmUby-6q_NipNL1-WpW4rGPE-AXEZa8/edit) (30-dic) → junto a Migraciones web, en 📘 Tecnología.
+- Del 30-dic, ficheros enlazados desde Agentes IA (al moverlos, el enlace no cambia): [Mapa de Z4 con Claude, PDF](https://drive.google.com/file/d/17XABw1LUHNOOmoPug0KI742OBPsINOIj/view) y [Mapa de Z4 con Claude, interactivo (HTML)](https://drive.google.com/file/d/186yFTMav05UXPeD7c4It32luOjgjRqwm/view) → junto a Agentes IA, en 📘 Tecnología.
 - Otros ficheros en la misma Mi unidad, que no son documentos (por decidir con Carlos cuando se haga el lote): `PRUEBA-z4-markdown-nativo.md` (prueba del 5-dic), `croquis-agentes-vigias-20261219.png` y las dos capturas `.webp` de SiteGround del 13-dic (imágenes enlazadas desde documentos: si se mueven, comprobar que se siguen viendo), carpeta «Luna - fotos diario (dic 2026)».
 
