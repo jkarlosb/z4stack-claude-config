@@ -353,6 +353,10 @@ Por qué juntos: todo son ficheros de `~/work` y `claude-config`.
   - Objetivo: un documento para compartir y la regla en un sitio que se aplique siempre sin alargar el global.
   - Puntero: pendientes-formato-de-las-respuestas.md → «Formato de las respuestas: documento para compartir con cualquier IA y sacarlo del global».
 
+- **Mapa de Z4 con Claude: dibujo para explicar a alguien de fuera cómo está todo conectado** (Carlos, 30-dic; último del grupo, puesto elegido por Claude).
+  - Problema: no había un dibujo actual de cómo se conectan las personas, Zentralita, Zerebro, su Cerebro, Drive y los servidores (los croquis son del 8-dic y solo de accesos).
+  - Objetivo: una página que alguien de fuera entienda sola. Primera versión hecha el 30-dic; espera que Carlos la vea y decida quién la verá y si se enlaza desde Agentes IA.
+  - Puntero: pendientes-mapa-z4-con-claude.md → «Mapa de Z4 con Claude…».
 ## 17. Agente comercial: que aprenda de nuestras respuestas y aconseje (Carlos, 20-dic: «posición baja»; no es urgente)
 - Problema: Claude propone respuestas a clientes solo a veces y no aprende de lo que al final se envía.
 - Objetivo: guardar cada propuesta junto al texto enviado y medir si se van pareciendo; cuando lo estén, probar con las primeras consultas de leads (chat o WhatsApp), con un agente aparte. Sigue enviando una persona.
