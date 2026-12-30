@@ -50,6 +50,9 @@ Que cada chat lea y escriba solo su tarea. Encargo de Carlos (29-dic): «A ahora
 - **29-dic, 20:14 (OK de Carlos, qn2 punto 3):** `z4-cerebro-aviso` mide los 40 KB por fichero (e405ea1; batería 46/46 dos veces; instalado, copia `.antes-20261229-2014`). Resto de instrucciones que nombraban `pendientes.md` (global N, O, P; `work/CLAUDE.md` Respaldo; `z4-relevo` 3, 19, 35, 36; `z4-google-docs` 11, 27, 31; `z4-webs-prioridad` 30): aplicadas con OK de Carlos (qn3) y subidas (0db9f74). Solo queda el paso 6: aviso por Telegram el 5-ene-2027 a las 10:15 en el General (`z4-aviso-programado`, `medir-pendientes-20270105`; OK de Carlos, qn4).
 - **Paso 6:** hacia el 5-ene-2027, medir bloques sueltos en el buzón, ficheros sin punto y tamaño de los mayores.
 
+## Reglas nuevas que tocan esta tarea
+- 30-dic-2026, 15:20 (aviso del chat «Mapa Z4 con Claude»): global D «Ahorrarle tiempo a Carlos, no al revés». En el paso 6, lo que haga falta lo hago yo; si falta un medio, se le propone el medio con su coste, no la tarea.
+
 ## Vuelta atrás
 `z4-pendientes-partir.py unir`: rehace `pendientes.md` con lo que se haya escrito después, en el orden de una lista que guarda `partir`, y devuelve los punteros antiguos a `prioridades.md`. No `git revert`: perdería lo escrito desde el reparto.
 
