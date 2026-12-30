@@ -17,7 +17,7 @@ Cómo está la web HOY. El historial vive en Drive y aquí solo se enlaza. Cada 
 - **SiteGround Cloud 1 (`c121554.sgvps.net`, 34.175.236.67) desde el 30-dic-2026, 16:57**, usuario `u48-zdeu0zznkawm`, alias `equipate77-nuevo-hz508`, carpeta `~/www/equipate77.com/public_html`. Let's Encrypt hasta el 30-mar-2027.
 - Sitio viejo (Cloud 2, 34.175.84.82, alias `equipate77-hz487`, ahora `equipate77-viejo.z4st.com`): intacto y congelado a propósito, es la vuelta atrás. No borrar sin OK de Carlos.
 - Entrada: principal `web-sg-todas` de la CA, llave `z4-siteground-ca`. Cloudflare delante.
-- Correo en SiteGround, sitio nuevo: info@ y no-reply@, reenviadas a info@z4studios.com (30-dic). pedidos@, rechazado: falta su reenvío (30-dic, 17:12). Los mensajes antiguos de info@ (33 MB) siguen en el sitio viejo. SPF y DKIM en Cloudflare, con los nombres automáticos de SiteGround. El antibots de SiteGround corta las peticiones con UA de navegador desde agent-hz498 (520): no es una caída.
+- Correo en SiteGround, sitio nuevo: info@ y no-reply@ (cuentas) y pedidos@ (solo reenvío) van a **info+equipate77@z4studios.com** (Carlos, 30-dic). La web envía con WP Mail SMTP por c121554.sgvps.net, 465, con no-reply@. El formulario de /contacto/ escribe a info@. Los mensajes antiguos de info@ (33 MB) siguen en el sitio viejo. SPF y DKIM en Cloudflare, con los nombres automáticos de SiteGround. El antibots de SiteGround corta las peticiones con UA de navegador desde agent-hz498 (520): no es una caída.
 
 - WordPress 7.2, PHP 8.2.37; 9,2 GB de web (7 de uploads) y 946 MB de base de datos (27-dic). Último pedido, 13-nov-2025. Solid avisa de software vulnerable (27-dic, sin mirar cuál).
 
