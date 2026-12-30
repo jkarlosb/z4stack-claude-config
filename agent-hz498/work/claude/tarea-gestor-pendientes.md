@@ -1,6 +1,6 @@
 # Tarea: gestor de tareas pendientes (lista y prioridades)
 
-Chat: «Gestor de tareas pendientes · 322057bf», https://claude.ai/code/session_01RiKWLnC1Ed5UCLhzgm7pni (`claude --resume 322057bf-4783-501e-9443-c3ebf2704706`). Creado el 22-dic-2026, 13:5x (hasta entonces este chat no tenía fichero de tarea). Último «Qué necesito de ti»: **[22]**.
+Chat: «Gestor de tareas pendientes · 322057bf», https://claude.ai/code/session_01RiKWLnC1Ed5UCLhzgm7pni (`claude --resume 322057bf-4783-501e-9443-c3ebf2704706`). Creado el 22-dic-2026, 13:5x (hasta entonces este chat no tenía fichero de tarea). Último «Qué necesito de ti»: **[23]**; última letra de bloque: **B** (corridas todo el chat, 30-dic).
 
 Formato: leer ~/.claude/output-styles/z4-formato.md al retomar o tras compactar.
 
