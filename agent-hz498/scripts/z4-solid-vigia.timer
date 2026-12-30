@@ -1,0 +1,11 @@
+# Cada hora, en el minuto 43, hora del servidor (Madrid). Persistent: si estaba apagado, mira al arrancar.
+[Unit]
+Description=Z4: avisos de Solid Security, cada hora
+
+[Timer]
+OnCalendar=*-*-* *:43:00
+AccuracySec=1min
+Persistent=true
+
+[Install]
+WantedBy=timers.target

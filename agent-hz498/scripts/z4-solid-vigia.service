@@ -1,0 +1,8 @@
+# Una pasada de z4-solid-vigia. Ver la cabecera del script.
+[Unit]
+Description=Z4: avisos de software vulnerable de Solid Security (resumen y graves en webs VIP)
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/bin/z4-solid-vigia
+TimeoutStartSec=10min
