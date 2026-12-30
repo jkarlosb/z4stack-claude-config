@@ -39,7 +39,7 @@ Sesión de origen: «SiteGround Cloud 1 y 2 - Consolidar en un solo servidor · 
 - [x] Línea del protocolo en la skill `z4-migracion-web` (OK de Carlos, 30-dic; puesta a las 13:59).
 - [x] Prueba del minuto con Nuria y Aida: Carlos dijo que no (30-dic). No volver a proponerla.
 - [x] Los dos hallazgos del 30-dic, 03:47 (correo que envía la web e intrusión), en el protocolo: 4.0, 4.7, F1 y F6.
-- [ ] Validar lo añadido el 30-dic por la tarde (entre «[[ No validado Z4:» y «]]») y el paso 1.6.
+- [ ] Validar lo añadido el 30-dic por la tarde (entre «[[ No validado Z4:» y «]]») y el paso 1.6 (el puente para que la web no deje de verse; Carlos, 30-dic: «Transparente. Eso es loq eu hay que hacer siempre»).
 - [ ] Guion de copia tras el corte de equipate77, con muriblat de primera prueba (OK de Carlos, 30-dic).
 - [ ] Recorte de la skill tras el corte de equipate77 (OK de Carlos, 30-dic; con diff).
 - [ ] Camino 2 (a z4stack), tras el corte de equipate77 y antes de Corner Salud y doncopion.es. **No crear protocolo nuevo: se siguen los de Carlos, despacio y viendo cada paso con él; de referencia, el de Mantenimiento web en z4stack** (Carlos, 30-dic).
