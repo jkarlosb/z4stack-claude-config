@@ -28,7 +28,8 @@ Markdown admitido (una línea por bloque):
 
 Sesión de origen (CLAUDE.md global, sección O; Carlos, 14-dic-2026): --sesion es obligatorio,
 "TÍTULO|https://claude.ai/code/session_…|ID_LOCAL" (get_session sin argumentos y el nombre del
-.jsonl de ~/.claude/projects/<proyecto>/). Sale como «Sesión: <título enlazado> · id local <id>».
+.jsonl de ~/.claude/projects/<proyecto>/). Sale como «Chats IA usados: <título enlazado> · id
+local <id>» (Carlos, 30-dic-2026; antes, «Sesión:»).
 
 Imágenes: --img N=ID_DE_DRIVE:ALTO_PT (ancho fijo de 449,8 pt, el de la página; alto = 449,8 × alto
 del PNG / ancho del PNG). El PNG tiene que estar compartido como «cualquiera con el enlace»
@@ -94,7 +95,7 @@ def inline(texto):
 def bloques(md, sesion):
     """(estilo, viñeta, contenido, tipo): tipo = 'texto', 'codigo' o 'fin_codigo'."""
     lineas, codigo, puesta = md.splitlines(), False, False
-    linea_sesion = "Sesión: [{0}]({1}) · id local {2}".format(*sesion)
+    linea_sesion = "Chats IA usados: [{0}]({1}) · id local {2}".format(*sesion)
     for n, linea in enumerate(lineas):
         if linea.strip() == "```":
             codigo = not codigo
