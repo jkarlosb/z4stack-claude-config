@@ -4,6 +4,8 @@ description: Migrar o mover una web de Z4 de un servidor u hosting a otro (tambi
 ---
 
 # Migrar una web
+**Empieza por el [Protocolo de migración de webs](https://docs.google.com/document/d/1Bo5gOtsx87HFUmUby-6q_NipNL1-WpW4rGPE-AXEZa8/edit): elige el camino y síguelo entero.** Si algo de esta skill no cuadra con él, para y díselo a Carlos. Lo de abajo es el detalle.
+
 **Los pasos viven en Drive; se leen enteros, con sus enlaces, antes del plan:**
 1. Destino con z4stack: [z4stack](https://docs.google.com/document/d/1zjYVqCUAz22FmiwzTeQGCyF6rxnRgGojYRnCgbSCmUs) → «[Proto] Cómo hacer el deployment de z4stack» → «Opción 1» (stack vacío para una web ya creada).
 2. Copia y cambio de IP: [Migraciones web](https://docs.google.com/document/d/1nTrFYUfn0PGmAVBxnqNR_J7pSmQ5MigSsD1-cvWYsRk) → «Mover una web de un server a otro (migración) con acceso SSH» → «Pasos finales» → «Producción».

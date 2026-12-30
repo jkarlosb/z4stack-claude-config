@@ -1,6 +1,6 @@
 # Tarea: un protocolo de migraciones que se entienda y se siga
 Chat: «Protocolo de migraciones - Diseño», https://claude.ai/code/session_01RiKWLo3kBZa3b7zaSXGwBA, `claude --resume 954dead2-015d-4883-a456-3f3241df2cd1` (abierto el 30-dic-2026, 03:00; el título no se pudo poner con `set_session_title`: la herramienta no está en este chat). Tarea creada el 29-dic-2026, 21:30, desde «SiteGround Cloud 1 y 2 - Consolidar en un solo servidor · b7894b34» (https://claude.ai/code/session_01RiKWLo3Bhc24RzhDEugexb, `claude --resume b7894b34-f45c-54e1-8360-a54d11b91ebf`).
-Protocolo actual: [Migraciones web](https://docs.google.com/document/d/1nTrFYUfn0PGmAVBxnqNR_J7pSmQ5MigSsD1-cvWYsRk/edit). Skill: `z4-migracion-web` (SKILL.md y siteground.md). Último «Qué necesito de ti»: [2], sin contestar.
+Protocolo actual: [Migraciones web](https://docs.google.com/document/d/1nTrFYUfn0PGmAVBxnqNR_J7pSmQ5MigSsD1-cvWYsRk/edit). Skill: `z4-migracion-web` (SKILL.md y siteground.md). Último «Qué necesito de ti»: [3], sin contestar.
 Formato: leer `~/.claude/output-styles/z4-formato.md` al empezar y tras compactar.
 
 ## Objetivo
@@ -42,8 +42,19 @@ Que quien migre una web (Claude, Aida, Nuria, Maka) encuentre desde el Índice G
 - Como sugerencia y comprobado: dos líneas y un cambio de texto en el Índice General; cuatro avisos en Migraciones web (inicio y tres apartados); contraseñas sustituidas por «CONTRASEÑA» en EMAILS (12, imapsync) y Migraciones web (3, dinahosting). Siguen en el texto hasta que Carlos acepte, y después en el historial de versiones.
 - Hoja Inventario al día: Índice (2 filas), Apartados (67), Léeme.
 
+## Respuesta de Carlos a la lista [2] (30-dic, ~13:47)
+- **Título e índice en todo documento, siempre;** si no estaba en el protocolo de documentación, añadirlo. El índice lo pone él (ya puesto). Los enlaces del protocolo no funcionaban.
+- 1. «OK, lo valido. Vamos a probar con E77. Pero al ser el primero piensa bien cada paso.» 2. Ok (acepta él las sugerencias). 3. Ok a la línea de la skill. 4. «Sí hasta que lo valide y lo movamos» (edición directa). 5. Mover los 10 documentos: se pone tarea él, no volver a pedirlo. 6. «No» a la prueba del minuto por Telegram: no proponerla más.
+- 7. «A, pero además que sepas que pasar a z4stack hay protocolos hechos por mi y esos se deben respetar, no crear otro nuevo, lo haremos despacio y viendo cada paso. Además hay un nuevo protocolo de mantenimeinto en z4stack que hay que usar tb de referencia porque da ideas actualizadas.»
+
+## Fase 3, hecho (30-dic, 13:48-14:00)
+- 57 enlaces internos arreglados (iban a marcadores inexistentes) y comprobados. Revisor nuevo: `~/claude-config/scripts/z4-gdocs-revisa.py`. Para llevar cambios de `protocolo.md` al Doc: `sincroniza.py` (misma carpeta).
+- Camino 1 repasado con la ayuda oficial de SiteGround: segundo subdominio para la vuelta atrás (no se puede volver al dominio temporal), hasta 1 h para reutilizar un dominio, volcado antes del 4.3, buzones después del 4.4, correo que envía la web, cachés, monitor e intrusión. Paso nuevo 1.6 (ensayo del panel). Todo entre «[[ No validado Z4:» y «]]»: **falta que Carlos lo valide**. Avisado el chat b7894b34, que corta hoy.
+- Camino 2: ya no es «en redacción»: manda a los protocolos de Carlos, en su orden, con el de Mantenimiento web en z4stack de referencia.
+- Hoja Inventario: 68 títulos. Wiki de documentación: norma de título e índice en dos sitios (sugerencia).
+
 ## Siguiente paso exacto
-1. Respuesta de Carlos a la lista [2]: línea del protocolo en la skill `z4-migracion-web` (diff en la respuesta), mover los 10 documentos, aceptar las sugerencias, prueba del minuto con Nuria y Aida.
-2. Fase 3: el corte de equipate77 con el protocolo, en el chat b7894b34; lo que falle o falte se corrige aquí.
-3. Después del corte: guion de copia (primera prueba, muriblat) y recorte de la skill.
-4. Camino 2, antes de Corner Salud y doncopion.es: leer antes BASH, Docker, HZ492, DNS y permisos y mantenimiento de WEB & WORDPRESS.
+1. Respuesta de Carlos a la lista [3]: ensayo del panel antes del corte (1.6), validar lo añadido, línea en `z4-google-docs`, actualizar el índice.
+2. Recoger de «Hallazgos de otros chats» lo que salga del corte de equipate77, corregir el Camino 1 y añadir la línea en «Usos de este protocolo».
+3. Después: guion de copia (primera prueba, muriblat) y recorte de la skill, con diff.
+4. Camino 2, tras el corte y antes de Corner Salud y doncopion.es: con Carlos, paso a paso, sobre sus protocolos; leer antes Mantenimiento web en z4stack (bare metal), BASH, Docker, HZ492, DNS y WEB & WORDPRESS.

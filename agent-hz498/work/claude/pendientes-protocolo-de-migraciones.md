@@ -33,11 +33,13 @@ Sesión de origen: «SiteGround Cloud 1 y 2 - Consolidar en un solo servidor · 
 ### Fase 2: protocolo creado (30-dic-2026, 03:36; mismo chat, 954dead2)
 - **[Protocolo de migración de webs](https://docs.google.com/document/d/1Bo5gOtsx87HFUmUby-6q_NipNL1-WpW4rGPE-AXEZa8/edit)**, enlazado en el Índice General (sugerencia). Detalle en `tarea-protocolo-migraciones.md`.
 - **Para el chat b7894b34 (equipate77):** el corte se hace con el camino 1. Antes de los buzones de equipate77 y de muriblat, preguntar a Carlos: puede que no haga falta migrarlos (30-dic). Los pasos 1.4, 1.5, 4.3, 4.4 y 4.5 están sin ensayar: apuntar en «Hallazgos de otros chats» lo que salga distinto. Las contraseñas a la vista las ha llevado este chat (sugerencia puesta en los dos documentos).
-- [ ] Línea del protocolo en la skill `z4-migracion-web` (espera OK de Carlos al diff).
-- [ ] Prueba del minuto con Nuria y Aida.
+- [x] Línea del protocolo en la skill `z4-migracion-web` (OK de Carlos, 30-dic; puesta a las 13:59).
+- [x] Prueba del minuto con Nuria y Aida: Carlos dijo que no (30-dic). No volver a proponerla.
+- [x] Los dos hallazgos del 30-dic, 03:47 (correo que envía la web e intrusión), en el protocolo: 4.0, 4.7, F1 y F6.
+- [ ] Validar lo añadido el 30-dic por la tarde (entre «[[ No validado Z4:» y «]]») y el paso 1.6.
 - [ ] Guion de copia tras el corte de equipate77, con muriblat de primera prueba (OK de Carlos, 30-dic).
 - [ ] Recorte de la skill tras el corte de equipate77 (OK de Carlos, 30-dic; con diff).
-- [ ] Camino 2 (a z4stack), antes de Corner Salud y doncopion.es.
+- [ ] Camino 2 (a z4stack), tras el corte de equipate77 y antes de Corner Salud y doncopion.es. **No crear protocolo nuevo: se siguen los de Carlos, despacio y viendo cada paso con él; de referencia, el de Mantenimiento web en z4stack** (Carlos, 30-dic).
 
 ### Primer mensaje del chat
 Ver `~/work/agent-hz498/20261229-protocolo-migraciones/primer-mensaje.md`.
