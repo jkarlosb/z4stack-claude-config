@@ -28,6 +28,8 @@ Detalle anterior: `pendientes-avisos-de-solid-security-telegram-parches-con.md` 
 - 04:07, **consulta a Nuria y Aida programada para las 09:35** (`z4-aviso-programado`, nombre `sinmant-consulta-equipo`): tema «Webs sin mantenimiento · fallos de seguridad [id: 1554]», ficha `/srv/z4-bandeja/20261230-0408-sinmant-fallos-seguridad.md` (dueña, esta sesión: las respuestas llegan aquí). Sin precios y sin escribir a clientes.
 - Apuntado en `estado.md` (línea del vigía), `prioridades.md` («Hecho» en su punto) y `errores.md` (el del `stat`, abierto).
 
+- 13:44, **resumen agrupado por web** (commit 0e271d4): Carlos lo pidió en el General a las 12:42 («no lo ordenes por vulnerabilidad, agrúpalo por web»; me lo pasó Zentralita). Probado con los correos reales guardados, instalado, contestado en el General (mensaje 1567) y añadido a la entrada de Agentes IA. El resumen de las 09:43 (mensaje 1557) y la consulta a Nuria y Aida (09:35, mensaje 1556) salieron bien; a las 13:43 ellas no habían contestado.
+
 ## Decisiones tomadas con la vía libre (explicadas a Carlos en la lista [3])
 - Corner Salud: no actualizo ni cierro `Search-Replace-DB` sin su OK: es VIP, lo acordado era solo lectura, no hay ataque en curso y su protocolo pide probar una compra.
 - Vigía: resumen semanal (lunes 09:00) agrupado por plugin + aviso suelto solo por fallo grave nuevo en VIP (máx. 1 al día, 08:30-21:00, al General y no a URGENCIAS). 🔴 = el aviso dice «Unauthenticated». Webs sin mantenimiento e internas, solo recuento. Sin IA. Se ajusta en `~/.config/z4-solid/`.
