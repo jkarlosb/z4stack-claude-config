@@ -27,5 +27,14 @@ Sesión de origen: «SiteGround Cloud 1 y 2 - Consolidar en un solo servidor · 
 
 - **30-dic, 03:19, repaso con `z4-cerebro-donde.py` (no cambia la propuesta, la completa):** (1) `wp db export` en SiteGround ya se usó con OK de Carlos (plan de Holaducha, 14-dic) y en z4stack falla por TLS sin `--skip-ssl-verify-server-cert` (hechos de z4studios-com-hz455): en z4stack, `mysqldump`. (2) El camino 2 no corre prisa: antes de mover doncopion.es y Corner Salud va «llevar un cambio de z4stack a todos los servidores» (OK del 22-dic) y sigue por decidir dónde va cada tipo de web (`pendientes-plataforma-de-hosting-para-todas-las-webs.md`); el protocolo empieza con el destino ya decidido y enlaza esa decisión. (3) El texto de los documentos se leyó por exportación; el permiso se comprobó con `read_doc`. En WEB & WORDPRESS, 4 de los 6 apartados que lista el inventario; sin leer «Migración de contenido» y «Cambiar dominio del sitio web».
 
+### Fase 2: protocolo creado (30-dic-2026, 03:36; mismo chat, 954dead2)
+- **[Protocolo de migración de webs](https://docs.google.com/document/d/1Bo5gOtsx87HFUmUby-6q_NipNL1-WpW4rGPE-AXEZa8/edit)**, enlazado en el Índice General (sugerencia). Detalle en `tarea-protocolo-migraciones.md`.
+- **Para el chat b7894b34 (equipate77):** el corte se hace con el camino 1. Antes de los buzones de equipate77 y de muriblat, preguntar a Carlos: puede que no haga falta migrarlos (30-dic). Los pasos 1.4, 1.5, 4.3, 4.4 y 4.5 están sin ensayar: apuntar en «Hallazgos de otros chats» lo que salga distinto. Las contraseñas a la vista las ha llevado este chat (sugerencia puesta en los dos documentos).
+- [ ] Línea del protocolo en la skill `z4-migracion-web` (espera OK de Carlos al diff).
+- [ ] Prueba del minuto con Nuria y Aida.
+- [ ] Guion de copia tras el corte de equipate77, con muriblat de primera prueba (OK de Carlos, 30-dic).
+- [ ] Recorte de la skill tras el corte de equipate77 (OK de Carlos, 30-dic; con diff).
+- [ ] Camino 2 (a z4stack), antes de Corner Salud y doncopion.es.
+
 ### Primer mensaje del chat
 Ver `~/work/agent-hz498/20261229-protocolo-migraciones/primer-mensaje.md`.
