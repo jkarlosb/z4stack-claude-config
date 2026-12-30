@@ -386,6 +386,7 @@ Cada uno con su puntero a pendientes. Se retoman cuando Carlos lo diga.
 - **Limpieza del Cerebro de Zerebro.** En pausa hasta el 29-dic; falta comprobar que el aviso del 21-dic llega al General. → pendientes-limpieza-del-cerebro-y-aviso-para-revisarlo.md → «Limpieza del cerebro y aviso para revisarlo».
 
 ## Salido de la lista
+- Mapa de Z4 con Claude e imágenes públicas de la papelera de Drive (pendientes-mapa-z4-con-claude.md → «Mapa de Z4 con Claude: dibujo de cómo está todo conectado»): cerrado el 30-dic, 15:18, con OK de Carlos. Registro en Agentes IA, 30-dic.
 - Metodología para colaboradores nuevos (staging, y a producción Maka o Carlos): cerrado el 27-dic, 20:57. Carlos la quería solo como idea interna; está en la guía «Cómo buscar, contratar y gestionar colaboradores» → «Fase de operativa diaria», como sugerencia.
 - Vigía de soporte@, la respuesta de un proveedor sobre algo ya pasado salta como urgencia (bloque quitado, ya cerrado): instalado el 24-dic, 15:37, con OK de Carlos. Registro en Agentes IA, 24-dic.
 - Token de Cloudflare de IAP con escritura (pendientes-token-de-cloudflare-de-iap-con-escritura.md → mismo título): sin nada por hacer; Carlos decidió el 23-dic que el permiso se queda. El bloque sigue porque guarda cómo usarlo.
