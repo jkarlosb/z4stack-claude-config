@@ -10,6 +10,8 @@
 # De dónde sale la versión, por orden: etiqueta «generator», feed (wordpress.org/?v=) y «ver=» de los ficheros de
 # wp-includes. Solo vale si está en la lista oficial. Qué es inseguro lo dice WordPress.org, no este script:
 #   https://api.wordpress.org/core/stable-check/1.0/  (versión -> latest | outdated | insecure)
+# Las páginas se piden con «?z4v=<hora>» para saltarse la caché: el 30-dic-2026 avisó de que Holaducha seguía en la 6.9.10
+# y llevaba desde el 23-nov en la 6.9.12; la portada guardada en la caché de SiteGround era de octubre.
 # «outdated» NO se avisa: es una rama anterior con todos sus parches; toca en el mantenimiento normal.
 #
 # Lista de webs: la de z4-solid-vigia (~/.config/z4-solid/webs.txt; dominio TAB nombre TAB nivel). vip y normal: se
@@ -45,6 +47,7 @@ def pide(url):
         with open(FALSO, encoding='utf-8') as f: d = json.load(f)
         if url not in d: raise OSError('sin respuesta (prueba)')
         return d[url]
+    if url != API: url += f'?z4v={int(time.time())}'   # sin esto, la caché de SiteGround enseña la versión de hace semanas
     with urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': UA}), timeout=30) as r:
         return r.read(3_000_000).decode('utf-8', 'replace')
 
