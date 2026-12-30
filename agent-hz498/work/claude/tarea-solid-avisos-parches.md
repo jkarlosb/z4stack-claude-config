@@ -1,7 +1,7 @@
 # Tarea: avisos de Solid Security - vigía, parches de lo grave y regla de mantenimientos
 
 Chat: «Avisos Solid - Correos de software vulnerable y parches · 026a0a77», https://claude.ai/code/session_01RiKWLo3v6x4cg7QkfVS3j4, `claude --resume 026a0a77-26b1-5a9d-8b99-ac80333e6a2a`. Abierto el 30-dic-2026, 03:10.
-Formato: leer `~/.claude/output-styles/z4-formato.md` al retomar o tras compactar. Última lista: [10]; la siguiente es [11]. Última letra de bloque: V; el siguiente bloque es W y las letras ya no vuelven a A en este chat (regla del 30-dic-2026).
+Formato: leer `~/.claude/output-styles/z4-formato.md` al retomar o tras compactar. Última lista: [10]; la siguiente es [11]. Última letra de bloque: X; el siguiente bloque es Y y las letras ya no vuelven a A en este chat (regla del 30-dic-2026).
 Detalle anterior: `pendientes-avisos-de-solid-security-telegram-parches-con.md`. Carpeta de trabajo: `~/work/agent-hz498/20261230-0335-cornersalud-parche/` (salidas `.raw`, certificados, borradores de Drive).
 
 ## Objetivo
@@ -46,6 +46,7 @@ Regla del global (30-dic): antes de pedirle algo a Carlos, buscar cómo hacerlo 
 - 2 «Pregunta a Nuria y que ella decida»: enviado a las 17:41, tema 1584 (mensaje 1586), ficha `/srv/z4-bandeja/20261230-1741-cornersalud-politica-privacidad.md`. Si dice sí: `wp post update 3467 --post_status=publish`, vaciar caché, comprobar 200 y ficha.
 - 3 «Esa web no se usa»: Prof. Farmacéuticos, a la lista de estáticas (`prioridades.md`, 13); el formulario no se arregla.
 - 4 «Quita a alejandro@, berta@, salvatore@, alain@, jmb@, daniel@… El resto déjalas o si dudas pregunta»: 16 cuentas en 9 webs, sin rol, contraseña aleatoria y sin sesiones (`adm-aplica.php`, `adm-aplica-*.raw`). Detalle y deshacer: [Historial de SiteGround, 30 dic](https://docs.google.com/document/d/17m6if4ig2iqf9c7M8gk8w6tXaq5hDlu8BRfV4TiwcTI/edit). Duda preguntada: berta@ y daniel@ de z4studios.es, y daniel@ autor en Corner Salud y editor en z4studios.com.
+- Don Copión, visto de paso (para su próximo mantenimiento): `php_errorlog` de 371 MB (no se descarga desde fuera, 403) y WP-CLI con plugins da error fatal de WooCommerce (`AbstractSchema.php:98`; ya pasaba el 17 y 19-dic). La web carga.
 - 5: hooks instalados (17:35) y probados en chats nuevos (17:41): los dos saltan.
 
 ## Siguiente paso
