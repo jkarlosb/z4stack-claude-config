@@ -372,7 +372,7 @@ Por qué juntos: todo son ficheros de `~/work` y `claude-config`.
 
 ## 19. equipate77: venderla (web, stock y redes). La lleva Aida desde el 30-dic (Carlos: «que sea ella la responsable. QUiero vender ya»); el puesto es del 20-dic («puedes bajarlo a últimos puestos»)
 - Problema: equipate77.com es una tienda propia de Z4 que nadie gestiona; tiene stock y solo da gastos. Las falsas caídas por el antibots de SiteGround ya están resueltas: `z4-caida-comprobar` arreglado e instalado el 20-dic a las 19:39, y el tema con SiteGround cerrado.
-- Objetivo: venderla ya, entera o por partes. Aida reúne los datos que faltan (stock, redes, costes, interesados) y sigue el plan de [Equipate77 - Cómo venderla o sacarle partido](https://docs.google.com/document/d/1jIDHDIdz4_zJvjxr_ixGKCLamNmArP1ON1ax38yAmUc/edit). Encargo enviado el 30-dic, 13:57, en el tema «Equipate77 · correo info@ y datos para venderla [id: 933]»; Aida está de vacaciones hasta el 7-ene: empieza al volver, salvo que Carlos decida que Nuria adelante los datos.
+- Objetivo: venderla ya, entera o por partes. Aida reúne los datos que faltan (stock, redes, costes, interesados) y sigue el plan de [Equipate77 - Cómo venderla o sacarle partido](https://docs.google.com/document/d/1jIDHDIdz4_zJvjxr_ixGKCLamNmArP1ON1ax38yAmUc/edit). Encargo enviado el 30-dic, 13:57, en el tema «Equipate77 · correo info@ y datos para venderla [id: 933]»; Aida está de vacaciones hasta el 7-ene: empieza al volver (Carlos, 30-dic: «ya hablará Aida cuando pueda»).
 - Puntero: pendientes-equipate77.md → «equipate77: web propia de Z4, portada en caché 22 días y origen con 520».
 
 ## Mejoras internas y aparcados

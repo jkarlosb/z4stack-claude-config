@@ -29,7 +29,7 @@ Llevar la lista de pendientes y su orden (`.claude/prioridades.md`), apuntar lo 
 - 27-dic, 21:0x: reabierta la tarea `20261224-0157-caida-corner-salud` para la respuesta de SiteGround al ticket 5196599.
 - 29-dic: plan para partir `pendientes.md` en `.claude/tarea-partir-pendientes.md`; OK de Carlos con vía libre ([21]) y un solo índice, `prioridades.md`. Lo ejecuta otro chat (enlace en ese fichero), no este. Partido el 29-dic (55406d9), comprobado desde aquí a las 20:08: 81 ficheros, `z4_prioridades.py` sin avisos.
 - 30-dic, 13:57: venta de equipate77 encargada a Aida como responsable (tema 933, tarea `20261220-1750-equipate77-correo-venta`). Las respuestas reabren esa tarea, no este chat. Error mío: Aida está de vacaciones hasta el 7-ene (`errores.md`, 30-dic).
-- **Espera a Carlos (lista [22], 30-dic):** (1) si Nuria adelanta stock y redes antes del 7-ene; (2) control de ausencias en `z4-telegram-respuesta`.
+- 30-dic, lista [22] contestada: ni control de ausencias ni adelantar datos con Nuria; se espera a Aida. Retirada la edición del mensaje 1568 y recordada a Zentralita su regla «Avisos de permiso» (contexto en cada permiso).
 
 ## Siguiente paso
 Ninguno en marcha: esperar lo que pida Carlos.
