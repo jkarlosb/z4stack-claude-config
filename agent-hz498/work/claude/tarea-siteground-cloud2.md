@@ -42,11 +42,10 @@ Cloud 2 (`c1102582.sgvps.net`, 34.175.84.82) vacío y cancelado **antes del cobr
 **Carlos, 30-dic (a la lista [29]), literal:** «1. hoy, ya mismo. Pide a nuria el paso 1. el resto yo, menos el paso 5, que lo hace Nuria. 2. A 3. Ok [certificado]. 4. Ok, pero estas diferencias ponlas claramente en el registro. EN el registro siempre hayq ue poner qué protocolo usas y si hay diferencias o cosas concretas de la web, ponerlo. Además si crees que esas diferencias pueden mejorar el protocolo lo añades como sugerencia, o puedes ponerlo como una nota para tenerlo en cuenta en otra pasada, si no es una mejora como tal, sino algo que puede suceder».
 - Plan, vuelta atrás y diferencias: `plan-corte-equipate77.md`. Protocolo: Camino 1 (`1Bo5gOtsx87HFUmUby-6q_NipNL1-WpW4rGPE-AXEZa8`).
 - Correo: crear no-reply@ e info@ en el sitio nuevo, reenvíos de info@ y pedidos@ a info@z4studios.com, sin mover mensajes; SMTP del plugin a `c121554.sgvps.net` (la clave la pone Carlos).
-- Orden: (1) parche de Essential Addons a 6.8.15 en la copia; (2) Nuria prueba la copia (Telegram); (3) Carlos: subdominio y certificado de origen; (4) congelar y última copia; (5) Carlos: dominios, certificado, buzones, IP; (6) quitar guardas; (7) Nuria: envío real; (8) registro.
-- Avance: ver el final de `plan-corte-equipate77.md`.
+- Orden: (1) parche de Essential Addons a 6.8.15 en la copia; (2) Nuria prueba la copia (Telegram); (3) Carlos: subdominio y certificado de origen; (4) congelar y copia; (5) Carlos: dominios, certificado, buzones; (6) quitar guardas; (7) Nuria: envío real; (8) registro.
 
 ## Después del corte
 muriblat (buzones: preguntar antes a Carlos), clubagencias (avisar antes a Pedro y Lucas; cambio a mano en Essential Addons), Yesos y cubicaje; cancelar el Cloud 2 con OK aparte.
 
 ## Espera a Carlos
-- Lista [41], última letra de bloque Q: **equipate77 en el Cloud 1; la vieja, APAGADA desde el 30-dic, 18:26 (prueba)**. Espera a Nuria. **muriblat: sitio nuevo nuriad30.sg-host.com**; falta usuario SSH y llave. Detalle: finales de `plan-corte-equipate77.md` y de pendientes.
+- Lista [42], última letra de bloque S: **equipate77 en el Cloud 1; la vieja, APAGADA (30-dic, 18:26)**. Espera a Nuria (prueba y buzón viejo). **muriblat: sitio nuevo con acceso, alias `muriblat-nuevo-hz509`**; falta la firma y copiar. Detalle: final de pendientes y de `plan-corte-equipate77.md`.
