@@ -28,9 +28,10 @@
 #   1. INMEDIATO: solo si aparece un fallo A nuevo en una web VIP (INMEDIATO_SOLO_ROJOS=1: solo los 🔴). Agrupado
 #      por plugin, con mención a MENCION. Como mucho MAX_INMEDIATOS_DIA al día y solo dentro de HORARIO; lo que no
 #      quepa espera a la siguiente ventana.
-#   2. RESUMEN: los días RESUMEN_DIAS a partir de RESUMEN_HORA (por defecto, lunes 09:00). Agrupado por plugin, no por
-#      web: en VIP, todos los A; en webs con mantenimiento, los 🔴 y un recuento del resto; en las que no lo tienen
-#      contratado, solo recuento; B y C, un número. Dice lo nuevo y lo arreglado desde el resumen anterior.
+#   2. RESUMEN: los días RESUMEN_DIAS a partir de RESUMEN_HORA (por defecto, lunes 09:00). Agrupado por web (Carlos,
+#      30-dic-2026; el primero salió por plugin): en VIP, todos los plugins con fallo A; en webs con mantenimiento,
+#      los 🔴 y un recuento del resto; en las que no lo tienen contratado y en las internas, solo recuento; B y C,
+#      un número. Dice lo nuevo y lo arreglado desde el resumen anterior.
 #   3. Si lleva FALLO_H horas sin poder leer el buzón, avisa una vez.
 # La primera pasada (sin estado.json) no manda avisos inmediatos: apunta lo que hay, que saldrá en el primer resumen.
 #
@@ -297,29 +298,42 @@ def cota(p):
 def marca(p):
     return '🔴 ' if p['sl'] else ''
 
-def bloque(titulo, plugins, tope=MAX_LINEAS):
-    if not plugins: return []
-    orden = sorted(plugins.items(), key=lambda kv: (not kv[1]['sl'], -len(kv[1]['webs']), kv[0].lower()))
-    ls = [titulo] + [f'• {marca(p)}{n}{cota(p)}: {", ".join(p["webs"])}' for n, p in orden[:tope]]
-    if len(orden) > tope: ls.append(f'… y {len(orden) - tope} más')
-    return ls
+def por_web(est, webs, sil, niveles):
+    """[(nombre, [plugins 🔴], [plugins graves sin 🔴])] de las webs de esos niveles, en el orden de webs.txt."""
+    orden = {d: i for i, d in enumerate(webs)}
+    sal, callados = [], 0
+    for dom, w in sorted(est['webs'].items(), key=lambda kv: (orden.get(kv[0], 999), kv[0])):
+        nombre, nivel = webs.get(dom, (limpio(dom, 40), 'normal'))
+        if nivel not in niveles: continue
+        rojos, otros = set(), set()
+        for f in w['abiertos'].values():
+            if f['nivel'] != 'A': continue
+            if silenciado(sil, dom, f['plugin']): callados += 1; continue
+            (rojos if f.get('sl') else otros).add(f['plugin'])
+        sal.append((nombre, sorted(rojos, key=str.lower), sorted(otros - rojos, key=str.lower)))
+    return sal, callados
 
 def texto_resumen(est, webs, sil, cfg, t):
-    vip, c1 = por_plugin(est, webs, sil, ('vip',))
-    nor, c2 = por_plugin(est, webs, sil, ('normal',))
-    sin, c3 = por_plugin(est, webs, sil, ('sinmant',))
-    inte, c4 = por_plugin(est, webs, sil, ('interna',))
-    rojos = {n: p for n, p in nor.items() if p['sl']}
-    ls = [f'🛡 Solid Security, resumen del {t.strftime("%d/%m")}. Fallos graves abiertos (🔴 = el aviso dice que se explota sin tener usuario):']
-    ls += bloque('Webs VIP:', vip, 12) + bloque('Webs con mantenimiento (solo los 🔴):', rojos)
-    if not vip and not rojos: ls.append('Ninguno 🔴 en las webs VIP ni en las que tienen mantenimiento. ✅')
-    if len(nor) > len(rojos): ls.append(f'En webs con mantenimiento, otros {len(nor) - len(rojos)} plugins con fallo grave que no dice si pide usuario.')
+    # Agrupado por web (Carlos, 30-dic-2026, por Telegram: «agrúpalo por web, que es más fácil y útil de ver y entender»).
+    vip, c1 = por_web(est, webs, sil, ('vip',))
+    nor, c2 = por_web(est, webs, sil, ('normal',))
+    sin, c3 = por_web(est, webs, sil, ('sinmant',))
+    inte, c4 = por_web(est, webs, sil, ('interna',))
+    ls = [f'🛡 Solid Security, resumen del {t.strftime("%d/%m")}. Plugins con fallos graves, por web (🔴 = el aviso dice que se explota sin tener usuario):']
+    if vip: ls.append('Webs VIP:')
+    for n, r, o in vip:
+        ls.append(f'• {n}: ' + (', '.join(['🔴 ' + p for p in r] + o) if r or o else 'sin fallos graves ✅'))
+    con = sorted((x for x in nor if x[1]), key=lambda x: -len(x[1]))
+    if con: ls.append('Webs con mantenimiento (solo los 🔴):')
+    for n, r, o in con:
+        ls.append(f'• {n}: ' + ', '.join('🔴 ' + p for p in r) + (f' (y {len(o)} más sin 🔴)' if o else ''))
+    sinrojo = [f'{n} ({len(o)})' for n, r, o in nor if not r and o]
+    if sinrojo: ls.append('Con mantenimiento y sin 🔴, con plugins graves que no dicen si piden usuario: ' + ', '.join(sinrojo))
+    hay_vip = any(r or o for _, r, o in vip)
+    if not hay_vip and not con: ls.append('Ninguno 🔴 en las webs VIP ni en las que tienen mantenimiento. ✅')
     for titulo, grupo in (('Sin mantenimiento contratado', sin), ('Internas de Z4', inte)):
-        por_web = {}
-        for n, p in grupo.items():
-            for w in p['webs']:
-                a = por_web.setdefault(w, [0, 0]); a[0] += 1; a[1] += p['sl']
-        if por_web: ls.append(f'{titulo}: ' + ', '.join(f'{w} ({a[0]} plugins, {a[1]} 🔴)' for w, a in sorted(por_web.items())))
+        g = [f'{n} ({len(r) + len(o)} plugins, {len(r)} 🔴)' for n, r, o in grupo if r or o]
+        if g: ls.append(f'{titulo}: ' + ', '.join(g))
     resto = sum(1 for d, w in est['webs'].items() if webs.get(d, ('', 'normal'))[1] != 'ignorar'
                 for f in w['abiertos'].values() if f['nivel'] != 'A')
     if resto: ls.append(f'Además, {resto} avisos que piden tener usuario o son leves: van en el mantenimiento normal.')
@@ -336,7 +350,7 @@ def texto_resumen(est, webs, sil, cfg, t):
     desconocidas = [limpio(d, 40) for d in sorted(est['webs']) if d not in webs]
     if desconocidas: ls.append('Webs que avisan y no tengo en la lista: ' + ', '.join(desconocidas))
     if c1 + c2 + c3 + c4: ls.append(f'Silenciados: {c1 + c2 + c3 + c4}.')
-    if vip and cfg['MENCION']: ls.append(f'{cfg["MENCION"]} ¿preparo el parche de las VIP?')
+    if hay_vip and cfg['MENCION']: ls.append(f'{cfg["MENCION"]} ¿preparo el parche de las VIP?')
     ls.append('¿Sobra o falta algo? Decidlo aquí (p. ej. «silencia WP Rocket en Holaducha» o «resumen cada 15 días») y lo ajusto.')
     return '\n'.join(ls)
 
