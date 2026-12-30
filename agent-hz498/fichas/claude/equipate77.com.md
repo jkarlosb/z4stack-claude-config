@@ -20,6 +20,7 @@ Cómo está la web HOY. El historial vive en Drive y aquí solo se enlaza. Cada 
 - Correo en SiteGround, sitio nuevo: info@ y no-reply@ (cuentas) y pedidos@ (solo reenvío) van a **info+equipate77@z4studios.com** (Carlos, 30-dic). La web envía con WP Mail SMTP por c121554.sgvps.net, 465, con no-reply@. El formulario de /contacto/ escribe a info@. Los mensajes antiguos de info@ (33 MB) siguen en el sitio viejo. SPF y DKIM en Cloudflare, con los nombres automáticos de SiteGround. El antibots de SiteGround corta las peticiones con UA de navegador desde agent-hz498 (520): no es una caída.
 
 - WordPress 7.2, PHP 8.2.37; 9,2 GB de web (7 de uploads) y 946 MB de base de datos (27-dic). Último pedido, 13-nov-2025. Solid avisa de software vulnerable (27-dic, sin mirar cuál).
+- Administradores (30-dic, 17:45): Aida, z4studios (tech@) y z4studios_dd (design@). Solid avisa a los tres.
 
 ## Copias
 - Última completa buena en Drive: 22-may-2026 (9,6 GB). Akeeba ya no sube copias y no se rehacen (Carlos, 19-dic).

@@ -24,6 +24,7 @@ Cómo está la web HOY. El historial vive en Drive y aquí solo se enlaza. Cada 
 
 ## Lo que tiene puesto Z4
 - **Freno por carga** desde el 27-dic-2026, 22:51 (OK de Carlos): `wp-content/mu-plugins/z4-freno-carga.php`, carpeta `~/www/artesaniaarabar.es/z4-freno/` (huecos y `rechazos.log`). Código: `claude-config/artesaniaarabal-es-hz479/scripts/`. Se quita borrando los dos. Detalle: [Historial de SiteGround, 27 dic](https://docs.google.com/document/d/17m6if4ig2iqf9c7M8gk8w6tXaq5hDlu8BRfV4TiwcTI/edit?tab=t.0#heading=h.d837k3rit1kw).
+- Administradores (30-dic): z4studios (tech@) y z4studios_dd (design@); yago, retirado. Solid avisa a los dos → [Historial de SiteGround, 30 dic](https://docs.google.com/document/d/17m6if4ig2iqf9c7M8gk8w6tXaq5hDlu8BRfV4TiwcTI/edit?tab=t.0#heading=h.10ugoo3q3lhm)
 
 ## Qué no tocar
 - Producción: nada que cambie sin OK de Carlos.

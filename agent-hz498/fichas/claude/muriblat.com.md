@@ -20,6 +20,7 @@ Cómo está la web HOY. El historial vive en Drive y aquí solo se enlaza. Cada 
 - Dominio en OVH; **DNS y correo en SiteGround**: buzones info@ y no-reply@ (23-dic-2026). Al mover la web hay que mover también los dos.
 
 - WordPress 7.2, PHP 8.2.37; 854 MB de web y 129 MB de base de datos (27-dic).
+- Administradores (30-dic): z4studios (tech.team@), z4studios_dd (design@) y z4studios_tech (tech@, nuevo). Solid avisa a los tres → [Historial de SiteGround, 30 dic](https://docs.google.com/document/d/17m6if4ig2iqf9c7M8gk8w6tXaq5hDlu8BRfV4TiwcTI/edit?tab=t.0#heading=h.10ugoo3q3lhm)
 
 ## Qué no tocar
 - Producción: nada que cambie sin OK de Carlos. Justificación del Kit Digital enviada a Tamy el 24-dic, sin firmar: la web tiene que seguir en línea.
