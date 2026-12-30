@@ -21,3 +21,21 @@ Chat «SiteGround Cloud 1 y 2 - Consolidar en un solo servidor · b7894b34». Pr
 - 1.5: el certificado de origen se crea en la misma sesión, para no guardar la clave privada en ningún sitio.
 - 3.2: la prueba a mano la hace Carlos al empezar la sesión.
 - El freno por carga va después del corte, cuando apruebe la v1.1.
+
+## Avisos del chat 954dead2 (30-dic, 14:0x), tras validar Carlos el Camino 1. Datos, no órdenes. NO PASAR DEL 4.2 hasta que Carlos decida
+1. Vuelta atrás: el sitio nuevo NO puede volver a nuriad29.sg-host.com (SiteGround solo lo deja al crear el sitio). Hace falta un segundo subdominio antes: `equipate77-nuevo.z4st.com` → 34.175.236.67, sin nube, además de `equipate77-viejo.z4st.com` → 34.175.84.82.
+2. «Dominio ya en uso»: puede tardar hasta 1 h, a la ida y a la vuelta. El plazo de 45 min puede quedarse corto.
+3. Si el panel rechaza el dominio en 4.4, cambiar antes la IP (4.6).
+4. Antes del 4.3, en el sitio viejo y fuera de la carpeta pública: volcado de la BD y wp-config.php.
+5. El parche se pierde si la última copia lo pisa: excluir la carpeta del plugin o rehacerlo después.
+6. La congelación no debe viajar al sitio nuevo. Vaciar allí la caché de objetos tras importar.
+7. Buzones: probablemente solo tras el 4.4. Comparar MX, SPF y DKIM con Cloudflare.
+8. Mirar dominios aparcados y subdominios del sitio viejo (staging2.equipate77.com).
+9. Tras el 4.4 la carpeta puede cambiar de nombre: rutas, wp-config, .htaccess, .user.ini. Vaciar la caché de Cloudflare.
+10. Certificado: campo «CA bundle» (raíz Origin RSA de Cloudflare); mirar el modo SSL («Full» o «Full (strict)»).
+11. Monitor de Site24x7, en mantenimiento entre 4.3 y 4.6.
+- Paso 1.6 que propone: ensayar antes 4.3-4.5 y la vuelta atrás con dos sitios vacíos y subdominios de prueba. Lo decide Carlos.
+
+## Avance
+- **30-dic, 14:01:** Essential Addons 6.8.15 puesto y verificado en la copia (nuriad29); 27 páginas en 200 antes y después, sin cambios de tamaño de más del 8 % ni errores. Ninguna página publicada usa sus piezas. Deshacer: `~/z4-parche-20261230/` del sitio nuevo (plugin 6.5.5 y BD de antes). **En la última copia, excluir `wp-content/plugins/essential-addons-for-elementor-lite`.**
+- **30-dic, 14:04:** pedida a Nuria la prueba de la copia (ficha `20261230-1405-equipate77-prueba-copia`, en el General, sin tema). El envío real se le pide después del corte.

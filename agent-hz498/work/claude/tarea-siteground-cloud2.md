@@ -18,12 +18,11 @@ Cloud 2 (`c1102582.sgvps.net`, 34.175.84.82) vacío y cancelado **antes del cobr
 - 27-dic, ~21:1x (a la lista [6]): (1) sobre preguntar a SiteGround, literal: «Has buscado en nuestra docu? creo que eso ya está documentado y Maka ya hizo un protocolo para migrar o mover sitios de SG, no? como lo suele hacer Maka? lo ideal es hacerlo como lo hace él» → **no preguntar a SiteGround hasta buscarlo; hacerlo como Maka**. (2) capturas de los dos Clouds pasadas; «dejalo documentado en el historial nuevo de SG». (3) plan: «OK, pero ten en cuenta que clubagencias es sagrada, ya que es de PR, y Pedro y Lucas están entrando de vez en cuando. […] si se cae 1h no es un problema porque no está activa aún, pero debe hacerse bien».
 - **Capturas (27-dic; `~/work/agent-hz498/20261227-cloud2/capturas/` 4, 5 y 6.webp):** Cloud 2 (4 CPU, 8 GB, 120 GB; expira 28-ene-2027), último mes: CPU casi 0, pico 0,3 núcleos; RAM real 0,7-2,5 GB; CPU por web, en su captura (casi todo, equipate77). Cloud 1 (4 CPU, 9 GB, 190 GB; expira 9-ene-2027): RAM real 1,4-6,6; CPU al día subiendo; doncopion 69.952, cornersalud 52.533; 47,08 GB libres. artesaniaarabar.es, 9,9 GB de 9,77 de su cuota (en rojo). SiteGround «Migrar sitios web»: plugin gratis, o a mano por su equipo a 30 € + IVA por sitio, sin dominio ni correo.
 - **27-dic, 21:3x (a la lista [7]):** (1) aviso automático «preguntar a un proveedor»: «OK» (prepararlo y enseñarle el código antes de instalar). (2) «OK, pero añade una skill con ste tipo de migracion deneo de la skill que tengas de migracion generica. Y revisa si este protocolo es el más adecuado. Porque para Maka que es humano quiza es el mejor, pero debes pensar si para ti es igual de eficiente o si crees que puedes mejorarlo. Lo que veas.»
-- Alavela: confirmar al 100 % cuál es su web y cuál la nuestra, por qué el .es está en SiteGround, si el .es está activo y si el kit está cobrado; hay conflicto con el cliente. Fuentes que dio: [documento](https://docs.google.com/document/d/1b4ny6tIYhmOkMmT35ZDgzY_jeTyMzzKbuNtCvGMdq6E/edit?tab=t.0) y el correo final en PDF (`~/.claude/uploads/b7894b34-…/bd1eddee-Correo_de_Z4…pdf`; «no hay más emails ni comunicaciones después»).
+- Alavela: resuelto el 27 y 28-dic (detalle en pendientes).
 
 ## Hecho
 - 27-dic, 20:29: preguntas a Nuria y Aida, tema 1454 (`/srv/z4-bandeja/20261227-2029-siteground-alavela-yesos.md`).
 - 27-dic, 20:30: visto qué sirve el Cloud 2 para sus 12 sitios (petición directa a 34.175.84.82): equipate77, clubagencias («Web en mantenimiento»), muriblat y yesosrubio.com, la web real; yesosrubio.myz4.com y alavelayachting.z4st.com, mantenimiento; alavelayachting.es, WordPress vacío («My WordPress», creado el 20-abr-2026, 11:53); nuriad23 «Plugins», 24 Dolibarr, 25 en construcción, 26 vhost por defecto, 28 sin título.
-- Sin acceso: ficha comercial de Nikolay (1nuElYuV…), subsanación (1Wxzixc-…), pago de la Fase I (13c9ZLGY…) y los tres del kit de Yesos (18ikvbr2…, 15H7_L2V…, 1TR3yZF3…).
 
 - 27-dic, 20:41-20:46: **inventario por dentro, solo lectura**. Salidas en `~/work/agent-hz498/20261227-cloud2/`; resumen en las 6 fichas de `~/work/fichas/.claude/`.
   - **Tamaño real a mover:** equipate77 9,2 GB + 0,95 de BD; clubagencias 1,3 + 0,66; muriblat 0,85 + 0,13; si se añaden, yesosrubio.com 0,98 + 0,18 y cubicaje 0,68 + 0,02. Sin contar buzones. Cloud 1: 47 GB libres de 183 (75 %). El resto de cada cuenta son copias de UpdraftPlus apartadas el 16-dic (clubagencias 6,8 GB, equipate77 1, muriblat 0,3, yesos 2,6, staging de Alavela 2,1).
@@ -39,11 +38,15 @@ Cloud 2 (`c1102582.sgvps.net`, 34.175.84.82) vacío y cancelado **antes del cobr
 
 - **29-dic, 13:3x, Carlos (a la lista [13]):** Yesos: «Hay que hacer algo. Explicaselo muy bien a Nuria y a Aida y abre tarea […] la dejamos para la última y dependiendo lo que digan Nuria y Aida, y el cliente, decidimos si migrarla o quedarnos solo con una copia en drive y listo (de ambas webs)». Ensayo: «No [con el cubicaje] […] hagamoslo con otra web que sepamos que hay que migrar, como E77 u otra que veas mejor». Tarea enviada a las 13:33: tema 1491, `/srv/z4-bandeja/20261229-1333-yesosrubio-hosting.md`.
 
-## Siguiente paso exacto
-1. Ensayo con **equipate77** (de Z4, sin cliente; tiene buzones). Sitio nuevo hecho (29-dic, 14:04): `nuriad29.sg-host.com`, alias `equipate77-nuevo-hz508`, PHP 8.2.37, con la CA. Certificado `web-equipate77` hasta el 30-dic a las 04:07. **Copia completa hecha el 29-dic, 17:50-18:10** y comprobada: ficheros y filas iguales, 60 páginas de 60 (detalle: historial de SiteGround, 29-dic, y `~/work/agent-hz498/20261229-equipate77-nuevo/`). **Falta para el corte:** buzones y pasos con Carlos; el cuándo lo decide él.
-2. Respuestas de Nuria y Aida en el tema 1491 (fin de los 12 meses del kit, quién habla con el cliente, precios).
-3. De uno en uno: freno de bots de equipate77, contraseñas a la vista (Migraciones web y EMAILS) y hacer públicas un momento las dos capturas.
-4. Al final: historial de cada web y Z4 Servers; cancelar el Cloud 2, con OK aparte.
+## CORTE DE EQUIPATE77 EN MARCHA (30-dic, 13:59): manda esto
+**Carlos, 30-dic (a la lista [29]), literal:** «1. hoy, ya mismo. Pide a nuria el paso 1. el resto yo, menos el paso 5, que lo hace Nuria. 2. A 3. Ok [certificado]. 4. Ok, pero estas diferencias ponlas claramente en el registro. EN el registro siempre hayq ue poner qué protocolo usas y si hay diferencias o cosas concretas de la web, ponerlo. Además si crees que esas diferencias pueden mejorar el protocolo lo añades como sugerencia, o puedes ponerlo como una nota para tenerlo en cuenta en otra pasada, si no es una mejora como tal, sino algo que puede suceder».
+- Plan, vuelta atrás y diferencias: `plan-corte-equipate77.md`. Protocolo: Camino 1 (`1Bo5gOtsx87HFUmUby-6q_NipNL1-WpW4rGPE-AXEZa8`).
+- Correo: crear no-reply@ e info@ en el sitio nuevo, reenvíos de info@ y pedidos@ a info@z4studios.com, sin mover mensajes; SMTP del plugin a `c121554.sgvps.net` (la clave la pone Carlos).
+- Orden: (1) parche de Essential Addons a 6.8.15 en la copia; (2) Nuria prueba la copia (Telegram); (3) Carlos: subdominio y certificado de origen; (4) congelar y última copia; (5) Carlos: dominios, certificado, buzones, IP; (6) quitar guardas; (7) Nuria: envío real; (8) registro.
+- Avance: ver el final de `plan-corte-equipate77.md`.
+
+## Después del corte
+muriblat (buzones: preguntar antes a Carlos), clubagencias (avisar antes a Pedro y Lucas; cambio a mano en Essential Addons), Yesos y cubicaje; cancelar el Cloud 2 con OK aparte.
 
 ## Espera a Carlos
-- Lista [29] (30-dic): corte de equipate77, en `plan-corte-equipate77.md` (hora, buzones, parche, diferencias). Correo de Yesos: decide Aida (tema 1491).
+- Lista [30] (30-dic, 14:0x): ¿corte directo o ensayo antes con sitios vacíos? (recomendado, directo) y los 2 subdominios. Nuria prueba la copia (General). Yesos: decide Aida.
