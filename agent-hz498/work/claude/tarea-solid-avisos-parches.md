@@ -1,7 +1,7 @@
 # Tarea: avisos de Solid Security - vigía, parches de lo grave y regla de mantenimientos
 
 Chat: «Avisos Solid - Correos de software vulnerable y parches · 026a0a77», https://claude.ai/code/session_01RiKWLo3v6x4cg7QkfVS3j4, `claude --resume 026a0a77-26b1-5a9d-8b99-ac80333e6a2a`. Abierto el 30-dic-2026, 03:10.
-Formato: leer `~/.claude/output-styles/z4-formato.md` al retomar o tras compactar. Última lista: [14]; la siguiente es [15]. Última letra de bloque: AN; el siguiente bloque es AO y las letras ya no vuelven a A en este chat (regla del 30-dic-2026).
+Formato: leer `~/.claude/output-styles/z4-formato.md` al retomar o tras compactar. Última lista: [15]; la siguiente es [16]. Última letra de bloque: AQ; el siguiente bloque es AR y las letras ya no vuelven a A en este chat (regla del 30-dic-2026).
 Detalle anterior: `pendientes-avisos-de-solid-security-telegram-parches-con.md`. Carpeta de trabajo: `~/work/agent-hz498/20261230-0335-cornersalud-parche/` (salidas `.raw`, certificados, borradores de Drive).
 
 ## Objetivo
@@ -33,7 +33,7 @@ Cerrar una imagen pública de Drive: `~/claude-config/scripts/z4-drive-cerrar.py
 - «Si es buena idea debes ponerla en el protocolo/skill para la próxima vez… lo ponemos con hook»: hooks hechos (bf1e30b), `z4-web-revisa.py` (493242f).
 
 ## 30-dic, desde las 17:10: «Toma las decisiones tú con vía libre reglas z4» (lista [8]) y dos firmas
-- **Solid a tech@:** solo lectura en 15 cuentas de SiteGround y z4studios.com (`solid-sg-*.raw`). Ya avisan a tech@: Corner Salud, El Cerebro, SWA, Viraliza, Alavela, Arabar y Cubicaje. **Decoflor: añadido tech@ (17:16)**, comprobado (el cron de WordPress de esa web sigue parado desde abr-2025, pero Solid escanea y envía); antes `[2,91]`, copia en el hosting `~/z4-copias/20261230-solid-avisos/antes.json`. **Sin usuario tech@, sin tocar:** NoroesteSalud, Prof. Farmacéuticos, Don Copión y Af Naturdevise (van a info@z4studios.com), Muriblat (tech.team@) y z4studios.com (carlos@ y nuria@). Un usuario sin permisos no sirve: el validador de Solid lo quita. Holaducha solo admite `web-holaducha`.
+- **Solid a tech@:** solo lectura en 15 cuentas de SiteGround y z4studios.com (`solid-sg-*.raw`). Ya avisan a tech@: Corner Salud, El Cerebro, SWA, Viraliza, Alavela, Arabar y Cubicaje. **Decoflor: añadido tech@ (17:16)**, comprobado; antes `[2,91]`, copia en el hosting `~/z4-copias/20261230-solid-avisos/antes.json`. **Sin usuario tech@, sin tocar:** NoroesteSalud, Prof. Farmacéuticos, Don Copión y Af Naturdevise (van a info@z4studios.com), Muriblat (tech.team@) y z4studios.com (carlos@ y nuria@). Un usuario sin permisos no sirve: el validador de Solid lo quita. Holaducha solo admite `web-holaducha`.
 - **profesionalesfarmaceuticos.com:** el tema `xmax` (`library/ajax.php`) envía con el correo del visitante como remitente e IONOS lo rechaza: 90 desde mayo (13 en diciembre), el último el 29-dic. Posibles mensajes perdidos. Sin tocar.
 - **Corner Salud:** `Search-Replace-DB` y `wp-config-backup.php` movidos a `~/z4-copias/20261230-retirado-de-publico/`; `wp-config.php` limpio; privacidad en borrador desde el 16-oct (página 3467), sin publicar. Ficha creada.
 - `z4-web-intrusion-mira.sh` hecho y probado; líneas en las skills `z4-mantenimiento-web` y `z4-incidente`; sugerencias en los dos protocolos. Documentos de Agentes IA: los cuatro títulos valen; cada uno se crea con su primera entrada, enlazado desde Agentes IA.
@@ -51,13 +51,16 @@ Cerrar una imagen pública de Drive: `~/claude-config/scripts/z4-drive-cerrar.py
 - **Hecho (19:11-19:23):** NoroesteSalud y staging2.cornersalud.com en WordPress 6.9.12; tareas programadas de NoroesteSalud y Decoflor en marcha; escritorio de NoroesteSalud. Copias en el hosting: `~/z4-copias/20261230-{wp-6912,cron,functions}/`. **No borrar la de Decoflor sin guardar antes su registro de actividad.** Detalle y deshacer: Historial de SiteGround y Documentación Interna de Decoflor (30 dic), y fichas nuevas de las dos webs.
 - **Vigía `z4-wp-version-vigia`** (lunes 09:26). Su primer aviso (19:28) fue falso en Holaducha y El Correo del Orinoco (caché): tienen 6.9.12 y 6.7.12. Corregido a las 20:41 (script, General y Drive). Sin parche solo ISSA (6.7.3, sin mantenimiento).
 - **Lista [12] (20:3x): 1 y 2 firmas, 3 «a», 4 «OK».** Maka, sin rol en z4studios.com (20:36). Fila en `z4-avisos`. Holaducha no necesitaba actualizarse. Alta en el Orinoco: **sin empezar**, porque la pregunta partía del dato falso.
-- **Lista [13] (21:33): «1. OK, a» y «2. a».** Holaducha **hecha** (21:35-21:37): tareas en marcha, alain@ (7) y alejandro@ (6) sin rol, `wp-config-backup.php` fuera de lo público. Detalle y deshacer: su ficha. **Falta la entrada en Drive** (`d-hola.md`): «Permission denied» por sugerencias sin aceptar; insistir a Carlos en cada respuesta.
-- **El Correo del Orinoco (`pr-elcorreodelorinoco-hz442`), alta preparada y sin hacer:** `orinoco-alta/` (probado en local; copia para el `scp` en `/var/tmp/z4-orinoco-alta.tgz`), llave y alias en `~/.ssh`. Ficha creada. Después del alta: `z4-alta-logs.sh`, restos de Yago y Maka, Z4 Servers, tabla de `work/CLAUDE.md` y HZ442.
+- **Lista [13] (21:33): «1. OK, a» y «2. a».** Holaducha **hecha** (21:35-21:37): tareas en marcha, alain@ (7) y alejandro@ (6) sin rol, `wp-config-backup.php` fuera de lo público. Detalle y deshacer: su ficha. Entrada en Drive subida el 31-dic.
+- **El Correo del Orinoco:** alta hecha por Carlos el 31-dic, 00:32; lectura probada. **Sin copias desde dic-2025 y disco al 97 %**: datos en su ficha y HZ442; plan en los pendientes de Solid.
 - Mantenimiento: en marcha la opción (a), prueba de tres meses; hay que medir las horas; las frecuencias las fija Carlos después. Síntesis: `informe-mantenimiento.md`.
 - Seis errores míos en `errores.md`.
 
-## Siguiente paso
-1. Lo que conteste Carlos a la [14]. 2. Nuria (temas 1554 y 1584). 3. Plan de PR con órdenes. 4. Plugins graves de Corner Salud antes del 6-ene. 5. Una línea con enlace en el historial de NoroesteSalud. 6. Decoflor: comprobar que bajan las llamadas a wp-cron.php (eran 3.000-5.000 al día).
+## Lista [14] (31-dic, 00:33)
+1 hecho. 2 «Cámbialo ahora»: remitente del informe de Holaducha a no-reply@; falta la firma `web-holaducha`. 3 alta del Orinoco hecha; pidió un prompt para mirar en otro chat el aviso poscuántico de SSH (dado en AQ).
 
-## Espera a Carlos (lista [14])
-1 (AM) aceptar las sugerencias de Hola Ducha. 2 (AM) informe semanal de Holaducha. 3 (AN) lanzar el alta del Orinoco y firmar.
+## Siguiente paso
+1. Lo que conteste Carlos a la [15]. 2. Orinoco: `z4-alta-logs.sh server web db certs`. 3. Nuria (temas 1554 y 1584). 4. Plan de PR con órdenes. 5. Plugins graves de Corner Salud antes del 6-ene. 6. Una línea en el historial de NoroesteSalud. 7. Decoflor: llamadas a wp-cron.php (eran 3.000-5.000 al día).
+
+## Espera a Carlos (lista [15])
+1 (AO) firma de root y OK a borrar copias repetidas y hacer copia entera. 2 (AO) bloquear yago, macconian y blumer. 3 (AP) firma de Holaducha y correo de prueba.

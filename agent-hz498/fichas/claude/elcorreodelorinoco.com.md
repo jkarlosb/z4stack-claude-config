@@ -5,7 +5,7 @@ ssh: pr-elcorreodelorinoco-hz442
 -->
 Cómo está la web HOY. El historial, los hardcodeos y los pasos de mantenimiento viven en Drive y aquí solo se enlazan. Sin contraseñas ni tokens.
 
-**Revisada:** 30-dic-2026, 21:33, **solo con la documentación y desde fuera**: Claude aún no tiene acceso. La fecha de cada dato es la del documento del que sale.
+**Revisada:** 31-dic-2026, 00:37, por dentro y en solo lectura. Lo que lleva «documentos» no está comprobado.
 
 ## Qué es
 - Web de noticias en WordPress, de E-Contenidos (Pedro Aparicio). No es VIP; prioridad 500; con mantenimiento; si cae, no es urgencia (Z4 Servers).
@@ -17,14 +17,14 @@ Cómo está la web HOY. El historial, los hardcodeos y los pasos de mantenimient
 - [EC parte 1](https://docs.google.com/document/d/1xqxar3G_7XuGCvobxpn5U7JBUu7KJaZaT4PVoxu3uDk/edit) → «Proyecto El Correo Del Orinoco»: historial y «Antes de actualizar».
 
 ## Servidor y acceso
-- IONOS VPS M (2 vCore, 2 GB, 80 GB), 82.223.1.156, puerto 22400, Ubuntu 20.04, z4stack antiguo, Cloudflare delante.
-- **Alta de Claude preparada el 30-dic-2026, sin hacer:** falta que Carlos la lance. Paquete en `~/work/agent-hz498/20261230-0335-cornersalud-parche/orinoco-alta/`.
-- Copias: Akeeba a Drive y ManageWP diaria (documentos; sin comprobar).
+- IONOS VPS M (2 vCore, 2 GB, 80 GB), 82.223.1.156, puerto 22400, Ubuntu 20.04.5 (674 días sin reiniciar y con reinicio pendiente), z4stack antiguo (contenedores `server web db certs`), Cloudflare delante.
+- **Acceso de Claude desde el 31-dic-2026:** lectura con `agent` (certificado hasta el 30-ene-2027, probado); root con certificado corto `root-orinoco` (sin probar). Falta `z4-alta-logs.sh server web db certs`.
+- **SIN COPIAS desde dic-2025:** en Drive, la última base de datos es del 23-dic-2025 y los últimos ficheros, del 2-dic-2025. El contenedor `backups` está parado y el plugin de ManageWP solo está en `/z4/web.20251223`. Sin mirar: el panel de ManageWP.
 
 ## Ojo
-- **El disco se llena:** 100 % el 18-feb-2025 (dejó vacío `wp-config.php`) y el 22-dic-2025; mirarlo antes de escribir nada.
+- **El disco se llena:** 100 % el 18-feb-2025 (dejó vacío `wp-config.php`) y el 22-dic-2025; mirarlo antes de escribir nada. **31-dic-2026: 97 %, 2,9 GB libres.** Ocupan: `/z4/web.20251223` 17 GB, `/home/macconian` 15 GB, `/z4/web/httpdocs` 12 GB, `nginx_access.log` 4,4 GB sin rotar.
 - El «safe update» de ManageWP del 22-dic-2025 rompió los enlaces de las noticias y se restauró entero. Los plugins de AIT no se actualizan.
-- Yago entraba con usuario propio y sudo: comprobar si sigue, y si está el de Maka, y proponer la baja.
+- `yago`, `macconian` (Maka) y `blumer` siguen con llave, sudo y docker (31-dic-2026): propuesta la baja, espera OK de Carlos. `/home/macconian` guarda además la llave `id_rsa_sftp_hz458` (sin abrir; ya conocida en `pendientes-incidente-llaves-ssh-holaducha.md`).
 - Z4 Servers → «Webs» da como último mantenimiento el 3-sep-2024; en EC parte 1 hay uno de Maka del 22-dic-2025.
 
 ## Qué no tocar
