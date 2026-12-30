@@ -46,4 +46,4 @@ Cloud 2 (`c1102582.sgvps.net`, 34.175.84.82) vacío y cancelado **antes del cobr
 4. Al final: historial de cada web y Z4 Servers; cancelar el Cloud 2, con OK aparte.
 
 ## Espera a Carlos
-- Nada (lista [27] contestada el 30-dic, 03:0x). Protocolo: chat 954dead2. Correo de Yesos: decide Aida (tema 1491). Siguiente: preparar el corte de equipate77 y preguntar cuándo.
+- Lista [29] (30-dic): corte de equipate77, en `plan-corte-equipate77.md` (hora, buzones, parche, diferencias). Correo de Yesos: decide Aida (tema 1491).
