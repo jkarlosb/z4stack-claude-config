@@ -13,7 +13,8 @@ Sesión de origen: «SiteGround Cloud 1 y 2 - Consolidar en un solo servidor · 
 - **Ojo:** hay contraseñas a la vista en Migraciones web («Migración a dinahosting») y en EMAILS («Migración con imapsync»): no mostrarlas ni copiarlas.
 
 ### Hallazgos de otros chats (se añaden aquí; el chat del protocolo los recoge)
-- (vacío)
+- **30-dic, 03:0x (chat b7894b34, equipate77):** ManageWP entra en la web cada noche hacia las 03:02 y crea y borra ficheros durante un minuto (`cloner.php`, `mwp_db/`). Ni la última copia ni el corte deben coincidir con esa hora, y tras el corte hay que comprobar que ManageWP vuelve a conectar con el sitio nuevo.
+- **30-dic, 03:0x (mismo chat):** antes de la última copia, medir qué ha cambiado desde la primera (contenido, pedidos y ficheros): dice cuánto durará el corte. En equipate77, en 9 h: 0 contenidos, 0 pedidos y 59 ficheros (registros y dos reescritos iguales).
 
 ### Primer mensaje del chat
 Ver `~/work/agent-hz498/20261229-protocolo-migraciones/primer-mensaje.md`.
