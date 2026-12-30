@@ -37,7 +37,7 @@ Detalle anterior: `pendientes-avisos-de-solid-security-telegram-parches-con.md` 
 ## Siguiente paso exacto
 1. Comprobar que el resumen de las 09:43 y la consulta de las 09:35 han salido (`journalctl -t z4-solid`, `z4-aviso-programado lista`, `/srv/z4-bandeja/enviados.tsv`).
 2. Cuando contesten Nuria y Aida (llega como mensaje de `centralita`), pasárselo a Carlos.
-3. Pendiente de documentar en Drive: Agentes IA → Historial general (vigía) e historial de Corner Salud (revisión y hallazgo), como sugerencia.
+3. Documentado en Drive (04:10, sugerencia): [Agentes IA → Historial general, entrada del vigía](https://docs.google.com/document/d/1ZICqQ_DnyNSl8lPTvXpEElSV5Y6vWB9pK7h9sBOA6z4/edit?tab=t.0#heading=h.60738ma6ly60). **Sin documentar todavía: historial de Corner Salud** (revisión sin señales de intrusión y hallazgo de `Search-Replace-DB`); va en una entrada cuando Carlos decida el cierre. Aviso enviado al chat de la migración (b7894b34) sobre Essential Addons en equipate77 y clubagencias.
 4. Con el OK de Carlos: cerrar `Search-Replace-DB`, parche de Corner Salud (firma nueva) y PR.
 
 ## Espera a Carlos (lista [3])
