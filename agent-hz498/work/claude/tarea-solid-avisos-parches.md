@@ -49,7 +49,7 @@ Regla del global (30-dic): antes de pedirle algo a Carlos, buscar cómo hacerlo 
 - 5: hooks instalados (17:35) y probados en chats nuevos (17:41): los dos saltan.
 
 ## Siguiente paso
-1. Respuesta de Nuria (temas 1554 y 1584). 2. Fila de los hooks en Agentes IA → Scripts. 3. Una línea con enlace en el historial de cada web tocada (cuentas y tech@). 4. Plan de PR con órdenes. 5. Plugins graves de Corner Salud antes del 6-ene. 6. Investigación de mantenimientos (decir antes modelo y coste).
+1. Respuesta de Nuria (temas 1554 y 1584). 2. Hooks: apuntados en Agentes IA (17:43). 3. Una línea con enlace en el historial de cada web tocada (cuentas y tech@). 4. Plan de PR con órdenes. 5. Plugins graves de Corner Salud antes del 6-ene. 6. Investigación de mantenimientos (decir antes modelo y coste).
 
 ## Espera a Carlos (lista [10])
 Las cuentas dudosas del punto 4, quién es jmb (sesión del 27-jul-2026 en NoroesteSalud) y el modelo de la investigación.
