@@ -279,6 +279,10 @@ Por qué juntos: el mismo método, una web detrás de otra (Carlos, 20-dic: «va
   - Problema: el certificado del origen ha caducado.
   - Objetivo: pasarla a estática (Carlos: «ya lo haremos»; hasta entonces se queda caída: «no es importante»).
   - Puntero: pendientes → «Desde Telegram», 16-dic.
+- **profesionalesfarmaceuticos.com a estática** (añadida el 30-dic; puesto por confirmar con Carlos).
+  - Problema: «Esa web no se usa» (Carlos, 30-dic), pero sigue siendo un WordPress que hay que mantener, y su formulario falla al enviar (90 veces desde mayo; no se arregla).
+  - Objetivo: pasarla a estática («podríamos incluso añadirla a la lista de webs estáticas»). Antes, preguntar a quién iban los mensajes del formulario y quitarlo.
+  - Puntero: `.claude/tarea-solid-avisos-parches.md`. SiteGround, `pr-profesionalesfarmaceuticos-hz433`.
 - **Blog El Cerebro de Aparicio.**
   - Problema: un Joomla con PHP 5.6 en un servidor propio solo para él. Se cayó el 19-20 dic y vuelve a funcionar desde el 20-dic.
   - Objetivo: pasar lo importante al WordPress y eliminar pr-blogelcerebrodeaparicio-hz438.

@@ -1,7 +1,7 @@
 # Tarea: avisos de Solid Security - vigía, parches de lo grave y regla de mantenimientos
 
 Chat: «Avisos Solid - Correos de software vulnerable y parches · 026a0a77», https://claude.ai/code/session_01RiKWLo3v6x4cg7QkfVS3j4, `claude --resume 026a0a77-26b1-5a9d-8b99-ac80333e6a2a`. Abierto el 30-dic-2026, 03:10.
-Formato: leer `~/.claude/output-styles/z4-formato.md` al retomar o tras compactar. Última lista: [9]; la siguiente es [10]. Última letra de bloque: R; el siguiente bloque es S y las letras ya no vuelven a A en este chat (regla del 30-dic-2026).
+Formato: leer `~/.claude/output-styles/z4-formato.md` al retomar o tras compactar. Última lista: [10]; la siguiente es [11]. Última letra de bloque: V; el siguiente bloque es W y las letras ya no vuelven a A en este chat (regla del 30-dic-2026).
 Detalle anterior: `pendientes-avisos-de-solid-security-telegram-parches-con.md`. Carpeta de trabajo: `~/work/agent-hz498/20261230-0335-cornersalud-parche/` (salidas `.raw`, certificados, borradores de Drive).
 
 ## Objetivo
@@ -29,18 +29,10 @@ Detalle anterior: `pendientes-avisos-de-solid-security-telegram-parches-con.md`.
 
 Regla del global (30-dic): antes de pedirle algo a Carlos, buscar cómo hacerlo yo. Cerrar una imagen pública de Drive: `~/claude-config/scripts/z4-drive-cerrar.py <ID>`.
 
-## Respuestas de Carlos del 30-dic, ~16:20 (leídas como respuesta a la lista [5], de 5 puntos; dicho a Carlos)
-- 1 «ok»: ampliar `z4-hook-fichas`: hecho (bf1e30b), falta instalar.
-- 2: sin compra de prueba; revisar yo con Chromium. **Hecho a las 16:31**: una página de cada tipo y el recorrido hasta la pantalla de pago (4 métodos, 50 €), sin enviar; añadido en el historial de Corner Salud; `revision-chromium-*.raw`, `revision-compra-*.raw`, `capturas/`.
-- 3: PR «cuando pueda»: no volver a preguntar la hora; tener el plan listo.
-- 4: OK al plan de Agentes IA, con duda de si separar el historial general del de Zerebro. Opinión dada (lista [7], bloque H): separar hacia delante, por tema y no por autor, sin mover lo de 2026; datos: 108 entradas, 295.000 caracteres: Zerebro 27 %, Zentralita 23 %, vigías 19 %, accesos 7 %, otros 22 %. Espera su decisión; crear documentos, con título, sitio y enlace desde el Índice.
-- 5: sigue en Fable; recomendado volver a Opus.
-
-## 30-dic, ~17:00: Carlos: «si es buena idea debes ponerla en el protocolo/skill para la próxima vez, esto siempre debes pensarlo, si no lo has hecho dímelo y lo ponemos con hook» y «1. OK»
-- **Agentes IA: OK a separar por tema y solo lo nuevo** (2026 no se mueve). Falta su OK a título, sitio y enlace de cada documento (lista [8]).
-- Hecho: `scripts/z4-web-revisa.py` (una página por tipo, 404 y compra sin enviar pedido; probado en local y en Corner Salud) y aviso de no-200 en `z4-web-paginas.py` (493242f). Hooks `z4-hook-mejora` (cierre con «Qué falta» sin «Para la próxima vez: …») y ampliación de `z4-hook-fichas` (bf1e30b), 22 de 22 casos, **sin instalar**.
-- **Corner Salud: /politica-de-privacidad/ da 404** (pie, menú, portada; existía el 7-may-2025). Error mío por no contarlo (`errores.md`, cerrado); anotado en el historial (sugerencia, 17:07). Mirar con wp-cli en cuanto haya firma `web-sg-todas`; no crear ni cambiar nada sin Carlos.
-- Tras instalar los hooks: probarlos en un chat nuevo, fila en Agentes IA → Scripts y cerrar en `errores.md` la fila «preguntar sin buscar antes».
+## Decisiones de Carlos del 30-dic, 16:20-17:00
+- Sin compra de prueba; reviso yo con Chromium. PR «cuando pueda»: no volver a preguntar la hora, tener el plan listo.
+- **Agentes IA: OK a separar por tema y solo lo nuevo** (2026 no se mueve).
+- «Si es buena idea debes ponerla en el protocolo/skill para la próxima vez… lo ponemos con hook»: hooks hechos (bf1e30b), `z4-web-revisa.py` (493242f).
 
 ## 30-dic, desde las 17:10: «Toma las decisiones tú con vía libre reglas z4» (lista [8]) y dos firmas
 - **Solid a tech@:** solo lectura en 15 cuentas de SiteGround y z4studios.com (`solid-sg-*.raw`). Ya avisan a tech@: Corner Salud, El Cerebro, SWA, Viraliza, Alavela, Arabar y Cubicaje. **Decoflor: añadido tech@ (17:16)**, comprobado (el cron de WordPress de esa web sigue parado desde abr-2025, pero Solid escanea y envía); antes `[2,91]`, copia en el hosting `~/z4-copias/20261230-solid-avisos/antes.json`. **Sin usuario tech@, sin tocar:** NoroesteSalud, Prof. Farmacéuticos, Don Copión y Af Naturdevise (van a info@z4studios.com), Muriblat (tech.team@) y z4studios.com (carlos@ y nuria@). Un usuario sin permisos no sirve: el validador de Solid lo quita. Holaducha solo admite `web-holaducha`.
@@ -49,9 +41,15 @@ Regla del global (30-dic): antes de pedirle algo a Carlos, buscar cómo hacerlo 
 - `z4-web-intrusion-mira.sh` hecho y probado; líneas en las skills `z4-mantenimiento-web` y `z4-incidente`; sugerencias en los dos protocolos. Documentos de Agentes IA: los cuatro títulos valen; cada uno se crea con su primera entrada, enlazado desde Agentes IA.
 - «error de correo» que guarda Solid: es antiguo, no indica fallo actual (mirar `wpmailsmtp_debug_events`).
 
-## Siguiente paso
-1. Cuando Carlos instale los hooks: probarlos en un chat nuevo, fila en Agentes IA → Scripts y cerrar «preguntar sin buscar antes» en `errores.md`.
-2. Plan de PR con órdenes. 3. Resto de plugins graves de Corner Salud antes del 6-ene. 4. Respuesta de Nuria (tema 1554). 5. Investigación de mantenimientos (decir antes modelo y coste).
+## 30-dic, 17:36-17:45: respuestas a la lista [9]
+- 1 «a, OK»: administrador `z4studios_tech` (tech@) creado en Af Naturdevise, Don Copión, Muriblat, NoroesteSalud, Prof. Farmacéuticos y z4studios.com, y en los avisos de Solid.
+- 2 «Pregunta a Nuria y que ella decida»: enviado a las 17:41, tema 1584 (mensaje 1586), ficha `/srv/z4-bandeja/20261230-1741-cornersalud-politica-privacidad.md`. Si dice sí: `wp post update 3467 --post_status=publish`, vaciar caché, comprobar 200 y ficha.
+- 3 «Esa web no se usa»: Prof. Farmacéuticos, a la lista de estáticas (`prioridades.md`, 13); el formulario no se arregla.
+- 4 «Quita a alejandro@, berta@, salvatore@, alain@, jmb@, daniel@… El resto déjalas o si dudas pregunta»: 16 cuentas en 9 webs, sin rol, contraseña aleatoria y sin sesiones (`adm-aplica.php`, `adm-aplica-*.raw`). Detalle y deshacer: [Historial de SiteGround, 30 dic](https://docs.google.com/document/d/17m6if4ig2iqf9c7M8gk8w6tXaq5hDlu8BRfV4TiwcTI/edit). Duda preguntada: berta@ y daniel@ de z4studios.es, y daniel@ autor en Corner Salud y editor en z4studios.com.
+- 5: hooks instalados (17:35) y probados en chats nuevos (17:41): los dos saltan.
 
-## Espera a Carlos (lista [9])
-Publicar la privacidad de Corner Salud; instalar los hooks; qué hacer con el formulario de Profesionales Farmacéuticos; adónde llega info@z4studios.com y tech.team@; administradores antiguos en las webs.
+## Siguiente paso
+1. Respuesta de Nuria (temas 1554 y 1584). 2. Fila de los hooks en Agentes IA → Scripts. 3. Una línea con enlace en el historial de cada web tocada (cuentas y tech@). 4. Plan de PR con órdenes. 5. Plugins graves de Corner Salud antes del 6-ene. 6. Investigación de mantenimientos (decir antes modelo y coste).
+
+## Espera a Carlos (lista [10])
+Las cuentas dudosas del punto 4, quién es jmb (sesión del 27-jul-2026 en NoroesteSalud) y el modelo de la investigación.
