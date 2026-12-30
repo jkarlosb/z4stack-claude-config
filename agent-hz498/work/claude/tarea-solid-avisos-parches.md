@@ -19,7 +19,7 @@ Detalle anterior: `pendientes-avisos-de-solid-security-telegram-parches-con.md`.
 - Vigía instalado a las 04:06 (`claude-config/agent-hz498/scripts/z4-solid-vigia` + `.service` + `.timer`; cada hora, minuto 43; ajustes en `~/.config/z4-solid/`); resumen por web desde las 13:44 (commit 0e271d4).
 - Corner Salud: revisada de madrugada; `Search-Replace-DB` cerrada a las 14:31 en cornersalud.com y staging2 (deshacer: `cp -p .htaccess.z4-antes-20261230 .htaccess`); Essential Addons de 6.6.2 a 6.8.15 a las 14:34. Copia en el hosting: `~/z4-copias/20261230-essential-addons/` (**borrar hacia el 30-ene-2027**). «ANTES DE ACTUALIZAR» pide una compra real y GTM/GA4 (G-C44WRPKJCY, GTM-TXKQ3FT): la compra no se ha hecho.
 - 09:35: consulta a Nuria y Aida (tema 1554, ficha `/srv/z4-bandeja/20261230-0408-sinmant-fallos-seguridad.md`, dueña esta sesión: **no cerrar este chat**).
-- Skill `z4-avisos` y `telegram.md`: fila y línea del vigía, escritas con OK.
+- Skill `z4-avisos` y `telegram.md`: hechos.
 
 ## Hecho el 30-dic por la tarde
 - **Regla de mantenimientos:** escrita como añadido (15:30) en la entrada del vigía de [Agentes IA](https://docs.google.com/document/d/1ZICqQ_DnyNSl8lPTvXpEElSV5Y6vWB9pK7h9sBOA6z4/edit?tab=t.0#heading=h.60738ma6ly60) y enviada a Nuria en el tema «Webs sin mantenimiento · fallos de seguridad [id: 1554]» (15:31, mensaje 1581; Aida, de vacaciones hasta el 7-ene, sin mención). **No escrita en los protocolos de mantenimiento:** el general es de Maka (externo) y no puedo ver quién lee el de z4stack; pide OK de Carlos.
@@ -52,7 +52,7 @@ Cerrar una imagen pública de Drive: `~/claude-config/scripts/z4-drive-cerrar.py
 - **Vigía `z4-wp-version-vigia`** (lunes 09:26). Su primer aviso (19:28) fue falso en Holaducha y El Correo del Orinoco (caché): tienen 6.9.12 y 6.7.12. Corregido a las 20:41 (script, General y Drive). Sin parche solo ISSA (6.7.3, sin mantenimiento).
 - **Lista [12] (20:3x): 1 y 2 firmas, 3 «a», 4 «OK».** Maka, sin rol en z4studios.com (20:36). Fila en `z4-avisos`. Holaducha no necesitaba actualizarse. Alta en el Orinoco: **sin empezar**, porque la pregunta partía del dato falso.
 - **Lista [13] (21:33): «1. OK, a» y «2. a».** Holaducha **hecha** (21:35-21:37): tareas en marcha, alain@ (7) y alejandro@ (6) sin rol, `wp-config-backup.php` fuera de lo público. Detalle y deshacer: su ficha. **Falta la entrada en Drive** (`d-hola.md`): «Permission denied» por sugerencias sin aceptar; insistir a Carlos en cada respuesta.
-- **El Correo del Orinoco (`pr-elcorreodelorinoco-hz442`), alta preparada y sin hacer:** `orinoco-alta/` y `orinoco-pegar.txt` (probados en local), llave y alias en `~/.ssh`. Ficha creada. Después del alta: `z4-alta-logs.sh`, restos de Yago y Maka, Z4 Servers, tabla de `work/CLAUDE.md` y HZ442.
+- **El Correo del Orinoco (`pr-elcorreodelorinoco-hz442`), alta preparada y sin hacer:** `orinoco-alta/` (probado en local; copia para el `scp` en `/var/tmp/z4-orinoco-alta.tgz`), llave y alias en `~/.ssh`. Ficha creada. Después del alta: `z4-alta-logs.sh`, restos de Yago y Maka, Z4 Servers, tabla de `work/CLAUDE.md` y HZ442.
 - Mantenimiento: en marcha la opción (a), prueba de tres meses; hay que medir las horas; las frecuencias las fija Carlos después. Síntesis: `informe-mantenimiento.md`.
 - Seis errores míos en `errores.md`.
 
