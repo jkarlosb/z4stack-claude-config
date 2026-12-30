@@ -1,7 +1,7 @@
 # Tarea: un protocolo de migraciones que se entienda y se siga
-Chat: «Protocolo de migraciones - Diseño», https://claude.ai/code/session_01RiKWLo3kBZa3b7zaSXGwBA, `claude --resume 954dead2-015d-4883-a456-3f3241df2cd1` (abierto el 30-dic-2026, 03:00). Tarea creada el 29-dic-2026, 21:30, desde «SiteGround Cloud 1 y 2 - Consolidar en un solo servidor · b7894b34» (https://claude.ai/code/session_01RiKWLo3Bhc24RzhDEugexb, `claude --resume b7894b34-f45c-54e1-8360-a54d11b91ebf`).
+Chat: «Protocolo de migraciones - Diseño», https://claude.ai/code/session_01RiKWLo3kBZa3b7zaSXGwBA, `claude --resume 954dead2-015d-4883-a456-3f3241df2cd1` (abierto el 30-dic-2026, 03:00). Tarea creada el 29-dic desde «SiteGround Cloud 1 y 2 - Consolidar en un solo servidor · b7894b34» (https://claude.ai/code/session_01RiKWLo3Bhc24RzhDEugexb, `claude --resume b7894b34-f45c-54e1-8360-a54d11b91ebf`).
 Protocolo actual: [Migraciones web](https://docs.google.com/document/d/1nTrFYUfn0PGmAVBxnqNR_J7pSmQ5MigSsD1-cvWYsRk/edit). Skill: `z4-migracion-web` (SKILL.md y siteground.md). Último «Qué necesito de ti»: [4], sin contestar.
-Formato: leer `~/.claude/output-styles/z4-formato.md` al empezar y tras compactar.
+Formato: leer `~/.claude/output-styles/z4-formato.md` al empezar y tras compactar. Regla nueva (global, D): «Ahorrarle tiempo a Carlos».
 
 ## Objetivo
 Que quien migre una web (Claude, Aida, Nuria, Maka) encuentre desde el Índice General UN protocolo, sepa qué camino es el suyo y lo siga de principio a fin sin elegir entre notas de distintas épocas.
@@ -36,7 +36,7 @@ Que quien migre una web (Claude, Aida, Nuria, Maka) encuentre desde el Índice G
 - 9. «OK sí»: guion de copia tras el corte de equipate77, con muriblat de primera prueba.
 
 ## Fase 2, hecho (30-dic-2026, 03:36-03:44)
-- **Creado: [Protocolo de migración de webs](https://docs.google.com/document/d/1Bo5gOtsx87HFUmUby-6q_NipNL1-WpW4rGPE-AXEZa8/edit)** (Mi unidad de agent-claudina@; carlos.b@ editor, nuria.d@ y aida.s@ comentadoras; «No validado Z4»). Apartados 0-2, camino 1 entero, fichas F1-F10; caminos 3-5 con lo que ya existe y qué cambia; **camino 2 en redacción**. Fuente y comprobadores en `~/work/agent-hz498/20261229-protocolo-migraciones/` (`protocolo.md`, `a-html.py`, `revisa-doc.py`, `parrafos.py`, `anclas.json`).
+- **Creado: [Protocolo de migración de webs](https://docs.google.com/document/d/1Bo5gOtsx87HFUmUby-6q_NipNL1-WpW4rGPE-AXEZa8/edit)** (Mi unidad de agent-claudina@; carlos.b@ editor, nuria.d@ y aida.s@ comentadoras; «No validado Z4»). Apartados 0-2, camino 1 entero, fichas F1-F10; caminos 3-5 con lo que ya existe y qué cambia; **camino 2 en redacción**. En `~/work/agent-hz498/20261229-protocolo-migraciones/` (`protocolo.md`, `a-html.py`, `revisa-doc.py`, `parrafos.py`, `anclas.json`).
 - **Cambia respecto a la propuesta aprobada (decírselo a Carlos):** el orden 2.1→2.4 perdía las protecciones al poner el wp-config.php copiado; ahora se prepara aparte con ellas y se pone de una vez después de la base de datos (el 2.5 se funde en el 2.4). Nuevo 1.5 (certificado antes) y 4.4/4.5, sin ensayar.
 - Como sugerencia y comprobado: dos líneas y un cambio de texto en el Índice General; cuatro avisos en Migraciones web (inicio y tres apartados); contraseñas sustituidas por «CONTRASEÑA» en EMAILS (12, imapsync) y Migraciones web (3, dinahosting). Siguen en el texto hasta que Carlos acepte, y después en el historial de versiones.
 
