@@ -1,7 +1,7 @@
 # Tarea: avisos de Solid Security - vigía, parches de lo grave y regla de mantenimientos
 
 Chat: «Avisos Solid - Correos de software vulnerable y parches · 026a0a77», https://claude.ai/code/session_01RiKWLo3v6x4cg7QkfVS3j4, `claude --resume 026a0a77-26b1-5a9d-8b99-ac80333e6a2a`. Abierto el 30-dic-2026, 03:10.
-Formato: leer `~/.claude/output-styles/z4-formato.md` al retomar o tras compactar. Última lista: [4]; la siguiente es [5].
+Formato: leer `~/.claude/output-styles/z4-formato.md` al retomar o tras compactar. Última lista: [6]; la siguiente es [7].
 Detalle anterior: `pendientes-avisos-de-solid-security-telegram-parches-con.md`. Carpeta de trabajo: `~/work/agent-hz498/20261230-0335-cornersalud-parche/` (salidas `.raw`, certificados, borradores de Drive).
 
 ## Objetivo
@@ -23,26 +23,31 @@ Detalle anterior: `pendientes-avisos-de-solid-security-telegram-parches-con.md`.
 
 Anteriores (30-dic, de madrugada): vigía «que no sea pesado… lo vayas optimizando con el rodaje sin darme más trabajo»; vía libre para dejarlo funcionando; consulta a Nuria y Aida.
 
-## Hecho
-- De madrugada: los avisos llegan (13 webs). Corner Salud revisada en solo lectura: **sin señales de intrusión** (no cubre antes del 5-dic ni plugins de pago). Versiones: Essential Addons 6.6.2 (→ 6.8.15), Elementor 4.2.4, Elementor Pro 3.34.0, WooCommerce 10.7.1; WordPress 6.9.12. «ANTES DE ACTUALIZAR» de Corner Salud: es tienda; probar una compra (transferencia, Bizum, PayPal, tarjeta) y GTM/GA4 (G-C44WRPKJCY, GTM-TXKQ3FT) antes y después; ojo con «Ultimate Addons para Elementor» y la página 404.
-- 04:06: **vigía instalado** (`claude-config/agent-hz498/scripts/z4-solid-vigia` + `.service` + `.timer`; cada hora, minuto 43; ajustes en `~/.config/z4-solid/`). 13:44: **resumen por web** (lo pidió Carlos por Telegram; commit 0e271d4). Documentado en [Agentes IA → Historial general](https://docs.google.com/document/d/1ZICqQ_DnyNSl8lPTvXpEElSV5Y6vWB9pK7h9sBOA6z4/edit?tab=t.0#heading=h.60738ma6ly60) (sugerencia, con añadido de las 13:44).
-- 09:35: consulta a Nuria y Aida enviada (tema «Webs sin mantenimiento · fallos de seguridad [id: 1554]», ficha `/srv/z4-bandeja/20261230-0408-sinmant-fallos-seguridad.md`, dueña esta sesión). Sin respuesta a las 13:43.
-- **14:31: `Search-Replace-DB` cerrada en cornersalud.com y staging2** (`Require all denied` en su `.htaccess`; copia del anterior al lado, `.htaccess.z4-antes-20261230`). Comprobado contra el origen con `z4-url-publica.sh`: carpeta, `index.php`, `srdb.cli.php` y `README.md` dan 403; la portada, 200. Deshacer: `cp -p .htaccess.z4-antes-20261230 .htaccess` en cada carpeta. Salidas: `srdb-2/3/4-*.raw`.
-- **14:34: Essential Addons actualizado en Corner Salud, de 6.6.2 a 6.8.15** (solo ese plugin; `verify-checksums` correcto). Copia antes en el hosting, fuera de la web: `~/z4-copias/20261230-essential-addons/` (tar de la carpeta del plugin 6.6.2, 5 MB, y tabla de opciones, 2 MB; **borrar hacia el 30-ene-2027**). Vuelta atrás: borrar la carpeta del plugin y descomprimir ese tar en `wp-content/plugins/`. Antes y después medidos desde fuera (portada, carrito, pago vacío, 404; el producto, solo después): mismos códigos y tamaños, GTM presente, 0 errores fatales de PHP. Los widgets del plugin solo están en 3 plantillas heredadas (`pagina-agencia`, `z4-agencia-template`, `template-agencias`) y en revisiones: carrito y pago no los usan. **No cubre: una compra real ni mirar las páginas con ojos.** Salidas: `parche-1…5-*.raw`.
-- Errores apuntados en `errores.md`: el del `stat` (medida aprobada, sin hacer). Falta apuntar el de preguntar por yesosrubio.myz4.com sin mirar su ficha.
+## Hecho (30-dic, hasta las 14:35; detalle en el historial de Corner Salud y en Agentes IA)
+- Vigía instalado a las 04:06 (`claude-config/agent-hz498/scripts/z4-solid-vigia` + `.service` + `.timer`; cada hora, minuto 43; ajustes en `~/.config/z4-solid/`); resumen por web desde las 13:44 (commit 0e271d4).
+- Corner Salud: revisada de madrugada; `Search-Replace-DB` cerrada a las 14:31 en cornersalud.com y staging2 (deshacer: `cp -p .htaccess.z4-antes-20261230 .htaccess`); Essential Addons de 6.6.2 a 6.8.15 a las 14:34. Copia en el hosting: `~/z4-copias/20261230-essential-addons/` (**borrar hacia el 30-ene-2027**). «ANTES DE ACTUALIZAR» pide una compra real y GTM/GA4 (G-C44WRPKJCY, GTM-TXKQ3FT): la compra no se ha hecho.
+- 09:35: consulta a Nuria y Aida (tema 1554, ficha `/srv/z4-bandeja/20261230-0408-sinmant-fallos-seguridad.md`, dueña esta sesión: **no cerrar este chat**).
+- Skill `z4-avisos` y `telegram.md`: fila y línea del vigía, escritas con OK.
+
+## Hecho el 30-dic por la tarde (15:20-15:40)
+- **Historial de Corner Salud en Drive** (sugerencia, comprobada con outline): [entrada del 30 dic](https://docs.google.com/document/d/1Nbblg1buw6fbs2vwQQaQq10bfSStGzyFDeP20XPy0KI/edit?tab=t.0#heading=h.kbhq97gxboin). Borrador y lote: `entrada-cornersalud-historial.md`, `args-cornersalud.json`.
+- **Error mío (en `errores.md`, abierto):** de madrugada no valoré que `wp-config.php` y `.htaccess` salían modificados a las 02:45. Comprobado a las 15:25 en solo lectura (`intrusion-6/7/8-*.raw`): se reescriben a la vez y con el mismo tamaño (02:45 y 14:46), a las 02:45 solo hubo wp-cron y portada, `.htaccess` con bloques conocidos, `php.ini` inocuo. Conclusión «sin señales» se mantiene; **no se ha abierto `wp-config.php`** (pide OK de Carlos). Hay un `wp-config-backup.php` de 2023 en la raíz. Medida propuesta: script `z4-web-intrusion-mira`.
+- **Freno en `z4-url-publica.sh`** (commit af4413b, sin subir aún si `sync.sh` no lo dice): sin `--stat-hecho` no pide scripts, carpetas ni rutas sin extensión; la portada y los ficheros descargables, sí. 25 casos con curl simulado. Error del `stat` cerrado.
+- **Regla de mantenimientos:** escrita como añadido (15:30) en la entrada del vigía de [Agentes IA](https://docs.google.com/document/d/1ZICqQ_DnyNSl8lPTvXpEElSV5Y6vWB9pK7h9sBOA6z4/edit?tab=t.0#heading=h.60738ma6ly60) y enviada a Nuria en el tema «Webs sin mantenimiento · fallos de seguridad [id: 1554]» (15:31, mensaje 1581; Aida, de vacaciones hasta el 7-ene, sin mención). **No escrita en los protocolos de mantenimiento:** el general es de Maka (externo) y no puedo ver quién lee el de z4stack; pide OK de Carlos.
+- **Punto 7, preparado:** Solid avisa a usuarios de WordPress, no a correos sueltos; en Corner Salud el destinatario es el usuario 1, con correo tech@. Script de solo lectura `solid-mira.sh` (carpeta de trabajo), probado en real en Corner Salud. z4studios.com tiene Solid (ficha). Faltan firmas: `web-sg-todas` y `web-z4studios`. **Ojo: `~/.ssh/z4-siteground-ca-cert.pub` es de otra sesión (equipate77, vale hasta el 31-dic): no pisarlo; el certificado va en la carpeta de trabajo con su `ssh_config`.** No toca clubagencias ni equipate77 (su migración).
+- **PR, preparado a medias:** leída la [ficha de mantenimiento](https://docs.google.com/document/d/1a3Rqp44obFhFRw1PsjxYMiWDIlBhctUtidgDpwk1Sm4/edit#heading=h.xsbmo9n6x1r8): Essential Addons no se actualiza solo; «primero probar, y solo si falla rehacer el hardcodeo» (pestañas de Club Agencias); el código está en EC parte 2, que la cuenta de servicio no puede leer (403). Alternativa sin el documento: sacar el parche comparando la carpeta del plugin en producción con la 6.8.9 original antes de actualizar.
 
 ## Siguiente paso exacto (en orden)
-1. Parche de Corner Salud: HECHO (arriba). Queda que alguien pruebe una compra real (preguntado a Carlos; proponer a Aida) y el resto de fallos graves de esa web (Advanced Ads, Elementor Pro, WooCommerce, WP Activity Log, WP Rocket: sin 🔴, nivel 2 de la regla).
-2. Punto 6: escribir la fila en la skill `z4-avisos` y la línea en `telegram.md` (OK dado).
-3. Punto 1: freno en `z4-url-publica.sh` (skill `z4-probar-scripts`; mirar quién lo llama antes de cambiar su interfaz) y cerrar el error en `errores.md`.
-4. Punto 5: en `~/.config/z4-solid/webs.txt` las dos internas ya están bien; registrar el error de la ficha.
-5. Documentar en el historial de Corner Salud (revisión, cierre de la carpeta y parche), como sugerencia; avisar al equipo si procede.
-6. Opinión sobre cómo dividir Agentes IA (leer su esquema de H1/H2 con `docs_index.py outline`, sin leerlo entero) y proponer a Carlos la estructura; crear documentos nuevos necesita su OK.
-7. Punto 8: escribir la regla como sugerencia en el protocolo de mantenimiento («mantenimiento rápido») y decirla a Aida y Nuria.
-8. Punto 7: cambiar el correo de avisos de Solid a tech@ en las webs que no avisan (pedir a Carlos las firmas; z4studios.com con `agent-web`).
-9. PR esta noche: pedir la hora.
-10. Después: la investigación sobre cómo mantener webs.
+1. Con las firmas de Carlos: ronda de solo lectura con `solid-mira.sh` en todas las webs de SiteGround y en z4studios.com; cambiar solo el caso simple (usuario tech@ existe y no es destinatario, o resumen apagado), con antes y después por web; lo demás, a Carlos con opciones.
+2. PR esta noche, cuando diga la hora: plan con órdenes exactas para que las pegue él dentro del servidor (copia de la carpeta del plugin, parche sacado por comparación, actualizar a 6.8.15, pruebas de Club Agencias, portada, noticia y AMP, vuelta atrás).
+3. Con su OK: regla en el protocolo de mantenimiento; script `z4-web-intrusion-mira`; contar patrones en `wp-config.php` de Corner Salud sin mostrar líneas (pide firma nueva).
+4. Corner Salud: compra de prueba (Nuria o yo con OK; Aida está de vacaciones), resto de plugins graves en una semana, `wp-config-backup.php`, borrar la carpeta Search-Replace-DB.
+5. Respuesta de Nuria en el tema 1554: pasársela a Carlos.
+6. Plan de Agentes IA (documento «Vigías y avisos de Claudina» y archivo anual): espera su OK.
+7. Después: investigación sobre cómo mantener webs (decir antes modelo, agentes y coste).
 
-## Espera a Carlos
-- Quién prueba una compra real en Corner Salud tras el parche.
-- Hora de PR esta noche.
+Regla nueva del global (30-dic-2026, sección D, «Ahorrarle tiempo a Carlos, no al revés»; avisó el chat «Mapa Z4 con Claude»): antes de pedirle que haga algo, buscar cómo hacerlo yo; si falta un medio, proponerle ese medio con su coste, no la tarea. Aplicarla en el punto 7 (firmas) y en la compra de prueba. Cerrar una imagen pública de Drive: `~/claude-config/scripts/z4-drive-cerrar.py <ID>`, no la papelera.
+
+## Espera a Carlos (lista [6])
+- Firmas `web-sg-todas` y `web-z4studios` (punto 7). Hora de PR. Quién hace la compra de prueba.
+- OK: script de revisión de intrusiones; mirar `wp-config.php` por recuentos; dónde va la regla en los protocolos; ampliar `z4-hook-fichas`; plan de Agentes IA; volver a Opus.
