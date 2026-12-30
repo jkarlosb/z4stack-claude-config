@@ -354,10 +354,6 @@ Por qué juntos: todo son ficheros de `~/work` y `claude-config`.
   - Objetivo: un documento para compartir y la regla en un sitio que se aplique siempre sin alargar el global.
   - Puntero: pendientes-formato-de-las-respuestas.md → «Formato de las respuestas: documento para compartir con cualquier IA y sacarlo del global».
 
-- **Imágenes nuestras que siguen abiertas en internet desde la papelera de agent-claudina@** (30-dic; puesto elegido por Claude; Carlos: «no es importante»).
-  - Problema: para poner una imagen en un Doc hay que hacerla pública un momento; mandarla después a la papelera no la cierra. Hay 44 ficheros así, algunos con paneles y reglas de firewall.
-  - Objetivo: que Claude cierre esos enlaces solo, sin que Carlos vacíe la papelera, y cambiar el paso en la skill `z4-google-docs` para que no vuelva a pasar (propuesta en `pendientes-mapa-z4-con-claude.md`, espera OK).
-  - Puntero: pendientes-mapa-z4-con-claude.md → «Mapa de Z4 con Claude…», último punto (el mapa en sí, entregado el 30-dic).
 
 ## 17. Agente comercial: que aprenda de nuestras respuestas y aconseje (Carlos, 20-dic: «posición baja»; no es urgente)
 - Problema: Claude propone respuestas a clientes solo a veces y no aprende de lo que al final se envía.
