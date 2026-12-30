@@ -49,4 +49,4 @@ Cloud 2 (`c1102582.sgvps.net`, 34.175.84.82) vacío y cancelado **antes del cobr
 muriblat (buzones: preguntar antes a Carlos), clubagencias (avisar antes a Pedro y Lucas; cambio a mano en Essential Addons), Yesos y cubicaje; cancelar el Cloud 2 con OK aparte.
 
 ## Espera a Carlos
-- Lista [38], última letra de bloque K: **equipate77 YA está en el Cloud 1 (30-dic, 16:57; parada ~1,5 min)**. Falta certificado, correo, pruebas y registro: final de `plan-corte-equipate77.md`. Al acabar, SendMessage a 954dead2.
+- Lista [39], última letra de bloque L: **equipate77 en el Cloud 1 (30-dic, 16:57); certificado, SSL strict y DNS del correo, hechos (17:12)**. Falta: clave de no-reply@, reenvío de pedidos@, Nuria y registro en Drive hoy: `plan-corte-equipate77.md`.
