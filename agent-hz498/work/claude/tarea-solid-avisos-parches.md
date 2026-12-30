@@ -1,7 +1,7 @@
 # Tarea: avisos de Solid Security - vigía, parches de lo grave y regla de mantenimientos
 
 Chat: «Avisos Solid - Correos de software vulnerable y parches · 026a0a77», https://claude.ai/code/session_01RiKWLo3v6x4cg7QkfVS3j4, `claude --resume 026a0a77-26b1-5a9d-8b99-ac80333e6a2a`. Abierto el 30-dic-2026, 03:10.
-Formato: leer `~/.claude/output-styles/z4-formato.md` al retomar o tras compactar. Última lista: [10]; la siguiente es [11]. Última letra de bloque: X; el siguiente bloque es Y y las letras ya no vuelven a A en este chat (regla del 30-dic-2026).
+Formato: leer `~/.claude/output-styles/z4-formato.md` al retomar o tras compactar. Última lista: [11]; la siguiente es [12]. Última letra de bloque: AB; el siguiente bloque es AC y las letras ya no vuelven a A en este chat (regla del 30-dic-2026).
 Detalle anterior: `pendientes-avisos-de-solid-security-telegram-parches-con.md`. Carpeta de trabajo: `~/work/agent-hz498/20261230-0335-cornersalud-parche/` (salidas `.raw`, certificados, borradores de Drive).
 
 ## Objetivo
@@ -49,8 +49,15 @@ Regla del global (30-dic): antes de pedirle algo a Carlos, buscar cómo hacerlo 
 - Don Copión, visto de paso (para su próximo mantenimiento): `php_errorlog` de 371 MB (no se descarga desde fuera, 403) y WP-CLI con plugins da error fatal de WooCommerce (`AbstractSchema.php:98`; ya pasaba el 17 y 19-dic). La web carga.
 - 5: hooks instalados (17:35) y probados en chats nuevos (17:41): los dos saltan.
 
-## Siguiente paso
-1. Respuesta de Nuria (temas 1554 y 1584). 2. Hooks: apuntados en Agentes IA (17:43). 3. Una línea con enlace en el historial de cada web tocada (cuentas y tech@). 4. Plan de PR con órdenes. 5. Plugins graves de Corner Salud antes del 6-ene. 6. Investigación de mantenimientos (decir antes modelo y coste).
+## 30-dic, 18:06-18:25: respuestas a la lista [10]
+- 1 «Sí»: Berta y Daniel retirados (18:13) en Af Naturdevise, Decoflor, NoroesteSalud, Viraliza, Corner Salud y staging2. **Falta z4studios.com** (usuario 13 «Maka», editor + um_admin-members): necesita firma `web-z4studios`.
+- 2 «No es nada normal!»: jmb@ entró por el botón de SiteGround (`wp_auto_login`), IP búlgara, con una sesión de consola nuestra a la vez (12:37-13:10) que liberó disco. Deducido: Z4 o soporte de SiteGround; falta que Carlos lo confirme.
+- **URGENTE, espera OK:** NoroesteSalud (6.9) y staging2.cornersalud.com (6.9.4) sin parche de wp2shell (CVE-2026-63030): pasar a 6.9.12 con copia. Sin señales de intrusión (`w2s-*.raw`). NoroesteSalud tiene caché de objetos, que según Rapid7 lo frena.
+- wp-cron parado: NoroesteSalud (mar-2025) y Decoflor (abr-2025). Error en cada página del escritorio de NoroesteSalud: `z4studios-theme/functions.php:434`, `Advanced_Ads_Admin::get_instance()`.
+- 3 «OK»: investigación hecha (tres agentes); síntesis en `informe-mantenimiento.md` de la carpeta de trabajo.
 
-## Espera a Carlos (lista [10])
-Las cuentas dudosas del punto 4, quién es jmb (sesión del 27-jul-2026 en NoroesteSalud) y el modelo de la investigación.
+## Siguiente paso
+1. Con OK: actualizar esas dos webs. 2. Nuria (temas 1554 y 1584). 3. Una línea con enlace en el historial de cada web tocada. 4. Plan de PR con órdenes. 5. Plugins graves de Corner Salud antes del 6-ene. 6. Regla de mantenimientos según lo que decida Carlos.
+
+## Espera a Carlos (lista [11])
+OK a actualizar, quién entró el 27-jul, firma de z4studios.com, arreglos de NoroesteSalud y Decoflor, forma de mantener.
