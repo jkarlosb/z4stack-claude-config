@@ -1,6 +1,6 @@
 # Tarea: Zecretario (asistente privado de Carlos) y Asana
 Chat: «Agentes IA arquitectura - visión global y Asana · 0c57475d» — https://claude.ai/code/session_01RiKWLnM3DgW6LHZDNtpTVf — `claude --resume 0c57475d-1ace-530b-a860-0c3bab1e7d25`
-Formato: leer ~/.claude/output-styles/z4-formato.md al retomar o tras compactar.
+Formato: leer ~/.claude/output-styles/z4-formato.md al retomar o tras compactar. Última lista: [7]; última letra de bloque: B (30-dic; desde ahí, letras corridas: la siguiente es C).
 Regla nueva (30-dic, global D): «Ahorrarle tiempo a Carlos, no al revés»: antes de pedirle algo, buscar cómo hacerlo yo; si falta un medio, proponer el medio con su coste. Imágenes en Docs: la papelera no cierra el enlace público; se cierra con `~/claude-config/scripts/z4-drive-cerrar.py <ID>`. Las 8 imágenes de este chat (5 del 21-dic y 3 del 27-dic: `1oSuUhX6_BRsellABBBI1FDkZ149F4jGw`, `16nK4ZR5CQWq0o_4AXJJkKNoK20jUCKcd`, `1g6Y8wae6_xqh36ybpDybIDWZNW0XY2VV`) se compartieron con enlace y solo se mandaron a la papelera: comprobar si siguen abiertas (puede que ya estén entre los 44 del 30-dic).
 Pendientes: `.claude/pendientes-zecretario-asana-y-vision-global-de-los.md` (desde el 29-dic, partido de `pendientes.md`). Documento: [Zecretario (agente IA)](https://docs.google.com/document/d/1eeXG4igTjcc70XKPacF1N19xY9hIVoeasOxld8hNUQQ/edit) (comentador: todo como sugerencia).
 
