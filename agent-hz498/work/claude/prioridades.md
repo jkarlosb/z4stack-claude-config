@@ -101,7 +101,7 @@ Por qué juntos: es el mismo riesgo (si cae el servidor de Claude, se pierde tod
 - Puntero: pendientes-zecretario-asana-y-vision-global-de-los.md → «Zecretario, Asana y visión global de los agentes».
 
 ## Con fecha (lo llevan sus sesiones; puestos confirmados por Carlos el 20-dic)
-### 6. Alavela, subsanación para red.es: la entrega es el martes 22-dic
+### 6. Alavela, subsanación para red.es: ENTREGADA el 21-dic (Nuria, 28-dic, tema 1454); espera a red.es
 - Problema: red.es pide el Excel de accesibilidad con resultados reales. El Excel está terminado y Nuria lo sabe (lunes 21-dic, 13:51, mensaje 954).
 - Objetivo: que Nuria lo entregue como tarde el martes 22 y lo confirme.
 - La lleva `tg-alavelayachting-accesibilidad-20261217-1803`. Puntero: pendientes-alavelayachting-com.md → «alavelayachting.com: subsanación de accesibilidad para red.es».
@@ -138,12 +138,16 @@ Por qué juntos: Z4 Servers es la lista de webs que hay que recorrer.
   - Puntero: pendientes-caida-del-cloud-1-de-siteground-del-21-dic.md → «Caída del Cloud 1 de SiteGround del 21-dic (16:56-17:24)…».
 - **Caída del Cloud 1 de SiteGround del 24-dic (01:55-02:36)** (tarea cerrada el 24-dic) (punto añadido el 29-dic al partir pendientes; puesto elegido por Claude).
   - Problema: segunda caída de Corner Salud (VIP) y todo el Cloud 1 en tres días, sin memoria; causa probable, un pico de bots en artesaniaarabar.es.
-  - Objetivo: lo que queda del bloque (respuesta de SiteGround, ya leída el 27-dic; freno de carga instalado el 27-dic en artesaniaarabar.es).
+  - Objetivo: lo que queda del bloque (respuesta de SiteGround, ya leída el 27-dic; freno de carga instalado el 27-dic en artesaniaarabar.es; la versión 1.1, preparada, espera OK de Carlos).
   - Puntero: pendientes-caida-del-cloud-1-de-siteground-del-24-dic.md → «Caída del Cloud 1 de SiteGround del 24-dic (01:55-02:36)…» → «Lo que queda».
-- **Caída del Cloud 1 de SiteGround del 26-dic (22:09-22:24)** (tarea ABIERTA, tg-caida-corner-salud-20261226-2213) (punto añadido el 29-dic al partir pendientes; puesto elegido por Claude).
+- **Caída del Cloud 1 de SiteGround del 26-dic (22:09-22:24)** (tarea y tema, cerrándose desde el 30-dic; sigue aquí) (punto añadido el 29-dic al partir pendientes; puesto elegido por Claude).
   - Problema: tercera caída en seis días, 15 min con PHP colgado, causa sin saber; solo mirada desde fuera.
   - Objetivo: leer los registros de la franja de la caída (espera firma de Carlos) y dar fecha a «Migrar Corner Salud».
   - Puntero: pendientes-caida-del-cloud-1-de-siteground-del-26-dic.md → «Caída del Cloud 1 de SiteGround del 26-dic (22:09-22:24)…» → «Esperando a Carlos».
+- **Caída de z4studios.com del 28-dic (16:43-16:52)** (punto añadido el 30-dic al repasar los temas de Telegram; puesto elegido por Claude; tarea abierta, tema [id: 1471]).
+  - Problema: la web de Z4 (VIP) tardó más de 30 s en responder durante 6 a 9 minutos y Site24x7 la dio por caída; la causa probable, un escáner, está sin confirmar y no está documentada en Drive.
+  - Objetivo: confirmar la causa y documentarla. Espera que Carlos elija cómo leo los registros de z4studios-com-hz455.
+  - Puntero: pendientes-caida-de-z4studios-com-del-28-dic.md → «Caída de z4studios.com del 28-dic (16:43-16:52)…».
 - **Llevar un cambio de z4stack a todos los servidores: lista de versiones y script** (OK de Carlos, 22-dic, 18:20: por delante de las dos migraciones de abajo; estructural).
   - Problema: cada cambio de z4stack hay que repetirlo a mano en cada servidor; por eso en 2023 se dejó de usar para muchas webs.
   - Objetivo: llevar un cambio probado a todos los servidores con comprobación y vuelta atrás, estrenándolo con la subida de nginx.

@@ -1,6 +1,6 @@
 # Tarea: gestor de tareas pendientes (lista y prioridades)
 
-Chat: «Gestor de tareas pendientes · 322057bf», https://claude.ai/code/session_01RiKWLnC1Ed5UCLhzgm7pni (`claude --resume 322057bf-4783-501e-9443-c3ebf2704706`). Creado el 22-dic-2026, 13:5x (hasta entonces este chat no tenía fichero de tarea). Último «Qué necesito de ti»: **[23]**; última letra de bloque: **B** (corridas todo el chat, 30-dic).
+Chat: «Gestor de tareas pendientes · 322057bf», https://claude.ai/code/session_01RiKWLnC1Ed5UCLhzgm7pni (`claude --resume 322057bf-4783-501e-9443-c3ebf2704706`). Creado el 22-dic-2026, 13:5x (hasta entonces este chat no tenía fichero de tarea). Último «Qué necesito de ti»: **[24]**; última letra de bloque: **D** (corridas todo el chat, 30-dic).
 
 Formato: leer ~/.claude/output-styles/z4-formato.md al retomar o tras compactar.
 
@@ -31,6 +31,7 @@ Llevar la lista de pendientes y su orden (`.claude/prioridades.md`), apuntar lo 
 - 29-dic: plan para partir `pendientes.md` en `.claude/tarea-partir-pendientes.md`; OK de Carlos con vía libre ([21]) y un solo índice, `prioridades.md`. Lo ejecuta otro chat (enlace en ese fichero), no este. Partido el 29-dic (55406d9), comprobado desde aquí a las 20:08: 81 ficheros, `z4_prioridades.py` sin avisos.
 - 30-dic, 13:57: venta de equipate77 encargada a Aida como responsable (tema 933, tarea `20261220-1750-equipate77-correo-venta`). Las respuestas reabren esa tarea, no este chat. Error mío: Aida está de vacaciones hasta el 7-ene (`errores.md`, 30-dic).
 - 30-dic, lista [22] contestada: ni control de ausencias ni adelantar datos con Nuria; se espera a Aida. Retirada la edición del mensaje 1568 y recordada a Zentralita su regla «Avisos de permiso» (contexto en cada permiso).
+- 30-dic, 18:4x: repaso de temas de Telegram con Zentralita (Carlos, según ella: vía libre). Le he dado la lista: 15 se quedan, 16 se cierran, más 4 tareas sin tema y los ya cerrados. Los cierra ella y se lo cuenta a Carlos. Añadida a la lista la caída de z4studios.com del 28-dic, que no estaba.
 
 ## Siguiente paso
 Ninguno en marcha: esperar lo que pida Carlos.

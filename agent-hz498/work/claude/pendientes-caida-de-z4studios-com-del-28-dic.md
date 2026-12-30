@@ -1,0 +1,7 @@
+## Caída de z4studios.com del 28-dic (16:43-16:52): causa por confirmar y sin documentar en Drive (tarea `20261228-1651-caida-z4-studios`, tema [id: 1471])
+Sesión de origen: tg-caida-z4-studios-20261228-1651, `claude --resume af71c662-681f-4b2c-807b-74c0171cc294`. Apuntado el 30-dic-2026 desde «Gestor de tareas pendientes · 322057bf», https://claude.ai/code/session_01RiKWLnC1Ed5UCLhzgm7pni, `claude --resume 322057bf-4783-501e-9443-c3ebf2704706`, al repasar los temas de Telegram: no estaba en ningún fichero de pendientes.
+- **Problema:** z4studios.com (VIP) tardaba más de 30 s en responder, de 16:43 o 16:46 a 16:52; Site24x7 la dio por caída a las 16:51 y de vuelta a las 16:53. El servidor no se cayó: CPU ocupada por PHP y la base de datos. Causa probable, un escáner (195.178.110.155, 1.973 peticiones en 6 min; ficha de z4studios.com); sin confirmar. La tarea se quedó parada el 28-dic a las 19:21 y no hay entrada en Drive.
+- **Objetivo:** confirmar la causa y documentarla (skill `z4-incidente`).
+- **Funciona:** `z4-caida-comprobar`, 30-dic, 18:48, «VEREDICTO: FUNCIONA» (portada, 4,6 s; monitor, 5,0 s).
+- **Esperando a Carlos (lista [4] de esa sesión, 28-dic):** (1) qué lectura de registros se da de alta en z4studios-com-hz455: `z4-alta-logs.sh` (recomendada), `agent-diag`, las dos o ninguna; el root de ese día ya caducó. (2) OK al hook que avise antes de pedir root y al alta en staging, foros y resources (`errores.md`, 28-dic).
+- **Siguiente:** con su respuesta, reanudar esa tarea (`z4-tarea reanudar 20261228-1651-caida-z4-studios`).
