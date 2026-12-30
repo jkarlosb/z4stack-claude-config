@@ -56,6 +56,6 @@ Que quien migre una web (Claude, Aida, Nuria, Maka) encuentre desde el Índice G
 
 ## Siguiente paso exacto
 1. **Hecho (30-dic, 17:18): corte recogido** (1 min 25 s, sin puente ni certificado de origen; correo: SPF y DKIM) en el Camino 1, F5, F6 y «Usos». Copia: `protocolo-v4-20261230-1714.md`.
-2. b7894b34 pasa el enlace del registro y si van envío real, panel, compra y ManageWP: ponerlo en «Usos de este protocolo».
+2. Enlace del registro, puesto en «Usos de este protocolo» (30-dic). b7894b34 pasará si van envío real, panel, compra y ManageWP: cerrar entonces esa línea.
 3. Después: guion de copia (primera prueba, muriblat) y recorte de la skill, con diff.
 4. Camino 2, tras el corte y antes de Corner Salud y doncopion.es: con Carlos, paso a paso, sobre sus protocolos; leer antes Mantenimiento web en z4stack (bare metal), BASH, Docker, HZ492, DNS y WEB & WORDPRESS.

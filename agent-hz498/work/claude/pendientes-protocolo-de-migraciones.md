@@ -54,7 +54,7 @@ Sesión de origen: «SiteGround Cloud 1 y 2 - Consolidar en un solo servidor · 
 - [x] Los dos hallazgos del 30-dic, 03:47 (correo que envía la web e intrusión), en el protocolo: 4.0, 4.7, F1 y F6.
 - Lo valida Carlos cuando quiera; no volver a pedírselo (30-dic): lo añadido el 30-dic por la tarde (entre «[[ No validado Z4:» y «]]») y el paso 1.6 (el puente, opcional: Carlos lo descartó para equipate77 el 30-dic, «no quiero sobreingenieria par algo que no sabemos»; se plantea solo si los tiempos medidos son largos).
 - [x] Resultado del corte de equipate77 (30-dic, 17:15) llevado al protocolo a las 17:18; el puente (1.6) y el certificado de origen (1.5) quedan como «NORMALMENTE SE SALTA».
-- [ ] En «Usos de este protocolo», línea de equipate77: enlace al registro y resultado de envío real, panel, compra y ManageWP (los pasa b7894b34).
+- [ ] En «Usos de este protocolo», línea de equipate77: resultado de envío real, panel, compra y ManageWP (los pasa b7894b34; esperan la clave de no-reply@ y a Nuria). El enlace al registro ya está (30-dic).
 - [ ] Sin medir: el corte con el DNS fuera de Cloudflare (muriblat lo tiene en SiteGround) y qué pasa con el correo que llega antes de crear los buzones.
 - [ ] Guion de copia tras el corte de equipate77, con muriblat de primera prueba (OK de Carlos, 30-dic).
 - [ ] Recorte de la skill tras el corte de equipate77 (OK de Carlos, 30-dic; con diff).
