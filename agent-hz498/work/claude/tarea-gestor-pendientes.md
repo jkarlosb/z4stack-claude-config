@@ -13,6 +13,7 @@ Llevar la lista de pendientes y su orden (`.claude/prioridades.md`), apuntar lo 
 - Cada punto empieza por el problema y el objetivo, en una o dos frases (20-dic). Las tareas van agrupadas; ninguna se queda fuera (20-dic).
 - «Ábreme la tarea X»: skill `z4-recuperar-chat`. Chat nuevo, con `z4-abre-chat.sh` (pone el id en el título; última versión de Opus en alto por defecto). Tareas `tg-*`: leer antes el último mensaje de su ficha.
 - Desde el 29-dic (20:0x), cada bloque vive en `.claude/pendientes-<nombre>.md`; `pendientes.md` es solo el buzón de Telegram. Tarea nueva = fichero nuevo y su punto en `prioridades.md`. Buscar un bloque: `grep -l '^## <título>' .claude/pendientes-*.md`, y leerlo de disco antes de editarlo.
+- Regla nueva del global (sección D, 30-dic), «Ahorrarle tiempo a Carlos, no al revés»: antes de pedirle que haga algo, buscar cómo hacerlo nosotros; si falta un medio, proponerle el medio con su coste, no la tarea.
 - Al cambiar la lista: `python3 ~/claude-config/scripts/z4_prioridades.py` (0 sin puntero) y `sync.sh --trozos`, solo lo mío.
 
 ## Aprobado y hecho
