@@ -49,4 +49,4 @@ Cloud 2 (`c1102582.sgvps.net`, 34.175.84.82) vacío y cancelado **antes del cobr
 muriblat (buzones: preguntar antes a Carlos), clubagencias (avisar antes a Pedro y Lucas; cambio a mano en Essential Addons), Yesos y cubicaje; cancelar el Cloud 2 con OK aparte.
 
 ## Espera a Carlos
-- Lista [33], última letra de bloque D (30-dic): ¿corte con puente (recomendado)? + token de Cloudflare o pasos a mano (global D: ahorrarle tiempo). Quiere cortes transparentes siempre. Parado antes del 4.1. Yesos: decide Aida.
+- Lista [34], última letra de bloque E (30-dic): ¿corte sin puente, cronometrado (recomendado), o con puente? Prepara el token de Cloudflare (DNS y caché). Parado antes del 4.1. Yesos: decide Aida.
