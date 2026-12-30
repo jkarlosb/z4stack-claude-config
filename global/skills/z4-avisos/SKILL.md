@@ -25,6 +25,7 @@ Lo que corre hoy: `systemctl --user list-timers --all`. Código y cómo pararlo:
 | Tamaño de instrucciones y pendientes | `z4-cerebro-aviso` |
 | Caducidad del inicio de sesión de Claude (Zerebro y Zentralita) | `z4-login-vigia` |
 | Plugins con fallos de seguridad (correos de Solid Security) | `z4-solid-vigia` |
+| WordPress en versiones sin parche | `z4-wp-version-vigia` |
 
 Los que se quitaron están en git: `git log --all -- '*<nombre>*'`.
 
