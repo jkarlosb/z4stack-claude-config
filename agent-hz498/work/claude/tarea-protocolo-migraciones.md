@@ -52,8 +52,8 @@ Que quien migre una web (Claude, Aida, Nuria, Maka) encuentre desde el Índice G
 - Entrada en Agentes IA. Inventario al día. Wiki: título e índice, en dos sitios (sugerencia).
 
 ## Respuesta de Carlos a la lista [3] (30-dic, ~14:43)
-«ok, via libre reglas z4», a «¿Añado la línea a la skill de Google Docs y preparamos el ensayo con dos sitios vacíos antes de mover el dominio de equipate77?». Tres minutos antes, en el chat b7894b34: «1. a [seguir hoy, sin ensayo], pero con esto ya sabrás para muriblat como hacerlo de forma transparente como hicimos con IAP, no? […] Transparente. Eso es loq eu hay que hacer siempre.» Lista [4], contestada a las 15:39: «1. OK a» (sin ensayo de sitios vacíos: **equipate77 estrena el puente**); «2. hecho pero no es relevante» (el índice: no pedirle más que lo actualice); «3. ya lo haré cuando quiera, olvidate de eso» (validar: **no volver a pedirlo**).
-- Hecho (14:46): línea en `z4-google-docs`; corte transparente en el protocolo (regla 5, 0.4, 1.6, 4.0, 4.3, 4.6 y 4.9) con un puente de Cloudflare (Worker). SIN ENSAYAR: lo prueba b7894b34 con equipate77.
+«ok, via libre reglas z4», a «¿Añado la línea a la skill de Google Docs y preparamos el ensayo con dos sitios vacíos antes de mover el dominio de equipate77?». Tres minutos antes, en el chat b7894b34: «1. a [seguir hoy, sin ensayo], pero con esto ya sabrás para muriblat como hacerlo de forma transparente como hicimos con IAP, no? […] Transparente. Eso es loq eu hay que hacer siempre.» Lista [4], contestada a las 15:39: «1. OK a» (sin ensayo de sitios vacíos); **a las 15:49, en b7894b34, decidió cortar SIN puente**: «no quiero sobreingenieria»; se cronometra; «2. hecho pero no es relevante» (el índice: no pedirle más que lo actualice); «3. ya lo haré cuando quiera, olvidate de eso» (validar: **no volver a pedirlo**).
+- Hecho (14:46): línea en `z4-google-docs`. Protocolo: el puente (1.6), opcional.
 
 ## Siguiente paso exacto
 1. En pausa: b7894b34 avisa al acabar el corte (Carlos no hace de mensajero).
