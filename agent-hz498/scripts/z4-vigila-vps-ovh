@@ -4,13 +4,15 @@
 #
 # Historia: del 6 al 9-dic-2026 corrió en staging-hz499 (root, correo a tech@, cada hora); se quitó el 14-dic.
 # Carlos, 27-dic-2026: activarlo otra vez, con el mismo filtro y en agent-hz498 en vez de staging.
-# Cambia: avisa en el General del grupo del equipo con mención a Carlos y, desde el 29-dic-2026, a Nuria (lo pidió Carlos), cada 10 min
-# (el stock del 7-dic duró menos de 2 h), solo cuando aparece algo que no estaba, y avisa si no puede consultar.
+# Cambia: avisa en el General del grupo del equipo con mención a Carlos y, desde el 29-dic-2026, a Nuria (lo pidió Carlos), solo cuando
+# aparece algo que no estaba, y avisa si no puede consultar.
+# Carlos, 30-dic-2026: cada minuto (antes, cada 10) y con un enlace al pedido ya hecho, que solo pide identificarse y
+# pagar: el VPS-1 del 30-dic se agotó en menos de 8 min desde el aviso, con Carlos en el carrito.
 #
 # Uso: z4-vigila-vps-ovh [--prueba]   (--prueba: dice qué hay libre; no envía ni guarda nada)
 # API pública de OVH, sin autenticar. Lo que cuenta es linuxStatus, no status.
 # Estado (~/.local/state/z4-vigila-vps-ovh): libres (lo ya avisado; si se agota y vuelve, avisa otra vez),
-#   fallo (desde cuándo falla la consulta), fallo-avisado.
+#   avisado (cuándo se avisó de cada uno), fallo (desde cuándo falla la consulta), fallo-avisado.
 # Registro: journalctl --user -u z4-vigila-vps-ovh
 # Instalar: install -m 755 z4-vigila-vps-ovh ~/.local/bin/ ; install -m 644 z4-vigila-vps-ovh.{service,timer}
 #   ~/.config/systemd/user/ ; systemctl --user daemon-reload && systemctl --user enable --now z4-vigila-vps-ovh.timer
@@ -26,10 +28,13 @@ BANDEJA=${Z4_VPS_BANDEJA:-/srv/z4-bandeja}
 FICHA=20261227-2000-stock-vps-ovh
 GRUPO=-1005910514077   # grupo del equipo; sin thread_id = General
 FALLO_H=6
+REPITE_S=600   # el mismo plan y centro no se avisa dos veces en 10 min: el enlace del aviso anterior sigue valiendo
+MAX_TEXTO=3700 # la puerta de Telegram admite 4000 caracteres
+SO='Ubuntu*2026.04'   # Ubuntu 26.04 en el formato del enlace (*20 = espacio)
 
 consulta() { curl -sS --fail --max-time 30 "$API?ovhSubsidiary=ES&planCode=$1"; }
 
-# Escribe «plan centro» por línea. Falla si la API no responde o si un plan viene sin centros de datos (nombre cambiado).
+# Escribe «plan centro código-de-pedido» por línea. Falla si la API no responde o si un plan viene sin centros de datos (nombre cambiado).
 busca_libres() {
   local plan json
   for plan in $PLANES; do
@@ -38,7 +43,7 @@ busca_libres() {
     jq -r --arg p "$plan" --arg x "$EXCLUIDOS" '.datacenters[]
       | select((.code | startswith("eu-")) and .linuxStatus == "available")
       | select(.code as $c | ($x | split(" ") | index($c)) == null)
-      | "\($p) \(.code)"' <<<"$json" || return 1
+      | "\($p) \(.code) \(.datacenter)"' <<<"$json" || return 1
   done
 }
 
@@ -55,7 +60,30 @@ envia() {
 }
 
 legible() {
-  sed -E 's/^vps-2027-model1(\.LZ)? /• VPS-1\1 en /; s/^vps-2027-model2(\.LZ)? /• VPS-2\1 en /; s/\.LZ en / (Local Zone) en /' <<<"$1"
+  sed -E 's/^vps-2027-model1(\.LZ)? /• VPS-1\1 en /; s/^vps-2027-model2(\.LZ)? /• VPS-2\1 en /; s/\.LZ en / (Local Zone) en /; s/ [^ ]+$//' <<<"$1"
+}
+
+# Enlace al pedido exprés de OVH: 1 mes sin permanencia, Linux y la copia diaria incluida. Las opciones son las obligatorias
+# de cada plan (GET /order/cart/{id}/vps/options). Va codificado porque Telegram corta los enlaces con comillas o paréntesis.
+enlace() {
+  local plan=$1 centro=$2 modelo=${1#vps-2027-} disco o ops='' fijo="~quantity~1~duration~'P1M~pricingMode~'default" j
+  case $plan in *.LZ) disco=option-storage-remote-2027 ;; *) disco=option-storage-local-2027-$modelo ;; esac
+  for o in "option-auto-backup-2027-1-$modelo" option-linux "$disco"; do ops+="~(planCode~'$o$fijo)"; done
+  j="~(~(planCode~'$plan$fijo~configuration~(~(label~'vps_datacenter~value~'$centro)~(label~'vps_os~value~'$SO))~option~($ops)~productId~'vps))"
+  j=${j//\'/%27}; j=${j//(/%28}; j=${j//)/%29}; j=${j//\*/%2A}
+  printf 'https://www.ovh.com/es/order/express/#/express/review?products=%s\n' "$j"
+}
+
+# Lista de lo libre, cada uno con su enlace (VPS-1 primero). Lo que no cabe en el mensaje sale sin enlace.
+lista_con_enlaces() {
+  local linea plan centro txt='' trozo
+  while read -r linea; do
+    read -r plan _ centro <<<"$linea"
+    trozo=$(legible "$linea")
+    if [ $(( ${#txt} + 900 )) -le $((MAX_TEXTO - 700)) ]; then trozo+=$'\n'$(enlace "$plan" "$centro"); fi
+    txt+=$trozo$'\n\n'
+  done <<<"$1"
+  printf '%s' "$txt"
 }
 
 fallo() {
@@ -69,10 +97,11 @@ fallo() {
 }
 
 principal() {
-  local libres nuevos
+  local libres
   if [ "${1:-}" = --prueba ]; then
     libres=$(busca_libres) || { echo "ERROR: la API de OVH no responde bien" >&2; exit 1; }
     echo "Libres con Linux en Europa (sin $EXCLUIDOS): ${libres:-ninguno}"
+    if [ -n "$libres" ]; then lista_con_enlaces "$libres"; fi
     exit 0
   fi
   umask 077; mkdir -p "$DIR"; touch "$DIR/libres"
@@ -82,18 +111,35 @@ principal() {
   libres=$(sort <<<"$libres" | sed '/^$/d')
   rm -f "$DIR/fallo" "$DIR/fallo-avisado"
 
-  nuevos=$(comm -13 "$DIR/libres" <(printf '%s\n' "$libres" | sed '/^$/d'))
+  # Nuevo = no estaba en la pasada anterior. Si se avisó hace menos de REPITE_S, se deja para una pasada posterior.
+  local ahora linea clave ultimo nuevos='' aplazados=''
+  ahora=$(date +%s); touch "$DIR/avisado"
+  while read -r linea; do
+    [ -n "$linea" ] || continue
+    grep -qxF -- "$linea" "$DIR/libres" && continue
+    clave=${linea// /|}
+    ultimo=$(awk -v c="$clave" '$1 == c {print $2}' "$DIR/avisado")
+    if [ $((ahora - ${ultimo:-0})) -lt "$REPITE_S" ]; then aplazados+=$linea$'\n'; else nuevos+=$linea$'\n'; fi
+  done <<<"$libres"
   if [ -n "$nuevos" ]; then
     # Si el envío falla, no se apunta: se reintenta en la siguiente pasada.
-    envia "🟢 @carlosbernardez @ndiaz OVH tiene VPS libres con Linux en Europa ($(date '+%d/%m, %H:%M')):
+    envia "🟢 @carlosbernardez @ndiaz OVH tiene VPS libres con Linux en Europa ($(date '+%d/%m, %H:%M')). Se agotan en minutos: el enlace abre el pedido ya hecho (1 mes sin permanencia, Ubuntu 26.04); solo hay que identificarse y pagar.
 
-$(legible "$libres")
+$(lista_con_enlaces "$libres")
 
-Suelen durar poco (el del 7-dic, menos de 2 horas). Pedido: https://www.ovhcloud.com/es-es/vps/
+Si un enlace falla: https://www.ovhcloud.com/es-es/vps/
 
-Compruebo cada 10 minutos; si se agotan y vuelven, aviso otra vez. Para dejar de vigilar, decídselo a Claudina."
+Compruebo cada minuto; si se agotan y vuelven, aviso otra vez. Para dejar de vigilar, decídselo a Claudina."
+    while read -r linea; do
+      [ -n "$linea" ] || continue
+      clave=${linea// /|}
+      awk -v c="$clave" '$1 != c' "$DIR/avisado" > "$DIR/avisado.tmp"
+      echo "$clave $ahora" >> "$DIR/avisado.tmp"; mv "$DIR/avisado.tmp" "$DIR/avisado"
+    done <<<"$libres"
+    aplazados=''
     echo "Aviso enviado: $(tr '\n' ';' <<<"$libres")"
   fi
+  if [ -n "$aplazados" ]; then libres=$(comm -23 <(printf '%s\n' "$libres") <(printf '%s' "$aplazados")); fi
   if [ -n "$libres" ]; then printf '%s\n' "$libres"; fi > "$DIR/libres.tmp"
   mv "$DIR/libres.tmp" "$DIR/libres"
 }
