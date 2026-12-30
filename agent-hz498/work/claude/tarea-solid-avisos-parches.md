@@ -42,7 +42,7 @@ Detalle anterior: `pendientes-avisos-de-solid-security-telegram-parches-con.md`.
 Regla del global (30-dic): antes de pedirle algo a Carlos, buscar cómo hacerlo yo. Cerrar una imagen pública de Drive: `~/claude-config/scripts/z4-drive-cerrar.py <ID>`.
 
 ## Respuestas de Carlos del 30-dic, ~16:20 (leídas como respuesta a la lista [5], de 5 puntos; dicho a Carlos)
-- 1 «ok»: ampliar `z4-hook-fichas`: hecho (d99c91f), falta instalar.
+- 1 «ok»: ampliar `z4-hook-fichas`: hecho (bf1e30b), falta instalar.
 - 2: sin compra de prueba; revisar yo con Chromium. **Hecho a las 16:31**: una página de cada tipo y el recorrido hasta la pantalla de pago (4 métodos, 50 €), sin enviar; añadido en el historial de Corner Salud; `revision-chromium-*.raw`, `revision-compra-*.raw`, `capturas/`.
 - 3: PR «cuando pueda»: no volver a preguntar la hora; tener el plan listo.
 - 4: OK al plan de Agentes IA, con duda de si separar el historial general del de Zerebro. Opinión dada (lista [7], bloque H): separar hacia delante, por tema y no por autor, sin mover lo de 2026; datos: 108 entradas, 295.000 caracteres: Zerebro 27 %, Zentralita 23 %, vigías 19 %, accesos 7 %, otros 22 %. Espera su decisión; crear documentos, con título, sitio y enlace desde el Índice.
@@ -50,7 +50,7 @@ Regla del global (30-dic): antes de pedirle algo a Carlos, buscar cómo hacerlo 
 
 ## 30-dic, ~17:00: Carlos: «si es buena idea debes ponerla en el protocolo/skill para la próxima vez, esto siempre debes pensarlo, si no lo has hecho dímelo y lo ponemos con hook» y «1. OK»
 - **Agentes IA: OK a separar por tema y solo lo nuevo** (2026 no se mueve). Falta su OK a título, sitio y enlace de cada documento (lista [8]).
-- Hecho: `scripts/z4-web-revisa.py` (una página por tipo, 404 y compra sin enviar pedido; probado en local y en Corner Salud) y aviso de no-200 en `z4-web-paginas.py` (0904f5c). Hooks `z4-hook-mejora` (cierre con «Qué falta» sin «Para la próxima vez: …») y ampliación de `z4-hook-fichas` (d99c91f), 22 de 22 casos, **sin instalar**.
+- Hecho: `scripts/z4-web-revisa.py` (una página por tipo, 404 y compra sin enviar pedido; probado en local y en Corner Salud) y aviso de no-200 en `z4-web-paginas.py` (493242f). Hooks `z4-hook-mejora` (cierre con «Qué falta» sin «Para la próxima vez: …») y ampliación de `z4-hook-fichas` (bf1e30b), 22 de 22 casos, **sin instalar**.
 - **Corner Salud: /politica-de-privacidad/ da 404** (pie, menú, portada; existía el 7-may-2025). Error mío por no contarlo (`errores.md`, cerrado); anotado en el historial (sugerencia, 17:07). Mirar con wp-cli en cuanto haya firma `web-sg-todas`; no crear ni cambiar nada sin Carlos.
 - Tras instalar los hooks: probarlos en un chat nuevo, fila en Agentes IA → Scripts y cerrar en `errores.md` la fila «preguntar sin buscar antes».
 
