@@ -16,7 +16,7 @@ quedó fuera «Servicios de control de plagas», a la que solo se llega desde un
 - Carga cada página saltándose la caché del hosting (añade «?nc=<hora>»; 23-dic-2026: la caché de
   SiteGround servía una versión antigua de los servicios de reformas de muriblat.com) y dice en la
   4.ª columna si la respuesta venía de caché (cabeceras x-proxy-cache, x-cache, cf-cache-status).
-Salida: una línea por página, «código<TAB>URL<TAB>título<TAB>caché», y al final el recuento. Sale con 1 si se
+Salida: una línea por página, «código<TAB>URL<TAB>título<TAB>caché», y al final el recuento y, si las hay, las que no dan 200. Sale con 1 si se
 corta por --max (puede haber más páginas) y con 2 si la URL de inicio no carga.
 """
 import argparse
@@ -53,6 +53,7 @@ def main():
         sys.exit("URL sin dominio: " + a.url)
     inicio = normaliza(a.url, dominio) or a.url
     cola, vistas, n, cortado = [inicio], set(), 0, False
+    rotas = []
     with sync_playwright() as p:
         nav = p.chromium.launch()
         pg = nav.new_context(locale="es-ES", ignore_https_errors=a.inseguro).new_page()
@@ -67,6 +68,7 @@ def main():
             try:
                 r = pg.goto(f"{u}?nc={time.time_ns()}", wait_until="domcontentloaded", timeout=60000)
             except Exception as e:  # noqa: BLE001 - se informa y se sigue con las demás
+                rotas.append(f"ERROR {u}")
                 print(f"ERROR\t{u}\t{str(e).splitlines()[0][:120]}")
                 if n == 0:
                     nav.close()
@@ -79,6 +81,8 @@ def main():
                 vistas.add(final)
             h = r.headers if r else {}
             cache = ",".join(f"{k}={h[k]}" for k in ("x-proxy-cache", "x-cache", "cf-cache-status") if k in h) or "-"
+            if not r or r.status != 200:
+                rotas.append(f"{r.status if r else '?'} {u}")
             print(f"{r.status if r else '?'}\t{u}\t{pg.title()}\t{cache}", flush=True)
             for h in pg.eval_on_selector_all("a[href]", "e => e.map(x => x.href)"):
                 h = normaliza(h, dominio)
@@ -87,6 +91,8 @@ def main():
             time.sleep(a.espera)
         nav.close()
     print(f"# {n} páginas{' (cortado por --max: puede haber más)' if cortado else ''}")
+    if rotas:  # 30-dic-2026: un 404 en la 2.ª línea de 30 pasó sin contarse (política de privacidad de Corner Salud)
+        print(f"# OJO, {len(rotas)} no dan 200, dilo en la respuesta: " + " | ".join(rotas))
     sys.exit(1 if cortado else 0)
 
 
