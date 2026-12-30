@@ -30,4 +30,4 @@ Esperar el aviso de Carlos. Con la respuesta de SiteGround:
 
 ## Espera a Carlos
 - La respuesta de SiteGround al ticket 5191488 (avisa él).
-- Último número de «Qué necesito de ti» usado: [3].
+- Último número de «Qué necesito de ti» usado: [4]; última letra de bloque: C (letras corridas desde el 30-dic; la siguiente, D). Abierta: pregunta 4 (bloque B del 29-dic), excepción «avisaré yo» en el estilo de formato, a/b.
