@@ -1,6 +1,6 @@
 # Tarea: SSH poscuántico - Aviso de OpenSSH
 - Chat: «SSH poscuántico - Aviso de OpenSSH · a85452be», https://claude.ai/code/session_01RiKWLk8UN33eZs6wWqCyQd, `claude --resume a85452be-bb6e-5afb-bed8-c625bd975d64`
-- Actualizado: 2026-12-31 02:56. Último «Qué necesito de ti»: [5]; última letra de bloque: V. Protocolo: no existe para esta revisión (accesos: Protocolo de alta, D; skill z4-accesos-servidor).
+- Actualizado: 2026-12-31 15:15. Último «Qué necesito de ti»: [6]; última letra de bloque: AB. Protocolo: no existe para esta revisión (accesos: Protocolo de alta, D; skill z4-accesos-servidor).
 
 ## Objetivo
 Saber si el aviso poscuántico de OpenSSH (scp -3 con pr-elcorreodelorinoco-hz442, 31-dic) importa a Z4 y si trabajamos bien con SSH.
@@ -23,8 +23,13 @@ Saber si el aviso poscuántico de OpenSSH (scp -3 con pr-elcorreodelorinoco-hz44
 ## Respuestas de Carlos a la lista [4] (31-dic, 02:3x)
 1 alta hecha y firmada; 2 agent-hz511, para una web más importante, no esas dos; 3 OK a la regla de Dolibarr (escrita en el global); 4 Zecretario como segunda entrada, y Zecretario podría ir en agent-hz511; 5 certificados firmados (instalados y probados).
 
-## Siguiente paso
-Con OK y root corto: asegurar hypervisor-001-hz447 (`pendientes-hz447-y-servidores-que-sobran.md`). Con las altas de z4-iosxtreme-com-hz472 y z4-smarttvnoticias-com-hz473: inventario y chat propio de la migración.
+## Respuestas de Carlos a la lista [5] (31-dic, ~14:59)
+1 OK, hecho a las 15:00 (hipervisor asegurado, VM 103 apagada); 2 copias sí, «cada mucho tiempo»; 3 altas hechas y firmadas, inventario hecho; 4 «¿Y si las ponemos estáticas? ¿eso cuesta dinero?»; 5 «a»: Zecretario en agent-hz511 y el VPS-2 nuevo para Corner Salud; 6 pide sacar los datos de servidores de work/CLAUDE.md a una skill o documento.
 
-## Espera a Carlos (lista [5])
-1 (S) asegurar el hipervisor y apagar la VM 103 (root corto); 2 (S) plan de copias de resources-hz458 y foros-hz470; 3 (T) alta en las dos webs y firmas; 4 (T) comprar dos VPS-1; 5 (U) reparto de agent-hz511 y el VPS-2 nuevo; 6 (V) tres datos en work/CLAUDE.md.
+## Siguiente paso
+Según su respuesta a la lista [6]. Certificados root de las dos webs: hasta las 15:39 del 31-dic; después, firma nueva.
+- Propuesta de work/CLAUDE.md sin aplicar: `~/work/agent-hz498/20261231-claude-md-servidores/`. Al aplicarla: Edit (no copiar encima), líneas 10 y 15 de `z4-accesos-servidor/SKILL.md`, puntero en `z4-google-docs/SKILL.md`, la mención «Edición directa» del global (sección N, con su diff) y aviso a los chats abiertos.
+- Sin avisar del reparto al chat «Gestor de tareas pendientes · 322057bf» (SendMessage: no alcanzable; send_message: rechazado por dispositivo de confianza). Está en los pendientes de Zecretario, Corner y agent-hz511.
+
+## Espera a Carlos (lista [6])
+1 (W) limpiar iosxtreme.com y bloquear a yago y macconian en las dos máquinas; 2 (W) aviso al equipo por Telegram; 3 (X) las dos webs a estáticas; 4 (Z) nombre e IP del VPS-2; 5 (AA) frecuencia de copias; 6 (AA) dónde está la copia de foros de 2025; 7 (AB) aplicar el diff de work/CLAUDE.md.

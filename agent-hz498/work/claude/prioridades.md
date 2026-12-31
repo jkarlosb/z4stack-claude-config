@@ -275,7 +275,7 @@ Por qué juntos: el mismo trabajo (averiguar dónde se usa cada cosa, rotar o ce
   - Puntero: pendientes-ssh-poscuantico.md → «SSH: aviso poscuántico, servidores antiguos y plan de llaves».
 - **hypervisor-001-hz447 y servidores que sobran** (Carlos, 31-dic; puesto elegido por Claude: junto a SSH, porque z4studios-com-hz460 tiene un fallo de SSH expuesto).
   - Problema: pagamos unos 91 €/mes por un servidor con Proxmox sin soporte, varias máquinas sin uso encendidas y la web antigua de Z4 con un SSH vulnerable.
-  - Objetivo: apagar lo que no se usa, llevar lo que sí a su propio VPS y dar de baja el dedicado. OK de Carlos (31-dic) al alta de Claude y a migrar iosxtreme.com y smarttvnoticias.com con vía libre (`tarea-migracion-iosxtreme-smarttvnoticias.md`).
+  - Objetivo: apagar lo que no se usa, llevar lo que sí a su propio VPS y dar de baja el dedicado. OK de Carlos (31-dic) al alta de Claude y a sacar de ahí iosxtreme.com y smarttvnoticias.com con vía libre (`tarea-migracion-iosxtreme-smarttvnoticias.md`; el 31-dic, 15:1x, propuesto hacerlas estáticas en vez de comprar dos VPS).
   - Puntero: pendientes-hz447-y-servidores-que-sobran.md → «hypervisor-001-hz447 y servidores que sobran».
 - **Pendientes técnicos del relevo del 7-dic.**
   - Problema: quedan sin proponer mejoras de acceso: el `mask` de journald en `z4-auditd.sh`, los temporizadores fallidos de `z4-root-sesion`, docker como root y las claves de foros a resources (caducan el 31-dic) y a hz455.
