@@ -13,6 +13,10 @@ Qué mira, por cada fila con «Nombre clave»:
     cualquier celda de la columna impide que se despliegue: la cabecera pasa a #REF! y la columna entera
     sale vacía (pasó del 22 al 31-dic-2026 sin que nadie lo viera). Mira que la cabecera esté, que la
     fila 1 no tenga errores y que cada fila en uso con IP o hostname tenga su bloque.
+  - Alias frente a su bloque (31-dic-2026): si el nombre clave tiene alias en ~/.ssh/config, tiene que
+    entrar donde dice su «Bloque SSH» (servidor, puerto y, si el bloque lo trae, usuario). Sin conectar:
+    usa `ssh -G` y resuelve los nombres. (30-dic-2026: equipate77 se migró, la hoja se puso al día y el
+    alias siguió entrando en el sitio viejo.)
 
 La hoja no se lee desde aquí (no hay credenciales): Claude la trae con el conector de Sheets,
 get_values de "Servers!A1:W140", y se pasa con --hoja:
@@ -77,6 +81,21 @@ def destino(a):
     except OSError: pass
     return f'{host}:{p.group(1) if p else 22}'
 
+def resuelve(h):
+    try: return socket.gethostbyname(h)
+    except OSError: return h.lower()
+
+def apunta(a):
+    """Servidor (resuelto), puerto y usuario reales del alias, sin conectar (ssh -G)."""
+    o = subprocess.run(['ssh', '-G', a], capture_output=True, text=True).stdout
+    g = lambda k, d: (re.search(rf'^{k} (\S+)', o, re.M) or [None, d])[1]
+    return resuelve(g('hostname', a)), g('port', '22'), g('user', '')
+
+def bloque(b):
+    """HostName, Port y User de un «Bloque SSH» de la hoja."""
+    g = lambda k, d: (re.search(rf'^\s*{k}\s+(\S+)', b, re.M) or [None, d])[1]
+    return g('HostName', ''), g('Port', '22'), g('User', '')
+
 def entra(a):
     try:
         p = subprocess.run(['ssh', '-o', 'BatchMode=yes', '-o', 'ConnectTimeout=10', a,
@@ -128,6 +147,14 @@ def main():
             b = r['Bloque SSH']
             if not b.strip(): dif(r, 'fila en uso con IP o hostname y «Bloque SSH» vacío')
             elif b.split('\n')[0].split()[:2] != ['Host', n]: dif(r, f'«Bloque SSH» no es el de esta fila (empieza por «{b[:40]}»)')
+            elif n in al:
+                bh, bp, bu = bloque(b); ah, ap_, au = apunta(n)
+                validos = {resuelve(x) for x in (bh, r.get('Hostname', '').strip().split(' ')[0]) if x}
+                donde = []
+                if ah not in validos: donde.append(f'servidor {ah} (la hoja: {bh})')
+                if ap_ != bp: donde.append(f'puerto {ap_} (la hoja: {bp})')
+                if bu and au != bu: donde.append(f'usuario {au} (la hoja: {bu})')
+                if donde: dif(r, 'el alias de ~/.ssh/config no entra donde dice su «Bloque SSH»: ' + '; '.join(donde))
     for r in filas:
         n = r['Nombre clave']
         if a.solo and n not in a.solo: continue
