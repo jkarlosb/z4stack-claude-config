@@ -58,4 +58,4 @@ Que quien migre una web (Claude, Aida, Nuria, Maka) encuentre desde el Índice G
 2. Equipate77, cerrado en «Usos» (31-dic). b7894b34 pasará los tiempos de muriblat (DNS en SiteGround; sin fecha).
 3. Tras el corte de muriblat: su `copia.sh`, a claude-config; y recorte de la skill, con diff.
 4. Camino 2, tras el corte y antes de Corner Salud y doncopion.es: con Carlos, paso a paso, sobre sus protocolos (si comparo opciones, parto de su diseño: global, E); leer antes Mantenimiento web en z4stack (bare metal), BASH, Docker, HZ492, DNS y WEB & WORDPRESS.
-5. Otros chats editan el Doc: `sincroniza.py` antes de escribir. Ap. 10, alias SSH (651d8f5a, 31-dic): ya en la fuente.
+5. Otros chats editan el Doc: `sincroniza.py` antes de escribir. Permiso: skill z4-google-docs, `edicion-directa.md`.
