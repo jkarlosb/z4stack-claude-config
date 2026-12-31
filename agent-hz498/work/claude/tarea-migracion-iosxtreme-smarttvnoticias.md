@@ -1,6 +1,6 @@
 # Tarea: sacar iosxtreme.com y smarttvnoticias.com de hypervisor-001-hz447
 - Chat: aún sin chat propio. Origen: «SSH poscuántico - Aviso de OpenSSH», https://claude.ai/code/session_01RiKWLk8UN33eZs6wWqCyQd, id local `a85452be-bb6e-5afb-bed8-c625bd975d64`.
-- Actualizado: 31-dic, 18:05. Protocolo: [migración de webs](https://docs.google.com/document/d/1Bo5gOtsx87HFUmUby-6q_NipNL1-WpW4rGPE-AXEZa8/edit), camino 2, si van a VPS; para estática no hay protocolo (precedente: plan de `pr-diazaparicio-hz441/.claude/pendientes.md`). Skill `z4-migracion-web`.
+- Actualizado: 31-dic, 18:13. Protocolo: [migración de webs](https://docs.google.com/document/d/1Bo5gOtsx87HFUmUby-6q_NipNL1-WpW4rGPE-AXEZa8/edit), camino 2, si van a VPS; para estática no hay protocolo (precedente: plan de `pr-diazaparicio-hz441/.claude/pendientes.md`). Skill `z4-migracion-web`.
 
 ## Objetivo
 Sacar las dos webs del dedicado, para poder darlo de baja.
@@ -29,10 +29,12 @@ Enlace quitado, `wp-login.php` y `xmlrpc.php` en 403 (plantilla y snippet `secur
 
 ## Estáticas: dónde estamos (31-dic, 18:05)
 - Scripts en cada máquina, `/root/z4-herramientas/` (z4-estatica.sh, z4-estatica-adjuntos.py, z4-copia-local.sh); originales en `~/work/agent-hz498/20261231-estaticas/`. Leen la web en local, sin Cloudflare; resultado en `/srv/z4-estatica/<dominio>`, legible con `agent`.
-- **smarttvnoticias.com: generada.** 472 ficheros, 44 MB, 345 páginas. Faltan solo cosas de WordPress (feeds, wp-json, xmlrpc) y 7 js de `cache/minify` que ya dan 404 en la web viva. Falta: quitar los enlaces a wp-login, feeds y buscador, comparar capturas y subir.
+- **smarttvnoticias.com: lista para publicar en pruebas (31-dic, 18:13).** `limpia.py` quita lo que solo funciona con WordPress (enlace «Acceder», feeds de comentarios y de cada entrada, etiquetas de la cabecera), manda el buscador a Google limitado al dominio y escribe `_headers` y `_redirects`; añadidos `/feed/`, los 5 mapas del sitio y `robots.txt`. Las 212 direcciones de los mapas están; `compara.py` en 4 páginas (portada, entrada, categoría y 404): captura idéntica y mismo texto, menos «Acceder». Sin comprobar hasta publicarla: `_redirects`, `_headers` y Disqus. Copia limpia en el scratchpad de este chat (`stv2/`); se rehace en un minuto desde `/srv/z4-estatica/`.
 - **iosxtreme.com: generándose** (unidad `z4-estatica`, lanzada a las 17:58; 3.930 direcciones en los mapas del sitio, unas 3 por segundo como mucho). Al acabar, contar ficheros (tope 20.000).
 - Copia completa menos `uploads`, en `/root/z4-copias/20261231-copia-completa/` de cada máquina (con SHA256SUMS). **Falta subirla a Drive en tubería, con `uploads`:** firmas root de las dos y de staging-hz499.
 - El monitor de Site24x7 de iosxtreme mira `/2012/02/10/appcity-2012/`: tiene que existir en la estática.
 
 ## Siguiente paso
-Token de Cloudflare (Pages y DNS), subir smarttvnoticias.com a una dirección `pages.dev`, comparar y proponer hora de corte. Decidir cómo sale la de iosxtreme sin pasar por agent-hz498 y sin dejar el token en su máquina.
+1. Token de Cloudflare solo para smarttvnoticias.com (el de iosxtreme, después: pueden estar en cuentas distintas). Enlace con zone read, dns edit, page edit y cache purge; se guarda en `~/.config/z4/cloudflare-smarttvnoticias`. Publicar en `pages.dev`, comparar y proponer hora de corte.
+2. Copia de iosxtreme a Drive, con `uploads`, en tubería: firmas `root-iosxtreme` y `root-staging`. smarttvnoticias ya sube sola (base de datos cada 4 h, ficheros el día 2).
+3. iosxtreme, al acabar de generarse: contar ficheros y decidir cómo sale sin pasar por agent-hz498 ni dejar el token en su máquina.

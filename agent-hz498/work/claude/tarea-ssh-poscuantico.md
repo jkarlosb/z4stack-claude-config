@@ -1,6 +1,6 @@
 # Tarea: SSH poscuántico - Aviso de OpenSSH
 - Chat: «SSH poscuántico - Aviso de OpenSSH · a85452be», https://claude.ai/code/session_01RiKWLk8UN33eZs6wWqCyQd, `claude --resume a85452be-bb6e-5afb-bed8-c625bd975d64`
-- Actualizado: 31-dic, 18:06. Último «Qué necesito de ti»: [7]; última letra de bloque: AH. Protocolos: alta de servidores (D) y Respuesta ante hackeo.
+- Actualizado: 31-dic, 18:13. Último «Qué necesito de ti»: [7]; última letra de bloque: AH. Protocolos: alta de servidores (D) y Respuesta ante hackeo.
 
 ## Objetivo
 Saber si el aviso poscuántico de OpenSSH (scp -3 con pr-elcorreodelorinoco-hz442, 31-dic) importa a Z4 y si trabajamos bien con SSH.
@@ -36,4 +36,9 @@ De 13.325 a unos 6.400 caracteres; `servidores.md` y `edicion-directa.md` en sus
 Lo de la lista [7]. Las estáticas siguen en `tarea-migracion-iosxtreme-smarttvnoticias.md`.
 
 ## Espera a Carlos (lista [7])
-Token de Cloudflare para las dos webs; firmas para subir las copias y carpetas de Drive; hook de copias; hook que abra la skill de accesos.
+1 (AC) control automático (hook) para no volver a decir que una web «no tiene copias» sin mirar Drive.
+
+## Para la lista [8], en cuanto conteste (skill z4-error: ninguna otra pregunta hasta cerrar el error)
+- Token de Cloudflare para smarttvnoticias.com.
+- Firmas de 60 min: `root-iosxtreme` y `root-staging` (copia de iosxtreme) y, en la misma tanda, `root-resources` y `root-foros` (primera copia a mano); y crear en «Backups webs» las carpetas `resources-hz458` y `foros-hz470`.
+- Hook que, en la primera orden de SSH de un chat, obligue a leer `servidores.md`.
