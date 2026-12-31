@@ -8,7 +8,9 @@
 #      cree logrotate después). Sin sudo, pero no cubre docker logs.
 # Antes de dar la ACL, busca en /z4/web/logs ficheros que nombren contraseñas (como el backups.log
 # de antes del commit 9baadf4) y, si hay, se para sin tocar nada: solo muestra nombre y recuento.
-# Uso (como root): z4-alta-logs.sh <contenedor> [<contenedor>...]   p. ej. server web db certs
+# Uso (como root): z4-alta-logs.sh <contenedor> [<contenedor>...]
+#   En una web de z4stack, los seis: server web db certs cron backups (Carlos, 31-dic-2026: backups también,
+#   en todas las webs de z4stack; la lista del 15-dic no lo llevaba). La lista va escrita en la petición de firma.
 # Deshacer entero (lo que añade el paso 3 sale en la salida, «paso de agent añadido en …»):
 #   rm /usr/local/sbin/z4-logs /etc/sudoers.d/z4-agent-logs
 #   setfacl -R -x u:agent /z4/web/logs; find /z4/web/logs -type d -exec setfacl -d -x u:agent {} +
