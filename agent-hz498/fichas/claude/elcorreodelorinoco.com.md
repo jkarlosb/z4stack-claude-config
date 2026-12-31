@@ -11,6 +11,7 @@ Cómo está la web HOY. El historial, los hardcodeos y los pasos de mantenimient
 - Web de noticias en WordPress, de E-Contenidos (Pedro Aparicio). No es VIP; prioridad 500; con mantenimiento; si cae, no es urgencia (Z4 Servers).
 - WordPress 6.7.12 (30-dic, visto desde fuera saltando la caché). Tema Typo con la licencia caducada.
 - **No mover esta web de IONOS:** «en todo caso preguntar a Carlos por temas legales. DO no es una opción» (Z4 Servers → Webs).
+- **No publica desde el 15-jul-2019** (última noticia del feed, visto el 31-dic-2026). Lo único nuevo en `uploads` este año es la caché del tema. Carlos, 31-dic-2026: «esa web no es importante».
 
 ## Documentos
 - [HZ442](https://docs.google.com/document/d/1lXn39W7T_LcFVA5L92khOAHR-tXANR3oDIxkwaVSZbE/edit): servidor.
@@ -19,7 +20,7 @@ Cómo está la web HOY. El historial, los hardcodeos y los pasos de mantenimient
 ## Servidor y acceso
 - IONOS VPS M (2 vCore, 2 GB, 80 GB), 82.223.1.156, puerto 22400, Ubuntu 20.04.5 (674 días sin reiniciar y con reinicio pendiente), z4stack antiguo (contenedores `server web db certs`), Cloudflare delante.
 - **Acceso de Claude desde el 31-dic-2026:** lectura con `agent` (certificado hasta el 30-ene-2027, probado); root con certificado corto `root-orinoco` (probado). `nginx_access.log` ya se lee; para lo demás falta `z4-alta-logs.sh server web db certs`, que necesita el paquete `acl`.
-- **Copias en marcha desde el 31-dic-2026, 01:25** (contenedor `backups`, parado un año): base de datos cada día a las 04:40, ficheros y configuración el día 2. Copia del 31-dic comprobada en Drive (descifrada, 66 tablas y 107.076 ficheros; sin probar a restaurar). Los días 2 y 17 a las 05:00 para la base de datos y la web se corta. `docker compose up` no arranca ese contenedor (tiene perfil): tras una restauración, `docker start backups`. ManageWP: su plugin no está en la web.
+- **Copias en marcha desde el 31-dic-2026, 01:25** (contenedor `backups`, parado un año): base de datos cada día a las 04:40, ficheros y configuración el día 2. Copia del 31-dic comprobada en Drive (descifrada, 66 tablas y 107.076 ficheros; sin probar a restaurar). Los días 2 y 17 a las 05:00 para la base de datos y la web se corta. `docker compose up` no arranca ese contenedor (tiene perfil): tras una restauración, `docker start backups`. El horario sale de las variables `Z4_BCK_*_CRON` de `config/.env`; menos copias, propuesto a Carlos en la [17]. ManageWP: su plugin no está en la web.
 
 ## Ojo
 - **El disco se llena:** 100 % el 18-feb-2025 (dejó vacío `wp-config.php`) y el 22-dic-2025; mirarlo antes de escribir nada. **31-dic-2026: 87 %, 9,7 GB libres** (y lleno de la 01:41 a las 01:58 por una orden mía: la web cayó). Ocupan: `/z4/web.20251223` 17 GB, `/home/macconian` unos 8 GB, `/z4/web/httpdocs` 12 GB, `nginx_access.log` 4,4 GB sin rotar.

@@ -1,7 +1,7 @@
 # Tarea: avisos de Solid Security - vigía, parches de lo grave y regla de mantenimientos
 
 Chat: «Avisos Solid - Correos de software vulnerable y parches · 026a0a77», https://claude.ai/code/session_01RiKWLo3v6x4cg7QkfVS3j4, `claude --resume 026a0a77-26b1-5a9d-8b99-ac80333e6a2a`. Abierto el 30-dic-2026, 03:10.
-Formato: leer `~/.claude/output-styles/z4-formato.md` al retomar o tras compactar. Última lista: [16]; la siguiente es [17]. Última letra de bloque: AT; el siguiente bloque es AU y las letras ya no vuelven a A en este chat (regla del 30-dic-2026).
+Formato: leer `~/.claude/output-styles/z4-formato.md` al retomar o tras compactar. Última lista: [17]; la siguiente es [18]. Última letra de bloque: AV; el siguiente bloque es AW y las letras ya no vuelven a A en este chat (regla del 30-dic-2026).
 Detalle anterior: `pendientes-avisos-de-solid-security-telegram-parches-con.md`. Carpeta de trabajo: `~/work/agent-hz498/20261230-0335-cornersalud-parche/` (salidas `.raw`, certificados, borradores de Drive).
 
 ## Objetivo
@@ -13,13 +13,11 @@ Detalle anterior: `pendientes-avisos-de-solid-security-telegram-parches-con.md`.
 ## Lo que manda ahora: respuestas de Carlos del 30-dic-2026, ~14:20
 - 7: en las webs que no mandan avisos (z4studios.com, Don Copión, Decoflor, El Cerebro de Aparicio, NoroesteSalud, clubagencias…), **entrar y cambiar el correo de avisos de Solid a tech@**.
 - 8: regla: nivel 1 (🔴 en VIP, parche en 24-48 h) OK; **nivel 2 (🔴 en web con mantenimiento), en 1 semana**; nivel 3 (resto, mantenimiento normal) OK; **Aida y Nuria pueden dar el OK**. **Webs sin mantenimiento (solo hosting): no se hace nada; como mucho se avisa al cliente y él decide con bolsa de horas o contratando mantenimiento; lo deciden Aida y Nuria.**
-- La investigación de cómo mantener una web, que pidió ahí, está hecha: `informe-mantenimiento.md` (carpeta de trabajo).
 
 ## Hecho (30-dic, hasta las 14:35; detalle en el historial de Corner Salud y en Agentes IA)
 - Vigía instalado a las 04:06 (`claude-config/agent-hz498/scripts/z4-solid-vigia` + `.service` + `.timer`; cada hora, minuto 43; ajustes en `~/.config/z4-solid/`); resumen por web desde las 13:44 (commit 0e271d4).
 - Corner Salud: revisada de madrugada; `Search-Replace-DB` cerrada a las 14:31 en cornersalud.com y staging2 (deshacer: `cp -p .htaccess.z4-antes-20261230 .htaccess`); Essential Addons de 6.6.2 a 6.8.15 a las 14:34. Copia en el hosting: `~/z4-copias/20261230-essential-addons/` (**borrar hacia el 30-ene-2027**). «ANTES DE ACTUALIZAR» pide una compra real y GTM/GA4 (G-C44WRPKJCY, GTM-TXKQ3FT): la compra no se ha hecho.
 - 09:35: consulta a Nuria y Aida (tema 1554, ficha `/srv/z4-bandeja/20261230-0408-sinmant-fallos-seguridad.md`, dueña esta sesión: **no cerrar este chat**).
-- Skill `z4-avisos` y `telegram.md`: hechos.
 
 ## Hecho el 30-dic por la tarde
 - **Regla de mantenimientos:** escrita como añadido (15:30) en la entrada del vigía de [Agentes IA](https://docs.google.com/document/d/1ZICqQ_DnyNSl8lPTvXpEElSV5Y6vWB9pK7h9sBOA6z4/edit?tab=t.0#heading=h.60738ma6ly60) y enviada a Nuria en el tema «Webs sin mantenimiento · fallos de seguridad [id: 1554]» (15:31, mensaje 1581; Aida, de vacaciones hasta el 7-ene, sin mención). **No escrita en los protocolos de mantenimiento:** el general es de Maka (externo) y no puedo ver quién lee el de z4stack; pide OK de Carlos.
@@ -57,10 +55,13 @@ Cerrar una imagen pública de Drive: `~/claude-config/scripts/z4-drive-cerrar.py
 - Seis errores míos en `errores.md`.
 
 ## Lista [14] (31-dic, 00:33)
-1 hecho. 2 «Cámbialo ahora»: remitente del informe de Holaducha a no-reply@; falta la firma `web-holaducha`. 3 alta del Orinoco hecha; pidió un prompt para mirar en otro chat el aviso poscuántico de SSH (dado en AQ).
+Hechas las tres; el aviso poscuántico de SSH, para otro chat (prompt dado en AQ).
 
 ## Lista [15] (31-dic, 01:23-02:11): 1, 2a y 3a con OK
 Hecho: Holaducha, copias del Orinoco, disco al 87 % y tres cuentas bloqueadas. **Error mío:** llené el disco al comprobar la copia; web caída 01:41-01:58, bien a las 02:10. Detalle: ficha y HZ442.
 
+## Lista [16] (31-dic, 02:2x): 1a, y «esa web no es importante, ¿qué backups subes y cada cuánto y cómo?»
+Escritos y probados `z4-hook-docker-log.py` (con instalador) y `z4-copia-comprueba.sh`. [17]: instalar el hook, cambio de la skill `z4-copia-drive` y menos copias del Orinoco.
+
 ## Siguiente paso
-1. OK de Carlos a la medida del error [16]. 2. Orinoco: `acl`, web antigua, rotar registro; mirar la copia del 2-ene. 3. Nuria (1554 y 1584). 4. Plan de PR. 5. Plugins de Corner Salud antes del 6-ene. 6. NoroesteSalud, una línea. 7. Decoflor, wp-cron.php.
+1. Respuestas a la [17]; cerrar el error. 2. Orinoco, con una sola firma root: copias, `acl`, web antigua, rotar registro, ¿web estática? 3. Nuria (1554 y 1584). 4. Plan de PR. 5. Plugins de Corner Salud antes del 6-ene. 6. NoroesteSalud, una línea. 7. Decoflor, wp-cron.php.
