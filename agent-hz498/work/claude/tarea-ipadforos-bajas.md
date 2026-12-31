@@ -11,8 +11,14 @@ Ocultar o eliminar los hilos que piden una baja; borrar a esas personas sin deja
 - Código oficial de phpBB 3.0.12: `user_delete('retain')` no quita `poster_ip`, citas ni tablas de módulos; los privados ya entregados se quedan en el buzón del otro, con autor anónimo.
 - Borradores: `foros-hz470/20261231-bajas-usuarios/` (protocolo y skill). Ficha `fichas/.claude/ipadforos.com.md`, creada.
 
-## Espera respuesta de Carlos (lista [1], bloques A a E)
-Certificado root de lectura; nicks nuevos; hilos eliminar u ocultar; copia cifrada con caducidad; u1 dudosa y u7 pide borrar también sus mensajes; quién avisa a las personas; crear el protocolo y la skill; contraseña a la vista en «PHPBB. For dummies».
+## Aprobado por Carlos (31-dic-2026)
+- **Nunca borrar mensajes públicos cuando alguien pide la baja («nunca jamás, prohibido»). El nick se cambia siempre.** Vale también para u7, que pide borrarlos.
+- **Los hilos se ocultan**, ya con los nicks nuevos. **No se avisa a nadie, nunca.** u1 también se da de baja.
+- Nicks que parezcan de personas reales; los primeros que propuse, rechazados.
+- OK a crear el documento del protocolo y la skill (enseñar su texto antes de instalarla). OK a tachar la contraseña y el correo en Drive, sin recordárselo después. **Hecho el 31-12-2026, 01:31, como sugerencia** (PHPBB. For dummies y Red de foros).
+
+## Espera respuesta de Carlos (lista [2])
+Última letra de bloque usada: L. Nicks nuevos; nivel estándar para foros; control para no pedir root sin mirar el nivel; copia bloqueada.
 
 ## Siguiente paso exacto
-Con el root: buscar en la base de datos (texto de todos los mensajes y privados a administradores, los 8 foros), sacar el listado completo a una carpeta de root en foros-hz470 y dar a Carlos la orden para leerlo. No borrar nada hasta su OK a esa lista.
+Con el nivel estándar instalado (o root si Carlos lo prefiere): buscar en la base de datos (todos los mensajes y los privados a administradores, los 8 foros), sacar el listado a una carpeta de root en foros-hz470 y dar a Carlos la orden para leerlo. Nada se cambia hasta su OK a esa lista. Después, crear el documento y la skill.
