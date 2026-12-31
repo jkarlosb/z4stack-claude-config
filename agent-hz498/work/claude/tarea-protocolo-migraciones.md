@@ -55,7 +55,7 @@ Que quien migre una web (Claude, Aida, Nuria, Maka) encuentre desde el Índice G
 
 ## Siguiente paso exacto
 1. **Hecho (30-dic): corte recogido** (17:18) y, a las 18:31, la prueba de apagado (nuevo 5.2; 5.3 y 5.4 corridos), Elementor, buzones, 1.1 y 1.2. 19:16, muriblat (0.3, 2.2, 4.0, F2, F5). Copias: `protocolo-v4` a `v6`.
-2. Enlace del registro, puesto en «Usos de este protocolo» (30-dic). b7894b34 pasará si van envío real, panel, compra y ManageWP: cerrar entonces esa línea. Y los tiempos de muriblat (DNS en SiteGround).
+2. Equipate77, cerrado en «Usos» (31-dic). b7894b34 pasará los tiempos de muriblat (DNS en SiteGround; sin fecha).
 3. Tras el corte de muriblat: su `copia.sh`, a claude-config; y recorte de la skill, con diff.
 4. Camino 2, tras el corte y antes de Corner Salud y doncopion.es: con Carlos, paso a paso, sobre sus protocolos; leer antes Mantenimiento web en z4stack (bare metal), BASH, Docker, HZ492, DNS y WEB & WORDPRESS.
-5. Al volver al Doc: «Chats IA usados» tras el título y el índice (skill `z4-google-docs`, 30-dic).
+5. «Chats IA usados», puesto (31-dic). Otros chats editan el Doc: `sincroniza.py` antes de escribir.
