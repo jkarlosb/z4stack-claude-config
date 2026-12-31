@@ -1,9 +1,9 @@
 # CLAUDE.md — Foros phpBB (foros-hz470, PRODUCCIÓN)
 
-> Claude trabaja desde agent-hz498 (desde el 6-dic-2026 ya no está instalado aquí). Las rutas son de foros-hz470. Leer: `ssh foros-hz470` (agent, sin sudo ni docker). Root: `ssh foros-hz470-root 'sudo -n …'` (agent-root, certificado corto `root-foros` que firma Carlos). Root por docker como akuario (`foros-hz470-admin`): solo como excepción puntual con OK de Carlos. Detalle en `/home/agent/work/CLAUDE.md`.
+> Claude trabaja desde agent-hz498 (desde el 6-dic-2026 ya no está instalado aquí). Las rutas son de foros-hz470. Leer: `ssh foros-hz470` (agent, sin sudo ni docker). Estándar: `ssh foros-hz470-web 'sudo -n z4-foro-lista …'` (agent-web, certificado corto `web-foros`; bajas de usuarios, solo lee). Root: `ssh foros-hz470-root 'sudo -n …'` (agent-root, certificado corto `root-foros` que firma Carlos). Root por docker como akuario (`foros-hz470-admin`): solo como excepción puntual con OK de Carlos. Detalle en `/home/agent/work/CLAUDE.md`.
 
 ## Qué es esto
-Servidor **`foros-hz470`** (hostname `z4-foros-hz470`): VM 111 de Proxmox en el host **`hz447`**. **Producción.** 8 foros phpBB 3.0.12 en Docker bajo `/home/docker`, detrás de `nginx-proxy`; contenedores `<foro>-web-1` y `<foro>-mysql-1`. Lista de foros, carpetas y bases de datos: `.claude/hechos.md`. Se migrarán a WordPress + wpForo conservando las URLs (pendiente 12).
+Servidor **`foros-hz470`** (hostname `z4-foros-hz470`): VM 111 de Proxmox en el host **`hz447`**. **Producción.** 8 foros phpBB 3.0.12 en Docker bajo `/home/docker`, detrás de `nginx-proxy`; contenedores `<foro>-web-1` y `<foro>-mysql-1`. Lista de foros, carpetas y bases de datos: `.claude/hechos.md`. Migración a WordPress + wpForo (pendiente 12): poco probable, no son rentables (Carlos, 31-dic-2026).
 
 ## Documentos
 - Historial y ficha: [Red de foros y blogs de tecnología](https://docs.google.com/document/d/1uo1ZHLdv-rKdJSwC4iSSr00uArIJipLSxftchEAuT1g).

@@ -18,14 +18,16 @@ Ocultar o eliminar los hilos que piden una baja; borrar a esas personas sin deja
 - OK a crear el documento del protocolo y la skill (enseñar su texto antes de instalarla). OK a tachar la contraseña y el correo en Drive, sin recordárselo después. **Hecho el 31-12-2026, 01:31, como sugerencia** (PHPBB. For dummies y Red de foros).
 - **Contestado a la lista [2] (31-dic-2026):** OK al control automático (root sin explicar el estándar); OK a una cuenta nueva y vacía por persona; nicks aprobados, menos el de u9, que da Carlos (están en el chat, tabla del bloque J); OK a preparar y probar el nivel estándar para foros-hz470 (instalarlo, con otro OK); OK a la copia de trabajo, 7 días como mucho.
 
-## Espera respuesta de Carlos
-Copia bloqueada de 3 años: pide saber si le da trabajo. Última letra de bloque usada: L; última lista: [2].
+- **31-dic, 02:2x:** controles instalados por Carlos; OK a instalar el estándar en foros; **copia cifrada de 3 años: sí** (la frase la escribe Carlos en el servidor); la copia de 2022 en Drive se queda; migrar a wpForo, poco probable. **«Todo lo que vayamos haciendo ve dejándolo en el protocolo actualizado para la próxima vez».**
 
-## Preparado el 31-12-2026 (sin instalar)
-- **Control:** `claude-config/scripts/z4-hook-root.py` + `agent-hz498/scripts/z4-instala-hook-root.sh`. Va junto con `z4-hook-error`, aprobado el 24-dic y nunca instalado. Lo instala Carlos en agent-hz498.
-- **Estándar de foros:** `agent-hz498/scripts/z4-alta-agent-web-foros.sh` (principal `web-foros`) y `foros-hz470/scripts/z4-foro-lista` (esquema, peticiones, nicks, personas; solo lee). Probado con una MariaDB 11.8 temporal y el esquema oficial de phpBB; falta la 5.5 de verdad.
-- **En dos fases, a propósito:** primero el listado; la orden que hace las bajas (`z4-foro-baja`) se escribe con el esquema real delante y se instala con otro root corto.
-- **Copias antiguas con estos datos:** `hz401/docker.tgz` en Drive, «Backups webs» (29-ago-2022, 110 GB, los 8 foros). Avisado a Carlos; sin decidir.
+## Hecho el 31-12-2026
+- `agent-web` en foros-hz470 (02:27; `web-foros` caduca a las 04:24; instalación en `/root/z4-alta-agent-web-20261231`). `z4-foro-lista` va por la v4 (igual que el repo).
+- Listas (root, foros-hz470): `/root/z4-bajas-foros/lista-20261231-023325/lista.txt` (u1 a u9), `lista-20261231-024026/lista.txt` (n1 a n5) y `peticiones-20261231-024114/privados.txt`. Los 9 nicks, libres.
+- u9 no tiene mensajes: no necesita nick. u3 volvió a entrar en abr-2026. u1 tiene otro hilo de petición: t103852.
+- **Protocolo en Drive:** https://docs.google.com/document/d/18UcDcflPppckK3L-5r90rzs3UEt-udr9o9lhGxhscKE/edit (propietaria agent-claudina, edición directa). Enlazado desde PHPBB. For dummies (sugerencia) y desde el historial de Red de foros (sugerencia). El borrador local ya no se usa.
+
+## Espera respuesta de Carlos (lista [4]; última letra de bloque: T)
+OK a la lista; personas nuevas; u3; cambio en el global.
 
 ## Siguiente paso exacto
-Con el OK y los certificados `root-foros` y `web-foros`: instalar con agent-root (los 3 ficheros a una carpeta de root), añadir `Host foros-hz470-web` a `~/.ssh/config`, probar, y lanzar `esquema`, `peticiones`, `nicks` y `personas` (los datos, por la entrada). Dar a Carlos la orden para leer `lista.txt`. Nada se cambia hasta su OK a esa lista. Después, `z4-foro-baja`, el documento y la skill. Último: apuntar el acceso (skill `z4-accesos-servidor`, punto 6).
+Con el OK a la lista: escribir `z4-foro-baja` (sin opción de borrar mensajes) con el esquema real, probarla en la base de prueba y pedir root corto para instalarla. Reglas aprendidas: IPs solo en las filas de la persona (hay IPs compartidas por cientos de usuarios); `phpbb_topics_tags` (56 M de filas, sin índice por autor), por tema; textos sin distinguir mayúsculas; el servidor va en latin-1; buscar el nick también por `username`, no solo `username_clean` (n3 no salió). Después: copia de 7 días, copia cifrada, skill, columna «Acceso de Claude» de Z4 Servers, fila en el inventario de protocolos y el protocolo al día en cada paso.
