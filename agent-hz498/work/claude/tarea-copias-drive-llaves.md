@@ -42,5 +42,6 @@ Paso 1 IAM (quitar roles del proyecto). Paso 2 Drive (bajar a Colaborador, quita
 1 (M) validar el Paso 2 y bajar mantenimientos@ a Colaborador. Las preguntas 5 a 9 de [2] siguen dentro de los pasos 2 a 4.
 
 ## Aparcado
+- Para el paso 4 (ficha de smarttvnoticias.com, 31-dic): Claude ya tiene lectura en z4-smarttvnoticias-com-hz473, pero esa web está en camino de salir de su servidor (propuesta: estática). No sirve como piloto de z4stack; elegir otra web no VIP con z4stack. De las cinco que suben cada 4 h, son VIP PR, IAP, Dolibarr y z4studios.com.
 - Encontrado de paso (metadatos, sin abrir): tres `service-account.json` de GA4/GSC en 644 en resources-hz458; `.env` en 664 en pr-blogelcerebrodeaparicio-hz438 y pr-diazaparicio-hz441.
 - La unidad se llena hacia mediados de marzo de 2027 (~11 de 12 TB, ~430 GB/mes).
