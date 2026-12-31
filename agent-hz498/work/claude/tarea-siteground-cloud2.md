@@ -38,11 +38,12 @@ Cloud 2 (`c1102582.sgvps.net`, 34.175.84.82) vacío y cancelado **antes del cobr
 
 - **29-dic, 13:3x, Carlos (a la lista [13]):** Yesos: «Hay que hacer algo. Explicaselo muy bien a Nuria y a Aida y abre tarea […] la dejamos para la última y dependiendo lo que digan Nuria y Aida, y el cliente, decidimos si migrarla o quedarnos solo con una copia en drive y listo (de ambas webs)». Ensayo: «No [con el cubicaje] […] hagamoslo con otra web que sepamos que hay que migrar, como E77 u otra que veas mejor». Tarea enviada a las 13:33: tema 1491, `/srv/z4-bandeja/20261229-1333-yesosrubio-hosting.md`.
 
-## CORTE DE EQUIPATE77 EN MARCHA (30-dic, 13:59): manda esto
+## CORTE DE EQUIPATE77: HECHO (30-dic)
+- **Alias SSH desde el 31-dic, 15:22: `equipate77-hz487` = web EN USO (Cloud 1); la vieja, `equipate77-viejo-hz487`.** En lo escrito antes, `equipate77-hz487` era la vieja.
 **Carlos, 30-dic (a la lista [29]), literal:** «1. hoy, ya mismo. Pide a nuria el paso 1. el resto yo, menos el paso 5, que lo hace Nuria. 2. A 3. Ok [certificado]. 4. Ok, pero estas diferencias ponlas claramente en el registro. EN el registro siempre hayq ue poner qué protocolo usas y si hay diferencias o cosas concretas de la web, ponerlo. Además si crees que esas diferencias pueden mejorar el protocolo lo añades como sugerencia, o puedes ponerlo como una nota para tenerlo en cuenta en otra pasada, si no es una mejora como tal, sino algo que puede suceder».
 - Plan, vuelta atrás y diferencias: `plan-corte-equipate77.md`. Protocolo: Camino 1 (`1Bo5gOtsx87HFUmUby-6q_NipNL1-WpW4rGPE-AXEZa8`).
 - Correo: crear no-reply@ e info@ en el sitio nuevo, reenvíos de info@ y pedidos@ a info@z4studios.com, sin mover mensajes; SMTP del plugin a `c121554.sgvps.net` (la clave la pone Carlos).
-- Orden: (1) parche de Essential Addons a 6.8.15 en la copia; (2) Nuria prueba la copia (Telegram); (3) Carlos: subdominio y certificado de origen; (4) congelar y copia; (5) Carlos: dominios, certificado, buzones; (6) quitar guardas; (7) Nuria: envío real; (8) registro.
+- Pasos del corte, hechos: `plan-corte-equipate77.md`.
 
 ## Después del corte
 muriblat (buzones: preguntar antes a Carlos), clubagencias (avisar antes a Pedro y Lucas; cambio a mano en Essential Addons), Yesos y cubicaje; cancelar el Cloud 2 con OK aparte.
