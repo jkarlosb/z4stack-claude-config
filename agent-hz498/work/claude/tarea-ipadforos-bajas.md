@@ -26,8 +26,8 @@ Ocultar o eliminar los hilos que piden una baja; borrar a esas personas sin deja
 - u9 no tiene mensajes: no necesita nick. u3 volvió a entrar en abr-2026. u1 tiene otro hilo de petición: t103852.
 - **Protocolo en Drive:** https://docs.google.com/document/d/18UcDcflPppckK3L-5r90rzs3UEt-udr9o9lhGxhscKE/edit (propietaria agent-claudina, edición directa). Enlazado desde PHPBB. For dummies (sugerencia) y desde el historial de Red de foros (sugerencia). El borrador local ya no se usa.
 
-## Espera respuesta de Carlos (lista [4]; última letra de bloque: T)
-OK a la lista; personas nuevas; u3; cambio en el global.
+## Contestado a la lista [4] (31-dic-2026, tarde)
+OK a la lista u1 a u9 (escribir y probar el programa; instalarlo y ejecutarlo pide firma). u3: seguir con su baja. Personas nuevas: las cuatro (n1, n2 y las dos de foroipod) con los nicks propuestos; volver a buscar n3; la de t1464, fuera. **No revisar los privados que hablan de bajas.** OK al cambio del global y a la línea de work/CLAUDE.md (hechos). Índice del protocolo: pidió el enlace. Última letra de bloque: T; última lista: [4].
 
 ## Siguiente paso exacto
 Con el OK a la lista: escribir `z4-foro-baja` (sin opción de borrar mensajes) con el esquema real, probarla en la base de prueba y pedir root corto para instalarla. Reglas aprendidas: IPs solo en las filas de la persona (hay IPs compartidas por cientos de usuarios); `phpbb_topics_tags` (56 M de filas, sin índice por autor), por tema; textos sin distinguir mayúsculas; el servidor va en latin-1; buscar el nick también por `username`, no solo `username_clean` (n3 no salió). Después: copia de 7 días, copia cifrada, skill, columna «Acceso de Claude» de Z4 Servers, fila en el inventario de protocolos y el protocolo al día en cada paso.
