@@ -16,7 +16,7 @@ Lo que corre hoy: `systemctl --user list-timers --all`. Código y cómo pararlo:
 |---|---|
 | Mensaje a una fecha | `z4-aviso-programado` |
 | Llega un correo que se espera | `z4-correo-espera` |
-| OVH: stock de VPS-1 y VPS-2 en Europa | `z4-vigila-vps-ovh` |
+| OVH: stock de VPS-1 en Europa con disco adicional | `z4-vigila-vps-ovh` |
 | OVH: fallos de Email Pro | `z4-ovh-vigia` |
 | Webs caídas | `z4-site24x7-vigia` (skill `z4-webs-prioridad`) |
 | Correos de soporte@ | `z4-soporte-vigia` |
