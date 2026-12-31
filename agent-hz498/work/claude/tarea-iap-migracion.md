@@ -13,10 +13,10 @@ Formato: leer ~/.claude/output-styles/z4-formato.md al retomar o tras compactar;
 - 15-dic: logs para la lectura, opción (a)+(b), primero aquí con el root de A.4/A.5; subir la rama, no antes de A.4/A.5.
 
 ## Decisiones de Carlos (21-dic, 21:5x, qn1)
-- **100 GB valen**: basta con que quede sitio para copiar los 33 GB. **Aviso por correo si la web se acerca a 45 GB** (tope contratado); solo avisar, nunca limitar. Hacerlo antes de cerrar esta tarea.
+- **100 GB valen**: basta con que quede sitio para copiar los 33 GB. **Aviso por correo si la web se acerca a 45 GB** (tope contratado); solo avisar, nunca limitar. Hecho el 22-dic.
 - «Ciclo de vida web»: lo lleva él, no volver a preguntarlo.
 - **La IP en Cloudflare la cambia él**, y en ese momento la copia tiene que ser exactamente igual que la original.
-- Accesos: `ssh_dina` (original) y `iap-hz512-root` (nuevo).
+- Accesos: `ssh_dina` y `iap-hz512-root`; `servidores.md` y `edicion-directa.md`.
 
 ## Plan (aprobado con la vía libre)
 `~/work/iap-hz512/20261210-1233-iap-migracion-z4stack/plan-migracion-iap-20261221.md` (bloques A a F); el detalle de SSH y firewall, en `plan-a4-a5-20261221.md`.
