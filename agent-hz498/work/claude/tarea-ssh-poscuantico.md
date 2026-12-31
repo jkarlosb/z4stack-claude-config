@@ -1,6 +1,6 @@
 # Tarea: SSH poscuántico - Aviso de OpenSSH
 - Chat: «SSH poscuántico - Aviso de OpenSSH · a85452be», https://claude.ai/code/session_01RiKWLk8UN33eZs6wWqCyQd, `claude --resume a85452be-bb6e-5afb-bed8-c625bd975d64`
-- Actualizado: 2026-12-31 01:36. Último «Qué necesito de ti»: [1]; última letra de bloque: G. Protocolo: no existe para esta revisión (accesos: Protocolo de alta, D; skill z4-accesos-servidor).
+- Actualizado: 2026-12-31 01:38. Último «Qué necesito de ti»: [2]; última letra de bloque: H. Protocolo: no existe para esta revisión (accesos: Protocolo de alta, D; skill z4-accesos-servidor).
 
 ## Objetivo
 Saber si el aviso poscuántico de OpenSSH (scp -3 con pr-elcorreodelorinoco-hz442, 31-dic) importa a Z4 y si trabajamos bien con SSH.
@@ -18,5 +18,5 @@ Saber si el aviso poscuántico de OpenSSH (scp -3 con pr-elcorreodelorinoco-hz44
 ## Siguiente paso
 Esperar las decisiones de Carlos y hacer solo lo que apruebe; cada una está en `pendientes-ssh-poscuantico.md`.
 
-## Espera a Carlos (lista [1])
-1 (C) no silenciar el aviso; 2 (D) mirar z4studios-com-hz460; 3 (D) plan para Dolibarr de PR; 4 (E) adelantar el firewall de SSH; 5 (F) fecha para el plan de llaves.
+## Espera a Carlos (lista [2])
+1 (C) no silenciar el aviso; 2 (D) mirar z4studios-com-hz460; 3 (D, H) Dolibarr de PR: lectura (tanda 3) y después plan; 4 (E, H) adelantar el firewall de SSH, con piloto en staging-hz499 y sin tocar el 22922 (git de Z4) hasta saber quién lo usa; 5 (F) fecha para el plan de llaves.
