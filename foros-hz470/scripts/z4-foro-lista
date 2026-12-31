@@ -4,7 +4,7 @@
 La lanza agent-web con sudo; la instala z4-alta-agent-web-foros.sh como root. Protocolo «dar de baja a un usuario de un foro».
 Órdenes (una, sin más argumentos):
   esquema      tablas y columnas de los foros que pueden llevar el id, el nick o la IP de un usuario (solo nombres y filas)
-  peticiones   mensajes públicos que parecen pedir una baja, en los 8 foros; de los privados, solo el recuento
+  peticiones   mensajes que parecen pedir una baja, en los 8 foros; de los privados, por pantalla solo el recuento
   nicks        por la entrada, un nick nuevo por línea: dice si ya existe en algún foro
   personas     por la entrada, «<clave> <foro> nick|correo <valor>» por línea
 Lo privado (correos, IPs y mensajes privados) va SOLO a /root/z4-bajas-foros/<fecha>/ (700, root). Por pantalla, recuentos.
@@ -22,6 +22,7 @@ import syslog
 FOROS = ("androidforos", "foroipod", "ipadforos", "ps4foros", "smarttvforos", "tizenforos", "windowsforos", "xboxoneforos")
 RAIZ = "/root/z4-bajas-foros"
 DOCKER = "/usr/bin/docker"
+ENORME = 3000000
 VALOR = re.compile(r"[A-Za-z0-9._@+ -]{2,80}")
 CLAVE = re.compile(r"[a-z0-9]{1,8}")
 # Solo entran textos ya filtrados por VALOR (sin comillas ni barras), así que no pueden salirse de la consulta.
@@ -34,6 +35,9 @@ T = "LOWER(CONCAT(p.{0}_subject, ' ', p.{0}_text))"
 BAJA = (T + " LIKE '%baja%' AND " + T + " REGEXP '(de|mi|la|una|pido|solicito|quiero) baja' "
         "AND " + T + " REGEXP 'cuenta|usuario|registr|perfil|este foro|del foro|la web' "
         "OR " + T + " REGEXP '(borr|elimin|cancel|cerr|suprim|quit)[a-z]* (.{{0,25}} )?(mi|esta) (cuenta|usuario|perfil|registro|nick)'")
+
+PIDE = re.compile(r"\bbaja\b(?!\s+(calidad|complej|resol|temper|veloc))|"
+                  r"(borr|elimin|cancel|cerr|suprim)\w* (.{0,25} )?(mi|esta) (cuenta|usuario|perfil|registro|nick)", re.I)
 
 
 class Fallo(Exception):
@@ -95,6 +99,14 @@ def columnas(foro):
     return sale
 
 
+def sin_indice(foro, cols):
+    """Columnas sin índice propio en tablas de más de ENORME filas: recorrerlas por cada persona cargaría producción."""
+    con = {tuple(x) for x in sql(foro, "SELECT TABLE_NAME, COLUMN_NAME FROM information_schema.STATISTICS "
+                                       f"WHERE TABLE_SCHEMA='{foro}_DB' AND SEQ_IN_INDEX=1")}
+    filas = {t: uno(foro, f"SELECT COUNT(*) FROM `{t}`") for t in {t for t, _, _ in cols}}
+    return {(t, c) for t, c, _ in cols if filas[t] > ENORME and (t, c) not in con}
+
+
 def esquema():
     for foro in FOROS:
         por = collections.defaultdict(list)
@@ -107,21 +119,38 @@ def esquema():
             print(f"{t}\t{uno(foro, f'SELECT COUNT(*) FROM `{t}`')}\t{' '.join(cs)}")
 
 
+def filas_peticion(foro, consulta):
+    """Filas cuyo texto (última columna) pide de verdad una baja; quita el ruido de «bajar música»."""
+    sale = []
+    for f in sql(foro, consulta):
+        corto = re.sub(r"\s+", " ", texto(f[-1]))
+        m = PIDE.search(corto)
+        if m:
+            sale.append((f[:-1], corto[max(0, m.start() - 100):m.end() + 120], corto))
+    return sale
+
+
 def peticiones():
-    for foro in FOROS:
-        filas = sql(foro, "SELECT p.topic_id, p.post_id, p.post_time, COALESCE(NULLIF(p.post_username,''), u.username), "
-                          "p.post_approved, t.topic_title, p.post_subject, p.post_text FROM phpbb_posts p "
-                          "JOIN phpbb_topics t ON t.topic_id=p.topic_id LEFT JOIN phpbb_users u ON u.user_id=p.poster_id "
-                          f"WHERE CHAR_LENGTH(p.post_text) < 1500 AND ({BAJA.format('post')}) ORDER BY p.post_time")
-        priv = uno(foro, "SELECT COUNT(*) FROM phpbb_privmsgs p WHERE "
-                   + BAJA.format("message"))
-        print(f"== {foro}: {len(filas)} mensajes públicos por revisar, {priv} privados")
-        for top, post, cuando, nick, visible, titulo, asunto, cuerpo in filas:
-            corto = re.sub(r"\s+", " ", texto(f"{asunto} · {cuerpo}"))
-            m = re.search(r"baja|borr|elimin|cancel|cerr|suprim", corto, re.I)
-            i = max(0, (m.start() if m else 0) - 100)
-            print("\t".join((f"t{top}", f"p{post}", fecha(cuando), texto(nick), "visible" if visible == "1" else "oculto",
-                             texto(titulo)[:70], corto[i:i + 220])))
+    carpeta = nueva_carpeta("peticiones")
+    with open(f"{carpeta}/privados.txt", "x", encoding="utf-8") as sal:
+        for foro in FOROS:
+            pub = filas_peticion(foro, "SELECT p.topic_id, p.post_id, p.post_time, COALESCE(NULLIF(p.post_username,''), "
+                                 "u.username), p.post_approved, t.topic_title, CONCAT(p.post_subject, ' · ', p.post_text) "
+                                 "FROM phpbb_posts p JOIN phpbb_topics t ON t.topic_id=p.topic_id "
+                                 "LEFT JOIN phpbb_users u ON u.user_id=p.poster_id WHERE CHAR_LENGTH(p.post_text) < 1500 "
+                                 f"AND ({BAJA.format('post')}) ORDER BY p.post_time")
+            priv = filas_peticion(foro, "SELECT p.msg_id, p.message_time, u.username, "
+                                  "CONCAT(p.message_subject, ' · ', p.message_text) FROM phpbb_privmsgs p "
+                                  f"LEFT JOIN phpbb_users u ON u.user_id=p.author_id WHERE {BAJA.format('message')} "
+                                  "ORDER BY p.message_time")
+            print(f"== {foro}: {len(pub)} mensajes públicos por revisar, {len(priv)} privados")
+            print(f"\n== {foro}: {len(priv)} privados", file=sal)
+            for (num, cuando, nick), _, todo in priv:
+                print(f"\n[{num}] {fecha(cuando)} · de {texto(nick)}\n    {todo[:1500]}", file=sal)
+            for (top, post, cuando, nick, visible, titulo), trozo, _ in pub:
+                print("\t".join((f"t{top}", f"p{post}", fecha(cuando), texto(nick),
+                                 "visible" if visible == "1" else "oculto", texto(titulo)[:70], trozo)))
+    print(f"Privados: {carpeta}/privados.txt")
 
 
 def entrada():
@@ -137,7 +166,14 @@ def nicks():
         print(f"{n}\t{'COGIDO en ' + ', '.join(hay) if hay else 'libre'}")
 
 
-def persona(clave, foro, uid, sal, cols):
+def nueva_carpeta(que):
+    os.makedirs(RAIZ, mode=0o700, exist_ok=True)
+    carpeta = f"{RAIZ}/{que}-{datetime.datetime.now():%Y%m%d-%H%M%S}"
+    os.mkdir(carpeta, 0o700)
+    return carpeta
+
+
+def persona(clave, foro, uid, sal, cols, lentas):
     """Escribe todo lo de una cuenta en sal y devuelve el resumen sin datos privados."""
     u = sql(foro, "SELECT username, user_email, user_ip, user_regdate, user_lastvisit, user_type, user_posts, user_from, "
                   f"user_website, user_birthday, user_sig, user_avatar FROM phpbb_users WHERE user_id={uid}")[0]
@@ -168,6 +204,9 @@ def persona(clave, foro, uid, sal, cols):
         elif k == "ip" and seguras:
             cond = f"`{c}` IN (" + ",".join(f"'{i}'" for i in seguras) + ")"
         else:
+            continue
+        if (t, c) in lentas:
+            tablas.append(f"{t}.{c}=SIN MIRAR (tabla enorme sin índice)")
             continue
         n = uno(foro, f"SELECT COUNT(*) FROM `{t}` WHERE {cond}")
         if n:
@@ -220,10 +259,8 @@ def personas():
         lista.append(p)
     if not lista:
         raise Fallo("no ha llegado ninguna persona por la entrada")
-    carpeta = f"{RAIZ}/lista-{datetime.datetime.now():%Y%m%d-%H%M%S}"
-    os.makedirs(RAIZ, mode=0o700, exist_ok=True)
-    os.mkdir(carpeta, 0o700)
-    cols = {}
+    carpeta = nueva_carpeta("lista")
+    cols, lentas = {}, {}
     faltan = 0
     with open(f"{carpeta}/lista.txt", "x", encoding="utf-8") as sal:
         print(f"Bajas en los foros · lista del {datetime.datetime.now():%d-%m-%Y %H:%M} · solo lectura, no se ha cambiado nada",
@@ -242,14 +279,20 @@ def personas():
                 print(aviso)
                 print("\n" + aviso, file=sal)
             for f, i in ids:
-                cols.setdefault(f, columnas(f))
-                print(persona(clave, f, int(i), sal, cols[f]))
+                if f not in cols:
+                    cols[f] = columnas(f)
+                    lentas[f] = sin_indice(f, cols[f])
+                print(persona(clave, f, int(i), sal, cols[f], lentas[f]), flush=True)
     print(f"Lista completa: {carpeta}/lista.txt")
     syslog.syslog(f"personas: {len(lista)} pedidas, {faltan} sin cuenta, {carpeta}")
 
 
 def main():
     os.umask(0o077)
+    # Este servidor arranca en latin-1 (LANG=es_ES) y se pararía en un «€».
+    for canal in (sys.stdin, sys.stdout, sys.stderr):
+        canal.reconfigure(encoding="utf-8", errors="replace")
+    sys.stdout.reconfigure(line_buffering=True)
     ordenes = {"esquema": esquema, "peticiones": peticiones, "nicks": nicks, "personas": personas}
     if len(sys.argv) != 2 or sys.argv[1] not in ordenes:
         print("uso: z4-foro-lista esquema|peticiones|nicks|personas", file=sys.stderr)
