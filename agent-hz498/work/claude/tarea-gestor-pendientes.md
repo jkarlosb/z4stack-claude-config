@@ -1,6 +1,6 @@
 # Tarea: gestor de tareas pendientes (lista y prioridades)
 
-Chat: «Gestor de tareas pendientes · 322057bf», https://claude.ai/code/session_01RiKWLnC1Ed5UCLhzgm7pni (`claude --resume 322057bf-4783-501e-9443-c3ebf2704706`). Creado el 22-dic-2026, 13:5x (hasta entonces este chat no tenía fichero de tarea). Último «Qué necesito de ti»: **[33]**; última letra de bloque: **O** (corridas todo el chat, 31-dic).
+Chat: «Gestor de tareas pendientes · 322057bf», https://claude.ai/code/session_01RiKWLnC1Ed5UCLhzgm7pni (`claude --resume 322057bf-4783-501e-9443-c3ebf2704706`). Creado el 22-dic-2026, 13:5x (hasta entonces este chat no tenía fichero de tarea). Último «Qué necesito de ti»: **[34]**; última letra de bloque: **Q** (corridas todo el chat, 31-dic).
 
 Formato: leer ~/.claude/output-styles/z4-formato.md al retomar o tras compactar.
 
@@ -41,7 +41,7 @@ Llevar la lista de pendientes y su orden (`.claude/prioridades.md`), apuntar lo 
 - [x] H (31-dic, 02:3x; mantenimiento como sugerencia, migración en edición directa): regla «web sin `uploads`, con su base de datos, más 10 GB» en Protocolo de migración 0.2, Protocolo de mantenimiento («Comprobar espacio en disco») y `pendientes-migracion-de-iap-a-iap-hz512.md` («Límite de disco»).
 - [x] K: regla puesta en `z4-incidente`. Línea en Agentes IA y aviso a Zentralita, hechos.
 - L: pregunta nueva, freno a los escáneres en z4studios.com (`prioridades.md`).
-- Lista [32] (31-dic, resumen de [29] y [31]), espera a Carlos: (1) volver a poner `backups` en `z4-logs` de z4studios-com-hz455 (medido: sin motivo para excluirlo; con el root de otra tarea); (2) que `z4-alta-logs.sh` cuente contraseñas en `docker logs` antes de dar cada contenedor (medida de los dos errores del 31-dic, `errores.md`); (3) chat para el plan del límite de peticiones por IP; (4) lectura de registros en staging, foros y resources cuando haya root; (5) aviso de compra del VPS-1 de Corner. Lista [33] (14:5x): las mismas cinco (letras L, L, M, L, I) y (6, bloque O) aviso automático de «resume preguntas» (`errores.md`, 31-dic).
+- Lista [33], contestada por Carlos el 31-dic, 15:1x: `backups` en `z4-logs` de todas las webs de z4stack (falta ponerlo en z4studios-com-hz455 e iap-hz512 con el root de otra tarea); sin recuento en el script; freno a escáneres con aviso por Telegram el 3-ene-2027, 10:05; lectura de registros en staging, foros y resources, pospuesta; VPS-1 de Corner, lo sabe y avisará; hook `z4-hook-resume` aprobado, escrito y probado: **falta que Carlos lo instale** (orden en la respuesta [34]) y verlo saltar.
 
 ## Falta por ver
 - Nada. El « · id» en un chat nuevo de la app, visto por Carlos el 22-dic, 14:1x («Uso del grupo de urgencias · 59f4c3b8»): cerrado.
