@@ -37,12 +37,10 @@ Llevar la lista de pendientes y su orden (`.claude/prioridades.md`), apuntar lo 
 31-dic, 02:28: Carlos contesta OK a los cuatro puntos de [28]. Marcar aquí lo hecho:
 - [x] Vigía solo para el VPS-1 de Corner; se para cuando Carlos diga que lo ha comprado.
 - [x] J: `z4-logs` + ACL instalados en z4studios-com-hz455 (31-dic, 02:30; probado con `agent`). Copia de la ACL de antes en `/root/z4-copias/acl-logs-antes-20261231.txt`. Causa del 28-dic: el escáner 195.178.110.155 (1.971 peticiones de 16:43 a 16:48; ninguna con éxito) y solo 4 procesos PHP.
-- [x] J: documentado en Sysadmin - Z4 STUDIOS (sugerencia, 31 dic), ficha y pendientes. [ ] Falta la celda de Z4 Servers.
+- [x] J: documentado en Sysadmin - Z4 STUDIOS (sugerencia, 31 dic), ficha y pendientes. Celda de Z4 Servers y enlace en WEB - Z4 STUDIOS, hechos.
 - [x] H (31-dic, 02:3x; mantenimiento como sugerencia, migración en edición directa): regla «web sin `uploads`, con su base de datos, más 10 GB» en Protocolo de migración 0.2, Protocolo de mantenimiento («Comprobar espacio en disco») y `pendientes-migracion-de-iap-a-iap-hz512.md` («Límite de disco»).
-- [x] K: regla puesta en `z4-incidente`. [ ] Falta una línea en Agentes IA y avisar a Zentralita.
+- [x] K: regla puesta en `z4-incidente`. Línea en Agentes IA y aviso a Zentralita, hechos.
 - L: pregunta nueva, freno a los escáneres en z4studios.com (`prioridades.md`).
-- K (31-dic, 02:12): regla pedida por Carlos en el grupo (mensaje 1630, 31-dic, 02:11) y pasada por Zentralita. Espera su OK al diff para añadirla a la skill `z4-incidente`, primera de «Reglas de Claude»; después, `sync.sh`, línea en Agentes IA y avisar a Zentralita. Texto propuesto:
-  > - **¿Hemos sido nosotros? Se mira lo primero, antes que cualquier otra causa.** Si una web falla después de que hayamos tocado algo en ella o en su servidor (un cambio, una actualización, un borrado, la configuración, pero también una copia o cualquier orden pesada), esa es la primera hipótesis y se dice en el primer mensaje, hasta descartarla con un dato. Dónde mirar: mis órdenes de las últimas horas, «Últimos cambios» de la ficha, si hay otra sesión trabajando en ese servidor, y su disco y su carga. (Carlos, 31-dic-2026: «cuando cambies algo en una web y si luego falla algo, piensa primero si has podido ser tú». Al comprobar una copia, una orden mía llenó el disco de El Correo del Orinoco; el primer mensaje solo decía «no descarto haberla provocado» y apuntaba a la base de datos.)
 
 ## Falta por ver
 - Nada. El « · id» en un chat nuevo de la app, visto por Carlos el 22-dic, 14:1x («Uso del grupo de urgencias · 59f4c3b8»): cerrado.
