@@ -92,7 +92,7 @@ Por qué juntos: la misma unidad y las mismas cuentas.
 Por qué juntos: es el mismo riesgo (si cae el servidor de Claude, se pierde todo); los `agent-*` caducan el 5-ene.
 - **Contingencia: servidor de reserva agent-hz511.**
   - Problema: todo Claude vive en agent-hz498; si cae, se pierden las sesiones y los accesos aunque haya copia.
-  - Objetivo: servidor de reserva agent-hz511. **Aplazado por Carlos el 31-dic: «cuando sea realmente necesario».** Antes del 5-ene, renovar los certificados de lectura; antes del 9-ene, decidir si agent-hz511 se renueva.
+  - Objetivo: servidor de reserva agent-hz511. **Aplazado por Carlos el 31-dic: «cuando sea realmente necesario».** Certificados de lectura renovados hasta el 30-ene (31-dic). Antes del 9-ene, decidir el uso de agent-hz511 (propuesto: Zecretario).
   - Puntero: pendientes-contingencia-y-mudanza-a-agent-hz511.md → «Contingencia y mudanza a agent-hz511» → relevo del 10-dic. Los `agent-*` caducan el 5-ene (hay un aviso el 28-dic). Con esto va el respaldo de `claude-config` frente a un force push desde un hz498 comprometido (pendientes-alta-de-agent-hz498.md → «Alta de agent-hz498: avance»).
 - **Copia de agent-hz498: comprobar la corrección del script** (22-dic; puesto elegido por Claude: Carlos, «Decide tú»).
   - Problema: la copia avisaba cada noche de «1224 MiB» que no eran reales y su retención no borraba nada. La corrección está instalada desde el 22-dic, pero falta verla en una copia real.

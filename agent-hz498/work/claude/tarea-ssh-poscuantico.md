@@ -1,6 +1,6 @@
 # Tarea: SSH poscuántico - Aviso de OpenSSH
 - Chat: «SSH poscuántico - Aviso de OpenSSH · a85452be», https://claude.ai/code/session_01RiKWLk8UN33eZs6wWqCyQd, `claude --resume a85452be-bb6e-5afb-bed8-c625bd975d64`
-- Actualizado: 2026-12-31 02:3x. Último «Qué necesito de ti»: [4]; última letra de bloque: Q. Protocolo: no existe para esta revisión (accesos: Protocolo de alta, D; skill z4-accesos-servidor).
+- Actualizado: 2026-12-31 02:58. Último «Qué necesito de ti»: [5]; última letra de bloque: V. Protocolo: no existe para esta revisión (accesos: Protocolo de alta, D; skill z4-accesos-servidor).
 
 ## Objetivo
 Saber si el aviso poscuántico de OpenSSH (scp -3 con pr-elcorreodelorinoco-hz442, 31-dic) importa a Z4 y si trabajamos bien con SSH.
@@ -20,8 +20,11 @@ Saber si el aviso poscuántico de OpenSSH (scp -3 con pr-elcorreodelorinoco-hz44
 ## Respuestas de Carlos a la lista [3] (31-dic, ~02:20)
 1 «a, preparalo todo» (alta en hypervisor-001-hz447 y apagar z4studios-com-hz460); 2 migrar las dos webs con vía libre (tarea propia); 3 Dolibarr VIP, pero una caída corta no es grave; 4 firewall solo si es muy seguro, y mudanza a agent-hz511 aplazada.
 
-## Siguiente paso
-Cuando Carlos pegue la salida y los certificados: guardarlos en `~/.ssh/z4-<srv>-cert.pub` y `-root-cert.pub`, probar la entrada, inventario y apagar z4studios-com-hz460 (detalle en `pendientes-hz447-y-servidores-que-sobran.md`).
+## Respuestas de Carlos a la lista [4] (31-dic, 02:3x)
+1 alta hecha y firmada; 2 agent-hz511, para una web más importante, no esas dos; 3 OK a la regla de Dolibarr (escrita en el global); 4 Zecretario como segunda entrada, y Zecretario podría ir en agent-hz511; 5 certificados firmados (instalados y probados).
 
-## Espera a Carlos (lista [4])
-1 (N) alta en hypervisor-001-hz447 y las dos webs; 2 (O) agent-hz511 para una de las webs; 3 (P) regla de Dolibarr; 4 (Q) aplazar el firewall; 5 (Q) renovar certificados antes del 5-ene.
+## Siguiente paso
+Con OK y root corto: asegurar hypervisor-001-hz447 (`pendientes-hz447-y-servidores-que-sobran.md`). Con las altas de z4-iosxtreme-com-hz472 y z4-smarttvnoticias-com-hz473: inventario y chat propio de la migración.
+
+## Espera a Carlos (lista [5])
+1 (S) asegurar el hipervisor y apagar la VM 103, con firma de root; 2 (T) alta en las dos webs; 3 (T) comprar dos VPS-1; 4 (U) reparto de agent-hz511 y el VPS-2 nuevo; 5 (V) tres datos en work/CLAUDE.md.

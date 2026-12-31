@@ -10,10 +10,10 @@ Sacar las dos webs de hypervisor-001-hz447 (máquinas z4-iosxtreme-com-hz472 y z
 - Siguen siendo suyos: la compra, las firmas, el token de Cloudflare, la hora del corte (skill y protocolo) y lo irreversible.
 
 ## Datos
-- Ubuntu 22.04, WordPress 6.1.1, SSH 22400. Tamaño sin medir. iosxtreme tuvo el disco lleno el 30-nov (binlogs).
+- Ubuntu 22.04, WordPress 6.1.1, SSH 22400. **Disco virtual entero: 30 GB (iosxtreme) y 20 GB (smarttvnoticias), medido en Proxmox el 31-dic: caben en un VPS-1 (40 GB).** Lo que ocupa la web, sin medir. iosxtreme tuvo el disco lleno el 30-nov (binlogs).
 - El 3-dic Carlos decidió fusionar ipadforos + iosxtreme y smarttvforos + smarttvnoticias conservando los dominios (`foros-hz470/.claude/pendientes.md`, punto 12). No estorba a la migración.
 - El vigía `z4-vigila-vps-ovh` busca solo el VPS-1 de Corner Salud (otra sesión): no pisarlo; ampliarlo cuando se sepa el tamaño.
-- Idea propuesta en la lista [4]: usar agent-hz511 (ya pagado, se renueva el 9-ene) para una de las dos.
+- agent-hz511 no es para estas webs (Carlos, 31-dic: «para una web que sea más importante o necesite más recursos, no esas»). Hacen falta dos VPS-1.
 
 ## Siguiente paso
 Alta de Claude en las dos máquinas (paquete listo, `pendientes-hz447-y-servidores-que-sobran.md`), inventario en solo lectura, elegir VPS y escribir el plan con su tabla «Fuera del protocolo».

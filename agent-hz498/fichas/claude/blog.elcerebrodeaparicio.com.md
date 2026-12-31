@@ -18,7 +18,7 @@ Cómo está la web HOY. El historial vive en Drive y aquí solo se enlaza. Cada 
 
 ## Servidor y acceso
 - `pr-blogelcerebrodeaparicio-hz438`: droplet de DigitalOcean, 165.22.24.124, SSH 22400, Ubuntu 20.04 (por la versión de SSH, 14-dic), 2 GB de RAM y 1 GB de swap (20-dic), z4stack antiguo.
-- Lectura: `pr-blogelcerebrodeaparicio-hz438` (certificado hasta el 5-ene-2027). Root: `-root`, certificado corto `root-blogcerebro`.
+- Lectura: `pr-blogelcerebrodeaparicio-hz438` (certificado hasta el 30-ene-2027). Root: `-root`, certificado corto `root-blogcerebro`.
 - Disco al 88 % (20-dic).
 
 ## Copias
