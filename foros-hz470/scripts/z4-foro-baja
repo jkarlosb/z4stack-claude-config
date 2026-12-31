@@ -77,7 +77,8 @@ SIN_TEXTO = {"phpbb_config", "phpbb_confirm", "phpbb_sessions", "phpbb_sessions_
 SIN_COPIA_ENTERA = ("phpbb_topics_tags", "phpbb_search_wordmatch", "phpbb_search_wordlist", "phpbb_search_results",
                     "phpbb_sessions", "phpbb_sessions_keys", "phpbb_confirm", "phpbb_topics_track",
                     "phpbb_tapatalk_push_data", "phpbb_log")
-URL = re.compile(rb"(?:https?://|www\.)[^\s\"'<>\[\]]+", re.I)
+# phpBB guarda los enlaces de [url] e [img] con «:» y «.» como &#58; y &#46;.
+URL = re.compile(rb"(?:https?(?::|&#58;)//|www(?:\.|&#46;))[^\s\"'<>\[\]]+", re.I)
 
 # Las mismas llamadas de phpBB que se usaron el 3-dic-2026 para ocultar el spam (oculta-spam.php).
 PHP = r"""<?php
@@ -238,10 +239,14 @@ class Copia:
             self.pasos.append({"foro": self.tb.foro, "borrar": None, "fichero": None, "filas": 0, "orden": sentencia})
 
 
+def propia(url, dominio):
+    return dominio.encode() in url.replace(b"&#46;", b".").lower()
+
+
 def nuevo_texto(p, crudo, dominio):
     """Cambia el nick en un texto (bytes). Lo que está en una dirección de otra web o en un correo no se toca: se avisa."""
     quedan = 0
-    ajenas = [m.span() for m in URL.finditer(crudo) if dominio.encode() not in m[0].lower()]
+    ajenas = [m.span() for m in URL.finditer(crudo) if not propia(m[0], dominio)]
 
     def cambia(m):
         nonlocal quedan
@@ -251,7 +256,7 @@ def nuevo_texto(p, crudo, dominio):
         return p.nuevo.encode()
     texto = p.patron().sub(cambia, crudo)
     if p.uid != INVITADO:  # enlaces a su perfil antiguo, en direcciones del propio foro: al de la cuenta nueva
-        texto = URL.sub(lambda m: p.perfil().sub(rb"\g<1>%d" % p.nuevo_id, m[0]) if dominio.encode() in m[0].lower() else m[0], texto)
+        texto = URL.sub(lambda m: p.perfil().sub(rb"\g<1>%d" % p.nuevo_id, m[0]) if propia(m[0], dominio) else m[0], texto)
     return texto, quedan
 
 
