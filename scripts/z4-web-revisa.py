@@ -8,8 +8,8 @@ la web con Chromium», y que quede hecho para la próxima vez. Antes y después 
 
 - Páginas: URL y una por cada tipo (primer tramo de la ruta), de los enlaces de la portada. Con --lista, de la salida
   de z4-web-paginas.py, que encuentra más. Y una dirección que no existe, que tiene que dar 404.
-- En una sola carga por página: código, título, H1, error crítico de PHP, errores de JavaScript y recursos propios
-  que fallan (4xx/5xx). Con --capturas, además una imagen de cada una: mirarla, el texto no dice si se ve bien.
+- En una sola carga por página: código, título, H1, error crítico de PHP, errores de JavaScript, recursos propios
+  que fallan (4xx/5xx) y que la dirección canónica sea la de la propia página. Con --capturas, además una imagen de cada una: mirarla, el texto no dice si se ve bien.
 - --compra: producto, añadir al carrito y pantalla de pago (métodos y botón). NUNCA pulsa el botón del pedido y además
   corta en el navegador las peticiones que lo crearían.
 Salida: una línea por página. Sale con 0 si todo va bien, con 1 si hay algo que mirar y con 2 si la portada no carga.
@@ -27,7 +27,18 @@ PEDIDO = re.compile(r"wc-ajax=checkout\b|/wc/store(?:/v\d+)?/checkout\b|/wp-json
 FICHEROS = re.compile(r"\.(?:jpe?g|png|gif|svg|webp|pdf|zip|mp4|css|js|xml)$", re.I)
 COOKIES = re.compile(r"^\s*(?:rechazar|denegar|rechazar todas?|solo (?:las )?necesarias|reject all|deny)\s*$", re.I)
 JS = """() => ({t: document.title.slice(0, 60), h1: ((document.querySelector('h1') || {}).innerText || '').slice(0, 50),
-  fatal: /Fatal error|critical error|error crítico/i.test(document.body.innerText), largo: document.body.innerText.length})"""
+  fatal: /Fatal error|critical error|error crítico/i.test(document.body.innerText), largo: document.body.innerText.length,
+  can: (document.querySelector('link[rel=canonical]') || {}).href || ''})"""
+
+
+def canonica_rara(canonica, url):
+    """La canónica tiene que ser la propia página: mismo dominio y ruta, y sin ?p= ni ?page_id= (31-dic-2026, Corner Salud:
+    una página publicada por WP-CLI sin cargar los plugins dejó en Yoast la dirección de cuando era borrador)."""
+    if not canonica:
+        return False
+    c, u = up.urlparse(canonica), up.urlparse(url)
+    limpia = lambda x: (x.netloc.lower().removeprefix("www."), x.path.rstrip("/"))
+    return limpia(c) != limpia(u) or bool(re.search(r"(?:^|&)(?:p|page_id)=\d", c.query))
 
 
 def corta_pedido(url, metodo):
@@ -81,6 +92,8 @@ class Revision:
         if self.capturas:
             self.p.screenshot(path=os.path.join(self.capturas, f"{self.n:02d}-{re.sub(r'[^a-z0-9-]+', '_', nombre.lower())}.jpg"),
                               type="jpeg", quality=50)
+        if codigo == 200 and canonica_rara(x["can"], self.p.url):
+            self.fallos.append("canónica distinta de la página: " + x["can"][:110])
         malo = codigo != espera or x["fatal"] or x["largo"] < 100 or bool(self.fallos)
         self.mal += malo
         print(f"{'MAL ' if malo else 'bien'} {nombre} | {codigo} | {self.p.url.split('?')[0][:90]} | «{x['t']}» | h1 «"
