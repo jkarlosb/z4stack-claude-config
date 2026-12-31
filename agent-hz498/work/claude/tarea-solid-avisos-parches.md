@@ -1,7 +1,7 @@
 # Tarea: avisos de Solid Security - vigía, parches de lo grave y regla de mantenimientos
 
 Chat: «Avisos Solid - Correos de software vulnerable y parches · 026a0a77», https://claude.ai/code/session_01RiKWLo3v6x4cg7QkfVS3j4, `claude --resume 026a0a77-26b1-5a9d-8b99-ac80333e6a2a`. Abierto el 30-dic-2026, 03:10.
-Formato: leer `~/.claude/output-styles/z4-formato.md` al retomar o tras compactar. Última lista: [22]; la siguiente es [23]. Última letra de bloque: BN; el siguiente bloque es BO y las letras ya no vuelven a A en este chat (regla del 30-dic-2026).
+Formato: leer `~/.claude/output-styles/z4-formato.md` al retomar o tras compactar. Última lista: [23]; la siguiente es [24]. Última letra de bloque: BO; el siguiente bloque es BP y las letras ya no vuelven a A en este chat (regla del 30-dic-2026).
 Detalle anterior: `pendientes-avisos-de-solid-security-telegram-parches-con.md`. Carpeta de trabajo: `~/work/agent-hz498/20261230-0335-cornersalud-parche/` (salidas `.raw`, certificados, borradores de Drive).
 
 ## Objetivo
@@ -61,4 +61,4 @@ Hecho: remitente de Holaducha, alta y copias del Orinoco, tres cuentas bloqueada
 - 1 firma (título de Corner Salud): hecho. 2 «OK» a preparar la línea de WP-CLI: diff en la [22]. 3 «OK, hazlo sin enseñarme el texto»: línea en la cabecera de las 21 fichas. 4 «OK»: pasada de copias hecha, hoja al día y niveles propuestos. 5 «A»: 6d67a33 no se sube.
 
 ## Siguiente paso
-1. Respuestas a la [22]: quitar la llave fija de SiteGround, línea de WP-CLI, niveles de copias (`pendientes-copias-por-niveles-menos-copias-en-webs-no-vip.md`), Artesanía Arabar y las otras dos sin copia fuera. 2. El 1-ene, mirar la completa de AF Naturdevise (03:00); el 2-ene, que el Orinoco solo sube el volcado; el 4-ene, informe de Holaducha y vigías. 3. Nuria (1554). 4. Plan de PR. 5. Plugins de Corner Salud antes del 6-ene. 6. NoroesteSalud, una línea; Decoflor, wp-cron.php.
+1. Respuestas a la [23]: quitar la llave fija de SiteGround, línea de WP-CLI, niveles de copias (`pendientes-copias-por-niveles-menos-copias-en-webs-no-vip.md`); de las copias, solo Artesanía Arabar, en tubería (yesosrubio.com y Muriblat las lleva el chat de SiteGround Cloud 1 y 2). 2. El 1-ene, mirar la completa de AF Naturdevise (03:00); el 2-ene, que el Orinoco solo sube el volcado; el 4-ene, informe de Holaducha y vigías. 3. Nuria (1554). 4. Plan de PR. 5. Plugins de Corner Salud antes del 6-ene. 6. NoroesteSalud, una línea; Decoflor, wp-cron.php.
