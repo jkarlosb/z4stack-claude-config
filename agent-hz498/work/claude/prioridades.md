@@ -265,6 +265,10 @@ Por qué juntos: el mismo trabajo (averiguar dónde se usa cada cosa, rotar o ce
   - Problema: un SSH antiguo escucha abierto a todo internet en un servidor de producción. Es una puerta de entrada que no hace falta.
   - Objetivo: cerrarlo o limitarlo. Va con el firewall (punto anterior).
   - Puntero: pendientes-firewall-de-ssh-con-lista-de-ips.md → «Firewall de SSH con lista de IPs».
+- **SSH: servidores antiguos y plan de llaves** (punto del 31-dic; puesto elegido por Claude: junto al firewall, que es su primera medida).
+  - Problema: hay servidores con Ubuntu sin parches (Dolibarr de PR entre ellos), z4studios-com-hz460 puede tener un fallo grave de SSH sin corregir, y NIST desaconseja desde el 30-dic el tipo de nuestras llaves y CA.
+  - Objetivo: decidir qué se cierra o se cambia de servidor, y tener plan de llaves antes de que acabe 2027.
+  - Puntero: pendientes-ssh-poscuantico.md → «SSH: aviso poscuántico, servidores antiguos y plan de llaves».
 - **Pendientes técnicos del relevo del 7-dic.**
   - Problema: quedan sin proponer mejoras de acceso: el `mask` de journald en `z4-auditd.sh`, los temporizadores fallidos de `z4-root-sesion`, docker como root y las claves de foros a resources (caducan el 31-dic) y a hz455.
   - Objetivo: proponérselas a Carlos y hacerlas.
