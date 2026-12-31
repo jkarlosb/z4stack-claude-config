@@ -5,7 +5,7 @@ ssh: equipate77-hz487, equipate77-nuevo-hz508
 -->
 Cómo está la web HOY. El historial vive en Drive y aquí solo se enlaza. Cada dato lleva la fecha en que se comprobó. Sin contraseñas ni tokens.
 
-**Revisada:** 30-dic-2026, 17:13 (servidor y correo, tras la migración); lo demás, 27-dic.
+**Revisada:** 31-dic-2026, 10:26 (prueba de Nuria y ManageWP); servidor y correo, 30-dic, 17:13; lo demás, 27-dic.
 
 ## Qué es
 - Tienda WooCommerce propia de Z4, sin gestión y en venta (Carlos, 20-dic-2026). La tienda sigue abierta aunque el cartel diga que está cerrada: no se toca. Prioridad 470 en Z4 Servers.
@@ -15,7 +15,7 @@ Cómo está la web HOY. El historial vive en Drive y aquí solo se enlaza. Cada 
 
 ## Servidor y acceso
 - **SiteGround Cloud 1 (`c121554.sgvps.net`, 34.175.236.67) desde el 30-dic-2026, 16:57**, usuario `u48-zdeu0zznkawm`, alias `equipate77-nuevo-hz508`, carpeta `~/www/equipate77.com/public_html`. Let's Encrypt hasta el 30-mar-2027.
-- Sitio viejo (Cloud 2, 34.175.84.82, alias `equipate77-hz487`, ahora `equipate77-viejo.z4st.com`): intacto y congelado a propósito, es la vuelta atrás. No borrar sin OK de Carlos.
+- Sitio viejo (Cloud 2, 34.175.84.82, alias `equipate77-hz487`, ahora `equipate77-viejo.z4st.com`): **apagado desde el 30-dic, 18:26** (`public_html.apagada-20261230`; se enciende con el `mv` contrario), es la vuelta atrás. No borrar sin OK de Carlos.
 - Entrada: principal `web-sg-todas` de la CA, llave `z4-siteground-ca`. Cloudflare delante.
 - Correo en SiteGround, sitio nuevo: info@ y no-reply@ (cuentas) y pedidos@ (solo reenvío) van a **info+equipate77@z4studios.com** (Carlos, 30-dic). La web envía con WP Mail SMTP por c121554.sgvps.net, 465, con no-reply@. El formulario de /contacto/ escribe a info@. Los mensajes antiguos de info@ (33 MB) siguen en el sitio viejo. SPF y DKIM en Cloudflare, con los nombres automáticos de SiteGround. El antibots de SiteGround corta las peticiones con UA de navegador desde agent-hz498 (520): no es una caída.
 
@@ -25,7 +25,7 @@ Cómo está la web HOY. El historial vive en Drive y aquí solo se enlaza. Cada 
 ## Copias
 - Última completa buena en Drive: 22-may-2026 (9,6 GB). Akeeba ya no sube copias y no se rehacen (Carlos, 19-dic).
 
-- **ManageWP entra cada noche hacia las 03:02** y durante un minuto crea y borra `cloner.php` y `mwp_db/` en la raíz: es normal, no un hackeo (visto en los registros del 24 al 29-dic y en vivo el 30-dic-2026). Parece su copia diaria; sin confirmar en su panel.
+- **ManageWP entra cada noche hacia las 03:02** y durante un minuto crea y borra `cloner.php` y `mwp_db/` en la raíz: es normal, no un hackeo (visto en los registros del 24 al 29-dic y en vivo el 30-dic-2026). Es su copia diaria, confirmada en su panel (31-dic): dice 02:02, una hora menos que el servidor.
 
 ## Qué no tocar
 - Producción: nada que cambie sin OK de Carlos.
