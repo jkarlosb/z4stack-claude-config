@@ -19,7 +19,7 @@ Cómo está la web HOY. El historial vive en Drive y aquí solo se enlaza. Cada 
 ## Cómo está
 - Essential Addons 6.8.15 desde el 30-dic (antes 6.6.2); copia en `~/z4-copias/20261230-essential-addons/`, borrar hacia el 30-ene-2027.
 - Retirados de la parte pública el 30-dic, sin borrar: `Search-Replace-DB` y `wp-config-backup.php` → `~/z4-copias/20261230-retirado-de-publico/`.
-- **Política de privacidad en borrador desde el 16-oct-2026 (página 3467): da 404 y la enlazan el pie y el menú.** Decide Nuria (Carlos, 30-dic): preguntado a las 17:41 en el tema de Telegram [id: 1584].
+- **Política de privacidad en borrador desde el 16-oct-2026 (página 3467): da 404 y la enlazan el pie y el menú.** Decide Nuria (Carlos, 30-dic): preguntado a las 17:41 en el tema de Telegram [id: 1584]. **Nuria, 31-dic, 11:03: «A) sí, publícala tal como estaba».** Sin publicar todavía (11:04: sigue dando 404): falta la firma `web-cornersalud`, el certificado caducó a las 09:05.
 - Por actualizar (graves sin 🔴): Advanced Ads, Elementor Pro, Go Live Update Urls, WooCommerce, WP Activity Log y WP Rocket.
 - Solid avisa a tech@ (30-dic). `wp-config.php` y `.htaccess` cambian de fecha varias veces al día con el mismo tamaño: lo hace Solid (deducido).
 - `wp-content/ajax-handler.php` es de Advanced Ads Tracking, no un intruso.

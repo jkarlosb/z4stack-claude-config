@@ -1,7 +1,7 @@
 # Tarea: avisos de Solid Security - vigía, parches de lo grave y regla de mantenimientos
 
 Chat: «Avisos Solid - Correos de software vulnerable y parches · 026a0a77», https://claude.ai/code/session_01RiKWLo3v6x4cg7QkfVS3j4, `claude --resume 026a0a77-26b1-5a9d-8b99-ac80333e6a2a`. Abierto el 30-dic-2026, 03:10.
-Formato: leer `~/.claude/output-styles/z4-formato.md` al retomar o tras compactar. Última lista: [18]; la siguiente es [19]. Última letra de bloque: AZ; el siguiente bloque es BA y las letras ya no vuelven a A en este chat (regla del 30-dic-2026).
+Formato: leer `~/.claude/output-styles/z4-formato.md` al retomar o tras compactar. Última lista: [19]; la siguiente es [20]. Última letra de bloque: BA; el siguiente bloque es BB y las letras ya no vuelven a A en este chat (regla del 30-dic-2026).
 Detalle anterior: `pendientes-avisos-de-solid-security-telegram-parches-con.md`. Carpeta de trabajo: `~/work/agent-hz498/20261230-0335-cornersalud-parche/` (salidas `.raw`, certificados, borradores de Drive).
 
 ## Objetivo
@@ -36,7 +36,7 @@ Detalle anterior: `pendientes-avisos-de-solid-security-telegram-parches-con.md`.
 
 ## 30-dic, 17:36-17:45: respuestas a la lista [9]
 - 1 «a, OK»: administrador `z4studios_tech` (tech@) creado en Af Naturdevise, Don Copión, Muriblat, NoroesteSalud, Prof. Farmacéuticos y z4studios.com, y en los avisos de Solid.
-- 2 «Pregunta a Nuria y que ella decida»: enviado a las 17:41, tema 1584 (mensaje 1586), ficha `/srv/z4-bandeja/20261230-1741-cornersalud-politica-privacidad.md`. Si dice sí: `wp post update 3467 --post_status=publish`, vaciar caché, comprobar 200 y ficha.
+- 2 «Pregunta a Nuria y que ella decida»: enviado a las 17:41, tema 1584 (mensaje 1586), ficha `/srv/z4-bandeja/20261230-1741-cornersalud-politica-privacidad.md`. **Nuria, 31-dic 11:03: «A) sí, publícala tal como estaba».** Falta firma `web-cornersalud` (pedida en la [19]); después `wp post update 3467 --post_status=publish`, caché, 200 y ficha.
 - 3 «Esa web no se usa»: Prof. Farmacéuticos, a la lista de estáticas (`prioridades.md`, 13); el formulario no se arregla.
 - 4 «Quita a alejandro@, berta@, salvatore@, alain@, jmb@, daniel@… El resto déjalas o si dudas pregunta»: 16 cuentas en 9 webs, sin rol, contraseña aleatoria y sin sesiones. Detalle y deshacer: [Historial de SiteGround, 30 dic](https://docs.google.com/document/d/17m6if4ig2iqf9c7M8gk8w6tXaq5hDlu8BRfV4TiwcTI/edit).
 - Don Copión, para su próximo mantenimiento: `php_errorlog` de 371 MB y WP-CLI con plugins da error fatal de WooCommerce (`AbstractSchema.php:98`).
@@ -52,10 +52,10 @@ Detalle anterior: `pendientes-avisos-de-solid-security-telegram-parches-con.md`.
 - Mantenimiento: en marcha la opción (a), prueba de tres meses; hay que medir las horas; las frecuencias las fija Carlos después. Síntesis: `informe-mantenimiento.md`.
 
 ## Listas [14] y [15] (31-dic, 00:33-02:11)
-Hecho: remitente de Holaducha, alta y copias del Orinoco, disco al 87 % y tres cuentas bloqueadas. **Error mío:** llené el disco al comprobar la copia; web caída 01:41-01:58. Detalle: ficha y HZ442. Aviso poscuántico de SSH, para otro chat.
+Hecho: remitente de Holaducha, alta y copias del Orinoco, disco al 87 % y tres cuentas bloqueadas. **Error mío:** llené el disco al comprobar la copia; web caída 01:41-01:58. Detalle: ficha y HZ442.
 
 ## Listas [16] y [17] (31-dic, 02:2x-02:4x)
-Control `z4-hook-docker-log` instalado por Carlos (02:36) y comprobado; skill `z4-copia-drive` cambiada (OK); error cerrado. `z4-copia-comprueba.sh`, sin primer uso real. **Orinoco, OK de Carlos a muy pocas copias** (BD día 2 de cada mes; ficheros y configuración, 2-jun y 2-dic; sin `--data`): sin aplicar, falta firma `root-orinoco`; plan en su ficha. **Pide además** menos copias en todas las no VIP y dónde apuntarlo: `pendientes-copias-por-niveles-menos-copias-en-webs-no-vip.md`. Chat en Fable desde las 02:4x: avisar de volver a Opus.
+Control `z4-hook-docker-log` instalado por Carlos (02:36) y comprobado; skill `z4-copia-drive` cambiada (OK); error cerrado. `z4-copia-comprueba.sh`, sin primer uso real. **Orinoco, OK de Carlos a muy pocas copias** (BD día 2 de cada mes; ficheros y configuración, 2-jun y 2-dic; sin `--data`): sin aplicar, falta firma `root-orinoco`; plan en su ficha. **Pide además** menos copias en todas las no VIP y dónde apuntarlo: `pendientes-copias-por-niveles-menos-copias-en-webs-no-vip.md`.
 
 ## Siguiente paso
 1. Respuestas a la [18] (firma root del Orinoco, niveles de copias, restos de disco). 2. Orinoco con esa firma: `.env`, recrear `backups`, un volcado de prueba y comprobarlo con `z4-copia-comprueba.sh`; documentar en HZ442 y Z4 Servers. 3. Nuria (1554 y 1584). 4. Plan de PR. 5. Plugins de Corner Salud antes del 6-ene. 6. NoroesteSalud, una línea. 7. Decoflor, wp-cron.php.
