@@ -1,0 +1,25 @@
+# Ficha: ipadforos.com
+<!-- z4-ficha (lo leen los hooks)
+nombres: ipadforos.com, ipadforos, ipad foros
+ssh: foros-hz470
+-->
+Cómo está la web HOY. El historial vive en Drive y aquí solo se enlaza. Cada dato lleva la fecha en que se comprobó. Sin contraseñas ni tokens.
+
+**Revisada:** 31-dic-2026, 01:12 (solo con documentación: `foros-hz470/.claude/hechos.md`, Red de foros y Z4 Servers). Primera versión.
+
+## Qué es
+- Foro propio de Z4, fundado por Carlos el 28-ene-2010. phpBB 3.0.12 con cambios propios («COOKCODE»), 421k mensajes (3-dic). Prioridad 300 en Z4 Servers, sin mantenimiento. Los foros no son prioridad (Carlos, 29-dic).
+- Registro cerrado y spam ocultado el 3-dic. Se migrará a WordPress + wpForo.
+
+## Documentos
+- [Red de foros y blogs de tecnología](https://docs.google.com/document/d/1uo1ZHLdv-rKdJSwC4iSSr00uArIJipLSxftchEAuT1g/edit): historial y ficha. Instrucciones y hechos: `~/work/foros-hz470/CLAUDE.md` y `~/work/foros-hz470/.claude/hechos.md`.
+
+## Servidor y acceso
+- `foros-hz470` (producción, comparte servidor con otros 7 foros), carpeta `/home/docker/ipadforos.com`, contenedores `ipadforos-web-1` e `ipadforos-mysql-1`, base de datos `ipadforos_DB` (MariaDB 5.5, MyISAM, 4,2 GB). Cloudflare delante; el origen solo admite Cloudflare.
+- Lectura: `foros-hz470` (sin sudo ni docker, no llega a la base de datos). Root: `foros-hz470-root`, certificado corto `root-foros`.
+
+## Copias
+- **No hay ninguna copia automática** (1-dic). Antes de tocar la base de datos, copia a mano.
+
+## Qué no tocar
+- Producción: nada que cambie sin OK de Carlos. `config.php` y los compose llevan contraseñas: no mostrarlos.
