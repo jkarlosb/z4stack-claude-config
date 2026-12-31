@@ -22,6 +22,7 @@ Cómo está la web HOY. El historial, los hardcodeos y los pasos de mantenimient
 - Disco: 40 de 78 GB, 52 % (24-dic, 17:39). Aviso por correo a tech@ por encima del 80 %, cada 15 min (`/etc/cron.d/z4-alertas`, 24-dic).
 - auditd escribe solo en `/var/log/audit`; el journal ya no guarda copia (24-dic).
 - Alias: `z4studios-com-hz455` (lectura), `-web` (contenido de WordPress), `-root` (firma corta).
+- **Lectura de registros para `agent`: instalada el 31-dic-2026** (`/z4/web/logs` y `sudo -n z4-logs server|web|db|certs|cron`; probada). No hace falta root para leer registros.
 - z4stack en `/z4/web`: `web`, `db`, `server`, `certs`, `cron` y `backups`. **Otra rama que la de PR**: no copiar cambios sin comparar.
 - PHP: 4 procesos (antes 2; 24-dic, 02:54).
 
@@ -57,6 +58,8 @@ Cómo está la web HOY. El historial, los hardcodeos y los pasos de mantenimient
 ## Últimos cambios
 - 30-dic, 20:36: cuenta «Maka» (usuario 13, daniel@) sin rol y sin sesiones; no se borra → [historial](https://docs.google.com/document/d/1_qWvjwbbAtdW3PzLUEmNSz7Z9YyG-mxzaHgrqzzg5Wo/edit#heading=h.jhf43wd0e8jh)
 - 29-dic, 13:22: quitada de root la llave antigua de Maka (root no entra por SSH) y borrados dos temporales de Claude; la web no se toca → [Sysadmin](https://docs.google.com/document/d/1Vqnx6rYYz3pYUHXPTNcvDStk4iK35OlV-d-QlMhRgbg/edit?tab=t.0#heading=h.3hjt7w2qhq9r)
+- 31-dic, 02:30: lectura de registros para `agent`; la web no se toca → Sysadmin, entrada del 31 dic.
+- 28-dic, 16:43-16:52: muy lenta por un escáner (195.178.110.155, 1.971 peticiones de 16:43 a 16:48, ninguna con éxito) y solo 4 procesos de PHP. Confirmado en los registros el 31-dic; no fue cosa nuestra. Freno por decidir → Sysadmin, entrada del 31 dic.
 - 25-dic: desactivada la copia de la base de datos de Solid Security → [historial](https://docs.google.com/document/d/1_qWvjwbbAtdW3PzLUEmNSz7Z9YyG-mxzaHgrqzzg5Wo/edit#heading=h.jhf43wd0e8jh)
 - 24-dic, 17:28-17:45: disco al 52 %, copia de ficheros semanal y alerta de disco → [Sysadmin](https://docs.google.com/document/d/1Vqnx6rYYz3pYUHXPTNcvDStk4iK35OlV-d-QlMhRgbg/edit#heading=h.y1arxvx31lxz)
 - 24-dic: copias a Drive y fuera del servidor (disco del 82 al 62 %), PHP a 4 procesos → [Sysadmin](https://docs.google.com/document/d/1Vqnx6rYYz3pYUHXPTNcvDStk4iK35OlV-d-QlMhRgbg/edit#heading=h.qqljam4op2wg)

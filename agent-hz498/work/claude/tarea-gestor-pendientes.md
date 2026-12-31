@@ -1,6 +1,6 @@
 # Tarea: gestor de tareas pendientes (lista y prioridades)
 
-Chat: «Gestor de tareas pendientes · 322057bf», https://claude.ai/code/session_01RiKWLnC1Ed5UCLhzgm7pni (`claude --resume 322057bf-4783-501e-9443-c3ebf2704706`). Creado el 22-dic-2026, 13:5x (hasta entonces este chat no tenía fichero de tarea). Último «Qué necesito de ti»: **[28]**; última letra de bloque: **K** (corridas todo el chat, 31-dic).
+Chat: «Gestor de tareas pendientes · 322057bf», https://claude.ai/code/session_01RiKWLnC1Ed5UCLhzgm7pni (`claude --resume 322057bf-4783-501e-9443-c3ebf2704706`). Creado el 22-dic-2026, 13:5x (hasta entonces este chat no tenía fichero de tarea). Último «Qué necesito de ti»: **[29]**; última letra de bloque: **L** (corridas todo el chat, 31-dic).
 
 Formato: leer ~/.claude/output-styles/z4-formato.md al retomar o tras compactar.
 
@@ -34,9 +34,13 @@ Llevar la lista de pendientes y su orden (`.claude/prioridades.md`), apuntar lo 
 - 30-dic, 18:4x: repaso de temas de Telegram con Zentralita (Carlos, según ella: vía libre). Le he dado la lista: 15 se quedan, 16 se cierran, más 4 tareas sin tema y los ya cerrados. Hecho por ella y contado a Carlos en el General (mensaje 1607). Añadida a la lista la caída de z4studios.com del 28-dic, que no estaba.
 
 ## Siguiente paso
-Lista [28] (31-dic, 01:56). Ya decidido por Carlos: VPS-1 para Corner, VPS-2 para doncopion, vigía solo para el VPS-1 de Corner (hecho) y lectura de registros en z4studios-com-hz455 (sí).
-- J: espera el certificado `root-z4studios` de 30 min; con él, `z4-alta-logs.sh server web db certs`, probar con `agent`, leer los registros del 28-dic y apuntar en ficha, Z4 Servers, Sysadmin y pendientes de la caída.
-- H: espera OK al cambio de la regla del doble de espacio (Protocolo de migración 0.2, Protocolo de mantenimiento «Comprobar espacio en disco» y pendientes de IAP, línea «Límite de disco»).
+31-dic, 02:28: Carlos contesta OK a los cuatro puntos de [28]. Marcar aquí lo hecho:
+- [x] Vigía solo para el VPS-1 de Corner; se para cuando Carlos diga que lo ha comprado.
+- [x] J: `z4-logs` + ACL instalados en z4studios-com-hz455 (31-dic, 02:30; probado con `agent`). Copia de la ACL de antes en `/root/z4-copias/acl-logs-antes-20261231.txt`. Causa del 28-dic: el escáner 195.178.110.155 (1.971 peticiones de 16:43 a 16:48; ninguna con éxito) y solo 4 procesos PHP.
+- [x] J: documentado en Sysadmin - Z4 STUDIOS (sugerencia, 31 dic), ficha y pendientes. [ ] Falta la celda de Z4 Servers.
+- [x] H (31-dic, 02:3x; mantenimiento como sugerencia, migración en edición directa): regla «web sin `uploads`, con su base de datos, más 10 GB» en Protocolo de migración 0.2, Protocolo de mantenimiento («Comprobar espacio en disco») y `pendientes-migracion-de-iap-a-iap-hz512.md` («Límite de disco»).
+- [x] K: regla puesta en `z4-incidente`. [ ] Falta una línea en Agentes IA y avisar a Zentralita.
+- L: pregunta nueva, freno a los escáneres en z4studios.com (`prioridades.md`).
 - K (31-dic, 02:12): regla pedida por Carlos en el grupo (mensaje 1630, 31-dic, 02:11) y pasada por Zentralita. Espera su OK al diff para añadirla a la skill `z4-incidente`, primera de «Reglas de Claude»; después, `sync.sh`, línea en Agentes IA y avisar a Zentralita. Texto propuesto:
   > - **¿Hemos sido nosotros? Se mira lo primero, antes que cualquier otra causa.** Si una web falla después de que hayamos tocado algo en ella o en su servidor (un cambio, una actualización, un borrado, la configuración, pero también una copia o cualquier orden pesada), esa es la primera hipótesis y se dice en el primer mensaje, hasta descartarla con un dato. Dónde mirar: mis órdenes de las últimas horas, «Últimos cambios» de la ficha, si hay otra sesión trabajando en ese servidor, y su disco y su carga. (Carlos, 31-dic-2026: «cuando cambies algo en una web y si luego falla algo, piensa primero si has podido ser tú». Al comprobar una copia, una orden mía llenó el disco de El Correo del Orinoco; el primer mensaje solo decía «no descarto haberla provocado» y apuntaba a la base de datos.)
 

@@ -149,9 +149,9 @@ Por qué juntos: Z4 Servers es la lista de webs que hay que recorrer.
   - Problema: tercera caída en seis días, 15 min con PHP colgado, causa sin saber; solo mirada desde fuera.
   - Objetivo: leer los registros de la franja de la caída (espera firma de Carlos) y dar fecha a «Migrar Corner Salud».
   - Puntero: pendientes-caida-del-cloud-1-de-siteground-del-26-dic.md → «Caída del Cloud 1 de SiteGround del 26-dic (22:09-22:24)…» → «Esperando a Carlos».
-- **Caída de z4studios.com del 28-dic (16:43-16:52)** (punto añadido el 30-dic al repasar los temas de Telegram; puesto elegido por Claude; tarea abierta, tema [id: 1471]).
-  - Problema: la web de Z4 (VIP) tardó más de 30 s en responder durante 6 a 9 minutos y Site24x7 la dio por caída; la causa probable, un escáner, está sin confirmar y no está documentada en Drive.
-  - Objetivo: confirmar la causa y documentarla. Espera que Carlos elija cómo leo los registros de z4studios-com-hz455.
+- **Freno a los escáneres en z4studios.com** (queda de la caída del 28-dic; causa confirmada y documentada el 31-dic; puesto elegido por Claude; tema [id: 1471]).
+  - Problema: el 28-dic un escáner pidió 1.971 ficheros en 5 minutos y dejó la web (VIP) sin responder unos 9; no se llevó nada, pero puede repetirse.
+  - Objetivo: decidir si nginx contesta él mismo a esas búsquedas (`.env`, `.sql`, `.zip`…) sin gastar PHP. Decide Carlos.
   - Puntero: pendientes-caida-de-z4studios-com-del-28-dic.md → «Caída de z4studios.com del 28-dic (16:43-16:52)…».
 - **Llevar un cambio de z4stack a todos los servidores: lista de versiones y script** (OK de Carlos, 22-dic, 18:20: por delante de las dos migraciones de abajo; estructural).
   - Problema: cada cambio de z4stack hay que repetirlo a mano en cada servidor; por eso en 2023 se dejó de usar para muchas webs.
