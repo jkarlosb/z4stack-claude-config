@@ -1,6 +1,6 @@
 # Una pasada del vigilante de stock de VPS de OVH. Ver la cabecera de z4-vigila-vps-ovh.
 [Unit]
-Description=Z4: stock de VPS-1 y VPS-2 de OVH en Europa (una pasada)
+Description=Z4: stock de VPS-1 de OVH en Europa (una pasada)
 
 [Service]
 Type=oneshot

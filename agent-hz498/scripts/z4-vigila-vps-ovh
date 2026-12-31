@@ -1,6 +1,6 @@
 #!/bin/bash
-# z4-vigila-vps-ovh — avisa por Telegram cuando OVH tiene VPS-1 o VPS-2 (gama 2027) con Linux en Europa,
-# sin Reino Unido ni Irlanda. Corre como agent en agent-hz498, sin root, sin claves y sin IA.
+# z4-vigila-vps-ovh — avisa por Telegram cuando OVH tiene un VPS-1 (gama 2027) con Linux en Europa que admita
+# disco adicional, sin Reino Unido. Corre como agent en agent-hz498, sin root, sin claves y sin IA.
 #
 # Historia: del 6 al 9-dic-2026 corrió en staging-hz499 (root, correo a tech@, cada hora); se quitó el 14-dic.
 # Carlos, 27-dic-2026: activarlo otra vez, con el mismo filtro y en agent-hz498 en vez de staging.
@@ -8,6 +8,10 @@
 # aparece algo que no estaba, y avisa si no puede consultar.
 # Carlos, 30-dic-2026: cada minuto (antes, cada 10) y con un enlace al pedido ya hecho, que solo pide identificarse y
 # pagar: el VPS-1 del 30-dic se agotó en menos de 8 min desde el aviso, con Carlos en el carrito.
+#
+# Carlos, 31-dic-2026: comprado el VPS-2 de Zecretario; ahora solo VPS-1 con posibilidad de disco adicional, para Corner Salud.
+# Los planes de zona local (.LZ, como Ámsterdam) no lo admiten: ni en el catálogo de OVH ni en su guía («unavailable for
+# Virtual Private Servers in Local Zones»). Antes de avisar se comprueba en el catálogo y el aviso lo dice.
 #
 # Uso: z4-vigila-vps-ovh [--prueba]   (--prueba: dice qué hay libre; no envía ni guarda nada)
 # API pública de OVH, sin autenticar. Lo que cuenta es linuxStatus, no status.
@@ -20,7 +24,9 @@
 set -euo pipefail
 
 API=https://eu.api.ovh.com/v1/vps/order/rule/datacenter
-PLANES="vps-2027-model1 vps-2027-model2 vps-2027-model1.LZ vps-2027-model2.LZ"
+CATALOGO="https://eu.api.ovh.com/v1/order/catalog/public/vps?ovhSubsidiary=ES"
+# Antes, también vps-2027-model2 y los dos .LZ (sin disco adicional).
+PLANES="vps-2027-model1"
 # Centros de datos que no interesan (Carlos, 8-dic-2026): Erith, Londres (eu-west-eri) y Dublín (eu-west-lz-dln).
 EXCLUIDOS="eu-west-eri eu-west-lz-dln"
 DIR=${Z4_VPS_ESTADO:-$HOME/.local/state/z4-vigila-vps-ovh}
@@ -33,6 +39,18 @@ MAX_TEXTO=3700 # la puerta de Telegram admite 4000 caracteres
 SO='Ubuntu*2026.04'   # Ubuntu 26.04 en el formato del enlace (*20 = espacio)
 
 consulta() { curl -sS --fail --max-time 30 "$API?ovhSubsidiary=ES&planCode=$1"; }
+
+# Dice si el plan admite disco adicional, según el catálogo de OVH (6 MB: solo se baja cuando hay algo que avisar).
+linea_disco() {
+  local r
+  r=$(curl -sS --fail --max-time 30 "$CATALOGO" | jq -r --arg p "$1" '[.plans[] | select(.planCode == $p)]
+      | if length == 0 then "nose" else any(.[]; any(.addonFamilies[]; .name == "additionalDisk")) end') || r=nose
+  case $r in
+    true) echo "Disco adicional: sí se puede añadir (comprobado en el catálogo de OVH)." ;;
+    false) echo "⚠️ Disco adicional: NO se puede añadir a este plan. No es el que busca Carlos." ;;
+    *) echo "⚠️ Disco adicional: no he podido comprobarlo ahora. Miradlo antes de pagar." ;;
+  esac
+}
 
 # Escribe «plan centro código-de-pedido» por línea. Falla si la API no responde o si un plan viene sin centros de datos (nombre cambiado).
 busca_libres() {
@@ -102,6 +120,7 @@ principal() {
     libres=$(busca_libres) || { echo "ERROR: la API de OVH no responde bien" >&2; exit 1; }
     echo "Libres con Linux en Europa (sin $EXCLUIDOS): ${libres:-ninguno}"
     if [ -n "$libres" ]; then lista_con_enlaces "$libres"; fi
+    echo; linea_disco "$PLANES"
     exit 0
   fi
   umask 077; mkdir -p "$DIR"; touch "$DIR/libres"
@@ -123,13 +142,15 @@ principal() {
   done <<<"$libres"
   if [ -n "$nuevos" ]; then
     # Si el envío falla, no se apunta: se reintenta en la siguiente pasada.
-    envia "🟢 @carlosbernardez @ndiaz OVH tiene VPS libres con Linux en Europa ($(date '+%d/%m, %H:%M')). Se agotan en minutos: el enlace abre el pedido ya hecho (1 mes sin permanencia, Ubuntu 26.04); solo hay que identificarse y pagar.
+    envia "🟢 @carlosbernardez @ndiaz OVH tiene un VPS-1 libre con Linux en Europa, para Corner Salud ($(date '+%d/%m, %H:%M')). Se agotan en minutos: el enlace abre el pedido ya hecho (1 mes sin permanencia, Ubuntu 26.04); solo hay que identificarse y pagar.
 
 $(lista_con_enlaces "$libres")
 
+$(linea_disco "$PLANES")
+
 Si un enlace falla: https://www.ovhcloud.com/es-es/vps/
 
-Compruebo cada minuto; si se agotan y vuelven, aviso otra vez. Para dejar de vigilar, decídselo a Claudina."
+Compruebo cada minuto; si se agotan y vuelven, aviso otra vez. Cuando lo compréis, decídselo a Claudina y dejo de vigilar."
     while read -r linea; do
       [ -n "$linea" ] || continue
       clave=${linea// /|}

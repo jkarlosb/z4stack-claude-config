@@ -1,6 +1,6 @@
 # Lanza el vigilante de stock de VPS de OVH cada minuto, en el segundo 20 (Carlos, 30-dic-2026; antes, cada 10 minutos).
 [Unit]
-Description=Z4: stock de VPS-1 y VPS-2 de OVH en Europa, cada minuto
+Description=Z4: stock de VPS-1 de OVH en Europa, cada minuto
 
 [Timer]
 OnCalendar=*:*:20
