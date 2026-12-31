@@ -5,6 +5,7 @@ La lanza agent-web con sudo; la instala z4-alta-agent-web-foros.sh como root. Pr
 Órdenes (una, sin más argumentos):
   esquema      tablas y columnas de los foros que pueden llevar el id, el nick o la IP de un usuario (solo nombres y filas)
   peticiones   mensajes que parecen pedir una baja, en los 8 foros; de los privados, por pantalla solo el recuento
+  estructura   por la entrada, un foro por línea: sus tablas vacías (CREATE TABLE), para probar fuera; sin ningún dato
   nicks        por la entrada, un nick nuevo por línea: dice si ya existe en algún foro
   personas     por la entrada, «<clave> <foro> nick|correo <valor>» por línea
 Lo privado (correos, IPs y mensajes privados) va SOLO a /root/z4-bajas-foros/<fecha>/ (700, root). Por pantalla, recuentos.
@@ -157,11 +158,27 @@ def entrada():
     return [x.strip() for x in sys.stdin.read().split("\n") if x.strip()]
 
 
+def por_nick(n):
+    """username_clean no siempre es el nick en minúsculas (phpBB cambia algunas letras parecidas): se miran los dos."""
+    return f"(username_clean=LOWER('{n}') OR LOWER(username)=LOWER('{n}'))"
+
+
+def estructura():
+    for foro in entrada():
+        if foro not in FOROS:
+            raise Fallo("foro desconocido")
+        print(f"-- foro {foro}")
+        for t, in sql(foro, f"SELECT TABLE_NAME FROM information_schema.TABLES WHERE TABLE_SCHEMA='{foro}_DB' "
+                      "AND TABLE_TYPE='BASE TABLE' ORDER BY TABLE_NAME"):
+            if re.fullmatch(r"\w+", t):
+                print(re.sub(r" AUTO_INCREMENT=\d+", "", sql(foro, f"SHOW CREATE TABLE `{t}`")[0][1]) + ";")
+
+
 def nicks():
     for n in entrada():
         if not VALOR.fullmatch(n):
             raise Fallo("nick con caracteres no admitidos")
-        hay = [f for f in FOROS if uno(f, f"SELECT COUNT(*) FROM phpbb_users WHERE username_clean=LOWER('{n}')")
+        hay = [f for f in FOROS if uno(f, f"SELECT COUNT(*) FROM phpbb_users WHERE {por_nick(n)}")
                or uno(f, f"SELECT COUNT(*) FROM phpbb_posts WHERE post_username='{n}'")]
         print(f"{n}\t{'COGIDO en ' + ', '.join(hay) if hay else 'libre'}")
 
@@ -266,7 +283,7 @@ def personas():
         print(f"Bajas en los foros · lista del {datetime.datetime.now():%d-%m-%Y %H:%M} · solo lectura, no se ha cambiado nada",
               file=sal)
         for clave, foro, que, valor in lista:
-            campo = f"username_clean=LOWER('{valor}')" if que == "nick" else f"user_email='{valor}'"
+            campo = por_nick(valor) if que == "nick" else f"user_email='{valor}'"
             ids = [(foro, i[0]) for i in sql(foro, f"SELECT user_id FROM phpbb_users WHERE {campo}")]
             if not ids:
                 faltan += 1
@@ -276,6 +293,11 @@ def personas():
                     n = uno(foro, f"SELECT COUNT(*) FROM phpbb_posts WHERE post_text LIKE '%{like(valor)}%'")
                     m = uno(foro, f"SELECT COUNT(*) FROM phpbb_privmsgs WHERE message_text LIKE '%{like(valor)}%'")
                     aviso += f"; escrito en {n} mensajes y {m} privados"
+                else:
+                    # Si la cuenta se borró sin borrar sus mensajes, salen como de invitado con su nick.
+                    inv = {f: uno(f, f"SELECT COUNT(*) FROM phpbb_posts WHERE poster_id=1 AND LOWER(post_username)=LOWER('{valor}')")
+                           for f in FOROS}
+                    aviso += "; mensajes de invitado con ese nick: " + (", ".join(f"{f} {n}" for f, n in inv.items() if n) or "0")
                 print(aviso)
                 print("\n" + aviso, file=sal)
             for f, i in ids:
@@ -293,9 +315,9 @@ def main():
     for canal in (sys.stdin, sys.stdout, sys.stderr):
         canal.reconfigure(encoding="utf-8", errors="replace")
     sys.stdout.reconfigure(line_buffering=True)
-    ordenes = {"esquema": esquema, "peticiones": peticiones, "nicks": nicks, "personas": personas}
+    ordenes = {"esquema": esquema, "estructura": estructura, "peticiones": peticiones, "nicks": nicks, "personas": personas}
     if len(sys.argv) != 2 or sys.argv[1] not in ordenes:
-        print("uso: z4-foro-lista esquema|peticiones|nicks|personas", file=sys.stderr)
+        print("uso: z4-foro-lista esquema|estructura|peticiones|nicks|personas", file=sys.stderr)
         return 2
     syslog.openlog("z4-web")
     syslog.syslog(f"z4-foro-lista ({os.environ.get('SUDO_USER', '?')}): {sys.argv[1]}")

@@ -1,0 +1,971 @@
+#!/usr/bin/python3 -I
+"""z4-foro-baja (31-dic-2026): da de baja a usuarios de los foros phpBB 3.0 de foros-hz470. ESCRIBE en producción.
+
+NO BORRA NUNCA MENSAJES PÚBLICOS y no hay opción para hacerlo (Carlos, 31-dic-2026): pasan a una cuenta nueva y vacía.
+Protocolo «dar de baja a un usuario de un foro (phpBB)». Se instala al lado de z4-foro-lista, del que usa la lectura.
+Órdenes (una, sin más argumentos):
+  prueba     por la entrada, el encargo (abajo): dice todo lo que haría y no cambia nada
+  copia      por la entrada, un foro por línea: copia entera de las tablas que se tocan (para emergencias)
+  hacer      el mismo encargo que «prueba»: guarda cada fila que va a tocar y después da las bajas
+  comprueba  busca restos de todas las bajas hechas (ids, nicks y correos) en la base de datos y en los ficheros
+  deshacer   vuelve atrás la última tanda hecha
+  cifra      SOLO CARLOS, por terminal: pide una frase y deja la copia bloqueada de 3 años
+  caduca     la lanza el cron cada día: borra las copias de trabajo a los 7 días y las cifradas a los 3 años
+Encargo, una línea por cosa:
+  persona <clave> <foro> <id> <nick actual> <nick nuevo, o - si no tiene mensajes>    (id 1: cuenta ya borrada, sale como invitado)
+  hilo <foro> <topic_id>          oculta el hilo entero
+  mensaje <foro> <post_id>        oculta solo ese mensaje
+  no-tocar <foro> <post_id>       no cambia el nick dentro de ese texto (la palabra no se refiere a la persona)
+Todo queda en /root/z4-bajas-foros/ (700, root).
+"""
+import collections
+import datetime
+import fcntl
+import getpass
+import hashlib
+import importlib.machinery
+import importlib.util
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import syslog
+import tarfile
+import tempfile
+import time
+
+LISTA = os.path.join(os.path.dirname(os.path.realpath(__file__)), "z4-foro-lista")
+WEB = "/home/docker"
+DOMINIOS = {"androidforos": "androidforos.es", "foroipod": "foroipod.com", "ipadforos": "ipadforos.com",
+            "ps4foros": "ps4foros.com", "smarttvforos": "smarttvforos.com", "tizenforos": "tizenforos.es",
+            "windowsforos": "windowsforos.com", "xboxoneforos": "xboxoneforos.com"}
+DIAS_TRABAJO, DIAS_CIFRADA = 7, 3 * 366
+NICK_NUEVO = re.compile(r"[A-Za-z0-9_]{3,30}")
+INVITADO = 1
+
+# Qué se hace con cada columna que lleva el id de la persona. Si aparece una con datos suyos y no está aquí, no se hace nada.
+# pasa = a la cuenta nueva · borra = fuera la fila · invitado = pasa a ser del invitado · cero = se vacía · para = no seguir
+PASA = {"phpbb_posts": {"poster_id": {"poster_ip": "''", "post_username": "''"}, "post_edit_user": {}},
+        "phpbb_topics": {"topic_poster": {"topic_first_poster_name": "@nick", "topic_first_poster_colour": "''"},
+                         "topic_last_poster_id": {"topic_last_poster_name": "@nick", "topic_last_poster_colour": "''"},
+                         "topic_bumper": {}},
+        "phpbb_forums": {"forum_last_poster_id": {"forum_last_poster_name": "@nick", "forum_last_poster_colour": "''"}},
+        "phpbb_topics_posted": {"user_id": {}}, "phpbb_attachments": {"poster_id": {}},
+        "phpbb_poll_votes": {"vote_user_id": {"vote_user_ip": "''"}}, "phpbb_thanks": {"poster_id": {}, "user_id": {}},
+        "phpbb_tags": {"author_id": {"author_name": "@nick"}}, "phpbb_liveblog_posts": {"author_id": {}}}
+BORRA = {"phpbb_acl_users": ["user_id"], "phpbb_bookmarks": ["user_id"], "phpbb_drafts": ["user_id"],
+         "phpbb_forums_access": ["user_id"], "phpbb_forums_track": ["user_id"], "phpbb_forums_watch": ["user_id"],
+         "phpbb_forums_customization": ["user_id"], "phpbb_privmsgs_folder": ["user_id"],
+         "phpbb_privmsgs_rules": ["user_id", "rule_user_id"], "phpbb_profile_fields_data": ["user_id"],
+         "phpbb_sessions": ["session_user_id"], "phpbb_sessions_keys": ["user_id"], "phpbb_tapatalk_push_data": ["user_id"],
+         "phpbb_tapatalk_users": ["userid"], "phpbb_topics_track": ["user_id"], "phbbb_topics_track": ["user_id"],
+         "phpbb_topics_watch": ["user_id"], "phpbb_user_group": ["user_id"], "phpbb_warnings": ["user_id"],
+         "phpbb_zebra": ["user_id", "zebra_id"], "phpbb_mail": ["user_id"], "phpbb_login_attempts": ["user_id"],
+         "phpbb_banlist": ["ban_userid"], "phpbb_log": ["user_id", "reportee_id"], "phpbb_users": ["user_id"]}
+APARTE = {("phpbb_reports", "user_id"), ("phpbb_users", "user_perm_from"), ("phpbb_privmsgs", "author_id"),
+          ("phpbb_privmsgs", "message_edit_user"), ("phpbb_privmsgs_to", "user_id"), ("phpbb_privmsgs_to", "author_id"),
+          ("phpbb_topics_tags", "author_id")}
+NO_ES_ID = {("phpbb_zebra", "friend"), ("phpbb_zebra", "foe")}
+PARA = {("phpbb_moderator_cache", "user_id"), ("phpbb_bots", "user_id")}
+# Tablas donde no se busca el nick escrito: son cachés, claves o se tratan por su cuenta.
+SIN_TEXTO = {"phpbb_config", "phpbb_confirm", "phpbb_sessions", "phpbb_sessions_keys", "phpbb_search_results", "phpbb_log",
+             "phpbb_search_wordlist", "phpbb_search_wordmatch", "phpbb_topics_tags"}
+SIN_COPIA_ENTERA = ("phpbb_topics_tags", "phpbb_search_wordmatch", "phpbb_search_wordlist", "phpbb_search_results",
+                    "phpbb_sessions", "phpbb_sessions_keys", "phpbb_confirm", "phpbb_topics_track",
+                    "phpbb_tapatalk_push_data", "phpbb_log")
+URL = re.compile(rb"(?:https?://|www\.)[^\s\"'<>\[\]]+", re.I)
+
+# Las mismas llamadas de phpBB que se usaron el 3-dic-2026 para ocultar el spam (oculta-spam.php).
+PHP = r"""<?php
+define('IN_PHPBB', true);
+$phpbb_root_path = '/var/www/html/'; $phpEx = 'php';
+chdir($phpbb_root_path);
+include($phpbb_root_path . 'common.' . $phpEx);
+include($phpbb_root_path . 'includes/functions_admin.' . $phpEx);
+$t = array_filter(array_map('intval', explode(',', '@TEMAS@')));
+$f = array_filter(array_map('intval', explode(',', '@FOROS@')));
+if (sizeof($t)) sync('topic', 'topic_id', $t, false, true);
+if (sizeof($f)) sync('forum', 'forum_id', $f, false, true);
+$db->sql_query('SELECT COUNT(post_id) AS c FROM ' . POSTS_TABLE . ' WHERE post_approved = 1');
+set_config('num_posts', (int) $db->sql_fetchfield('c'), true);
+$db->sql_query('SELECT COUNT(topic_id) AS c FROM ' . TOPICS_TABLE . ' WHERE topic_approved = 1');
+set_config('num_topics', (int) $db->sql_fetchfield('c'), true);
+$db->sql_query('SELECT COUNT(user_id) AS c FROM ' . USERS_TABLE . ' WHERE user_type IN (' . USER_NORMAL . ',' . USER_FOUNDER . ')');
+set_config('num_users', (int) $db->sql_fetchfield('c'), true);
+$cache->purge();
+echo "Z4-OK\n";
+"""
+
+
+def carga_lista():
+    sys.dont_write_bytecode = True
+    c = importlib.machinery.SourceFileLoader("z4_foro_lista", LISTA)
+    m = importlib.util.module_from_spec(importlib.util.spec_from_loader("z4_foro_lista", c))
+    c.exec_module(m)
+    return m
+
+
+L = carga_lista()
+Fallo, sql, uno = L.Fallo, L.sql, L.uno
+
+
+def lista_sql(ids):
+    return ",".join(str(int(i)) for i in ids)
+
+
+def trozos(ids, n=4000):
+    ids = sorted({int(i) for i in ids})
+    return [ids[i:i + n] for i in range(0, len(ids), n)]
+
+
+def escribe(foro, sentencias):
+    """Lanza sentencias en orden; al primer error, mysql se para. Devuelve las filas que cambió cada una."""
+    if not sentencias:
+        return []
+    tope = int(sql(foro, "SELECT @@max_allowed_packet")[0][0])
+    for s in sentencias:
+        if len(s.encode()) > tope - 1024:
+            raise Fallo("una sentencia no cabe en max_allowed_packet")
+    orden = [L.DOCKER, "exec", "-i", f"{foro}-mysql-1", "sh", "-c",
+             'exec mysql -uroot -p"$MYSQL_ROOT_PASSWORD" --batch --skip-column-names '
+             f"--default-character-set=utf8 {foro}_DB"]
+    todo = "".join(f"{s};\nSELECT 'z4', ROW_COUNT();\n" for s in sentencias)
+    r = subprocess.run(orden, input=todo.encode(), capture_output=True, timeout=3600, check=False)
+    n = [int(x.split("\t")[1]) for x in r.stdout.decode(errors="replace").split("\n") if x.startswith("z4\t")]
+    if r.returncode or len(n) != len(sentencias):
+        raise Fallo(f"{foro}: se ha parado en la sentencia {len(n) + 1} de {len(sentencias)}: "
+                    f"{r.stderr.decode(errors='replace').strip()[:200]}")
+    return n
+
+
+def php(foro, temas, foros):
+    codigo = PHP.replace("@TEMAS@", lista_sql(temas)).replace("@FOROS@", lista_sql(foros))
+    r = subprocess.run([L.DOCKER, "exec", "-i", "-u", "www-data", f"{foro}-web-1", "php"], input=codigo.encode(),
+                       capture_output=True, timeout=1800, check=False)
+    if r.returncode or b"Z4-OK" not in r.stdout:
+        raise Fallo(f"{foro}: phpBB no ha podido recontar: {(r.stdout + r.stderr).decode(errors='replace')[:300]}")
+
+
+class Tablas:
+    """Estructura de un foro: columnas, tipos y clave de cada tabla."""
+
+    def __init__(self, foro):
+        self.foro = foro
+        self.cols, self.clave, self.indices = collections.OrderedDict(), {}, collections.defaultdict(set)
+        for t, c, tipo, nulo, defecto, extra in sql(
+                foro, "SELECT TABLE_NAME, COLUMN_NAME, DATA_TYPE, IS_NULLABLE, COLUMN_DEFAULT IS NULL, EXTRA "
+                "FROM information_schema.COLUMNS "
+                f"WHERE TABLE_SCHEMA='{foro}_DB' ORDER BY TABLE_NAME, ORDINAL_POSITION"):
+            if not re.fullmatch(r"\w+", t) or not re.fullmatch(r"\w+", c):
+                raise Fallo(f"nombre de tabla o columna raro: {t}.{c}")
+            self.cols.setdefault(t, collections.OrderedDict())[c] = (tipo, nulo == "YES", defecto == "1", extra)
+        claves = collections.defaultdict(list)
+        for t, i, n, c in sql(foro, "SELECT TABLE_NAME, INDEX_NAME, SEQ_IN_INDEX, COLUMN_NAME FROM information_schema.STATISTICS "
+                              f"WHERE TABLE_SCHEMA='{foro}_DB' ORDER BY TABLE_NAME, INDEX_NAME, SEQ_IN_INDEX"):
+            if i == "PRIMARY":
+                claves[t].append(c)
+            if n == "1":
+                self.indices[t].add(c)
+        self.clave = {t: c[0] for t, c in claves.items() if len(c) == 1}
+        self.ids = [(t, c) for t in self.cols for c, x in self.cols[t].items()
+                    if x[0].endswith("int") and (L.COL_ID.search(c) or c == "topic_bumper") and (t, c) not in NO_ES_ID]
+
+    def hay(self, t, c=None):
+        return t in self.cols and (c is None or c in self.cols[t])
+
+    def letras(self, t):
+        return [c for c, x in self.cols[t].items() if x[0] in ("varchar", "char", "text", "tinytext", "mediumtext", "longtext")]
+
+
+class Persona:
+    def __init__(self, clave, foro, uid, nick, nuevo):
+        self.clave, self.foro, self.uid, self.nick, self.nuevo = clave, foro, int(uid), nick, nuevo
+        self.nuevo_id, self.correo, self.avatar = 0, "", None
+
+    def patron(self):
+        return re.compile(rb"(?<![A-Za-z0-9_])" + re.escape(self.nick.encode()) + rb"(?![A-Za-z0-9_])", re.I)
+
+    def perfil(self):
+        return re.compile(rb"((?:-u|[?&;]u=))%d(?!\d)" % self.uid)
+
+    def sale_en(self, crudo):
+        """Su nick, o un enlace a su perfil, están en ese texto."""
+        return bool(self.patron().search(crudo) or (self.uid != INVITADO and self.perfil().search(crudo)))
+
+
+class Copia:
+    """Guarda las filas antes de tocarlas y apunta cómo se deshace. En prueba (carpeta None) solo cuenta."""
+
+    def __init__(self, carpeta, tablas):
+        self.carpeta, self.tb, self.n = carpeta, tablas, 0
+        self.pasos = []
+
+    def filas(self, t, cond, borrar=None):
+        """Guarda las filas de t que cumplen cond. borrar = condición que hay que borrar antes de reponerlas."""
+        foro, cols = self.tb.foro, self.tb.cols[t]
+        n = uno(foro, f"SELECT COUNT(*) FROM `{t}` WHERE {cond}")
+        if not self.carpeta:
+            return n
+        if n:
+            self.n += 1
+            fichero = f"{foro}-{self.n:04d}-{t}.sql"
+            sel = ", ".join(f"`{c}`" if x[0].endswith("int") or x[0] in ("decimal", "float", "double")
+                            else f"IF(`{c}` IS NULL, NULL, HEX(`{c}`))" for c, x in cols.items())
+            letra = [not (x[0].endswith("int") or x[0] in ("decimal", "float", "double")) for x in cols.values()]
+            filas = sql(foro, f"SELECT {sel} FROM `{t}` WHERE {cond}")
+            if len(filas) != n:
+                raise Fallo(f"copia de {t}: {len(filas)} filas de {n}")
+            with open(f"{self.carpeta}/{fichero}", "x", encoding="ascii") as sal:
+                for f in filas:
+                    v = ("NULL" if x is None else f"X'{x}'" if h else x for x, h in zip(f, letra))
+                    sal.write(f"REPLACE INTO `{t}` ({', '.join(f'`{c}`' for c in cols)}) VALUES ({', '.join(v)});\n")
+                sal.flush()
+                os.fsync(sal.fileno())
+            self.pasos.append({"foro": foro, "borrar": f"DELETE FROM `{t}` WHERE {borrar}" if borrar else None,
+                               "fichero": fichero, "filas": n})
+        return n
+
+    def orden(self, sentencia):
+        if self.carpeta:
+            self.pasos.append({"foro": self.tb.foro, "borrar": None, "fichero": None, "filas": 0, "orden": sentencia})
+
+
+def nuevo_texto(p, crudo, dominio):
+    """Cambia el nick en un texto (bytes). Lo que está en una dirección de otra web o en un correo no se toca: se avisa."""
+    quedan = 0
+    ajenas = [m.span() for m in URL.finditer(crudo) if dominio.encode() not in m[0].lower()]
+
+    def cambia(m):
+        nonlocal quedan
+        if any(a <= m.start() < b for a, b in ajenas) or crudo[m.end():m.end() + 1] == b"@":
+            quedan += 1
+            return m[0]
+        return p.nuevo.encode()
+    texto = p.patron().sub(cambia, crudo)
+    if p.uid != INVITADO:  # enlaces a su perfil antiguo, en direcciones del propio foro: al de la cuenta nueva
+        texto = URL.sub(lambda m: p.perfil().sub(rb"\g<1>%d" % p.nuevo_id, m[0]) if dominio.encode() in m[0].lower() else m[0], texto)
+    return texto, quedan
+
+
+class Tanda:
+    """Las bajas y los hilos de UN foro."""
+
+    def __init__(self, foro, personas, hilos, mensajes, no_tocar):
+        self.foro, self.personas, self.no_tocar, self.carpeta = foro, personas, no_tocar, None
+        self.tb = Tablas(foro)
+        self.copia = Copia(None, self.tb)
+        self.hilos, self.mensajes = hilos, mensajes
+        self.sentencias, self.ficheros, self.avisos = [], [], []
+        self.temas, self.subforos = set(), set()
+        self.textos, self.destinos = {}, {}
+        self.dom = DOMINIOS[foro]
+
+    def di(self, p, *x):
+        print(f"  {p.clave}:" if p else " ", *x, flush=True)
+
+    # --- comprobaciones, antes de nada
+    def revisa(self):
+        nuevos = [p.nuevo.lower() for p in self.personas if p.nuevo]
+        if len(set(nuevos)) != len(nuevos):
+            raise Fallo("hay dos personas con el mismo nick nuevo")
+        for p in self.personas:
+            if p.uid == INVITADO:
+                n = uno(self.foro, f"SELECT COUNT(*) FROM phpbb_posts WHERE poster_id=1 AND post_username='{p.nick}'")
+                if not n or not p.nuevo:
+                    raise Fallo(f"{p.clave}: no hay mensajes de invitado con ese nick, o falta el nick nuevo")
+            else:
+                u = sql(self.foro, "SELECT username, user_type, user_email, user_avatar, user_avatar_type FROM phpbb_users "
+                        f"WHERE user_id={p.uid}")
+                if len(u) != 1 or u[0][0] != p.nick:
+                    raise Fallo(f"{p.clave}: el id {p.uid} no es de ese nick")
+                if u[0][1] not in ("0", "1") or p.uid <= 2:
+                    raise Fallo(f"{p.clave}: es fundador, bot o una cuenta del sistema")
+                p.correo = u[0][2] or ""
+                p.avatar = u[0][3] if u[0][4] == "1" else None
+                grupo = uno(self.foro, "SELECT COUNT(*) FROM phpbb_user_group g JOIN phpbb_groups x ON x.group_id=g.group_id "
+                            f"WHERE g.user_id={p.uid} AND x.group_name IN ('ADMINISTRATORS','GLOBAL_MODERATORS')")
+                if grupo:
+                    raise Fallo(f"{p.clave}: es administrador o moderador")
+                if uno(self.foro, "SELECT COUNT(*) FROM phpbb_config WHERE config_name='newest_user_id' "
+                       f"AND config_value='{p.uid}'"):
+                    raise Fallo(f"{p.clave}: es el «miembro más reciente» de la portada; hay que cambiarlo a mano antes")
+            if p.nuevo:
+                for f in L.FOROS:
+                    if uno(f, f"SELECT COUNT(*) FROM phpbb_users WHERE LOWER(username)=LOWER('{p.nuevo}') "
+                           f"OR username_clean=LOWER('{p.nuevo}')") or \
+                       uno(f, f"SELECT COUNT(*) FROM phpbb_posts WHERE post_username='{p.nuevo}'"):
+                        raise Fallo(f"{p.clave}: el nick nuevo ya existe en {f}")
+        for t, c in self.tb.ids:
+            for p in self.personas:
+                if p.uid == INVITADO or c in PASA.get(t, {}) or c in BORRA.get(t, []) or (t, c) in APARTE:
+                    continue
+                if uno(self.foro, f"SELECT COUNT(*) FROM `{t}` WHERE `{c}`={p.uid}"):
+                    raise Fallo(f"{p.clave}: hay datos suyos en {t}.{c}, que "
+                                + ("indica un cargo en el foro" if (t, c) in PARA else "no tiene regla") + ". No he tocado nada")
+        for h in self.hilos:
+            if not uno(self.foro, f"SELECT COUNT(*) FROM phpbb_topics WHERE topic_id={h}"):
+                raise Fallo(f"no existe el hilo {h}")
+        if self.mensajes and uno(self.foro, "SELECT COUNT(*) FROM phpbb_posts WHERE post_id IN "
+                                 f"({lista_sql(self.mensajes)})") != len(set(self.mensajes)):
+            raise Fallo("no existe alguno de los mensajes que hay que ocultar")
+
+    # --- cuenta nueva
+    def cuenta(self, p):
+        """La cuenta nueva: vacía, sin correo y sin contraseña que sirva. Su id se reserva ya, para poder escribirlo en el resto."""
+        de = f"poster_id={p.uid}" + (f" AND post_username='{p.nick}'" if p.uid == INVITADO else "")
+        primero, ultimo, visibles = sql(self.foro, "SELECT MIN(post_time), MAX(post_time), SUM(post_approved) FROM phpbb_posts "
+                                        f"WHERE {de}")[0]
+        primero, ultimo = int(primero or 0) or int(time.time()), int(ultimo or 0)
+        d = datetime.datetime.fromtimestamp(primero, datetime.timezone.utc)
+        alta = int(d.replace(day=1, hour=0, minute=0, second=0).timestamp()) + int.from_bytes(os.urandom(2), "big") % 36000
+        alta = min(alta, primero)
+        grupo = uno(self.foro, "SELECT group_id FROM phpbb_groups WHERE group_name='REGISTERED' LIMIT 1")
+        if not grupo:
+            raise Fallo("no encuentro el grupo de usuarios registrados")
+        cfg = dict(sql(self.foro, "SELECT config_name, config_value FROM phpbb_config WHERE config_name IN "
+                       "('default_lang','board_timezone','default_dateformat','default_style')"))
+        v = {"user_type": 0, "group_id": grupo, "user_regdate": alta, "username": p.nuevo, "username_clean": p.nuevo.lower(),
+             "user_email_hash": int.from_bytes(os.urandom(7), "big"), "user_lastvisit": ultimo, "user_lastmark": ultimo,
+             "user_lastpost_time": ultimo, "user_posts": int(visibles or 0), "user_lang": cfg.get("default_lang", "es"),
+             "user_timezone": cfg.get("board_timezone", "1"), "user_dateformat": cfg.get("default_dateformat", "d M Y H:i"),
+             "user_style": cfg.get("default_style", "1"), "user_allow_pm": 0, "user_allow_massemail": 0, "user_allow_viewemail": 0,
+             "user_notify_pm": 0, "user_new": 0, "user_form_salt": os.urandom(8).hex()}
+        cols = self.tb.cols["phpbb_users"]
+        for c, (tipo, nulo, sin_defecto, extra) in cols.items():
+            if c not in v and not nulo and sin_defecto and "auto_increment" not in extra:
+                v[c] = 0 if tipo.endswith("int") or tipo in ("decimal", "float", "double") else ""
+        v = {c: x for c, x in v.items() if c in cols}
+        if not self.carpeta:
+            return
+        vals = ", ".join(str(x) if isinstance(x, int) else f"X'{str(x).encode().hex()}'" for x in v.values())
+        self.copia.orden(f"DELETE FROM phpbb_users WHERE username_clean='{p.nuevo.lower()}'")
+        self.guarda_plan()
+        escribe(self.foro, [f"INSERT INTO phpbb_users ({', '.join(f'`{c}`' for c in v)}) VALUES ({vals})"])
+        p.nuevo_id = uno(self.foro, f"SELECT user_id FROM phpbb_users WHERE username_clean='{p.nuevo.lower()}'")
+        if not p.nuevo_id:
+            raise Fallo(f"{p.clave}: no se ha creado la cuenta nueva")
+        self.copia.orden(f"DELETE FROM phpbb_user_group WHERE user_id={p.nuevo_id}")
+        self.sentencias.append("INSERT INTO phpbb_user_group (group_id, user_id, group_leader, user_pending) "
+                               f"VALUES ({grupo}, {p.nuevo_id}, 0, 0)")
+
+    # --- datos con su id
+    def pasa(self, p):
+        cuenta = collections.OrderedDict()
+        for t, columnas in PASA.items():
+            for c, extra in columnas.items():
+                if not self.tb.hay(t, c):
+                    continue
+                if p.uid == INVITADO:
+                    propio = {"poster_id": "post_username", "topic_poster": "topic_first_poster_name",
+                              "topic_last_poster_id": "topic_last_poster_name",
+                              "forum_last_poster_id": "forum_last_poster_name"}.get(c)
+                    if not propio or not self.tb.hay(t, propio):
+                        continue
+                    cond = f"`{c}`=1 AND `{propio}`='{p.nick}'"
+                else:
+                    cond = f"`{c}`={p.uid}"
+                if t == "phpbb_attachments":
+                    cond += " AND in_message=0"
+                if not p.nuevo:
+                    n = uno(self.foro, f"SELECT COUNT(*) FROM `{t}` WHERE {cond}")
+                    if n:
+                        raise Fallo(f"{p.clave}: tiene {n} filas en {t}.{c}: necesita un nick nuevo")
+                    continue
+                # Con clave propia, REPLACE repone la fila. Sin ella, antes hay que quitar la que haya, con el id nuevo o con el viejo
+                # (si se paró antes de escribir): si no, saldría repetida.
+                n = self.copia.filas(t, cond, None if t in self.tb.clave else f"`{c}` IN ({p.uid}, {p.nuevo_id})")
+                if not n:
+                    continue
+                cuenta[f"{t[6:]}.{c}"] = n
+                pone = [f"`{c}`={p.nuevo_id}"] + [f"`{x}`=" + (f"'{p.nuevo}'" if y == "@nick" else y)
+                                                  for x, y in extra.items() if self.tb.hay(t, x)]
+                self.sentencias.append(f"UPDATE `{t}` SET {', '.join(pone)} WHERE {cond}")
+        self.di(p, f"pasa a {p.nuevo or '(sin cuenta nueva)'}:", ", ".join(f"{k} {n}" for k, n in cuenta.items()) or "nada")
+
+    def privados(self, p):
+        if p.uid == INVITADO:
+            return
+        dirige = f"CONCAT(':', m.to_address, ':', m.bcc_address, ':') LIKE '%:u\\_{p.uid}:%'"
+        todos = sql(self.foro, "SELECT m.msg_id, m.author_id, (SELECT COUNT(*) FROM phpbb_privmsgs_to d WHERE d.msg_id=m.msg_id "
+                    f"AND d.user_id<>{p.uid} AND d.user_id<>m.author_id), m.to_address, m.bcc_address FROM phpbb_privmsgs m "
+                    f"WHERE m.author_id={p.uid} OR {dirige} "
+                    f"OR m.msg_id IN (SELECT msg_id FROM phpbb_privmsgs_to WHERE user_id={p.uid})")
+        fuera = [int(m[0]) for m in todos if m[1] == str(p.uid) or m[2] == "0"]
+        siguen = [m for m in todos if not (m[1] == str(p.uid) or m[2] == "0")]
+        afectados, carpetas = set(), set()
+        for g in trozos(fuera):
+            ids = lista_sql(g)
+            afectados |= {int(x[0]) for x in sql(self.foro, "SELECT DISTINCT user_id FROM phpbb_privmsgs_to WHERE msg_id IN "
+                                                 f"({ids}) AND user_id<>{p.uid} AND (pm_new=1 OR pm_unread=1)")}
+            carpetas |= {(int(a), int(b)) for a, b in sql(self.foro, "SELECT DISTINCT user_id, folder_id FROM phpbb_privmsgs_to "
+                                                          f"WHERE msg_id IN ({ids}) AND user_id<>{p.uid} AND folder_id>0")}
+            for f, mini in sql(self.foro, "SELECT physical_filename, thumbnail FROM phpbb_attachments WHERE in_message=1 "
+                               f"AND post_msg_id IN ({ids})"):
+                self.ficheros.append(("adjunto", f))
+                if mini == "1":
+                    self.ficheros.append(("adjunto", "thumb_" + f))
+            for t, cond in (("phpbb_privmsgs_to", f"msg_id IN ({ids})"), ("phpbb_privmsgs", f"msg_id IN ({ids})"),
+                            ("phpbb_attachments", f"in_message=1 AND post_msg_id IN ({ids})"),
+                            ("phpbb_reports", f"pm_id IN ({ids})")):
+                if self.tb.hay(t) and self.copia.filas(t, cond, cond):
+                    self.sentencias.append(f"DELETE FROM `{t}` WHERE {cond}")
+        for m in siguen:
+            cond = f"msg_id={int(m[0])} AND user_id={p.uid}"
+            self.copia.filas("phpbb_privmsgs", f"msg_id={int(m[0])}")
+            self.copia.filas("phpbb_privmsgs_to", cond, cond)
+            # Si dos personas de la tanda están en el mismo privado, la segunda parte de lo que deja la primera.
+            a, b = (":".join(x for x in (d or "").split(":") if x != f"u_{p.uid}") for d in self.destinos.get(m[0], m[3:5]))
+            self.destinos[m[0]] = (a, b)
+            if not re.fullmatch(r"[ug_0-9:]*", a + b):
+                raise Fallo(f"{p.clave}: destinatarios raros en el privado {m[0]}")
+            self.sentencias += [f"DELETE FROM phpbb_privmsgs_to WHERE {cond}",
+                                f"UPDATE phpbb_privmsgs SET to_address='{a}', bcc_address='{b}' WHERE msg_id={int(m[0])}"]
+        # Contadores de privados de las otras personas, solo de quien tenía sin leer alguno de los que se van.
+        for u in sorted(afectados):
+            antes = sql(self.foro, f"SELECT user_new_privmsg, user_unread_privmsg FROM phpbb_users WHERE user_id={u}")
+            if antes:
+                self.copia.orden(f"UPDATE phpbb_users SET user_new_privmsg={int(antes[0][0])}, "
+                                 f"user_unread_privmsg={int(antes[0][1])} WHERE user_id={u}")
+                self.sentencias.append(
+                    f"UPDATE phpbb_users SET user_new_privmsg=(SELECT COUNT(*) FROM phpbb_privmsgs_to WHERE user_id={u} AND pm_new=1), "
+                    f"user_unread_privmsg=(SELECT COUNT(*) FROM phpbb_privmsgs_to WHERE user_id={u} AND pm_unread=1) WHERE user_id={u}")
+        for u, f in sorted(carpetas):
+            antes = sql(self.foro, f"SELECT pm_count FROM phpbb_privmsgs_folder WHERE user_id={u} AND folder_id={f}")
+            if antes:
+                self.copia.orden(f"UPDATE phpbb_privmsgs_folder SET pm_count={int(antes[0][0])} WHERE user_id={u} AND folder_id={f}")
+                self.sentencias.append("UPDATE phpbb_privmsgs_folder SET pm_count=(SELECT COUNT(*) FROM phpbb_privmsgs_to WHERE "
+                                       f"user_id={u} AND folder_id={f}) WHERE user_id={u} AND folder_id={f}")
+        self.di(p, f"privados que se borran: {len(fuera)}; con más destinatarios, solo se quita su copia: {len(siguen)}")
+
+    def borra(self, p):
+        cuenta = collections.OrderedDict()
+        conds = []
+        if p.uid != INVITADO:
+            conds = [(t, f"`{c}`={p.uid}") for t, cs in BORRA.items() for c in cs if self.tb.hay(t, c) and t != "phpbb_users"]
+            for t, c, pone in (("phpbb_reports", "user_id", INVITADO), ("phpbb_users", "user_perm_from", 0),
+                               ("phpbb_privmsgs", "message_edit_user", INVITADO)):
+                if self.tb.hay(t, c) and self.copia.filas(t, f"`{c}`={p.uid}"):
+                    self.sentencias.append(f"UPDATE `{t}` SET `{c}`={pone} WHERE `{c}`={p.uid}")
+            if L.VALOR.fullmatch(p.correo):
+                conds.append(("phpbb_banlist", f"ban_email='{p.correo}'"))
+        for t in ("phpbb_login_attempts", "phpbb_mail"):
+            if self.tb.hay(t, "username"):
+                conds.append((t, f"LOWER(username)=LOWER('{p.nick}')"))
+        # Anotaciones de los administradores donde sale su nick: van en un formato que se rompe si se cambia el texto.
+        registros = [int(i) for i, x in sql(self.foro, "SELECT log_id, HEX(log_data) FROM phpbb_log WHERE "
+                                            f"LOWER(log_data) LIKE LOWER('%{L.like(p.nick)}%')")
+                     if p.patron().search(bytes.fromhex(x or ""))]
+        conds += [("phpbb_log", f"log_id IN ({lista_sql(g)})") for g in trozos(registros)]
+        if p.uid != INVITADO:
+            conds.append(("phpbb_users", f"user_id={p.uid}"))
+        for t, cond in conds:
+            n = self.copia.filas(t, cond, cond)
+            if n:
+                cuenta[t[6:]] = cuenta.get(t[6:], 0) + n
+                self.sentencias.append(f"DELETE FROM `{t}` WHERE {cond}")
+        if p.avatar:
+            self.ficheros.append(("avatar", p.avatar))
+        self.di(p, "se borra:", ", ".join(f"{k} {n}" for k, n in cuenta.items()) or "nada")
+
+    # --- el nick escrito en cualquier texto
+    def nick_escrito(self):
+        borrados = [int(p.uid) for p in self.personas if p.uid != INVITADO]
+        for t in self.tb.cols:
+            if t in SIN_TEXTO:
+                continue
+            letras = [c for c in self.tb.letras(t) if not L.COL_NICK.search(c) and not L.COL_IP.search(c)]
+            if t == "phpbb_users":
+                letras = [c for c in letras if c in ("user_sig", "user_occ", "user_interests", "user_from", "user_website")]
+            if not letras:
+                continue
+            for p in self.personas:
+                donde = " OR ".join(f"LOWER(`{c}`) LIKE LOWER('%{L.like(p.nick)}%')" + (
+                    "" if p.uid == INVITADO else f" OR `{c}` LIKE '%-u{p.uid}%' OR `{c}` LIKE '%u={p.uid}%'") for c in letras)
+                if t == "phpbb_users" and borrados:
+                    donde = f"({donde}) AND user_id NOT IN ({lista_sql(borrados)})"
+                clave = self.tb.clave.get(t)
+                if not clave or not self.tb.cols[t][clave][0].endswith("int"):
+                    n = uno(self.foro, f"SELECT COUNT(*) FROM `{t}` WHERE {donde}")
+                    if n:
+                        self.avisos.append(f"{p.clave}: el nick sale en {n} filas de {t}, que no tiene clave: a mano")
+                    continue
+                for f in sql(self.foro, f"SELECT `{clave}`, {', '.join(f'HEX(`{c}`)' for c in letras)} FROM `{t}` WHERE {donde}"):
+                    self.texto(p, t, int(f[0]), zip(letras, f[1:]))
+        for p in self.personas:
+            n = collections.Counter(t for (t, _), x in self.textos.items() if p.clave in x["de"])
+            if n:
+                self.di(p, "nick escrito, se cambia en:", ", ".join(f"{k[6:]} {v}" for k, v in n.items()))
+        for (t, i), x in self.textos.items():
+            clave = self.tb.clave[t]
+            self.copia.filas(t, f"`{clave}`={i}")
+            for c, (viejo, nuevo) in x["cols"].items():
+                self.sentencias.append(f"UPDATE `{t}` SET `{c}`=X'{nuevo.hex()}' WHERE `{clave}`={i} "
+                                       f"AND MD5(`{c}`)='{hashlib.md5(viejo).hexdigest()}'")
+
+    def texto(self, p, t, i, columnas):
+        if t == "phpbb_posts" and i in self.no_tocar:
+            return
+        for c, h in columnas:
+            if not h:
+                continue
+            viejo = bytes.fromhex(h)
+            x = self.textos.get((t, i), {"de": set(), "cols": {}})
+            base = x["cols"].get(c, (viejo, viejo))[1]
+            if not p.sale_en(base):
+                continue
+            if not p.nuevo:
+                self.avisos.append(f"{p.clave}: el nick sale en {t} {i} y no hay nick nuevo: a mano")
+                continue
+            nuevo, quedan = nuevo_texto(p, base, self.dom)
+            if quedan:
+                self.avisos.append(f"{p.clave}: en {t}.{c} {i} el nick está {quedan} veces en una dirección de otra web o un correo: "
+                                   "no se toca")
+            if t == "phpbb_topics" and c == "topic_url":
+                self.avisos.append(f"{p.clave}: el nick sale en la dirección del hilo {i}: cambia la URL")
+            if nuevo != base:
+                x["cols"][c] = (viejo, nuevo)
+                x["de"].add(p.clave)
+                self.textos[(t, i)] = x
+
+    def ve_textos(self):
+        """En prueba, un trozo de cada mensaje PÚBLICO que cambia, para ver que la palabra se refiere a la persona."""
+        for (t, i), x in sorted(self.textos.items()):
+            if t not in ("phpbb_posts", "phpbb_topics"):
+                continue
+            for c, (viejo, _) in x["cols"].items():
+                for p in self.personas:
+                    m = p.patron().search(viejo) or (p.perfil().search(viejo) if p.uid != INVITADO else None)
+                    if m:
+                        z = re.sub(r"\s+", " ", viejo[max(0, m.start() - 50):m.end() + 50].decode("utf-8", "replace"))
+                        print(f"    {p.clave}\t{t[6:]} {i}\t{c}\t{z}")
+
+    # --- índice de búsqueda y etiquetas
+    def busqueda(self):
+        for p in self.personas:
+            w = sql(self.foro, f"SELECT word_id FROM phpbb_search_wordlist WHERE word_text=LOWER('{p.nick}')")
+            if w:
+                if self.no_tocar and any(p.patron().search(bytes.fromhex(h or "")) for (h,) in sql(
+                        self.foro, "SELECT HEX(CONCAT(post_subject, ' ', post_text)) FROM phpbb_posts WHERE post_id IN "
+                        f"({lista_sql(self.no_tocar)})")):
+                    self.avisos.append(f"{p.clave}: el nick sigue en el buscador por los mensajes que no se tocan")
+                    continue
+                i = int(w[0][0])
+                for t in ("phpbb_search_wordmatch", "phpbb_search_wordlist"):
+                    self.copia.filas(t, f"word_id={i}", f"word_id={i}")
+                    self.sentencias.append(f"DELETE FROM {t} WHERE word_id={i}")
+        self.sentencias.append("DELETE FROM phpbb_search_results")  # es una caché de búsquedas: phpBB la rehace sola
+
+    def etiquetas(self):
+        """phpbb_topics_tags tiene 56 M de filas en iPadForos y sin índice por autor: se recorre UNA vez, leyendo, y se cambia por tema."""
+        t = "phpbb_topics_tags"
+        vivos = [p for p in self.personas if p.uid != INVITADO]
+        if not self.tb.hay(t, "author_id") or not vivos:
+            return
+        if "topic_id" not in self.tb.indices[t]:
+            raise Fallo(f"{t} no tiene índice por tema")
+        ini = time.time()
+        filas = sql(self.foro, f"SELECT author_id, topic_id, COUNT(*) FROM {t} WHERE author_id IN "
+                    f"({lista_sql(p.uid for p in vivos)}) GROUP BY author_id, topic_id")
+        for p in vivos:
+            temas = [int(f[1]) for f in filas if f[0] == str(p.uid)]
+            total = sum(int(f[2]) for f in filas if f[0] == str(p.uid))
+            if temas and not p.nuevo:
+                raise Fallo(f"{p.clave}: tiene {total} etiquetas: necesita un nick nuevo")
+            for g in trozos(temas, 500):
+                cond = f"topic_id IN ({lista_sql(g)}) AND author_id={p.uid}"
+                self.copia.filas(t, cond, f"topic_id IN ({lista_sql(g)}) AND author_id IN ({p.uid}, {p.nuevo_id})")
+                self.sentencias.append(f"UPDATE {t} SET author_id={p.nuevo_id}, author_name='{p.nuevo}' WHERE {cond}")
+            if total:
+                self.di(p, f"etiquetas de temas: {total}")
+        print(f"  etiquetas: recorridas en {time.time() - ini:.0f} s", flush=True)
+
+    # --- hilos
+    def oculta(self):
+        ids = {int(x[0]) for h in self.hilos for x in sql(self.foro, f"SELECT post_id FROM phpbb_posts WHERE topic_id={h}")}
+        ids |= {int(m) for m in self.mensajes}
+        if not ids:
+            return
+        lista = lista_sql(sorted(ids))
+        for tema, subforo in sql(self.foro, f"SELECT DISTINCT topic_id, forum_id FROM phpbb_posts WHERE post_id IN ({lista})"):
+            self.temas.add(int(tema))
+            self.subforos.add(int(subforo))
+        for m in self.mensajes:
+            if uno(self.foro, f"SELECT COUNT(*) FROM phpbb_topics WHERE topic_first_post_id={m}"):
+                self.avisos.append(f"el mensaje {m} es el primero de su hilo: se ocultará el hilo entero")
+        self.copia.filas("phpbb_posts", f"post_id IN ({lista})")
+        self.copia.filas("phpbb_topics", f"topic_id IN ({lista_sql(self.temas)})")
+        self.copia.filas("phpbb_forums", f"forum_id IN ({lista_sql(self.subforos)})")
+        self.sentencias.append(f"UPDATE phpbb_posts SET post_approved=0 WHERE post_id IN ({lista})")
+        print(f"  se ocultan {len(self.hilos)} hilos enteros y {len(self.mensajes)} mensajes sueltos ({len(ids)} mensajes en total)")
+        for h in sorted(self.temas):
+            titulo, n = sql(self.foro, "SELECT topic_title, (SELECT COUNT(*) FROM phpbb_posts p WHERE p.topic_id=t.topic_id) "
+                            f"FROM phpbb_topics t WHERE topic_id={h}")[0]
+            print(f"    t{h}\t{'entero' if h in self.hilos else 'solo mensajes sueltos'}\t{n} mensajes\t{L.texto(titulo)[:70]}")
+
+    def recuenta(self):
+        for p in self.personas:
+            if p.nuevo_id:
+                self.sentencias.append("UPDATE phpbb_users SET user_posts=(SELECT COUNT(*) FROM phpbb_posts WHERE "
+                                       f"poster_id={p.nuevo_id} AND post_approved=1) WHERE user_id={p.nuevo_id}")
+
+    # --- ficheros sueltos (avatar subido y adjuntos de los privados borrados)
+    def mueve_ficheros(self):
+        cfg = dict(sql(self.foro, "SELECT config_name, config_value FROM phpbb_config WHERE config_name IN "
+                       "('upload_path','avatar_path','avatar_salt')"))
+        raiz = os.path.realpath(f"{WEB}/{self.dom}/httpdocs")
+        for que, nombre in self.ficheros:
+            if que == "avatar":
+                m = re.fullmatch(r"(\d+)_\d+(\.\w+)", nombre)
+                nombre = f"{cfg.get('avatar_salt', '')}_{m[1]}{m[2]}" if m else nombre
+            ruta = os.path.realpath(f"{raiz}/{cfg.get('avatar_path' if que == 'avatar' else 'upload_path', 'files')}/{nombre}")
+            if not ruta.startswith(raiz + "/") or "/" in nombre:
+                raise Fallo(f"ruta rara de un {que}")
+            if not os.path.isfile(ruta):
+                self.avisos.append(f"no está el fichero de un {que}")
+                continue
+            print(f"  se retira el fichero de un {que}")
+            if self.carpeta:
+                self.copia.n += 1
+                guardado = f"{self.foro}-{self.copia.n:04d}-fichero"
+                self.copia.pasos.append({"foro": self.foro, "borrar": None, "fichero": None, "filas": 0,
+                                         "mover": [guardado, ruta]})
+                self.guarda_plan()
+                shutil.move(ruta, f"{self.carpeta}/{guardado}")
+
+    def guarda_plan(self):
+        if not self.carpeta:
+            return
+        plan = {"foro": self.foro, "pasos": self.copia.pasos, "temas": sorted(self.temas), "subforos": sorted(self.subforos),
+                "personas": [{"clave": p.clave, "id": p.uid, "nick": p.nick, "correo": p.correo, "nuevo": p.nuevo,
+                              "nuevo_id": p.nuevo_id} for p in self.personas]}
+        tmp = f"{self.carpeta}/{self.foro}.json.tmp"
+        with open(tmp, "w", encoding="utf-8") as f:
+            json.dump(plan, f, ensure_ascii=False, indent=1)
+            f.flush()
+            os.fsync(f.fileno())
+        os.replace(tmp, f"{self.carpeta}/{self.foro}.json")
+
+    def de_verdad(self, carpeta):
+        self.carpeta = self.copia.carpeta = carpeta
+
+    def prepara(self):
+        """Todo lo que solo lee o guarda copias. Lo único que escribe en la base de datos es la cuenta nueva, vacía."""
+        print(f"== {self.foro}", flush=True)
+        for p in self.personas:
+            if p.nuevo:
+                self.cuenta(p)
+        self.oculta()
+        for p in self.personas:
+            self.pasa(p)
+            self.privados(p)
+            self.borra(p)
+        self.etiquetas()
+        self.nick_escrito()
+        self.busqueda()
+        self.recuenta()
+        self.guarda_plan()
+
+    def ejecuta(self):
+        n = escribe(self.foro, self.sentencias)
+        self.mueve_ficheros()
+        php(self.foro, self.temas, self.subforos)
+        print(f"  hecho: {len(n)} sentencias, {sum(x for x in n if x > 0)} filas")
+
+
+# --- órdenes
+def encargo():
+    tandas = collections.OrderedDict()
+    claves = set()
+    for x in L.entrada():
+        p = x.split()
+        foro = p[2] if p[0] == "persona" and len(p) == 6 else p[1] if len(p) == 3 else ""
+        if foro not in L.FOROS:
+            raise Fallo("línea mal escrita o foro desconocido")
+        t = tandas.setdefault(foro, {"personas": [], "hilo": [], "mensaje": [], "no-tocar": []})
+        if p[0] == "persona":
+            _, clave, _, uid, nick, nuevo = p
+            if not L.CLAVE.fullmatch(clave) or clave in claves or not re.fullmatch(r"\d{1,8}", uid) \
+                    or not L.VALOR.fullmatch(nick) or not (nuevo == "-" or NICK_NUEVO.fullmatch(nuevo)):
+                raise Fallo("línea de persona mal escrita, o clave repetida")
+            claves.add(clave)
+            t["personas"].append(Persona(clave, foro, uid, nick, "" if nuevo == "-" else nuevo))
+        elif p[0] in ("hilo", "mensaje", "no-tocar") and re.fullmatch(r"\d{1,8}", p[2]):
+            t[p[0]].append(int(p[2]))
+        else:
+            raise Fallo("línea mal escrita")
+    if not tandas:
+        raise Fallo("no ha llegado ningún encargo por la entrada")
+    return tandas
+
+
+def fecha_nombre(nombre):
+    m = re.search(r"-(\d{8}-\d{6})(\.|$)", nombre)
+    return datetime.datetime.strptime(m[1], "%Y%m%d-%H%M%S") if m else None
+
+
+def carpetas(que):
+    if not os.path.isdir(L.RAIZ):
+        return []
+    return sorted((x for x in os.listdir(L.RAIZ) if x.startswith(que + "-") and fecha_nombre(x)), key=fecha_nombre)
+
+
+def hechas():
+    """Tandas hechas (o a medias) y no deshechas, de la más antigua a la más nueva."""
+    return [f"{L.RAIZ}/{x}" for x in carpetas("trabajo") if not os.path.exists(f"{L.RAIZ}/{x}/deshecha")]
+
+
+def bajas(de_verdad):
+    pedido = encargo()
+    if de_verdad:
+        for foro in pedido:
+            ok = [x for x in carpetas("completa") if x.startswith(f"completa-{foro}-") and x.endswith(".sql.gz")
+                  and datetime.datetime.now() - fecha_nombre(x) < datetime.timedelta(days=DIAS_TRABAJO)]
+            if not ok:
+                raise Fallo(f"falta la copia entera de {foro}: antes, «copia»")
+        for c in hechas():
+            if not os.path.exists(f"{c}/terminada"):
+                raise Fallo(f"hay una tanda a medias en {c}: antes, «deshacer»")
+    tandas = [Tanda(f, x["personas"], x["hilo"], x["mensaje"], set(x["no-tocar"])) for f, x in pedido.items()]
+    for t in tandas:
+        t.revisa()
+    carpeta = L.nueva_carpeta("trabajo") if de_verdad else None
+    try:
+        for t in tandas:
+            t.de_verdad(carpeta)
+            t.prepara()
+        for t in tandas:
+            if de_verdad:
+                print(f"== {t.foro}: escribiendo", flush=True)
+                t.ejecuta()
+            else:
+                t.ve_textos()
+                t.mueve_ficheros()
+            for a in t.avisos:
+                print("  AVISO:", a)
+    except BaseException:
+        if carpeta:
+            print(f"SE HA PARADO A MEDIAS. Copia en {carpeta}. Para volver atrás: «deshacer»", file=sys.stderr)
+        raise
+    if de_verdad:
+        with open(f"{carpeta}/terminada", "x", encoding="utf-8") as f:
+            f.write(f"{datetime.datetime.now():%d-%m-%Y %H:%M:%S}\n")
+        print(f"Tanda terminada. Copia: {carpeta}")
+        syslog.syslog(f"hacer: {sum(len(t.personas) for t in tandas)} personas, {carpeta}")
+    else:
+        print("Prueba terminada: no se ha cambiado nada")
+
+
+def copia():
+    foros = L.entrada()
+    if not foros or any(f not in L.FOROS for f in foros):
+        raise Fallo("se espera un foro por línea")
+    os.makedirs(L.RAIZ, mode=0o700, exist_ok=True)
+    for foro in foros:
+        ruta = f"{L.RAIZ}/completa-{foro}-{datetime.datetime.now():%Y%m%d-%H%M%S}.sql.gz"
+        fuera = " ".join(f"--ignore-table={foro}_DB.{t}" for t in SIN_COPIA_ENTERA)
+        orden = [L.DOCKER, "exec", f"{foro}-mysql-1", "sh", "-c",
+                 'exec mysqldump -uroot -p"$MYSQL_ROOT_PASSWORD" --quick --skip-lock-tables --hex-blob '
+                 f"--default-character-set=utf8 {fuera} {foro}_DB"]
+        with open(ruta + ".parcial", "xb") as sal:
+            a = subprocess.Popen(orden, stdout=subprocess.PIPE)
+            b = subprocess.Popen(["/usr/bin/nice", "-n19", "/usr/bin/gzip", "-6"], stdin=a.stdout, stdout=sal)
+            a.stdout.close()
+            rb, ra = b.wait(), a.wait()
+        fin = subprocess.run(f"/usr/bin/zcat '{ruta}.parcial' | /usr/bin/tail -c 200", shell=True, capture_output=True, check=False)
+        if ra or rb or b"Dump completed" not in fin.stdout:
+            os.unlink(ruta + ".parcial")
+            raise Fallo(f"la copia de {foro} no ha terminado bien")
+        os.rename(ruta + ".parcial", ruta)
+        print(f"{foro}: {os.path.getsize(ruta) / 1e6:.0f} MB, {ruta}", flush=True)
+
+
+def deshacer():
+    todas = hechas()
+    if not todas:
+        raise Fallo("no hay ninguna tanda que deshacer")
+    carpeta = todas[-1]
+    planes = sorted(x for x in os.listdir(carpeta) if x.endswith(".json"))
+    for x in planes:
+        with open(f"{carpeta}/{x}", encoding="utf-8") as f:
+            plan = json.load(f)
+        foro = plan["foro"]
+        pasos = plan["pasos"][::-1]
+        for p in pasos:
+            if "mover" in p and os.path.exists(f"{carpeta}/{p['mover'][0]}"):
+                shutil.move(f"{carpeta}/{p['mover'][0]}", p["mover"][1])
+        escribe(foro, [p["borrar"] for p in pasos if p["borrar"]] + [p["orden"] for p in pasos if p.get("orden")])
+        vistas = collections.Counter()  # una fila puede estar en dos copias (dos personas en el mismo privado): se repone una vez
+        for p in pasos:
+            if p["fichero"]:
+                with open(f"{carpeta}/{p['fichero']}", encoding="ascii") as f:
+                    lineas = [y.rstrip(";\n") for y in f]
+                if len(lineas) != p["filas"]:
+                    raise Fallo(f"la copia {p['fichero']} no está entera")
+                faltan = collections.Counter(lineas)
+                faltan.subtract({x: min(n, vistas[x]) for x, n in faltan.items()})
+                vistas |= collections.Counter(lineas)
+                lineas = list(faltan.elements())
+                for i in range(0, len(lineas), 500):
+                    escribe(foro, lineas[i:i + 500])
+        php(foro, plan["temas"], plan["subforos"])
+        print(f"{foro}: vuelto atrás ({len(pasos)} pasos)")
+    with open(f"{carpeta}/deshecha", "x", encoding="utf-8") as f:
+        f.write(f"{datetime.datetime.now():%d-%m-%Y %H:%M:%S}\n")
+    print(f"Deshecha: {carpeta}")
+    syslog.syslog(f"deshacer: {carpeta}")
+
+
+def comprueba():
+    por = collections.defaultdict(list)
+    for c in hechas():
+        for x in sorted(os.listdir(c)):
+            if x.endswith(".json"):
+                with open(f"{c}/{x}", encoding="utf-8") as f:
+                    plan = json.load(f)
+                por[plan["foro"]] += plan["personas"]
+    if not por:
+        raise Fallo("no hay ninguna baja hecha")
+    malas = 0
+    for foro, gente in por.items():
+        tb = Tablas(foro)
+        print(f"== {foro}: {len(gente)} personas", flush=True)
+        for g in gente:
+            p = Persona(g["clave"], foro, g["id"], g["nick"], g["nuevo"])
+            restos = []
+            if p.uid != INVITADO:
+                restos += [f"{t}.{c}={n}" for t, c in tb.ids if t != "phpbb_topics_tags"
+                           for n in [uno(foro, f"SELECT COUNT(*) FROM `{t}` WHERE `{c}`={p.uid}")] if n]
+                n = uno(foro, f"SELECT COUNT(*) FROM phpbb_privmsgs WHERE CONCAT(':', to_address, ':', bcc_address, ':') LIKE '%:u\\_{p.uid}:%'")
+                restos += [f"destinatario de {n} privados"] if n else []
+            for t in tb.cols:
+                if t in ("phpbb_topics_tags", "phpbb_search_wordmatch"):
+                    continue
+                for c in tb.letras(t):
+                    m = sum(1 for (h,) in sql(foro, f"SELECT HEX(`{c}`) FROM `{t}` WHERE LOWER(`{c}`) LIKE LOWER('%{L.like(p.nick)}%')")
+                            if p.sale_en(bytes.fromhex(h or "")))
+                    restos += [f"nick en {t}.{c}: {m}"] if m else []
+                    if L.VALOR.fullmatch(g["correo"]):
+                        n = uno(foro, f"SELECT COUNT(*) FROM `{t}` WHERE LOWER(`{c}`) LIKE LOWER('%{L.like(g['correo'])}%')")
+                        restos += [f"correo en {t}.{c}: {n}"] if n else []
+            if g["nuevo_id"]:
+                n, ip = sql(foro, "SELECT COUNT(*), SUM(poster_ip<>'') FROM phpbb_posts WHERE poster_id=" + str(int(g["nuevo_id"])))[0]
+                print(f"  {p.clave}: {n} mensajes con {p.nuevo} (id {g['nuevo_id']}), con IP: {ip or 0}")
+            malas += len(restos)
+            print(f"  {p.clave}:", "; ".join(restos) or "limpio", flush=True)
+        ids = [g["id"] for g in gente if g["id"] != INVITADO]
+        if ids and tb.hay("phpbb_topics_tags", "author_id"):
+            n = uno(foro, f"SELECT COUNT(*) FROM phpbb_topics_tags WHERE author_id IN ({lista_sql(ids)}) OR author_name IN ("
+                    + ", ".join(f"'{g['nick']}'" for g in gente) + ")")
+            malas += n
+            print(f"  etiquetas de temas con sus datos: {n}")
+        # Ficheros del foro que pueden llevar nicks: cachés, mapas del sitio, registros. Fuera, código, imágenes y adjuntos.
+        raiz = f"{WEB}/{DOMINIOS[foro]}/httpdocs"
+        r = subprocess.run(["/usr/bin/nice", "-n19", "/usr/bin/grep", "-rlIwiF", "-f", "/dev/stdin", "--exclude-dir=.git",
+                            "--exclude-dir=images", "--exclude-dir=files", "--exclude-dir=styles", "--exclude-dir=language", raiz],
+                           input="\n".join(g["nick"] for g in gente).encode(), capture_output=True, timeout=3600, check=False)
+        for x in r.stdout.decode(errors="replace").split("\n"):
+            if x:
+                malas += 1
+                print("  fichero:", x)
+        for x in os.listdir(f"{raiz}/store") if os.path.isdir(f"{raiz}/store") else []:
+            if re.search(r"\.(sql|gz|bz2|zip)$", x):
+                print("  OJO, copia antigua en store/:", x)
+    print("LIMPIO" if not malas else f"Quedan {malas} cosas por mirar")
+
+
+def cifra():
+    if not sys.stdin.isatty():
+        raise Fallo("«cifra» la lanza Carlos en el servidor, por terminal")
+    faltan = [c for c in hechas() if os.path.exists(f"{c}/terminada") and not os.path.exists(f"{c}/cifrada")]
+    if not faltan:
+        raise Fallo("no hay ninguna tanda sin cifrar")
+    print(f"Copia bloqueada de {len(faltan)} tandas. Nadie más que tú tendrá la frase: si se pierde, la copia no se puede abrir.")
+    a = getpass.getpass("Frase (12 caracteres o más): ")
+    if len(a) < 12 or a != getpass.getpass("Otra vez: "):
+        raise Fallo("la frase es corta o no coincide; no he hecho nada")
+    cifra_con(faltan, a)
+
+
+def cifra_con(faltan, frase):
+    ruta = f"{L.RAIZ}/cifrada-{datetime.datetime.now():%Y%m%d-%H%M%S}.tar.gz.gpg"
+    with tempfile.TemporaryDirectory(dir=L.RAIZ, prefix=".cifra") as tmp:
+        os.mkdir(f"{tmp}/gpg", 0o700)
+        with tarfile.open(f"{tmp}/x.tar.gz", "w:gz") as tar:
+            for c in faltan:
+                tar.add(c, arcname=os.path.basename(c))
+        gpg = ["/usr/bin/gpg", "--homedir", f"{tmp}/gpg", "--batch", "--quiet", "--pinentry-mode", "loopback", "--passphrase-fd", "0"]
+        try:
+            subprocess.run([*gpg, "--symmetric", "--cipher-algo", "AES256", "-o", f"{tmp}/x.gpg", f"{tmp}/x.tar.gz"],
+                           input=frase.encode() + b"\n", check=True, timeout=1800)
+            subprocess.run([*gpg, "--decrypt", "-o", f"{tmp}/y", f"{tmp}/x.gpg"], input=frase.encode() + b"\n", check=True, timeout=1800)
+        finally:
+            subprocess.run(["/usr/bin/gpgconf", "--homedir", f"{tmp}/gpg", "--kill", "gpg-agent"], check=False)
+        if huella(f"{tmp}/x.tar.gz") != huella(f"{tmp}/y"):
+            raise Fallo("la copia cifrada no se abre igual; no la guardo")
+        os.rename(f"{tmp}/x.gpg", ruta)
+    os.chmod(ruta, 0o600)
+    with open(f"{ruta}.sha256", "x", encoding="ascii") as f:
+        f.write(f"{huella(ruta)}  {os.path.basename(ruta)}\n")
+    for c in faltan:
+        with open(f"{c}/cifrada", "x", encoding="utf-8") as f:
+            f.write(os.path.basename(ruta) + "\n")
+    print(f"Hecha y comprobada: {ruta}\nSe borra sola el {datetime.datetime.now() + datetime.timedelta(days=DIAS_CIFRADA):%d-%m-%Y}")
+    syslog.syslog(f"cifra: {len(faltan)} tandas, {ruta}")
+
+
+def huella(ruta):
+    h = hashlib.sha256()
+    with open(ruta, "rb") as f:
+        for x in iter(lambda: f.read(1 << 20), b""):
+            h.update(x)
+    return h.hexdigest()
+
+
+def caduca():
+    ahora = datetime.datetime.now()
+    for que, dias in (("trabajo", DIAS_TRABAJO), ("completa", DIAS_TRABAJO), ("lista", DIAS_TRABAJO),
+                      ("peticiones", DIAS_TRABAJO), ("cifrada", DIAS_CIFRADA)):
+        for x in carpetas(que):
+            ruta = f"{L.RAIZ}/{x}"
+            if ahora - fecha_nombre(x) < datetime.timedelta(days=dias):
+                continue
+            if que == "trabajo" and not os.path.exists(f"{ruta}/cifrada") and not os.path.exists(f"{ruta}/deshecha"):
+                syslog.syslog(syslog.LOG_WARNING, f"caduca: {x} tiene más de {dias} días y no tiene copia cifrada: NO se borra")
+                continue
+            if os.path.isdir(ruta) and not os.path.islink(ruta):
+                shutil.rmtree(ruta)
+            else:
+                os.unlink(ruta)
+            syslog.syslog(f"caduca: borrada {x}")
+
+
+def main():
+    os.umask(0o077)
+    for canal in (sys.stdin, sys.stdout, sys.stderr):
+        canal.reconfigure(encoding="utf-8", errors="replace")
+    sys.stdout.reconfigure(line_buffering=True)
+    ordenes = {"prueba": lambda: bajas(False), "copia": copia, "hacer": lambda: bajas(True), "comprueba": comprueba,
+               "deshacer": deshacer, "cifra": cifra, "caduca": caduca}
+    if len(sys.argv) != 2 or sys.argv[1] not in ordenes:
+        print("uso: z4-foro-baja prueba|copia|hacer|comprueba|deshacer|cifra|caduca", file=sys.stderr)
+        return 2
+    syslog.openlog("z4-web")
+    syslog.syslog(f"z4-foro-baja ({os.environ.get('SUDO_USER', '?')}): {sys.argv[1]}")
+    os.makedirs(L.RAIZ, mode=0o700, exist_ok=True)
+    try:
+        with open(f"{L.RAIZ}/.cerrojo", "a", encoding="ascii") as c:
+            try:
+                fcntl.flock(c, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            except BlockingIOError:
+                raise Fallo("ya hay otra orden en marcha") from None
+            ordenes[sys.argv[1]]()
+    except (Fallo, subprocess.SubprocessError, OSError, ValueError) as e:
+        print(f"ERROR: {str(e)[:500]}", file=sys.stderr)
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
