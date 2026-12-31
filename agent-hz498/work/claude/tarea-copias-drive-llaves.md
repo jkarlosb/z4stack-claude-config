@@ -34,12 +34,12 @@ Que ninguna web ni su servidor pueda leer ni borrar copias de otras, ni borrar l
 Paso 1 IAM (quitar roles del proyecto). Paso 2 Drive (bajar a Colaborador, quitar daniel@) y cerrar permisos de las llaves. Paso 3 prueba con datos falsos: ¿suben z4stack y Akeeba con una llave de solo subir? Paso 4 piloto swaspain.com. Paso 5 resto, VIP al final, PR con Carlos delante. Paso 6 limpieza con su huella y anular la llave de 2022. Limpieza de Drive antes de marzo, aparte.
 
 ## Dónde estamos
-- **Paso 1: hecho por Carlos; falta cerrarlo.** En IAM solo queda carlos.b@ (su captura). Cierre: ver en Drive la tanda de las 16:30 de z4stack (5 carpetas reciben `db.dump-…` cada 4 h: 08:30, 12:30, 16:30; entre ellas z4studios.com, id `1KHYnDSEBkmgK5vF6l66E8jF7ekYr4ZMp`). Consulta: ficheros de la unidad `0AMoxp1D20YyiUk9PVA` creados después de las 15:25Z por `backups-automaticos@`. Indicio: a las 15:12 entró un `db.dump-20261231-151119.tgz` de esa cuenta. Si a las 16:45 no hay tanda: avisar a Carlos y devolver el rol (Otorgar acceso → la dirección → Básico → Propietario). Aviso programado en este chat a las 16:45.
+- **Paso 1: hecho por Carlos; falta cerrarlo.** En IAM solo queda carlos.b@ (su captura). Cierre: ver en Drive la tanda de las 16:30 de z4stack (5 carpetas reciben `db.dump-…` cada 4 h: 08:30, 12:30, 16:30; entre ellas z4studios.com, id `1KHYnDSEBkmgK5vF6l66E8jF7ekYr4ZMp`). Consulta: ficheros de la unidad `0AMoxp1D20YyiUk9PVA` creados después de las 15:25Z por `backups-automaticos@`. Indicio: a las 15:12 entró un `db.dump-20261231-151119.tgz` de esa cuenta. Si a las 16:45 no hay tanda: avisar a Carlos y devolver el rol (Otorgar acceso → la dirección → Básico → Propietario). No hay aviso programado (no puede despertar este chat): lo comprueba Claude cuando Carlos escriba después de las 16:40.
 - Al cerrar el Paso 1: documentarlo en Drive (Backups, sugerencia; enlace desde Documentación interna → Google Workspace → Historial).
 - **Paso 2, siguiente (sin empezar, pedir validación):** antes, leer en solo lectura `do-backup.sh` para confirmar que a z4stack le basta Colaborador (crear ficheros y carpetas; ni mover ni borrar). Orden: mantenimientos@ → backups-automaticos@ (justo después de una tanda) → backupsz4studios@ (12 webs a la vez, Corner Salud entre ellas: probar antes con una copia a mano en swaspain.com) → cerrar ficheros de llaves (firmas de root).
 
 ## Espera a Carlos ([4])
-1 (K) no cerrar este chat hasta las 17:00 (aviso de las 16:45). Las preguntas 4 a 9 de [2] siguen dentro de los pasos 2 a 4.
+1 (K) escribir «comprueba» en este chat después de las 16:40, para cerrar el Paso 1. Las preguntas 4 a 9 de [2] siguen dentro de los pasos 2 a 4.
 
 ## Aparcado
 - Encontrado de paso (metadatos, sin abrir): tres `service-account.json` de GA4/GSC en 644 en resources-hz458; `.env` en 664 en pr-blogelcerebrodeaparicio-hz438 y pr-diazaparicio-hz441.
