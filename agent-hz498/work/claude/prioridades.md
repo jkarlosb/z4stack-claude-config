@@ -79,9 +79,13 @@ Por qué juntos: la misma unidad y las mismas cuentas.
   - Objetivo: aplicar la regla de retención que ya está aprobada, para liberar espacio sin perder la última copia buena de cada web, y que toda web activa suba copia.
   - Puntero: pendientes-limpieza-y-rotacion-de-copias-en-drive-unidad.md → «Limpieza y rotación de copias en Drive, unidad «Backups webs»» → «Siguiente (sesión nueva, relevo del 19-dic 04:3x)».
 
+- **Copias por niveles: menos copias en las webs que no son VIP** (Carlos, 31-dic-2026; puesto elegido por Claude: es de copias).
+  - Problema: casi todas las webs copian a diario, cambien o no, y la hoja no dice cada cuánto ni si la copia llega.
+  - Objetivo: que cada web copie según lo que cambia y lo que importa, y que el cómo y el cada cuánto estén en un solo sitio que vea el equipo.
+  - Puntero: pendientes-copias-por-niveles-menos-copias-en-webs-no-vip.md → «Copias por niveles…» → «Siguiente».
 - **El Correo del Orinoco: dejar el disco con margen** (copias ya en marcha y cuentas bloqueadas; 31-dic-2026; puesto elegido por Claude: es de copias).
   - Problema: el disco está al 87 % y, si se llena, la web cae (31-dic, 01:41). El registro de visitas no se rota.
-  - Objetivo: quitar la web antigua de 17 GB, rotar el registro y corregir el guion de copias.
+  - Objetivo: quitar la web antigua de 17 GB, rotar el registro y corregir el guion de copias, y dejar muy pocas copias (OK de Carlos, 31-dic: base de datos al mes, ficheros cada seis meses, sin la copia que corta la web); falta su firma de root.
   - Puntero: pendientes-avisos-de-solid-security-telegram-parches-con.md → «El Correo del Orinoco sin copias desde dic-2025».
 
 ## 4. Continuidad de agent-hz498
@@ -296,6 +300,10 @@ Por qué juntos: el mismo método, una web detrás de otra (Carlos, 20-dic: «va
   - Problema: el certificado del origen ha caducado.
   - Objetivo: pasarla a estática (Carlos: «ya lo haremos»; hasta entonces se queda caída: «no es importante»).
   - Puntero: pendientes → «Desde Telegram», 16-dic.
+- **elcorreodelorinoco.com a estática** (Carlos, 31-dic-2026: «podríamos hasta hacerla estática»; puesto por confirmar con Carlos).
+  - Problema: no publica desde 2019 y vive en un servidor entero que se llena de disco.
+  - Objetivo: pasarla a estática. No se puede mover de IONOS sin preguntar a Carlos (temas legales).
+  - Puntero: fichas/.claude/elcorreodelorinoco.com.md.
 - **profesionalesfarmaceuticos.com a estática** (añadida el 30-dic; puesto por confirmar con Carlos).
   - Problema: «Esa web no se usa» (Carlos, 30-dic), pero sigue siendo un WordPress que hay que mantener, y su formulario falla al enviar (90 veces desde mayo; no se arregla).
   - Objetivo: pasarla a estática («podríamos incluso añadirla a la lista de webs estáticas»). Antes, preguntar a quién iban los mensajes del formulario y quitarlo.

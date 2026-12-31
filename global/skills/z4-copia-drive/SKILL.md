@@ -1,6 +1,6 @@
 ---
 name: z4-copia-drive
-description: Subir a Google Drive una copia de una web de Z4 (antes de un cambio, de una migración o de una baja) o decidir en qué carpeta va - unidad «Backups webs», permisos, firma, script z4-copia-drive.sh y comprobación de md5. Úsala antes de subir una copia a Drive y antes de preguntar a Carlos dónde se guarda.
+description: Subir a Google Drive una copia de una web de Z4 (antes de un cambio, de una migración o de una baja), comprobar que una copia de Drive está entera o decidir en qué carpeta va - unidad «Backups webs», permisos, firma, script z4-copia-drive.sh y comprobación de md5. Úsala antes de subir una copia a Drive, antes de leer o comprobar una que ya está allí y antes de preguntar a Carlos dónde se guarda.
 ---
 
 # Subir una copia a Drive
@@ -19,7 +19,7 @@ description: Subir a Google Drive una copia de una web de Z4 (antes de un cambio
 
 **Antes de dar la copia por buena:** los md5 iguales dicen que se subió entera, no que se pueda restaurar. Si no se ha probado a restaurarla, se dice.
 
-**Leer una copia grande para comprobarla:** primero con un fichero pequeño y mirando `df -h` mientras corre. Si es con `docker run`, siempre `--log-driver none`: Docker guarda en disco todo lo que sale por pantalla. (22-dic-2026: 54 GB de registro llenaron iap-hz512.)
+**Comprobar una copia de z4stack:** siempre con `~/claude-config/agent-hz498/scripts/z4-copia-comprueba.sh <servidor>-root <carpeta>/<fichero>`, que vigila el disco y corta. Nunca a mano. Otro `docker run`, siempre con `--log-driver none`: Docker guarda en disco todo lo que sale por pantalla. (22 y 31-dic-2026: llenó iap-hz512 y pr-elcorreodelorinoco-hz442; la web cayó 17 minutos.)
 
 ## Pendiente
 - Subir desde agent-hz498 sin pasar por staging-hz499 (Carlos, 27-dic-2026, para otro momento): pendientes de agent-hz498 → «Copias de las webs a Drive: que una web infectada no pueda tocarlas». Se quita al cerrarlo.
