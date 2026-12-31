@@ -9,6 +9,10 @@ Qué mira, por cada fila con «Nombre clave»:
     Solo se conecta a alias que existen: nunca a un servidor sin alias (p. ej. PR, pr-prnoticias-hz492).
     Con --sin-ssh no conecta a nada.
   - Columnas «Acceso de Claude» y «SO» frente a lo anterior; «ID» repetidos.
+  - Columna «Bloque SSH» (31-dic-2026): la rellena una sola fórmula desde la cabecera. Un texto fijo en
+    cualquier celda de la columna impide que se despliegue: la cabecera pasa a #REF! y la columna entera
+    sale vacía (pasó del 22 al 31-dic-2026 sin que nadie lo viera). Mira que la cabecera esté, que la
+    fila 1 no tenga errores y que cada fila en uso con IP o hostname tenga su bloque.
 
 La hoja no se lee desde aquí (no hay credenciales): Claude la trae con el conector de Sheets,
 get_values de "Servers!A1:W140", y se pasa con --hoja:
@@ -23,6 +27,7 @@ import argparse, json, os, re, socket, subprocess, sys, time, datetime
 
 SSH_CONFIG = os.path.expanduser('~/.ssh/config')
 SSH_DIR = os.path.expanduser('~/.ssh')
+FUERA_DE_BLOQUE = ('Baja', 'Antiguo', 'Obsoleto', 'Sin uso')  # los estados que la fórmula de «Bloque SSH» deja vacíos
 
 def hoja(path):
     if path.endswith('.jsonl'):
@@ -48,7 +53,7 @@ def hoja(path):
     for n, v in enumerate(vals[1:], start=2):
         r = dict(zip(cab, v + [''] * (len(cab) - len(v))))
         if r['Nombre clave'] and not r['Nombre clave'].startswith('Fuentes'): r['_fila'] = n; filas.append(r)
-    return filas
+    return filas, cab
 
 def alias():
     out = set()
@@ -89,7 +94,8 @@ def main():
     ap.add_argument('--solo', nargs='*')
     ap.add_argument('--pausa', type=float, default=5, help='segundos entre conexiones a la misma IP (5)')
     a = ap.parse_args()
-    filas, al, ahora = hoja(a.hoja), alias(), datetime.datetime.now()
+    (filas, cab), al, ahora = hoja(a.hoja), alias(), datetime.datetime.now()
+    todas = filas
     ultima, cortadas = {}, set()
     try: yo = open(os.path.expanduser('~/claude-config/.servidor')).read().strip()
     except OSError: yo = ''
@@ -106,6 +112,22 @@ def main():
         if i and not r['Nombre clave'].endswith('-old'): ids.setdefault(i, []).append(r)
     for i, rs in ids.items():
         if len(rs) > 1: aviso(rs[0], f"ID {i} repetido en: " + ', '.join(f"{x['Nombre clave']} (fila {x['_fila']})" for x in rs))
+    # «Bloque SSH»: en todas las filas, también la de este servidor y aunque se use --solo.
+    cabecera = {'_fila': 1, 'Nombre clave': '(cabecera)'}
+    errores = [c for c in cab if c.startswith('#')]
+    if errores:
+        dif(cabecera, f"error de fórmula en la fila 1 ({', '.join(errores)}): ¿texto fijo dentro de una columna que rellena una fórmula?")
+    if 'Bloque SSH' not in cab:
+        dif(cabecera, 'no está la columna «Bloque SSH»: su fórmula no se despliega. Busca la celda con texto fijo en esa columna y vacíala')
+    else:
+        for r in todas:
+            n = r['Nombre clave']
+            if ' ' in n or r.get('Estado', '').strip() in FUERA_DE_BLOQUE: continue
+            ip = r.get('IPv4 / IPv6', '').strip()
+            if not (re.match(r'\d+\.\d+\.\d+\.\d+', ip) or r.get('Hostname', '').strip()): continue
+            b = r['Bloque SSH']
+            if not b.strip(): dif(r, 'fila en uso con IP o hostname y «Bloque SSH» vacío')
+            elif b.split('\n')[0].split()[:2] != ['Host', n]: dif(r, f'«Bloque SSH» no es el de esta fila (empieza por «{b[:40]}»)')
     for r in filas:
         n = r['Nombre clave']
         if a.solo and n not in a.solo: continue
