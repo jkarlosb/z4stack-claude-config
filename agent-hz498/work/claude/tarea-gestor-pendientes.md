@@ -1,6 +1,6 @@
 # Tarea: gestor de tareas pendientes (lista y prioridades)
 
-Chat: «Gestor de tareas pendientes · 322057bf», https://claude.ai/code/session_01RiKWLnC1Ed5UCLhzgm7pni (`claude --resume 322057bf-4783-501e-9443-c3ebf2704706`). Creado el 22-dic-2026, 13:5x (hasta entonces este chat no tenía fichero de tarea). Último «Qué necesito de ti»: **[27]**; última letra de bloque: **J** (corridas todo el chat, 31-dic).
+Chat: «Gestor de tareas pendientes · 322057bf», https://claude.ai/code/session_01RiKWLnC1Ed5UCLhzgm7pni (`claude --resume 322057bf-4783-501e-9443-c3ebf2704706`). Creado el 22-dic-2026, 13:5x (hasta entonces este chat no tenía fichero de tarea). Último «Qué necesito de ti»: **[28]**; última letra de bloque: **K** (corridas todo el chat, 31-dic).
 
 Formato: leer ~/.claude/output-styles/z4-formato.md al retomar o tras compactar.
 
@@ -34,9 +34,11 @@ Llevar la lista de pendientes y su orden (`.claude/prioridades.md`), apuntar lo 
 - 30-dic, 18:4x: repaso de temas de Telegram con Zentralita (Carlos, según ella: vía libre). Le he dado la lista: 15 se quedan, 16 se cierran, más 4 tareas sin tema y los ya cerrados. Hecho por ella y contado a Carlos en el General (mensaje 1607). Añadida a la lista la caída de z4studios.com del 28-dic, que no estaba.
 
 ## Siguiente paso
-Lista [27] (31-dic, 01:56). Ya decidido por Carlos: VPS-1 para Corner, VPS-2 para doncopion, vigía solo para el VPS-1 de Corner (hecho) y lectura de registros en z4studios-com-hz455 (sí).
+Lista [28] (31-dic, 01:56). Ya decidido por Carlos: VPS-1 para Corner, VPS-2 para doncopion, vigía solo para el VPS-1 de Corner (hecho) y lectura de registros en z4studios-com-hz455 (sí).
 - J: espera el certificado `root-z4studios` de 30 min; con él, `z4-alta-logs.sh server web db certs`, probar con `agent`, leer los registros del 28-dic y apuntar en ficha, Z4 Servers, Sysadmin y pendientes de la caída.
 - H: espera OK al cambio de la regla del doble de espacio (Protocolo de migración 0.2, Protocolo de mantenimiento «Comprobar espacio en disco» y pendientes de IAP, línea «Límite de disco»).
+- K (31-dic, 02:12): regla pedida por Carlos en el grupo (mensaje 1630, 31-dic, 02:11) y pasada por Zentralita. Espera su OK al diff para añadirla a la skill `z4-incidente`, primera de «Reglas de Claude»; después, `sync.sh`, línea en Agentes IA y avisar a Zentralita. Texto propuesto:
+  > - **¿Hemos sido nosotros? Se mira lo primero, antes que cualquier otra causa.** Si una web falla después de que hayamos tocado algo en ella o en su servidor (un cambio, una actualización, un borrado, la configuración, pero también una copia o cualquier orden pesada), esa es la primera hipótesis y se dice en el primer mensaje, hasta descartarla con un dato. Dónde mirar: mis órdenes de las últimas horas, «Últimos cambios» de la ficha, si hay otra sesión trabajando en ese servidor, y su disco y su carga. (Carlos, 31-dic-2026: «cuando cambies algo en una web y si luego falla algo, piensa primero si has podido ser tú». Al comprobar una copia, una orden mía llenó el disco de El Correo del Orinoco; el primer mensaje solo decía «no descarto haberla provocado» y apuntaba a la base de datos.)
 
 ## Falta por ver
 - Nada. El « · id» en un chat nuevo de la app, visto por Carlos el 22-dic, 14:1x («Uso del grupo de urgencias · 59f4c3b8»): cerrado.
