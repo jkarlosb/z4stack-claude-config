@@ -151,7 +151,7 @@ Por qué juntos: Z4 Servers es la lista de webs que hay que recorrer.
   - Puntero: pendientes-caida-del-cloud-1-de-siteground-del-26-dic.md → «Caída del Cloud 1 de SiteGround del 26-dic (22:09-22:24)…» → «Esperando a Carlos».
 - **Freno a los escáneres en z4studios.com** (queda de la caída del 28-dic; causa confirmada y documentada el 31-dic; puesto elegido por Claude; tema [id: 1471]).
   - Problema: el 28-dic un escáner pidió 1.971 ficheros en 5 minutos y dejó la web (VIP) sin responder unos 9; no se llevó nada, pero puede repetirse.
-  - Objetivo: decidir si nginx contesta él mismo a esas búsquedas (`.env`, `.sql`, `.zip`…) sin gastar PHP. Decide Carlos.
+  - Objetivo: que una sola IP no pueda ocupar todo PHP: límite de peticiones por IP (en nginx o en Cloudflare). Decide Carlos.
   - Puntero: pendientes-caida-de-z4studios-com-del-28-dic.md → «Caída de z4studios.com del 28-dic (16:43-16:52)…».
 - **Llevar un cambio de z4stack a todos los servidores: lista de versiones y script** (OK de Carlos, 22-dic, 18:20: por delante de las dos migraciones de abajo; estructural).
   - Problema: cada cambio de z4stack hay que repetirlo a mano en cada servidor; por eso en 2023 se dejó de usar para muchas webs.
