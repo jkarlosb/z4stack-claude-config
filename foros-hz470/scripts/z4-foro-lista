@@ -1,0 +1,268 @@
+#!/usr/bin/python3 -I
+"""z4-foro-lista (31-dic-2026): datos de quien pide la baja en los foros phpBB de foros-hz470. SOLO LEE la base de datos.
+
+La lanza agent-web con sudo; la instala z4-alta-agent-web-foros.sh como root. Protocolo «dar de baja a un usuario de un foro».
+Órdenes (una, sin más argumentos):
+  esquema      tablas y columnas de los foros que pueden llevar el id, el nick o la IP de un usuario (solo nombres y filas)
+  peticiones   mensajes públicos que parecen pedir una baja, en los 8 foros; de los privados, solo el recuento
+  nicks        por la entrada, un nick nuevo por línea: dice si ya existe en algún foro
+  personas     por la entrada, «<clave> <foro> nick|correo <valor>» por línea
+Lo privado (correos, IPs y mensajes privados) va SOLO a /root/z4-bajas-foros/<fecha>/ (700, root). Por pantalla, recuentos.
+Los nicks y correos van por la entrada y no como argumentos, para que no queden en el journal.
+"""
+import collections
+import datetime
+import html
+import os
+import re
+import subprocess
+import sys
+import syslog
+
+FOROS = ("androidforos", "foroipod", "ipadforos", "ps4foros", "smarttvforos", "tizenforos", "windowsforos", "xboxoneforos")
+RAIZ = "/root/z4-bajas-foros"
+DOCKER = "/usr/bin/docker"
+VALOR = re.compile(r"[A-Za-z0-9._@+ -]{2,80}")
+CLAVE = re.compile(r"[a-z0-9]{1,8}")
+# Solo entran textos ya filtrados por VALOR (sin comillas ni barras), así que no pueden salirse de la consulta.
+COL_ID = re.compile(r"(^|_)(user|usuario|poster|author|zebra|reportee|member|sender|recipient|owner|friend|from|to|uid)(_?id)?$|"
+                    r"(user|poster|author).*_id$", re.I)
+COL_NICK = re.compile(r"(user_?name|poster_name|author_name|nick|post_username|_user$|^user$)", re.I)
+COL_IP = re.compile(r"(^|_)ip($|_)", re.I)
+# Las tablas de phpBB distinguen mayúsculas (utf8_bin): se compara siempre en minúsculas, asunto y texto juntos.
+T = "LOWER(CONCAT(p.{0}_subject, ' ', p.{0}_text))"
+BAJA = (T + " LIKE '%baja%' AND " + T + " REGEXP '(de|mi|la|una|pido|solicito|quiero) baja' "
+        "AND " + T + " REGEXP 'cuenta|usuario|registr|perfil|este foro|del foro|la web' "
+        "OR " + T + " REGEXP '(borr|elimin|cancel|cerr|suprim|quit)[a-z]* (.{{0,25}} )?(mi|esta) (cuenta|usuario|perfil|registro|nick)'")
+
+
+class Fallo(Exception):
+    pass
+
+
+def sql(foro, consulta):
+    """Lanza una consulta de lectura y devuelve filas (listas de str o None)."""
+    if not re.match(r"\s*(SELECT|SHOW)\b", consulta) or ";" in consulta or re.search(r"\bINTO\s+(OUTFILE|DUMPFILE)\b", consulta):
+        raise Fallo("consulta que no es de lectura")
+    orden = [DOCKER, "exec", "-i", f"{foro}-mysql-1", "sh", "-c",
+             'exec mysql -uroot -p"$MYSQL_ROOT_PASSWORD" --batch --skip-column-names --quick '
+             f"--default-character-set=utf8 {foro}_DB"]
+    r = subprocess.run(orden, input=consulta.encode(), capture_output=True, timeout=1200, check=False)
+    if r.returncode:
+        raise Fallo(f"{foro}: {r.stderr.decode(errors='replace').strip()[:300]}")
+    mapa = {"n": "\n", "t": "\t", "0": "\0", "\\": "\\"}
+
+    def campo(x):
+        return None if x == "NULL" else re.sub(r"\\(.)", lambda m: mapa.get(m[1], m[1]), x)
+    # No splitlines(): partiría por caracteres raros de los mensajes que no son fin de fila.
+    return [[campo(c) for c in f.split("\t")] for f in r.stdout.decode("utf-8", "replace").split("\n") if f]
+
+
+def uno(foro, consulta):
+    f = sql(foro, consulta)
+    return int(f[0][0] or 0) if f else 0
+
+
+def fecha(x):
+    n = int(x or 0)
+    return datetime.datetime.fromtimestamp(n).strftime("%d-%m-%Y %H:%M") if n else "nunca"
+
+
+def texto(t):
+    t = re.sub(r"<!--.*?-->", "", t or "", flags=re.S)
+    t = re.sub(r":[a-z0-9]{5,10}(?=[\]:])", "", t)
+    return html.unescape(t).strip()
+
+
+def like(v):
+    return v.replace("_", "\\_")
+
+
+def columnas(foro):
+    """[(tabla, columna, clase)] con clase id, nick o ip."""
+    sale = []
+    for t, c, tipo in sql(foro, "SELECT TABLE_NAME, COLUMN_NAME, DATA_TYPE FROM information_schema.COLUMNS "
+                                f"WHERE TABLE_SCHEMA='{foro}_DB' ORDER BY TABLE_NAME, ORDINAL_POSITION"):
+        if not re.fullmatch(r"\w+", t) or not re.fullmatch(r"\w+", c):
+            continue
+        entero, letra = tipo.endswith("int"), tipo in ("varchar", "char", "text", "mediumtext")
+        if letra and COL_IP.search(c):
+            sale.append((t, c, "ip"))
+        elif letra and COL_NICK.search(c):
+            sale.append((t, c, "nick"))
+        elif entero and COL_ID.search(c):
+            sale.append((t, c, "id"))
+    return sale
+
+
+def esquema():
+    for foro in FOROS:
+        por = collections.defaultdict(list)
+        for t, c, k in columnas(foro):
+            por[t].append(f"{c}:{k}")
+        todas = [t for t, in sql(foro, "SELECT DISTINCT TABLE_NAME FROM information_schema.COLUMNS "
+                                       f"WHERE TABLE_SCHEMA='{foro}_DB'")]
+        print(f"== {foro}\nsin usuario: {' '.join(t for t in todas if t not in por)}")
+        for t, cs in por.items():
+            print(f"{t}\t{uno(foro, f'SELECT COUNT(*) FROM `{t}`')}\t{' '.join(cs)}")
+
+
+def peticiones():
+    for foro in FOROS:
+        filas = sql(foro, "SELECT p.topic_id, p.post_id, p.post_time, COALESCE(NULLIF(p.post_username,''), u.username), "
+                          "p.post_approved, t.topic_title, p.post_subject, p.post_text FROM phpbb_posts p "
+                          "JOIN phpbb_topics t ON t.topic_id=p.topic_id LEFT JOIN phpbb_users u ON u.user_id=p.poster_id "
+                          f"WHERE CHAR_LENGTH(p.post_text) < 1500 AND ({BAJA.format('post')}) ORDER BY p.post_time")
+        priv = uno(foro, "SELECT COUNT(*) FROM phpbb_privmsgs p WHERE "
+                   + BAJA.format("message"))
+        print(f"== {foro}: {len(filas)} mensajes públicos por revisar, {priv} privados")
+        for top, post, cuando, nick, visible, titulo, asunto, cuerpo in filas:
+            corto = re.sub(r"\s+", " ", texto(f"{asunto} · {cuerpo}"))
+            m = re.search(r"baja|borr|elimin|cancel|cerr|suprim", corto, re.I)
+            i = max(0, (m.start() if m else 0) - 100)
+            print("\t".join((f"t{top}", f"p{post}", fecha(cuando), texto(nick), "visible" if visible == "1" else "oculto",
+                             texto(titulo)[:70], corto[i:i + 220])))
+
+
+def entrada():
+    return [x.strip() for x in sys.stdin.read().split("\n") if x.strip()]
+
+
+def nicks():
+    for n in entrada():
+        if not VALOR.fullmatch(n):
+            raise Fallo("nick con caracteres no admitidos")
+        hay = [f for f in FOROS if uno(f, f"SELECT COUNT(*) FROM phpbb_users WHERE username_clean=LOWER('{n}')")
+               or uno(f, f"SELECT COUNT(*) FROM phpbb_posts WHERE post_username='{n}'")]
+        print(f"{n}\t{'COGIDO en ' + ', '.join(hay) if hay else 'libre'}")
+
+
+def persona(clave, foro, uid, sal, cols):
+    """Escribe todo lo de una cuenta en sal y devuelve el resumen sin datos privados."""
+    u = sql(foro, "SELECT username, user_email, user_ip, user_regdate, user_lastvisit, user_type, user_posts, user_from, "
+                  f"user_website, user_birthday, user_sig, user_avatar FROM phpbb_users WHERE user_id={uid}")[0]
+    nick, correo = u[0], u[1] or ""
+    msgs = sql(foro, "SELECT p.post_id, p.topic_id, p.post_time, p.poster_ip, p.post_approved, p.post_subject, p.post_text "
+                     f"FROM phpbb_posts p WHERE p.poster_id={uid} ORDER BY p.post_time")
+    priv = sql(foro, "SELECT m.msg_id, m.message_time, m.author_id, m.author_ip, a.username, "
+                     "(SELECT GROUP_CONCAT(DISTINCT x.username SEPARATOR ', ') FROM phpbb_privmsgs_to d "
+                     "JOIN phpbb_users x ON x.user_id=d.user_id WHERE d.msg_id=m.msg_id AND d.user_id<>m.author_id), "
+                     "m.message_subject, m.message_text FROM phpbb_privmsgs m LEFT JOIN phpbb_users a ON a.user_id=m.author_id "
+                     f"WHERE m.author_id={uid} OR m.msg_id IN (SELECT msg_id FROM phpbb_privmsgs_to WHERE user_id={uid}) "
+                     f"OR CONCAT(':', m.to_address, ':', m.bcc_address, ':') LIKE '%:u\\_{uid}:%' "
+                     "ORDER BY m.message_time")
+    ips = collections.Counter(m[3] for m in msgs if m[3])
+    ips.update(m[3] for m in priv if m[2] == str(uid) and m[3])
+    if u[2]:
+        ips[u[2]] += 1
+    seguras = [i for i in ips if re.fullmatch(r"[0-9a-fA-F.:]{3,45}", i)]
+    limpio = VALOR.fullmatch(nick)
+    citas = [] if not limpio else sql(
+        foro, f"SELECT post_id, topic_id FROM phpbb_posts WHERE LOWER(post_text) LIKE LOWER('%{like(nick)}%') ORDER BY post_id")
+    tablas = []
+    for t, c, k in cols:
+        if k == "id":
+            cond = f"`{c}`={uid}"
+        elif k == "nick" and limpio:
+            cond = f"`{c}`='{nick}'"
+        elif k == "ip" and seguras:
+            cond = f"`{c}` IN (" + ",".join(f"'{i}'" for i in seguras) + ")"
+        else:
+            continue
+        n = uno(foro, f"SELECT COUNT(*) FROM `{t}` WHERE {cond}")
+        if n:
+            tablas.append(f"{t}.{c}={n}")
+    otras = []
+    for f in FOROS:
+        cond = [f"username_clean=LOWER('{nick}')"] if limpio else []
+        if VALOR.fullmatch(correo):
+            cond.append(f"user_email='{correo}'")
+        if cond:
+            otras += [(f, *x) for x in sql(f, f"SELECT user_id, username, user_email FROM phpbb_users WHERE {' OR '.join(cond)}")
+                      if not (f == foro and x[0] == str(uid))]
+
+    def w(*x):
+        print(*x, file=sal)
+    w(f"\n{'=' * 90}\n{clave} · {foro} · {nick} (id {uid})\n{'=' * 90}")
+    w(f"Correo: {correo}\nAlta: {fecha(u[3])}   Última visita: {fecha(u[4])}   Tipo de cuenta: {u[5]}   Mensajes: {len(msgs)}")
+    for n, v in zip(("Lugar", "Web", "Cumpleaños", "Firma", "Avatar"), u[7:12]):
+        if v and v.strip(" -0"):
+            w(f"{n}: {texto(v)}")
+    w(f"\nIPs ({len(ips)}), con las veces que salen:")
+    for i, n in ips.most_common():
+        w(f"  {i}  ({n})")
+    w(f"\nOtras cuentas con el mismo nick o correo ({len(otras)}):")
+    for f, i, n, c in otras:
+        w(f"  {f}: {n} (id {i}), {c}")
+    w(f"\nMENSAJES PRIVADOS, se borrarían ({len(priv)}):")
+    for m in priv:
+        w(f"\n  [{m[0]}] {fecha(m[1])} · de {m[4]} ({m[3]}) a {m[5]} · {texto(m[6])}")
+        w("    " + texto(m[7]).replace("\n", "\n    "))
+    w(f"\nMENSAJES PÚBLICOS, se quedan con el nick nuevo ({len(msgs)}):")
+    for m in msgs:
+        w(f"\n  [p{m[0]} · tema {m[1]}] {fecha(m[2])} · {m[3]} · {'visible' if m[4] == '1' else 'oculto'} · {texto(m[5])}")
+        w("    " + texto(m[6]).replace("\n", "\n    "))
+    w(f"\nMensajes de cualquiera donde sale escrito el nick ({len(citas)}):", ", ".join(f"p{p} (tema {t})" for p, t in citas))
+    w("\nTablas con datos suyos:", ", ".join(tablas))
+    env = sum(m[2] == str(uid) for m in priv)
+    return (f"{clave}\t{foro}\t{nick}\tid {uid}\ttipo {u[5]}\túltima visita {fecha(u[4])}\tmensajes {len(msgs)}\t"
+            f"privados {env} enviados y {len(priv) - env} recibidos\tIPs {len(ips)}\tnick escrito en {len(citas)}\t"
+            f"otras cuentas {len(otras)}\n    {' '.join(tablas)}")
+
+
+def personas():
+    lista = []
+    for x in entrada():
+        p = x.split(None, 3)
+        if len(p) != 4 or not CLAVE.fullmatch(p[0]) or p[1] not in FOROS or p[2] not in ("nick", "correo") \
+                or not VALOR.fullmatch(p[3]):
+            raise Fallo("línea mal escrita: se espera «clave foro nick|correo valor»")
+        lista.append(p)
+    if not lista:
+        raise Fallo("no ha llegado ninguna persona por la entrada")
+    carpeta = f"{RAIZ}/lista-{datetime.datetime.now():%Y%m%d-%H%M%S}"
+    os.makedirs(RAIZ, mode=0o700, exist_ok=True)
+    os.mkdir(carpeta, 0o700)
+    cols = {}
+    faltan = 0
+    with open(f"{carpeta}/lista.txt", "x", encoding="utf-8") as sal:
+        print(f"Bajas en los foros · lista del {datetime.datetime.now():%d-%m-%Y %H:%M} · solo lectura, no se ha cambiado nada",
+              file=sal)
+        for clave, foro, que, valor in lista:
+            campo = f"username_clean=LOWER('{valor}')" if que == "nick" else f"user_email='{valor}'"
+            ids = [(foro, i[0]) for i in sql(foro, f"SELECT user_id FROM phpbb_users WHERE {campo}")]
+            if not ids:
+                faltan += 1
+                en = [f for f in FOROS if uno(f, f"SELECT COUNT(*) FROM phpbb_users WHERE {campo}")]
+                aviso = (f"{clave}\t{foro}\tSIN CUENTA con ese {que}; en otros foros: {', '.join(en) or 'ninguno'}")
+                if que == "correo":
+                    n = uno(foro, f"SELECT COUNT(*) FROM phpbb_posts WHERE post_text LIKE '%{like(valor)}%'")
+                    m = uno(foro, f"SELECT COUNT(*) FROM phpbb_privmsgs WHERE message_text LIKE '%{like(valor)}%'")
+                    aviso += f"; escrito en {n} mensajes y {m} privados"
+                print(aviso)
+                print("\n" + aviso, file=sal)
+            for f, i in ids:
+                cols.setdefault(f, columnas(f))
+                print(persona(clave, f, int(i), sal, cols[f]))
+    print(f"Lista completa: {carpeta}/lista.txt")
+    syslog.syslog(f"personas: {len(lista)} pedidas, {faltan} sin cuenta, {carpeta}")
+
+
+def main():
+    os.umask(0o077)
+    ordenes = {"esquema": esquema, "peticiones": peticiones, "nicks": nicks, "personas": personas}
+    if len(sys.argv) != 2 or sys.argv[1] not in ordenes:
+        print("uso: z4-foro-lista esquema|peticiones|nicks|personas", file=sys.stderr)
+        return 2
+    syslog.openlog("z4-web")
+    syslog.syslog(f"z4-foro-lista ({os.environ.get('SUDO_USER', '?')}): {sys.argv[1]}")
+    try:
+        ordenes[sys.argv[1]]()
+    except (Fallo, subprocess.TimeoutExpired, OSError) as e:
+        print(f"ERROR: {str(e)[:400]}", file=sys.stderr)
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
