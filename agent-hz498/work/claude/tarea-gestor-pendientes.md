@@ -1,6 +1,6 @@
 # Tarea: gestor de tareas pendientes (lista y prioridades)
 
-Chat: «Gestor de tareas pendientes · 322057bf», https://claude.ai/code/session_01RiKWLnC1Ed5UCLhzgm7pni (`claude --resume 322057bf-4783-501e-9443-c3ebf2704706`). Creado el 22-dic-2026, 13:5x (hasta entonces este chat no tenía fichero de tarea). Último «Qué necesito de ti»: **[36]** (contestada entera); última letra de bloque: **U** (corridas todo el chat, 31-dic).
+Chat: «Gestor de tareas pendientes · 322057bf», https://claude.ai/code/session_01RiKWLnC1Ed5UCLhzgm7pni (`claude --resume 322057bf-4783-501e-9443-c3ebf2704706`). Creado el 22-dic-2026, 13:5x (hasta entonces este chat no tenía fichero de tarea). Último «Qué necesito de ti»: **[37]**; última letra de bloque: **V** (corridas todo el chat, 31-dic).
 
 Formato: leer ~/.claude/output-styles/z4-formato.md al retomar o tras compactar.
 
@@ -35,13 +35,17 @@ Llevar la lista de pendientes y su orden (`.claude/prioridades.md`), apuntar lo 
 
 ## Siguiente paso
 31-dic, 02:28: Carlos contesta OK a los cuatro puntos de [28]. Marcar aquí lo hecho:
-- [x] Vigía solo para el VPS-1 de Corner; se para cuando Carlos diga que lo ha comprado.
+- [x] Vigía del VPS-1 de Corner: **parado el 31-dic a las 15:10** (Carlos, 15:13, en el chat «SSH poscuántico · a85452be»: Corner va en el VPS-2 `pr-cornersalud-hz514` y Zecretario en agent-hz511). Nada que esperar.
 - [x] J: `z4-logs` + ACL instalados en z4studios-com-hz455 (31-dic, 02:30; probado con `agent`). Copia de la ACL de antes en `/root/z4-copias/acl-logs-antes-20261231.txt`. Causa del 28-dic: el escáner 195.178.110.155 (1.971 peticiones de 16:43 a 16:48; ninguna con éxito) y solo 4 procesos PHP.
 - [x] J: documentado en Sysadmin - Z4 STUDIOS (sugerencia, 31 dic), ficha y pendientes. Celda de Z4 Servers y enlace en WEB - Z4 STUDIOS, hechos.
 - [x] H (31-dic, 02:3x; mantenimiento como sugerencia, migración en edición directa): regla «web sin `uploads`, con su base de datos, más 10 GB» en Protocolo de migración 0.2, Protocolo de mantenimiento («Comprobar espacio en disco») y `pendientes-migracion-de-iap-a-iap-hz512.md` («Límite de disco»).
 - [x] K: regla puesta en `z4-incidente`. Línea en Agentes IA y aviso a Zentralita, hechos.
 - L: pregunta nueva, freno a los escáneres en z4studios.com (`prioridades.md`).
 - Lista [33], contestada por Carlos el 31-dic, 15:1x: `backups` en `z4-logs` de todas las webs de z4stack (falta ponerlo en z4studios-com-hz455 e iap-hz512 con el root de otra tarea); sin recuento en el script; freno a escáneres con aviso por Telegram el 3-ene-2027, 10:05; lectura de registros en staging, foros y resources, pospuesta; VPS-1 de Corner, lo sabe y avisará; hook `z4-hook-resume` aprobado, escrito y probado: instalado por Carlos el 31-dic a las 17:42 y visto saltar. **Carlos, 31-dic, 18:0x: «ok a» = regla «quién actúa» en `z4-formato.md` y en su documento de Drive (las escribo yo) y hook que lo compruebe (`z4-hook-quien`; lo instala él con tres órdenes). Hecho a las 18:0x: regla en los dos sitios, hook subido y entrada en Agentes IA. Instalado por Carlos a las 18:08, igual al repo y visto saltar en una sesión de prueba; error cerrado y Agentes IA al día. Lista [36] contestada: ejemplo del documento de Formato corregido (OK de Carlos). Nada en curso.** Lista [35] (17:4x): esperaba OK a la medida del error de la pregunta poco clara de [34] (`errores.md`): regla «quién actúa» en `z4-formato.md` y hook que la compruebe.
+
+## A la espera (antes de decir cómo está, ejecutar la comprobación: otros chats lo cambian)
+- `backups` en `z4-logs` de z4studios-com-hz455 e iap-hz512, con el root de otra tarea: `ssh z4studios-com-hz455 'sudo -n z4-logs backups | tail -1'`.
+- Aviso del freno a los escáneres, 3-ene-2027, 10:05: `systemctl --user list-timers 'z4-aviso-freno*'`.
 
 ## Falta por ver
 - Nada. El « · id» en un chat nuevo de la app, visto por Carlos el 22-dic, 14:1x («Uso del grupo de urgencias · 59f4c3b8»): cerrado.

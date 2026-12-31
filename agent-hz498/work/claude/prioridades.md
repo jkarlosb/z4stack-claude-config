@@ -92,7 +92,7 @@ Por qué juntos: la misma unidad y las mismas cuentas.
 Por qué juntos: es el mismo riesgo (si cae el servidor de Claude, se pierde todo); los `agent-*` caducan el 5-ene.
 - **Contingencia: servidor de reserva agent-hz511.**
   - Problema: todo Claude vive en agent-hz498; si cae, se pierden las sesiones y los accesos aunque haya copia.
-  - Objetivo: servidor de reserva agent-hz511. **Aplazado por Carlos el 31-dic: «cuando sea realmente necesario».** Certificados de lectura renovados hasta el 30-ene (31-dic). Antes del 9-ene, decidir el uso de agent-hz511 (propuesto: Zecretario).
+  - Objetivo: servidor de reserva agent-hz511. **Aplazado por Carlos el 31-dic: «cuando sea realmente necesario».** Certificados de lectura renovados hasta el 30-ene (31-dic). Uso de agent-hz511, decidido por Carlos el 31-dic, 15:13: Zecretario.
   - Puntero: pendientes-contingencia-y-mudanza-a-agent-hz511.md → «Contingencia y mudanza a agent-hz511» → relevo del 10-dic. Los `agent-*` caducan el 5-ene (hay un aviso el 28-dic). Con esto va el respaldo de `claude-config` frente a un force push desde un hz498 comprometido (pendientes-alta-de-agent-hz498.md → «Alta de agent-hz498: avance»).
 - **Copia de agent-hz498: comprobar la corrección del script** (22-dic; puesto elegido por Claude: Carlos, «Decide tú»).
   - Problema: la copia avisaba cada noche de «1224 MiB» que no eran reales y su retención no borraba nada. La corrección está instalada desde el 22-dic, pero falta verla en una copia real.
@@ -163,7 +163,7 @@ Por qué juntos: Z4 Servers es la lista de webs que hay que recorrer.
   - Puntero: pendientes-llevar-un-cambio-de-z4stack-a-todos-los.md → «Llevar un cambio de z4stack a todos los servidores…».
 - **Migrar Corner Salud fuera del Cloud 1 de SiteGround** (Carlos, 22-dic, 14:11; estructural; puesto confirmado por Carlos el 22-dic, 14:16, en URGENCIAS).
   - Problema: Corner Salud (VIP) comparte CPU con doncopion.es, que ya ha tumbado el Cloud entero dos veces; bloquear cada bot es un parche.
-  - Objetivo: un destino donde ninguna otra web la pueda tumbar (¿VPS de OVH?), decidido con un mapa de opciones y migrado sin perder leads, mejor después de IAP.
+  - Objetivo: un destino donde ninguna otra web la pueda tumbar, y mudarla sin perder leads, mejor después de IAP. Destino decidido por Carlos el 31-dic, 15:13: el VPS-2 de OVH ya comprado, `pr-cornersalud-hz514` (en alta).
   - Puntero: pendientes-migrar-corner-salud.md → «Migrar Corner Salud (VIP) fuera del Cloud 1 de SiteGround…».
 - **Migrar doncopion.es fuera del Cloud 1 de SiteGround, a z4stack** (Carlos, 22-dic, 18:03: «sacamos las dos, pero sin prisa»; estructural; el puesto lo he elegido yo, junto a Corner Salud).
   - Problema: su tráfico de bots ya ha tumbado dos veces el Cloud donde están otras 20 webs, y allí no controlamos el filtro de Sucuri.
