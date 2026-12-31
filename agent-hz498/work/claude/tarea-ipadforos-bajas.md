@@ -29,10 +29,22 @@ Ocultar o eliminar los hilos que piden una baja; borrar a esas personas sin deja
 ## Contestado a la lista [4] (31-dic-2026, tarde)
 OK a la lista u1 a u9 (escribir y probar el programa; instalarlo y ejecutarlo pide firma). u3: seguir con su baja. Personas nuevas: las cuatro (n1, n2 y las dos de foroipod) con los nicks propuestos; volver a buscar n3; la de t1464, fuera. **No revisar los privados que hablan de bajas.** OK al cambio del global y a la línea de work/CLAUDE.md (hechos). Índice del protocolo: pidió el enlace. Última letra de bloque: T; última lista: [4].
 
-## Programa de bajas (31-dic-2026, tarde; escrito, SIN instalar)
+## Programa de bajas (31-dic-2026)
 - `claude-config/foros-hz470/scripts/`: `z4-foro-baja` (prueba, copia, hacer, comprueba, deshacer; cifra solo Carlos; caduca por cron), `z4-instala-foro-baja.sh` y `z4-foro-lista` ampliada (`estructura`, busca también por `username` y mensajes de invitado). Commit «feat: z4-foro-baja da de baja…», subido.
 - Pruebas en el scratchpad (`db/`, base inventada): baja completa, tres tandas y vuelta atrás idéntica; cifrado y caducidad, bien. Fallo encontrado y corregido: al deshacer una tanda parada antes de escribir se repetían filas en tablas sin clave. Repetidos 49 cortes: siempre vuelve igual. 13 rechazos, bien.
 - Hilos enteros: t103852, t114839, t226604, t227078, t227079, t227084, t227088, t227092, t227133 (ipadforos) y t14535 (foroipod). **En hilos de otra cosa, solo los mensajes:** p28375 y p28384 (t5099, ipadforos); p93288, p94889 y p94984 (t12874, foroipod).
 
+## Hecho en producción el 31-12-2026, 17:42-18:09 (con OK de Carlos)
+- Instalado (3 versiones; la buena, 17:57; fuente en `/root/z4-foro-baja-20261231c`, lo anterior en `/root/z4-instala-foro-baja-bck-*`). Antes, probado con MariaDB 5.5.64 y la estructura real: corregidos `phpbb_tags` (clave única), `phpbb_thanks_un`, `user_description` y los enlaces codificados `http&#58;//` (commits «ajustes a la estructura real» y «enlaces codificados»).
+- Copias enteras de los dos foros: `/root/z4-bajas-foros/completa-*-20261231-1757*.sql.gz` (se borran solas a los 7 días).
+- **12 personas dadas de baja:** u6 con t227088 (`trabajo-20261231-175817`) y u1-u5, u7-u9, n2, n4, n5 con 8 hilos y 5 mensajes (`trabajo-20261231-180522`). Deshacer: `z4-foro-baja deshacer`, de la última a la primera.
+- Desde fuera: hilos 404, perfiles nuevos 200, perfil viejo 404, webs 200.
+- **Sin hacer: n1 y su hilo t226604.** Tiene cargo (moderador en «Noticias» y «Envío de noticias», 4.448 mensajes, última visita dic-2015): el programa se paró solo. Decide Carlos.
+- Restos: el correo de u1 en 1 mensaje (no se sabe cuál; no sale a un visitante en t22142); el nick de u3 en 4 mensajes, solo en enlaces a Photobucket (p439355, p485202, p487011, p487535); `phpbb_sessions.session_page` son mis visitas (caducan en 1 h).
+- Resultado final de `comprueba` (13 min): limpio salvo lo anterior y `foroipod.com/httpdocs/modules/upgrade_data/names.txt`, que contiene uno de los dos nicks (sin mirar: hace falta root; quizá una lista de nombres sin relación).
+- **Programa ampliado en el repo, probado y SIN instalar:** líneas `cargo <clave>`, `correo <clave>` y `enlaces <clave>` (valen para bajas ya hechas). `comprueba` dice en qué mensajes y no cuenta las visitas.
+- Skill `z4-baja-usuario-foro` instalada y en la lista de skills. Drive: protocolo y Red de foros (sugerencia) al día.
+- n3: «da igual, no hagas más». Skill: OK, siempre con enlace al protocolo. Índice: hecho por Carlos.
+
 ## Siguiente paso exacto
-Pedidas dos firmas (lista [5], letras U a X): root corto (instalar, sacar `estructura` y repetir la prueba en local con ella) y `web-foros` (prueba, copia, hacer, comprueba). Primero u6 con t227088; si queda limpio, el resto. `mayfair` y `Squizo`: mirar en «prueba» que la palabra se refiere a la persona (`no-tocar`). Si n3 sale como invitado, hace falta un nick. Después: Carlos lanza `cifra`; borrar `peticiones-*/privados.txt` (dijo que no se revisan); skill (enseñar el texto), Z4 Servers, inventario de protocolos, historial de Red de foros.
+Última letra de bloque: AC; última lista: [6]. Respuestas de Carlos (lista [6]) sobre n1, el correo de u1 y los enlaces de u3; una firma root para instalar el cambio. Después: `cifra` (la lanza Carlos, antes del 7-ene-2027), retirada en Google (paso 7 del protocolo). Drive: protocolo, Red de foros, Z4 Servers, inventario.

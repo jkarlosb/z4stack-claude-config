@@ -7,7 +7,7 @@ Listado oficial de todos los servidores de Z4: [Z4 Servers](https://docs.google.
 | Servidor | Carpeta | Lectura (`agent`, sin sudo ni docker) | Root (`agent-root`, certificado corto) |
 |---|---|---|---|
 | `staging-hz499` | `staging-hz499/` | `staging-hz499`; sftp como `www-data` para sshfs | `staging-hz499-root` |
-| `foros-hz470` | `foros-hz470/` | `foros-hz470` | `foros-hz470-root`; `agent-web`: `foros-hz470-web` (`web-foros`, solo `z4-foro-lista`) |
+| `foros-hz470` | `foros-hz470/` | `foros-hz470` | `foros-hz470-root`; `agent-web`: `foros-hz470-web` (`web-foros`, solo `z4-foro-lista` y `z4-foro-baja`: bajas de usuarios) |
 | `resources-hz458` | `resources-hz458/` | `resources-hz458` | `resources-hz458-root` |
 | `z4studios-com-hz455` | `z4studios-com-hz455/` | `z4studios-com-hz455` | `z4studios-com-hz455-root` |
 | `pr-diazaparicio-hz441` | `pr-diazaparicio-hz441/` | `pr-diazaparicio-hz441` (certificado hasta el 11-ene-2027) | `pr-diazaparicio-hz441-root` (solo CA de fichero) |
