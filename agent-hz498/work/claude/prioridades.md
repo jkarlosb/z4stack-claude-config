@@ -79,9 +79,9 @@ Por qué juntos: la misma unidad y las mismas cuentas.
   - Objetivo: aplicar la regla de retención que ya está aprobada, para liberar espacio sin perder la última copia buena de cada web, y que toda web activa suba copia.
   - Puntero: pendientes-limpieza-y-rotacion-de-copias-en-drive-unidad.md → «Limpieza y rotación de copias en Drive, unidad «Backups webs»» → «Siguiente (sesión nueva, relevo del 19-dic 04:3x)».
 
-- **El Correo del Orinoco: un año sin copias y el disco al 97 %** (31-dic-2026; puesto elegido por Claude: es de copias).
-  - Problema: la última copia en Drive es de dic-2025 y quedan 2,9 GB libres; si el disco se llena, la web puede caer sin nada reciente que restaurar.
-  - Objetivo: copia entera comprobada en Drive, disco con margen y sin cuentas antiguas.
+- **El Correo del Orinoco: dejar el disco con margen** (copias ya en marcha y cuentas bloqueadas; 31-dic-2026; puesto elegido por Claude: es de copias).
+  - Problema: el disco está al 87 % y, si se llena, la web cae (31-dic, 01:41). El registro de visitas no se rota.
+  - Objetivo: quitar la web antigua de 17 GB, rotar el registro y corregir el guion de copias.
   - Puntero: pendientes-avisos-de-solid-security-telegram-parches-con.md → «El Correo del Orinoco sin copias desde dic-2025».
 
 ## 4. Continuidad de agent-hz498

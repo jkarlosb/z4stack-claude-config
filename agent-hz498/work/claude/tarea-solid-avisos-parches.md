@@ -1,7 +1,7 @@
 # Tarea: avisos de Solid Security - vigía, parches de lo grave y regla de mantenimientos
 
 Chat: «Avisos Solid - Correos de software vulnerable y parches · 026a0a77», https://claude.ai/code/session_01RiKWLo3v6x4cg7QkfVS3j4, `claude --resume 026a0a77-26b1-5a9d-8b99-ac80333e6a2a`. Abierto el 30-dic-2026, 03:10.
-Formato: leer `~/.claude/output-styles/z4-formato.md` al retomar o tras compactar. Última lista: [15]; la siguiente es [16]. Última letra de bloque: AQ; el siguiente bloque es AR y las letras ya no vuelven a A en este chat (regla del 30-dic-2026).
+Formato: leer `~/.claude/output-styles/z4-formato.md` al retomar o tras compactar. Última lista: [16]; la siguiente es [17]. Última letra de bloque: AT; el siguiente bloque es AU y las letras ya no vuelven a A en este chat (regla del 30-dic-2026).
 Detalle anterior: `pendientes-avisos-de-solid-security-telegram-parches-con.md`. Carpeta de trabajo: `~/work/agent-hz498/20261230-0335-cornersalud-parche/` (salidas `.raw`, certificados, borradores de Drive).
 
 ## Objetivo
@@ -59,8 +59,8 @@ Cerrar una imagen pública de Drive: `~/claude-config/scripts/z4-drive-cerrar.py
 ## Lista [14] (31-dic, 00:33)
 1 hecho. 2 «Cámbialo ahora»: remitente del informe de Holaducha a no-reply@; falta la firma `web-holaducha`. 3 alta del Orinoco hecha; pidió un prompt para mirar en otro chat el aviso poscuántico de SSH (dado en AQ).
 
-## Siguiente paso
-1. Lo que conteste Carlos a la [15]. 2. Orinoco: `z4-alta-logs.sh server web db certs`. 3. Nuria (temas 1554 y 1584). 4. Plan de PR con órdenes. 5. Plugins graves de Corner Salud antes del 6-ene. 6. Una línea en el historial de NoroesteSalud. 7. Decoflor: llamadas a wp-cron.php (eran 3.000-5.000 al día).
+## Lista [15] (31-dic, 01:23-02:11): 1, 2a y 3a con OK
+Hecho: Holaducha, copias del Orinoco, disco al 87 % y tres cuentas bloqueadas. **Error mío:** llené el disco al comprobar la copia; web caída 01:41-01:58, bien a las 02:10. Detalle: ficha y HZ442.
 
-## Espera a Carlos (lista [15])
-1 (AO) firma de root y OK a borrar copias repetidas y hacer copia entera. 2 (AO) bloquear yago, macconian y blumer. 3 (AP) firma de Holaducha y correo de prueba.
+## Siguiente paso
+1. OK de Carlos a la medida del error [16]. 2. Orinoco: `acl`, web antigua, rotar registro; mirar la copia del 2-ene. 3. Nuria (1554 y 1584). 4. Plan de PR. 5. Plugins de Corner Salud antes del 6-ene. 6. NoroesteSalud, una línea. 7. Decoflor, wp-cron.php.
