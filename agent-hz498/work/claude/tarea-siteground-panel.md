@@ -26,7 +26,7 @@ Saber si Claude (agent-hz498, 54.38.78.60) puede entrar en el Área de Cliente d
 Esperar el aviso de Carlos. Con la respuesta de SiteGround:
 - Si dan exención: un solo intento con `sg_login_prueba.py` (Carlos pone el código 2FA).
 - Si no: recomendar cerrar el ticket y seguir a mano.
-- En los dos casos, documentar en Drive (Proveedores Sysadmin y Agentes IA, sección O) y cerrar con «Qué falta».
+- En los dos casos, documentar en Drive (Proveedores Sysadmin y Agentes IA, sección O) y cerrar con «Qué falta». Antes de escribir, leer `~/.claude/skills/z4-google-docs/edicion-directa.md` (desde el 31-dic la lista de edición directa vive ahí, no en `~/work/CLAUDE.md`).
 
 ## Espera a Carlos
 - La respuesta de SiteGround al ticket 5191488 (avisa él).
