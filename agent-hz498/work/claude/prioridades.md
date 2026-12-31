@@ -88,7 +88,7 @@ Por qué juntos: la misma unidad y las mismas cuentas.
 Por qué juntos: es el mismo riesgo (si cae el servidor de Claude, se pierde todo); los `agent-*` caducan el 5-ene.
 - **Contingencia: servidor de reserva agent-hz511.**
   - Problema: todo Claude vive en agent-hz498; si cae, se pierden las sesiones y los accesos aunque haya copia.
-  - Objetivo: servidor de reserva agent-hz511. Esperan 6 respuestas de Carlos.
+  - Objetivo: servidor de reserva agent-hz511. **Aplazado por Carlos el 31-dic: «cuando sea realmente necesario».** Antes del 5-ene, renovar los certificados de lectura; antes del 9-ene, decidir si agent-hz511 se renueva.
   - Puntero: pendientes-contingencia-y-mudanza-a-agent-hz511.md → «Contingencia y mudanza a agent-hz511» → relevo del 10-dic. Los `agent-*` caducan el 5-ene (hay un aviso el 28-dic). Con esto va el respaldo de `claude-config` frente a un force push desde un hz498 comprometido (pendientes-alta-de-agent-hz498.md → «Alta de agent-hz498: avance»).
 - **Copia de agent-hz498: comprobar la corrección del script** (22-dic; puesto elegido por Claude: Carlos, «Decide tú»).
   - Problema: la copia avisaba cada noche de «1224 MiB» que no eran reales y su retención no borraba nada. La corrección está instalada desde el 22-dic, pero falta verla en una copia real.
@@ -271,7 +271,7 @@ Por qué juntos: el mismo trabajo (averiguar dónde se usa cada cosa, rotar o ce
   - Puntero: pendientes-ssh-poscuantico.md → «SSH: aviso poscuántico, servidores antiguos y plan de llaves».
 - **hypervisor-001-hz447 y servidores que sobran** (Carlos, 31-dic; puesto elegido por Claude: junto a SSH, porque z4studios-com-hz460 tiene un fallo de SSH expuesto).
   - Problema: pagamos unos 91 €/mes por un servidor con Proxmox sin soporte, varias máquinas sin uso encendidas y la web antigua de Z4 con un SSH vulnerable.
-  - Objetivo: apagar lo que no se usa, llevar lo que sí a su propio VPS y dar de baja el dedicado.
+  - Objetivo: apagar lo que no se usa, llevar lo que sí a su propio VPS y dar de baja el dedicado. OK de Carlos (31-dic) al alta de Claude y a migrar iosxtreme.com y smarttvnoticias.com con vía libre (`tarea-migracion-iosxtreme-smarttvnoticias.md`).
   - Puntero: pendientes-hz447-y-servidores-que-sobran.md → «hypervisor-001-hz447 y servidores que sobran».
 - **Pendientes técnicos del relevo del 7-dic.**
   - Problema: quedan sin proponer mejoras de acceso: el `mask` de journald en `z4-auditd.sh`, los temporizadores fallidos de `z4-root-sesion`, docker como root y las claves de foros a resources (caducan el 31-dic) y a hz455.

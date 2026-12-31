@@ -1,6 +1,6 @@
 # Tarea: SSH poscuántico - Aviso de OpenSSH
 - Chat: «SSH poscuántico - Aviso de OpenSSH · a85452be», https://claude.ai/code/session_01RiKWLk8UN33eZs6wWqCyQd, `claude --resume a85452be-bb6e-5afb-bed8-c625bd975d64`
-- Actualizado: 2026-12-31 02:07. Último «Qué necesito de ti»: [3]; última letra de bloque: M. Protocolo: no existe para esta revisión (accesos: Protocolo de alta, D; skill z4-accesos-servidor).
+- Actualizado: 2026-12-31 02:3x. Último «Qué necesito de ti»: [4]; última letra de bloque: Q. Protocolo: no existe para esta revisión (accesos: Protocolo de alta, D; skill z4-accesos-servidor).
 
 ## Objetivo
 Saber si el aviso poscuántico de OpenSSH (scp -3 con pr-elcorreodelorinoco-hz442, 31-dic) importa a Z4 y si trabajamos bien con SSH.
@@ -17,8 +17,11 @@ Saber si el aviso poscuántico de OpenSSH (scp -3 con pr-elcorreodelorinoco-hz44
 
 - Aviso de Telegram `plan-llaves-ssh-20270301` (1-mar-2027, 09:41). Entrada en HZ447 (Drive, sugerencia). Pendientes nuevos: `pendientes-hz447-y-servidores-que-sobran.md`.
 
-## Siguiente paso
-Con el OK de Carlos: preparar y probar el alta de Claude en hz447 (skills z4-servidor-nuevo y z4-accesos-servidor). Nada en servidores sin OK.
+## Respuestas de Carlos a la lista [3] (31-dic, ~02:20)
+1 «a, preparalo todo» (alta en hypervisor-001-hz447 y apagar z4studios-com-hz460); 2 migrar las dos webs con vía libre (tarea propia); 3 Dolibarr VIP, pero una caída corta no es grave; 4 firewall solo si es muy seguro, y mudanza a agent-hz511 aplazada.
 
-## Espera a Carlos (lista [3])
-1 (J) alta de Claude en hz447 para inventario y apagar z4studios-com-hz460; 2 (J) si iosxtreme y smarttvnoticias siguen interesando; 3 (K) si Dolibarr sigue siendo VIP; 4 (L) firewall: condición de agent-hz511 y piloto.
+## Siguiente paso
+Cuando Carlos pegue la salida y los certificados: guardarlos en `~/.ssh/z4-<srv>-cert.pub` y `-root-cert.pub`, probar la entrada, inventario y apagar z4studios-com-hz460 (detalle en `pendientes-hz447-y-servidores-que-sobran.md`).
+
+## Espera a Carlos (lista [4])
+1 (N) alta en hypervisor-001-hz447 y las dos webs; 2 (O) agent-hz511 para una de las webs; 3 (P) regla de Dolibarr; 4 (Q) aplazar el firewall; 5 (Q) renovar certificados antes del 5-ene.
