@@ -1,6 +1,6 @@
 # Tarea: Zerebro autónomo — gerente de pendientes y Zeguridad
 
-Chat: «Zerebro autónomo - gerente de pendientes y Zeguridad · a182c952», https://claude.ai/code/session_01RiKWLnA9sPDaZzJc9k1Led (`claude --resume a182c952-c491-5d98-bc2b-bc7f89757ac4`). Creado el 31-dic-2026, 18:07. Último «Qué necesito de ti»: **[1]**; última letra de bloque: **E**.
+Chat: «Zerebro autónomo - gerente de pendientes y Zeguridad · a182c952», https://claude.ai/code/session_01RiKWLnA9sPDaZzJc9k1Led (`claude --resume a182c952-c491-5d98-bc2b-bc7f89757ac4`). Creado el 31-dic-2026, 18:07. Último «Qué necesito de ti»: **[1]**; última letra de bloque: **F**.
 
 Formato: leer ~/.claude/output-styles/z4-formato.md al retomar o tras compactar.
 
@@ -22,6 +22,12 @@ Protocolo de Drive y skill: **sin buscar aún en el Índice General ni en el Inv
 
 ## Hecho
 - 31-dic, 18:07: leídos `estado.md`, `prioridades.md`, `pendientes-zeguridad.md`, `pendientes-copia-de-agent-hz498.md` y `tarea-gestor-pendientes.md`. Fichero de tarea, línea en el estado, añadido en `pendientes-zeguridad.md` y punto en `prioridades.md`.
+
+- 31-dic, 18:10: mirado lo ya analizado (`z4-cerebro-donde.py`; ficha de PR, que cuadra). Completa el diseño (bloque F):
+  - Drive no tiene rol de «solo subir»: Colaborador no manda a la papelera, pero sí edita lo subido (versión anterior 30 días o 100 versiones); Google Cloud Storage `objectCreator` sí lo da. B2, como se explicó, Carlos no lo ve. Medido hoy en `.claude/tarea-copias-drive-llaves.md` (chat «Copias en Drive · 02db01a3»): la copia de Zerebro debe seguir sus 4 reglas (una llave, solo su carpeta, solo sube, borrar con su huella), no un diseño aparte.
+  - «Regla de dos» antes de crear cada agente (`pendientes-mcp-y-code-mode.md`, punto 4, sin decidir): Zeguridad debe pasarla. Investigación del 20-dic (`pendientes-otros-agentes-ia-por-rol.md`, línea 20): los filtros no bastan; identidad propia, mínimo privilegio y credenciales cortas.
+  - «Reducir el consumo de Claude» (medidas A-F, espera a Carlos): trabajar sin parar lo adelanta. Subagentes, siempre con `model` explícito.
+  - Hoy hay chats vivos con tarea propia (copias en Drive, Solid, iosxtreme y smarttvnoticias, SSH, gestor de pendientes, SiteGround, protocolo de migraciones): el inventario del Paso 1 marca qué pendiente lleva otro chat; no se pisa.
 
 ## Lo que choca con lo escrito (dicho a Carlos en el bloque B)
 - 21-dic (`pendientes-zeguridad.md`): Zeguridad «una vez que ya tengamos a Zecretario funcionando…» y «con scripts y vigías, no con otro agente permanente». 31-dic: servidor propio y revisión continua, y la quiere ya.
