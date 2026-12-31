@@ -1,6 +1,6 @@
 # Tarea: gestor de tareas pendientes (lista y prioridades)
 
-Chat: «Gestor de tareas pendientes · 322057bf», https://claude.ai/code/session_01RiKWLnC1Ed5UCLhzgm7pni (`claude --resume 322057bf-4783-501e-9443-c3ebf2704706`). Creado el 22-dic-2026, 13:5x (hasta entonces este chat no tenía fichero de tarea). Último «Qué necesito de ti»: **[24]**; última letra de bloque: **D** (corridas todo el chat, 30-dic).
+Chat: «Gestor de tareas pendientes · 322057bf», https://claude.ai/code/session_01RiKWLnC1Ed5UCLhzgm7pni (`claude --resume 322057bf-4783-501e-9443-c3ebf2704706`). Creado el 22-dic-2026, 13:5x (hasta entonces este chat no tenía fichero de tarea). Último «Qué necesito de ti»: **[25]**; última letra de bloque: **F** (corridas todo el chat, 31-dic).
 
 Formato: leer ~/.claude/output-styles/z4-formato.md al retomar o tras compactar.
 
@@ -34,7 +34,9 @@ Llevar la lista de pendientes y su orden (`.claude/prioridades.md`), apuntar lo 
 - 30-dic, 18:4x: repaso de temas de Telegram con Zentralita (Carlos, según ella: vía libre). Le he dado la lista: 15 se quedan, 16 se cierran, más 4 tareas sin tema y los ya cerrados. Hecho por ella y contado a Carlos en el General (mensaje 1607). Añadida a la lista la caída de z4studios.com del 28-dic, que no estaba.
 
 ## Siguiente paso
-Ninguno en marcha: esperar lo que pida Carlos.
+Esperar respuesta de Carlos a la lista [25]:
+- F: ¿paro el vigía de stock de VPS de OVH? Orden: `systemctl --user disable --now z4-vigila-vps-ovh.timer` (volver a activarlo: `enable --now`). Al pararlo, actualizar `estado.md` y los dos pendientes que lo nombran.
+- D: ¿instalo la lectura de registros en z4studios-com-hz455 (`z4-alta-logs.sh`, con root corto)?
 
 ## Falta por ver
 - Nada. El « · id» en un chat nuevo de la app, visto por Carlos el 22-dic, 14:1x («Uso del grupo de urgencias · 59f4c3b8»): cerrado.
