@@ -54,6 +54,7 @@ PASA = {"phpbb_posts": {"poster_id": {"poster_ip": "''", "post_username": "''"},
         "phpbb_forums": {"forum_last_poster_id": {"forum_last_poster_name": "@nick", "forum_last_poster_colour": "''"}},
         "phpbb_topics_posted": {"user_id": {}}, "phpbb_attachments": {"poster_id": {}},
         "phpbb_poll_votes": {"vote_user_id": {"vote_user_ip": "''"}}, "phpbb_thanks": {"poster_id": {}, "user_id": {}},
+        "phpbb_thanks_un": {"unthanked_by": {}, "unthanked": {}},
         "phpbb_tags": {"author_id": {"author_name": "@nick"}}, "phpbb_liveblog_posts": {"author_id": {}}}
 BORRA = {"phpbb_acl_users": ["user_id"], "phpbb_bookmarks": ["user_id"], "phpbb_drafts": ["user_id"],
          "phpbb_forums_access": ["user_id"], "phpbb_forums_track": ["user_id"], "phpbb_forums_watch": ["user_id"],
@@ -68,6 +69,7 @@ APARTE = {("phpbb_reports", "user_id"), ("phpbb_users", "user_perm_from"), ("php
           ("phpbb_privmsgs", "message_edit_user"), ("phpbb_privmsgs_to", "user_id"), ("phpbb_privmsgs_to", "author_id"),
           ("phpbb_topics_tags", "author_id")}
 NO_ES_ID = {("phpbb_zebra", "friend"), ("phpbb_zebra", "foe")}
+OTRAS_ID = {"topic_bumper", "unthanked_by", "unthanked"}  # ids de usuario con nombres que COL_ID no reconoce
 PARA = {("phpbb_moderator_cache", "user_id"), ("phpbb_bots", "user_id")}
 # Tablas donde no se busca el nick escrito: son cachés, claves o se tratan por su cuenta.
 SIN_TEXTO = {"phpbb_config", "phpbb_confirm", "phpbb_sessions", "phpbb_sessions_keys", "phpbb_search_results", "phpbb_log",
@@ -162,15 +164,19 @@ class Tablas:
                 raise Fallo(f"nombre de tabla o columna raro: {t}.{c}")
             self.cols.setdefault(t, collections.OrderedDict())[c] = (tipo, nulo == "YES", defecto == "1", extra)
         claves = collections.defaultdict(list)
-        for t, i, n, c in sql(foro, "SELECT TABLE_NAME, INDEX_NAME, SEQ_IN_INDEX, COLUMN_NAME FROM information_schema.STATISTICS "
-                              f"WHERE TABLE_SCHEMA='{foro}_DB' ORDER BY TABLE_NAME, INDEX_NAME, SEQ_IN_INDEX"):
-            if i == "PRIMARY":
-                claves[t].append(c)
+        for t, i, n, c, repe in sql(foro, "SELECT TABLE_NAME, INDEX_NAME, SEQ_IN_INDEX, COLUMN_NAME, NON_UNIQUE "
+                                    f"FROM information_schema.STATISTICS WHERE TABLE_SCHEMA='{foro}_DB' "
+                                    "ORDER BY TABLE_NAME, INDEX_NAME, SEQ_IN_INDEX"):
+            if repe == "0":
+                claves[t, i].append(c)
             if n == "1":
                 self.indices[t].add(c)
-        self.clave = {t: c[0] for t, c in claves.items() if len(c) == 1}
+        # Vale cualquier índice único de una sola columna sin nulos: phpbb_tags no tiene PRIMARY, sino UNIQUE en tag_id.
+        for (t, i), c in sorted(claves.items(), key=lambda x: x[0][1] == "PRIMARY"):
+            if len(c) == 1 and not self.cols[t][c[0]][1]:
+                self.clave[t] = c[0]
         self.ids = [(t, c) for t in self.cols for c, x in self.cols[t].items()
-                    if x[0].endswith("int") and (L.COL_ID.search(c) or c == "topic_bumper") and (t, c) not in NO_ES_ID]
+                    if x[0].endswith("int") and (L.COL_ID.search(c) or c in OTRAS_ID) and (t, c) not in NO_ES_ID]
 
     def hay(self, t, c=None):
         return t in self.cols and (c is None or c in self.cols[t])
@@ -339,7 +345,12 @@ class Tanda:
         v = {c: x for c, x in v.items() if c in cols}
         if not self.carpeta:
             return
-        vals = ", ".join(str(x) if isinstance(x, int) else f"X'{str(x).encode().hex()}'" for x in v.values())
+        # A una columna de números, el número tal cual, y si no lo es, no se sigue.
+        letras = set(self.tb.letras("phpbb_users"))
+        malos = [c for c, x in v.items() if c not in letras and not re.fullmatch(r"-?\d+(\.\d+)?", str(x))]
+        if malos:
+            raise Fallo(f"valor raro para la cuenta nueva en {', '.join(malos)}")
+        vals = ", ".join(f"X'{str(x).encode().hex()}'" if c in letras else str(x) for c, x in v.items())
         self.copia.orden(f"DELETE FROM phpbb_users WHERE username_clean='{p.nuevo.lower()}'")
         self.guarda_plan()
         escribe(self.foro, [f"INSERT INTO phpbb_users ({', '.join(f'`{c}`' for c in v)}) VALUES ({vals})"])
@@ -477,7 +488,8 @@ class Tanda:
                 continue
             letras = [c for c in self.tb.letras(t) if not L.COL_NICK.search(c) and not L.COL_IP.search(c)]
             if t == "phpbb_users":
-                letras = [c for c in letras if c in ("user_sig", "user_occ", "user_interests", "user_from", "user_website")]
+                letras = [c for c in letras if c in ("user_sig", "user_occ", "user_interests", "user_from", "user_website",
+                                              "user_description")]
             if not letras:
                 continue
             for p in self.personas:
@@ -837,7 +849,8 @@ def comprueba():
             if p.uid != INVITADO:
                 restos += [f"{t}.{c}={n}" for t, c in tb.ids if t != "phpbb_topics_tags"
                            for n in [uno(foro, f"SELECT COUNT(*) FROM `{t}` WHERE `{c}`={p.uid}")] if n]
-                n = uno(foro, f"SELECT COUNT(*) FROM phpbb_privmsgs WHERE CONCAT(':', to_address, ':', bcc_address, ':') LIKE '%:u\\_{p.uid}:%'")
+                n = uno(foro, "SELECT COUNT(*) FROM phpbb_privmsgs WHERE CONCAT(':', to_address, ':', bcc_address, ':') "
+                        f"LIKE '%:u\\_{p.uid}:%'")
                 restos += [f"destinatario de {n} privados"] if n else []
             for t in tb.cols:
                 if t in ("phpbb_topics_tags", "phpbb_search_wordmatch"):
