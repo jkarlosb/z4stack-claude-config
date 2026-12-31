@@ -6,6 +6,8 @@
 # Uso (como root, con estos ficheros en la misma carpeta):
 #   z4-alta-servidor.sh <nombre-corto>     p. ej. diazaparicio → agent-diazaparicio y root-diazaparicio
 #   Junto a él: z4-ca-usuarios.pub, z4-alta-agent.sh, z4-alta-agent-root.sh
+# Si el servidor usa AllowUsers, añade a agent y agent-root sin quitar a nadie (31-dic-2026).
+# Antes, z4-alta-previa.sh (solo lectura).
 # Cortar al momento: rm /etc/ssh/principales/agent /etc/ssh/principales/agent-root
 # Deshacer entero: cp -p <F>.bck-<fecha>-z4-original <F> && systemctl reload ssh;
 #   rm /etc/ssh/z4-ca-usuarios.pub; rm -r /etc/ssh/principales; y el "Deshacer" de las dos altas.
@@ -57,6 +59,23 @@ echo "OK CA en $F"
 export Z4_SSHD_CONF=$F
 bash "$D/z4-alta-agent.sh" "agent-$C"
 bash "$D/z4-alta-agent-root.sh" "root-$C"
+
+# AllowUsers (31-dic-2026): sshd suma las líneas AllowUsers de todos los ficheros. Solo si ya hay lista:
+# ponerla donde no la hay dejaría fuera a los demás.
+lista() { sshd -T -C user=akuario,host=x,addr=54.38.78.60 | awk 'tolower($1)=="allowusers"{for(i=2;i<=NF;i++)print $i}' | sort -u; }
+ANTES=$(lista)
+if [ -n "$ANTES" ] && ! { grep -qx agent <<<"$ANTES" && grep -qx agent-root <<<"$ANTES"; }; then
+  OA=$F.bck-$FECHA-allowusers
+  cp -p "$F" "$OA"
+  { printf '# Z4: usuarios de Claude, sumados a la lista que ya había (%s)\nAllowUsers agent agent-root\n\n' "$FECHA"; cat "$OA"; } > "$F"
+  QUIERO=$(printf '%s\nagent\nagent-root\n' "$ANTES" | sort -u)
+  if ! sshd -t || [ "$(lista)" != "$QUIERO" ]; then
+    cp -p "$OA" "$F"
+    echo "AllowUsers no queda como debe: $F restaurado, ssh sin recargar; agent no podrá entrar"; exit 6
+  fi
+  systemctl reload ssh
+  echo "OK AllowUsers: ${QUIERO//$'\n'/ }"
+fi
 
 # Lo que podría impedir entrar aunque todo esté bien (solo informa)
 echo "-- sshd efectivo para agent y agent-root:"
