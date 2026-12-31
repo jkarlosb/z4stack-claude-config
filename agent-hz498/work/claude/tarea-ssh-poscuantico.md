@@ -1,6 +1,6 @@
 # Tarea: SSH poscuántico - Aviso de OpenSSH
 - Chat: «SSH poscuántico - Aviso de OpenSSH · a85452be», https://claude.ai/code/session_01RiKWLk8UN33eZs6wWqCyQd, `claude --resume a85452be-bb6e-5afb-bed8-c625bd975d64`
-- Actualizado: 2026-12-31 02:58. Último «Qué necesito de ti»: [5]; última letra de bloque: V. Protocolo: no existe para esta revisión (accesos: Protocolo de alta, D; skill z4-accesos-servidor).
+- Actualizado: 2026-12-31 02:56. Último «Qué necesito de ti»: [5]; última letra de bloque: V. Protocolo: no existe para esta revisión (accesos: Protocolo de alta, D; skill z4-accesos-servidor).
 
 ## Objetivo
 Saber si el aviso poscuántico de OpenSSH (scp -3 con pr-elcorreodelorinoco-hz442, 31-dic) importa a Z4 y si trabajamos bien con SSH.
@@ -27,4 +27,4 @@ Saber si el aviso poscuántico de OpenSSH (scp -3 con pr-elcorreodelorinoco-hz44
 Con OK y root corto: asegurar hypervisor-001-hz447 (`pendientes-hz447-y-servidores-que-sobran.md`). Con las altas de z4-iosxtreme-com-hz472 y z4-smarttvnoticias-com-hz473: inventario y chat propio de la migración.
 
 ## Espera a Carlos (lista [5])
-1 (S) asegurar el hipervisor y apagar la VM 103, con firma de root; 2 (T) alta en las dos webs; 3 (T) comprar dos VPS-1; 4 (U) reparto de agent-hz511 y el VPS-2 nuevo; 5 (V) tres datos en work/CLAUDE.md.
+1 (S) asegurar el hipervisor y apagar la VM 103 (root corto); 2 (S) plan de copias de resources-hz458 y foros-hz470; 3 (T) alta en las dos webs y firmas; 4 (T) comprar dos VPS-1; 5 (U) reparto de agent-hz511 y el VPS-2 nuevo; 6 (V) tres datos en work/CLAUDE.md.
