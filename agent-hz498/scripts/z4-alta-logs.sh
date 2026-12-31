@@ -32,7 +32,8 @@ done
 # 0) Secretos en los logs: solo nombre del fichero y número de líneas, nunca el contenido
 # (21-dic-2026, OK de Carlos: solo contraseñas en órdenes; el filtro anterior saltaba con cualquier
 # URL con «-p…» o «password=» de los logs de nginx. No avisa de una contraseña dentro de una URL.)
-PAT='MYSQL_PWD|--password[= ][^ ]|mysql(dump|admin)?[^|]* -p[^ ]'
+# 31-dic-2026: no cuenta «-p***», que es la contraseña ya tapada por do-backup.sh.
+PAT='MYSQL_PWD|--password[= ][^ *]|mysql(dump|admin)?[^|]* -p[^ *]'
 SOSP=$(grep -rIlE -e "$PAT" "$L" 2>/dev/null || true)
 if [ -n "$SOSP" ]; then
   echo "Ficheros de $L que pueden llevar contraseñas (revisar antes de dar la ACL):"
