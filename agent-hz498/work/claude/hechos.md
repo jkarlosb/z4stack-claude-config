@@ -51,6 +51,7 @@ Sesión de origen de la medición: «Autorizar Claude por Telegram con seguridad
 
 ## Cuentas y exclientes (Carlos, 17-dic-2026)
 - `daniel@z4studios.com` (Maka): cuenta archivada en Workspace. No hay que quitarle permisos ni avisar de ella.
+  - 31-dic-2026 (Carlos; chat «Copias en Drive - Que ninguna web pueda leer ni borrar las de otras · 02db01a3», https://claude.ai/code/session_01RiKWLmGnTBnY6FRUSa5qRQ, `claude --resume 02db01a3-ad93-5f92-8ea9-307fcdd4a6c7`): en la unidad «Backups webs» la bajó de Administrador a Colaborador **a propósito**: «es una persona que podría volver cuando se necesite». No proponer quitarla. Su Propietario del proyecto de Google Cloud `backups-automaticos-38732` sí lo quitó ese día, igual que el de `backups@` (que además salió de la unidad).
 - **«Restringido: Backups web Z4 (z4studios.com)»** (acceso directo en la carpeta `z4studios.com` de «Backups webs», 22-ene-2026): carpeta solo de Carlos para copias importantes de Z4. Claude no la usa; si hace falta guardar algo más seguro, se avisa a Carlos y lo mete él (Carlos, 19-dic-2026).
 - simocaravaning.es: ya no es cliente, y sus contraseñas del protocolo de Ciclo de vida web no están en uso.
 - **Renovación automática (Carlos, 20-dic-2026):** los VPS de OVH agent-hz511 (vence el 9-ene) e iap-hz512 (13-ene) y el Hosting Cloud de SiteGround (9-ene) se renuevan solos. No hace falta avisar de esos vencimientos; chat «Listado de tareas pendientes · 322057bf», https://claude.ai/code/session_01RiKWLnC1Ed5UCLhzgm7pni, id local `322057bf-4783-501e-9443-c3ebf2704706`.
