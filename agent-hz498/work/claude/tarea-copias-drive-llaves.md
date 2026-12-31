@@ -1,6 +1,6 @@
 # Tarea: Copias en Drive - que ninguna web pueda leer ni borrar las de otras
 - Chat: «Copias en Drive - Que ninguna web pueda leer ni borrar las de otras · 02db01a3», https://claude.ai/code/session_01RiKWLmGnTBnY6FRUSa5qRQ, id local `02db01a3-ad93-5f92-8ea9-307fcdd4a6c7` (`claude --resume 02db01a3-ad93-5f92-8ea9-307fcdd4a6c7`).
-- Actualizado: 31-dic-2026, 18:04. Última lista: [5]. Última letra de bloque: M.
+- Actualizado: 31-dic-2026, 18:06. Última lista: [5]. Última letra de bloque: M.
 - Protocolo: no existe. Documento: [Backups](https://docs.google.com/document/d/1pxCY5h-yhZM8Sbgv2SA2cNXP7QdQSPup20KHnD6vC-g/edit#heading=h.9u7dxcq0bjyk), «Diseño para más adelante: unidad de entrada». Skill: `z4-copia-drive` (solo subidas a mano).
 - Pendientes: `pendientes-copias-de-las-webs-a-drive.md`; ligada a `pendientes-limpieza-y-rotacion-de-copias-en-drive-unidad.md`.
 
@@ -36,10 +36,15 @@ Paso 1 IAM (quitar roles del proyecto). Paso 2 Drive (bajar a Colaborador, quita
 ## Dónde estamos
 - **Paso 1: CERRADO (31-dic, 17:57).** La tanda de las 16:30 entró con backups-automaticos@ sin rol en el proyecto: prnoticias.com, internationalacademicprograms.es, smarttvnoticias.com, z4studios.com y dolibarr.z4st.com, tamaños como los de las 12:30. No cubre descifrar ni restaurar, ni una subida a mano con mantenimientos@. La cuenta claudina-lector-docs@ (mismo proyecto) sigue leyendo Docs (probado a las 18:0x).
 - **Documentado en Drive (sugerencia, 18:0x):** [Backups → «Llaves de las copias: una llave por web que solo sube»](https://docs.google.com/document/d/1pxCY5h-yhZM8Sbgv2SA2cNXP7QdQSPup20KHnD6vC-g/edit#heading=h.6amtna9kdhgf), con plan, lo hecho, cómo deshacer e inventario. Texto en `~/work/agent-hz498/20261231-llaves-copias/entrada-backups-20261231.md`. **Sin hacer:** línea con enlace en Documentación interna - Proyecto Z4 → Google Workspace → Historial (documento de 53 MB, `1A-Np1akjACPA6vIFTJoDBzDkJKTp4F9HvIZf0EvIqy8`; se escribe con la cuenta de servicio): hacerla al cerrar el Paso 2, con los dos pasos. Recordar a Carlos actualizar el índice de Backups.
-- **Paso 2, propuesto en [5], espera validación.** Orden: (a) mantenimientos@ → Colaborador, lo hace Carlos en «Gestionar miembros»; (b) leer en solo lectura el guion de copias de z4stack para confirmar que solo crea ficheros y carpetas, y entonces backups-automaticos@ → Colaborador justo después de una tanda (08:30, 12:30, 16:30, 20:30); (c) backupsz4studios@ (12 webs a la vez, Corner Salud entre ellas): antes, copia de prueba a mano en swaspain.com; (d) cerrar los ficheros de las llaves (firmas de root: Orinoco, staging, iap-hz512). Antes de entrar por ssh: skill `z4-accesos-servidor`.
+- **Paso 2: validado por Carlos (31-dic, 18:06: «1. Hecho»).** Partes:
+  - (a) HECHA y comprobada (18:06): `mantenimientos@` es Colaborador (`writer`) en «Backups webs». Sin probar con una subida a mano.
+  - (b) SIGUIENTE: leer en solo lectura (usuario `agent`; antes, skill `z4-accesos-servidor`) el guion de copias de z4stack (`do-backup.sh`, en z4studios-com-hz455 o staging-hz499) e imprimir solo las líneas con mv, rm, cp, rclone, mkdir, rsync o umount, para confirmar que en Drive solo crea ficheros y carpetas. Si es así, proponer a Carlos bajar `backups-automaticos@` a Colaborador justo después de una tanda (08:30, 12:30, 16:30, 20:30) y comprobar la siguiente en Drive; si falla, devolver Gestor de contenido. Afecta a 4 VIP (PR, IAP, Dolibarr, z4studios.com).
+  - (c) `backupsz4studios@` (12 webs, Corner Salud entre ellas): antes, copia de prueba a mano en swaspain.com.
+  - (d) cerrar los ficheros de las llaves (firmas de root: Orinoco, staging, iap-hz512).
+  - Al cerrar el Paso 2: documentarlo en Backups (añadido a la entrada del 31-dic si es el mismo día; si no, entrada nueva) y la línea en Documentación interna → Google Workspace.
 
-## Espera a Carlos ([5])
-1 (M) validar el Paso 2 y bajar mantenimientos@ a Colaborador. Las preguntas 5 a 9 de [2] siguen dentro de los pasos 2 a 4.
+## Espera a Carlos ([6])
+Nada hasta que Claude lea el guion (parte b). Las preguntas 5 a 9 de [2] siguen dentro de los pasos 2 a 4.
 
 ## Aparcado
 - Para el paso 4 (ficha de smarttvnoticias.com, 31-dic): Claude ya tiene lectura en z4-smarttvnoticias-com-hz473, pero esa web está en camino de salir de su servidor (propuesta: estática). No sirve como piloto de z4stack; elegir otra web no VIP con z4stack. De las cinco que suben cada 4 h, son VIP PR, IAP, Dolibarr y z4studios.com.
