@@ -8,3 +8,11 @@
 - **Propuesto a Carlos (lista [18], espera respuesta):** cuatro niveles (VIP como hoy; tiendas y webs que reciben datos, base de datos diaria y ficheros semanales; corporativas, semanal y mensual; sin uso, mensual y semestral) y siempre copia antes de tocar; la norma, en el documento Backups; el nivel y el cómo de cada web, en Z4 Servers → Webs (columna «Backups» con formato fijo y columna nueva «Nivel de copias»); en la ficha, una línea; `copias-webs.tsv` sigue siendo lo que comprueba el vigía.
 - **Sin comprobar:** qué webs reciben datos (pedidos, formularios guardados, noticias) y dónde está el horario de Akeeba en cada una (cron del hosting o del plugin). Hace falta una pasada de solo lectura (`agent-hz498/20261217-copias-origen/copias-lee.sh` ya lee el historial de Akeeba).
 - **Siguiente:** con su OK a los niveles, pasada de solo lectura por las webs de SiteGround y Smart TV Noticias, tabla web a web con el nivel propuesto, y aplicar por tandas empezando por las que no se usan. Ligado al vigía de copias (`z4-copias-vigia`, probado y sin instalar).
+
+## 31-dic-2026, ~15:05: respuesta de Carlos a la lista [19] (chat «Avisos Solid - Correos de software vulnerable y parches · 026a0a77», https://claude.ai/code/session_01RiKWLo3v6x4cg7QkfVS3j4, id local 026a0a77-26b1-5a9d-8b99-ac80333e6a2a)
+- Punto 7: «Ok, a, pero la docu debe ser modular como siempre te digo. Tener la misma info en z4 servers y en ficha es un potencial problema, así que dale solución. En un sitio está la info, en otro el enlace.»
+- Punto 8 (vigía de copias): «Déjalo por ahora».
+- **Solución aplicada:** cómo y cada cuánto copia una web vive solo en Z4 Servers → Webs, columna «Backups». En la ficha, una línea con el enlace y lo que hace falta para tocar las copias. Hecho en la del Orinoco (31-dic, 15:22). Faltan las demás fichas con apartado «Copias» (Corner Salud no lo tiene; Holaducha, NoroesteSalud, PR, z4studios.com y las que salgan): se hace en la pasada, al pasar su dato a la hoja.
+- Cuando se retome el vigía: su lista `copias-webs.tsv` se genera desde la hoja, no a mano (la línea del Orinoco está anticuada).
+- Orinoco: aplicado el 31-dic, 15:10 (HZ442, entrada del 31 dic).
+- **Siguiente:** la pasada de solo lectura y la tabla para Carlos. Proponer a Carlos una línea para las fichas («lo que vive en Z4 Servers no se repite en la ficha: se enlaza»), con su diff.

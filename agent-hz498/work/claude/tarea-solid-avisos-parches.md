@@ -1,7 +1,7 @@
 # Tarea: avisos de Solid Security - vigía, parches de lo grave y regla de mantenimientos
 
 Chat: «Avisos Solid - Correos de software vulnerable y parches · 026a0a77», https://claude.ai/code/session_01RiKWLo3v6x4cg7QkfVS3j4, `claude --resume 026a0a77-26b1-5a9d-8b99-ac80333e6a2a`. Abierto el 30-dic-2026, 03:10.
-Formato: leer `~/.claude/output-styles/z4-formato.md` al retomar o tras compactar. Última lista: [19]; la siguiente es [20]. Última letra de bloque: BA; el siguiente bloque es BB y las letras ya no vuelven a A en este chat (regla del 30-dic-2026).
+Formato: leer `~/.claude/output-styles/z4-formato.md` al retomar o tras compactar. Última lista: [20]; la siguiente es [21]. Última letra de bloque: BF; el siguiente bloque es BG y las letras ya no vuelven a A en este chat (regla del 30-dic-2026).
 Detalle anterior: `pendientes-avisos-de-solid-security-telegram-parches-con.md`. Carpeta de trabajo: `~/work/agent-hz498/20261230-0335-cornersalud-parche/` (salidas `.raw`, certificados, borradores de Drive).
 
 ## Objetivo
@@ -14,14 +14,10 @@ Detalle anterior: `pendientes-avisos-de-solid-security-telegram-parches-con.md`.
 - 7: en las webs que no mandan avisos (z4studios.com, Don Copión, Decoflor, El Cerebro de Aparicio, NoroesteSalud, clubagencias…), **entrar y cambiar el correo de avisos de Solid a tech@**.
 - 8: regla: nivel 1 (🔴 en VIP, parche en 24-48 h) OK; **nivel 2 (🔴 en web con mantenimiento), en 1 semana**; nivel 3 (resto, mantenimiento normal) OK; **Aida y Nuria pueden dar el OK**. **Webs sin mantenimiento (solo hosting): no se hace nada; como mucho se avisa al cliente y él decide con bolsa de horas o contratando mantenimiento; lo deciden Aida y Nuria.**
 
-## Hecho (30-dic, hasta las 14:35; detalle en el historial de Corner Salud y en Agentes IA)
-- Vigía `z4-solid-vigia` instalado a las 04:06 (cada hora, minuto 43; ajustes en `~/.config/z4-solid/`); resumen por web desde las 13:44.
-- Corner Salud: revisada de madrugada; `Search-Replace-DB` cerrada a las 14:31 en cornersalud.com y staging2; Essential Addons de 6.6.2 a 6.8.15 a las 14:34. Copia en el hosting: `~/z4-copias/20261230-essential-addons/` (**borrar hacia el 30-ene-2027**). «ANTES DE ACTUALIZAR» pide una compra real y GTM/GA4 (G-C44WRPKJCY, GTM-TXKQ3FT): la compra no se ha hecho.
-- 09:35: consulta a Nuria y Aida (tema 1554, ficha `/srv/z4-bandeja/20261230-0408-sinmant-fallos-seguridad.md`, dueña esta sesión: **no cerrar este chat**).
+## Hecho (30-dic, hasta las 14:35): vigía instalado, Corner Salud revisada y Essential Addons 6.8.15; consulta a Nuria y Aida en el tema 1554 (ficha `/srv/z4-bandeja/20261230-0408-sinmant-fallos-seguridad.md`: **no cerrar este chat**). Copia `~/z4-copias/20261230-essential-addons/`, borrar hacia el 30-ene-2027.
 
 ## Hecho el 30-dic por la tarde
-- **Regla de mantenimientos:** escrita como añadido (15:30) en la entrada del vigía de [Agentes IA](https://docs.google.com/document/d/1ZICqQ_DnyNSl8lPTvXpEElSV5Y6vWB9pK7h9sBOA6z4/edit?tab=t.0#heading=h.60738ma6ly60) y enviada a Nuria en el tema «Webs sin mantenimiento · fallos de seguridad [id: 1554]» (15:31, mensaje 1581; Aida, de vacaciones hasta el 7-ene, sin mención). **No escrita en los protocolos de mantenimiento:** el general es de Maka (externo) y no puedo ver quién lee el de z4stack; pide OK de Carlos.
-- **PR, preparado a medias:** leída la [ficha de mantenimiento](https://docs.google.com/document/d/1a3Rqp44obFhFRw1PsjxYMiWDIlBhctUtidgDpwk1Sm4/edit#heading=h.xsbmo9n6x1r8): Essential Addons no se actualiza solo; «primero probar, y solo si falla rehacer el hardcodeo» (pestañas de Club Agencias); el código está en EC parte 2, que la cuenta de servicio no puede leer (403). Alternativa sin el documento: sacar el parche comparando la carpeta del plugin en producción con la 6.8.9 original antes de actualizar.
+- Regla de mantenimientos escrita en Agentes IA y enviada a Nuria (tema 1554); no está en los protocolos de mantenimiento (pide OK de Carlos). PR: plan sin preparar; el parche se saca comparando con la 6.8.9 original.
 
 ## Decisiones de Carlos del 30-dic, 16:20-17:00
 - Sin compra de prueba; reviso yo con Chromium. PR «cuando pueda»: no volver a preguntar la hora, tener el plan listo.
@@ -54,8 +50,12 @@ Detalle anterior: `pendientes-avisos-de-solid-security-telegram-parches-con.md`.
 ## Listas [14] y [15] (31-dic, 00:33-02:11)
 Hecho: remitente de Holaducha, alta y copias del Orinoco, disco al 87 % y tres cuentas bloqueadas. **Error mío:** llené el disco al comprobar la copia; web caída 01:41-01:58. Detalle: ficha y HZ442.
 
-## Listas [16] y [17] (31-dic, 02:2x-02:4x)
-Control `z4-hook-docker-log` instalado por Carlos (02:36) y comprobado; skill `z4-copia-drive` cambiada (OK); error cerrado. `z4-copia-comprueba.sh`, sin primer uso real. **Orinoco, OK de Carlos a muy pocas copias** (BD día 2 de cada mes; ficheros y configuración, 2-jun y 2-dic; sin `--data`): sin aplicar, falta firma `root-orinoco`; plan en su ficha. **Pide además** menos copias en todas las no VIP y dónde apuntarlo: `pendientes-copias-por-niveles-menos-copias-en-webs-no-vip.md`.
+## 31-dic, 02:2x-15:30: listas [16]-[19]
+- Control `z4-hook-docker-log` instalado (02:36) y skill `z4-copia-drive` cambiada (OK). `z4-copia-comprueba.sh`, estrenado: bien.
+- **Corner Salud:** política de privacidad publicada a las 15:08 por decisión de Nuria (11:03); documentado en su historial con captura; Nuria avisada (tema 1584, mensajes 1646 y 1647). Zentralita no cierra la tarea hasta que conteste Nuria.
+- **Orinoco (firma `root-orinoco`, 15:01-16:02; puntos 3-6 con «OK y vía libre reglas z4»):** copias al mínimo aplicadas (15:10) y comprobadas; restos de 2025 borrados (apartados registros y configuración en `/root/z4-restos-web.20251223`); rotación con logrotate del servidor; `do-backup.sh` sin claves (commit local 6d67a33, sin subir); `acl` no se instala. Disco 48 %. Documentado en HZ442 (sugerencia), Z4 Servers (Webs U18 y Servers U74) y ficha.
+- **Carlos, 31-dic ~15:05:** 7 «Ok, a, pero la docu debe ser modular… Tener la misma info en z4 servers y en ficha es un potencial problema, así que dale solución. En un sitio está la info, en otro el enlace»; 8 (vigía de copias) «Déjalo por ahora»; 9 el correo de prueba de Holaducha «Sí, llegó».
+- **Error mío apuntado (errores.md):** el horario de copias del Orinoco estaba en la hoja y en la ficha. Arreglado: la hoja manda (Webs, columna «Backups») y la ficha enlaza. Falta hacer lo mismo en las demás fichas, dentro de la pasada del punto 7.
 
 ## Siguiente paso
-1. Respuestas a la [18] (firma root del Orinoco, niveles de copias, restos de disco). 2. Orinoco con esa firma: `.env`, recrear `backups`, un volcado de prueba y comprobarlo con `z4-copia-comprueba.sh`; documentar en HZ442 y Z4 Servers. 3. Nuria (1554 y 1584). 4. Plan de PR. 5. Plugins de Corner Salud antes del 6-ene. 6. NoroesteSalud, una línea. 7. Decoflor, wp-cron.php.
+1. Pasada de solo lectura web a web (no VIP): cómo copia cada una, nivel propuesto y tabla para Carlos; nada se cambia hasta su aprobación. Los datos de copias, solo en Z4 Servers → Webs; en cada ficha, el enlace. Detalle: `pendientes-copias-por-niveles-menos-copias-en-webs-no-vip.md`. Necesita firma `web-sg-todas` (y `web-holaducha`). 2. Respuestas a la [20]. 3. Mirar el 2-ene que el Orinoco solo sube el volcado. 4. Nuria (1554). 5. Plan de PR. 6. Plugins de Corner Salud antes del 6-ene. 7. NoroesteSalud, una línea; Decoflor, wp-cron.php.
