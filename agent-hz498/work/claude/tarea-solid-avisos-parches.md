@@ -1,7 +1,7 @@
 # Tarea: avisos de Solid Security - vigía, parches de lo grave y regla de mantenimientos
 
 Chat: «Avisos Solid - Correos de software vulnerable y parches · 026a0a77», https://claude.ai/code/session_01RiKWLo3v6x4cg7QkfVS3j4, `claude --resume 026a0a77-26b1-5a9d-8b99-ac80333e6a2a`. Abierto el 30-dic-2026, 03:10.
-Formato: leer `~/.claude/output-styles/z4-formato.md` al retomar o tras compactar. Última lista: [20]; la siguiente es [21]. Última letra de bloque: BF; el siguiente bloque es BG y las letras ya no vuelven a A en este chat (regla del 30-dic-2026).
+Formato: leer `~/.claude/output-styles/z4-formato.md` al retomar o tras compactar. Última lista: [20]; la siguiente es [21]. Última letra de bloque: BG; el siguiente bloque es BH y las letras ya no vuelven a A en este chat (regla del 30-dic-2026).
 Detalle anterior: `pendientes-avisos-de-solid-security-telegram-parches-con.md`. Carpeta de trabajo: `~/work/agent-hz498/20261230-0335-cornersalud-parche/` (salidas `.raw`, certificados, borradores de Drive).
 
 ## Objetivo
@@ -52,7 +52,7 @@ Hecho: remitente de Holaducha, alta y copias del Orinoco, disco al 87 % y tres c
 
 ## 31-dic, 02:2x-15:30: listas [16]-[19]
 - Control `z4-hook-docker-log` instalado (02:36) y skill `z4-copia-drive` cambiada (OK). `z4-copia-comprueba.sh`, estrenado: bien.
-- **Corner Salud:** política de privacidad publicada a las 15:08 por decisión de Nuria (11:03); documentado en su historial con captura; Nuria avisada (tema 1584, mensajes 1646 y 1647). **Nuria, 31-dic 16:13:** no se avisa al cliente; pregunta cómo quitar «Z4» de la pestaña (es el título de la página 3467). Texto pasado a Zentralita (16:14, envío sin confirmar): lo cambia ella con «Edición rápida»; si lo pide, lo compruebo desde fuera.
+- **Corner Salud:** política de privacidad publicada a las 15:08 por decisión de Nuria (11:03); documentado en su historial con captura; Nuria avisada (tema 1584, mensajes 1646 y 1647). **Nuria, 31-dic 16:13:** no se avisa al cliente; pregunta cómo quitar «Z4» de la pestaña (es el título de la página 3467). Contestado por Zentralita (16:14, mensaje 1649): lo cambia ella con «Edición rápida»; si lo pide, lo compruebo desde fuera.
 - **Orinoco (firma `root-orinoco`, 15:01-16:02; puntos 3-6 con «OK y vía libre reglas z4»):** copias al mínimo aplicadas (15:10) y comprobadas; restos de 2025 borrados (apartados registros y configuración en `/root/z4-restos-web.20251223`); rotación con logrotate del servidor; `do-backup.sh` sin claves (commit local 6d67a33, sin subir); `acl` no se instala. Disco 48 %. Documentado en HZ442 (sugerencia), Z4 Servers (Webs U18 y Servers U74) y ficha.
 - **Carlos, 31-dic ~15:05:** 7 «Ok, a, pero la docu debe ser modular… Tener la misma info en z4 servers y en ficha es un potencial problema, así que dale solución. En un sitio está la info, en otro el enlace»; 8 (vigía de copias) «Déjalo por ahora»; 9 el correo de prueba de Holaducha «Sí, llegó».
 - **Error mío apuntado (errores.md):** el horario de copias del Orinoco estaba en la hoja y en la ficha. Arreglado: la hoja manda (Webs, columna «Backups») y la ficha enlaza. Falta hacer lo mismo en las demás fichas, dentro de la pasada del punto 7.
