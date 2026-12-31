@@ -16,6 +16,10 @@ Encargo, una línea por cosa:
   hilo <foro> <topic_id>          oculta el hilo entero
   mensaje <foro> <post_id>        oculta solo ese mensaje
   no-tocar <foro> <post_id>       no cambia el nick dentro de ese texto (la palabra no se refiere a la persona)
+Solo si lo ha decidido Carlos (la clave puede ser de una baja ya hecha):
+  cargo <clave>                   le quita el cargo de moderador de sus subforos (sin esta línea, el programa se para)
+  correo <clave>                  tapa su correo donde esté escrito
+  enlaces <clave>                 cambia el nick también dentro de enlaces a otras webs (dejan de funcionar)
 Todo queda en /root/z4-bajas-foros/ (700, root).
 """
 import collections
@@ -190,6 +194,7 @@ class Persona:
     def __init__(self, clave, foro, uid, nick, nuevo):
         self.clave, self.foro, self.uid, self.nick, self.nuevo = clave, foro, int(uid), nick, nuevo
         self.nuevo_id, self.correo, self.avatar = 0, "", None
+        self.pide = set()  # cargo, correo, enlaces
 
     def patron(self):
         return re.compile(rb"(?<![A-Za-z0-9_])" + re.escape(self.nick.encode()) + rb"(?![A-Za-z0-9_])", re.I)
@@ -197,9 +202,19 @@ class Persona:
     def perfil(self):
         return re.compile(rb"((?:-u|[?&;]u=))%d(?!\d)" % self.uid)
 
+    def suyo(self):
+        """Su correo escrito en un texto, suelto o como enlace; phpBB puede guardar los puntos como &#46;."""
+        x = re.escape(self.correo.encode()).replace(rb"\.", rb"(?:\.|&#46;)")
+        x = rb"(?<![A-Za-z0-9._%+-])" + x + rb"(?![A-Za-z0-9_-]|(?:\.|&#46;)[A-Za-z0-9])"
+        return re.compile(rb"<!-- e --><a href=\"mailto:" + x + rb"\">" + x + rb"</a><!-- e -->|" + x, re.I)
+
+    def tapa(self):
+        return "correo" in self.pide and bool(L.VALOR.fullmatch(self.correo)) and "@" in self.correo
+
     def sale_en(self, crudo):
-        """Su nick, o un enlace a su perfil, están en ese texto."""
-        return bool(self.patron().search(crudo) or (self.uid != INVITADO and self.perfil().search(crudo)))
+        """Su nick, o un enlace a su perfil, están en ese texto (y su correo, si hay que taparlo)."""
+        return bool((self.tapa() and self.suyo().search(crudo)) or self.patron().search(crudo)
+                    or (self.uid != INVITADO and self.perfil().search(crudo)))
 
 
 class Copia:
@@ -246,7 +261,9 @@ def propia(url, dominio):
 def nuevo_texto(p, crudo, dominio):
     """Cambia el nick en un texto (bytes). Lo que está en una dirección de otra web o en un correo no se toca: se avisa."""
     quedan = 0
-    ajenas = [m.span() for m in URL.finditer(crudo) if not propia(m[0], dominio)]
+    if p.tapa():
+        crudo = p.suyo().sub("(correo retirado)".encode(), crudo)
+    ajenas = [m.span() for m in URL.finditer(crudo) if not propia(m[0], dominio)] if "enlaces" not in p.pide else []
 
     def cambia(m):
         nonlocal quedan
@@ -263,11 +280,11 @@ def nuevo_texto(p, crudo, dominio):
 class Tanda:
     """Las bajas y los hilos de UN foro."""
 
-    def __init__(self, foro, personas, hilos, mensajes, no_tocar):
+    def __init__(self, foro, personas, hilos, mensajes, no_tocar, repasos):
         self.foro, self.personas, self.no_tocar, self.carpeta = foro, personas, no_tocar, None
         self.tb = Tablas(foro)
         self.copia = Copia(None, self.tb)
-        self.hilos, self.mensajes = hilos, mensajes
+        self.hilos, self.mensajes, self.repasos = hilos, mensajes, repasos  # repasos: bajas ya hechas, solo sus textos
         self.sentencias, self.ficheros, self.avisos = [], [], []
         self.temas, self.subforos = set(), set()
         self.textos, self.destinos = {}, {}
@@ -311,6 +328,8 @@ class Tanda:
         for t, c in self.tb.ids:
             for p in self.personas:
                 if p.uid == INVITADO or c in PASA.get(t, {}) or c in BORRA.get(t, []) or (t, c) in APARTE:
+                    continue
+                if t == "phpbb_moderator_cache" and "cargo" in p.pide:
                     continue
                 if uno(self.foro, f"SELECT COUNT(*) FROM `{t}` WHERE `{c}`={p.uid}"):
                     raise Fallo(f"{p.clave}: hay datos suyos en {t}.{c}, que "
@@ -464,6 +483,8 @@ class Tanda:
                                ("phpbb_privmsgs", "message_edit_user", INVITADO)):
                 if self.tb.hay(t, c) and self.copia.filas(t, f"`{c}`={p.uid}"):
                     self.sentencias.append(f"UPDATE `{t}` SET `{c}`={pone} WHERE `{c}`={p.uid}")
+            if "cargo" in p.pide and self.tb.hay("phpbb_moderator_cache", "user_id"):
+                conds.append(("phpbb_moderator_cache", f"`user_id`={p.uid}"))
             if L.VALOR.fullmatch(p.correo):
                 conds.append(("phpbb_banlist", f"ban_email='{p.correo}'"))
         for t in ("phpbb_login_attempts", "phpbb_mail"):
@@ -497,9 +518,10 @@ class Tanda:
                                               "user_description")]
             if not letras:
                 continue
-            for p in self.personas:
+            for p in self.personas + self.repasos:
                 donde = " OR ".join(f"LOWER(`{c}`) LIKE LOWER('%{L.like(p.nick)}%')" + (
-                    "" if p.uid == INVITADO else f" OR `{c}` LIKE '%-u{p.uid}%' OR `{c}` LIKE '%u={p.uid}%'") for c in letras)
+                    "" if p.uid == INVITADO else f" OR `{c}` LIKE '%-u{p.uid}%' OR `{c}` LIKE '%u={p.uid}%'") + (
+                    f" OR LOWER(`{c}`) LIKE LOWER('%{L.like(p.correo).replace('.', '%')}%')" if p.tapa() else "") for c in letras)
                 if t == "phpbb_users" and borrados:
                     donde = f"({donde}) AND user_id NOT IN ({lista_sql(borrados)})"
                 clave = self.tb.clave.get(t)
@@ -510,7 +532,7 @@ class Tanda:
                     continue
                 for f in sql(self.foro, f"SELECT `{clave}`, {', '.join(f'HEX(`{c}`)' for c in letras)} FROM `{t}` WHERE {donde}"):
                     self.texto(p, t, int(f[0]), zip(letras, f[1:]))
-        for p in self.personas:
+        for p in self.personas + self.repasos:
             n = collections.Counter(t for (t, _), x in self.textos.items() if p.clave in x["de"])
             if n:
                 self.di(p, "nick escrito, se cambia en:", ", ".join(f"{k[6:]} {v}" for k, v in n.items()))
@@ -552,8 +574,10 @@ class Tanda:
             if t not in ("phpbb_posts", "phpbb_topics"):
                 continue
             for c, (viejo, _) in x["cols"].items():
-                for p in self.personas:
+                for p in self.personas + self.repasos:
                     m = p.patron().search(viejo) or (p.perfil().search(viejo) if p.uid != INVITADO else None)
+                    if p.tapa() and p.suyo().search(viejo):
+                        print(f"    {p.clave}\t{t[6:]} {i}\t{c}\t(su correo, se tapa)")
                     if m:
                         z = re.sub(r"\s+", " ", viejo[max(0, m.start() - 50):m.end() + 50].decode("utf-8", "replace"))
                         print(f"    {p.clave}\t{t[6:]} {i}\t{c}\t{z}")
@@ -692,15 +716,22 @@ class Tanda:
 
 
 # --- órdenes
+def nueva_tanda():
+    return {"personas": [], "hilo": [], "mensaje": [], "no-tocar": [], "repasos": []}
+
+
 def encargo():
     tandas = collections.OrderedDict()
-    claves = set()
+    claves, pide = set(), collections.defaultdict(set)
     for x in L.entrada():
         p = x.split()
+        if len(p) == 2 and p[0] in ("cargo", "correo", "enlaces") and L.CLAVE.fullmatch(p[1]):
+            pide[p[1]].add(p[0])
+            continue
         foro = p[2] if p[0] == "persona" and len(p) == 6 else p[1] if len(p) == 3 else ""
         if foro not in L.FOROS:
             raise Fallo("línea mal escrita o foro desconocido")
-        t = tandas.setdefault(foro, {"personas": [], "hilo": [], "mensaje": [], "no-tocar": []})
+        t = tandas.setdefault(foro, nueva_tanda())
         if p[0] == "persona":
             _, clave, _, uid, nick, nuevo = p
             if not L.CLAVE.fullmatch(clave) or clave in claves or not re.fullmatch(r"\d{1,8}", uid) \
@@ -712,6 +743,16 @@ def encargo():
             t[p[0]].append(int(p[2]))
         else:
             raise Fallo("línea mal escrita")
+    for p in [p for t in tandas.values() for p in t["personas"]]:
+        p.pide = pide.pop(p.clave, set())
+    for clave, que in pide.items():
+        g = [(plan["foro"], g) for plan in planes() for g in plan["personas"] if g["clave"] == clave]
+        if len(g) != 1 or "cargo" in que:
+            raise Fallo(f"{clave}: no está en el encargo ni es una única baja hecha")
+        foro, g = g[0]
+        p = Persona(clave, foro, g["id"], g["nick"], g["nuevo"])
+        p.nuevo_id, p.correo, p.pide = g["nuevo_id"], g["correo"], que
+        tandas.setdefault(foro, nueva_tanda())["repasos"].append(p)
     if not tandas:
         raise Fallo("no ha llegado ningún encargo por la entrada")
     return tandas
@@ -733,6 +774,15 @@ def hechas():
     return [f"{L.RAIZ}/{x}" for x in carpetas("trabajo") if not os.path.exists(f"{L.RAIZ}/{x}/deshecha")]
 
 
+def planes():
+    """Lo apuntado de cada foro en las tandas hechas."""
+    for c in hechas():
+        for x in sorted(os.listdir(c)):
+            if x.endswith(".json"):
+                with open(f"{c}/{x}", encoding="utf-8") as f:
+                    yield json.load(f)
+
+
 def bajas(de_verdad):
     pedido = encargo()
     if de_verdad:
@@ -744,7 +794,7 @@ def bajas(de_verdad):
         for c in hechas():
             if not os.path.exists(f"{c}/terminada"):
                 raise Fallo(f"hay una tanda a medias en {c}: antes, «deshacer»")
-    tandas = [Tanda(f, x["personas"], x["hilo"], x["mensaje"], set(x["no-tocar"])) for f, x in pedido.items()]
+    tandas = [Tanda(f, x["personas"], x["hilo"], x["mensaje"], set(x["no-tocar"]), x["repasos"]) for f, x in pedido.items()]
     for t in tandas:
         t.revisa()
     carpeta = L.nueva_carpeta("trabajo") if de_verdad else None
@@ -836,12 +886,8 @@ def deshacer():
 
 def comprueba():
     por = collections.defaultdict(list)
-    for c in hechas():
-        for x in sorted(os.listdir(c)):
-            if x.endswith(".json"):
-                with open(f"{c}/{x}", encoding="utf-8") as f:
-                    plan = json.load(f)
-                por[plan["foro"]] += plan["personas"]
+    for plan in planes():
+        por[plan["foro"]] += plan["personas"]
     if not por:
         raise Fallo("no hay ninguna baja hecha")
     malas = 0
@@ -860,13 +906,18 @@ def comprueba():
             for t in tb.cols:
                 if t in ("phpbb_topics_tags", "phpbb_search_wordmatch"):
                     continue
+                clave = tb.clave.get(t, "0")
                 for c in tb.letras(t):
-                    m = sum(1 for (h,) in sql(foro, f"SELECT HEX(`{c}`) FROM `{t}` WHERE LOWER(`{c}`) LIKE LOWER('%{L.like(p.nick)}%')")
-                            if p.sale_en(bytes.fromhex(h or "")))
-                    restos += [f"nick en {t}.{c}: {m}"] if m else []
+                    m = [i for i, h in sql(foro, f"SELECT `{clave}`, HEX(`{c}`) FROM `{t}` WHERE LOWER(`{c}`) "
+                                           f"LIKE LOWER('%{L.like(p.nick)}%')".replace("`0`", "0")) if p.sale_en(bytes.fromhex(h or ""))]
+                    if m and c == "session_page":  # alguien ha pedido su perfil antiguo; caduca en 1 hora
+                        print(f"  {p.clave}: {len(m)} visitas recientes a su perfil antiguo (no cuenta)")
+                        continue
+                    restos += [f"nick en {t}.{c}: {len(m)} ({', '.join(m[:20])})"] if m else []
                     if L.VALOR.fullmatch(g["correo"]):
-                        n = uno(foro, f"SELECT COUNT(*) FROM `{t}` WHERE LOWER(`{c}`) LIKE LOWER('%{L.like(g['correo'])}%')")
-                        restos += [f"correo en {t}.{c}: {n}"] if n else []
+                        n = [x[0] for x in sql(foro, f"SELECT `{clave}` FROM `{t}` WHERE LOWER(`{c}`) LIKE "
+                                               f"LOWER('%{L.like(g['correo'])}%')".replace("`0`", "0"))]
+                        restos += [f"correo en {t}.{c}: {len(n)} ({', '.join(n[:20])})"] if n else []
             if g["nuevo_id"]:
                 n, ip = sql(foro, "SELECT COUNT(*), SUM(poster_ip<>'') FROM phpbb_posts WHERE poster_id=" + str(int(g["nuevo_id"])))[0]
                 print(f"  {p.clave}: {n} mensajes con {p.nuevo} (id {g['nuevo_id']}), con IP: {ip or 0}")
