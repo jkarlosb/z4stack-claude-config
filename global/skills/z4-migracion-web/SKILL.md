@@ -34,4 +34,6 @@ Workers y `memory_limit` de PHP: calcularlos (HZ492 → PHP Workers), nunca los 
 
 **Al documentar:** todo lo hecho, en el historial, y lo que se salga del protocolo, remarcado («Fuera del protocolo»). En cada protocolo usado, una nota con la fecha, quién lo usó y el enlace a ese registro.
 
+**Nada más cortar, el nombre clave entra en el servidor nuevo en los tres sitios a la vez:** fila de Z4 Servers, alias de `~/.ssh/config` de agent-hz498 y ficha de la web; el servidor viejo pasa a `<web>-viejo-<ID>` y no queda ningún alias «-nuevo». Se comprueba con `z4-servers-revisa.py --sin-ssh` (0 diferencias) y una conexión de lectura a cada alias. (30-dic-2026: en equipate77 se puso al día la hoja y `equipate77-hz487` siguió entrando en el sitio viejo.)
+
 **Después:** copias automáticas, Site24x7, `z4-servicios-contratados`, documentación, quitar las llaves temporales; el hosting antiguo, intacto un par de semanas y luego `z4-baja-web`.
