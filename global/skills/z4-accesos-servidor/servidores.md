@@ -2,7 +2,7 @@
 (Movido tal cual desde `~/work/CLAUDE.md` el 31-dic-2026; al dar de alta, renovar o quitar un acceso, se actualiza aquí.)
 
 ## Servidores y acceso (`~/.ssh/config`)
-Listado oficial de todos los servidores de Z4: [Z4 Servers](https://docs.google.com/spreadsheets/d/1HcJSjMk8ttA0_Su0g0HFMiUR6ueIJkV5aAyrGouEA7g/edit?gid=0#gid=0) (edición directa). Aquí, solo los que usa Claude. **Importancia (Carlos, 7-dic-2026): 1.º PR (hz492), 2.º IAP (`iap-internationalacademicprograms-hz503`, Dinahosting; sin acceso de Claude), 3.º z4studios-com-hz455.** **Clientes y webs VIP:** CLAUDE.md global, sección O. foros, resources y z4studios-com son producción; solo staging-hz499 es staging.
+Listado oficial de todos los servidores de Z4: [Z4 Servers](https://docs.google.com/spreadsheets/d/1HcJSjMk8ttA0_Su0g0HFMiUR6ueIJkV5aAyrGouEA7g/edit?gid=0#gid=0) (edición directa). Aquí, solo los que usa Claude. **Importancia (Carlos, 7-dic-2026): 1.º PR (hz492), 2.º IAP (`iap-hz512` desde el 22-dic-2026; antes `iap-internationalacademicprograms-hz503`, Dinahosting, hasta su baja), 3.º z4studios-com-hz455.** **Clientes y webs VIP:** CLAUDE.md global, sección O. foros, resources y z4studios-com son producción; solo staging-hz499 es staging.
 
 | Servidor | Carpeta | Lectura (`agent`, sin sudo ni docker) | Root (`agent-root`, certificado corto) |
 |---|---|---|---|
