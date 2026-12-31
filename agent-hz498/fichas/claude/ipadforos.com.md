@@ -3,7 +3,7 @@
 nombres: ipadforos.com, ipadforos, ipad foros
 ssh: foros-hz470
 -->
-Cómo está la web HOY. El historial vive en Drive y aquí solo se enlaza. Cada dato lleva la fecha en que se comprobó. Sin contraseñas ni tokens.
+Cómo está la web HOY. El historial vive en Drive y aquí solo se enlaza. Lo que ya dice Z4 Servers (copias, mantenimientos, licencias) no se repite aquí: se enlaza, y solo se añade lo que hace falta para tocarlo. Cada dato lleva la fecha en que se comprobó. Sin contraseñas ni tokens.
 
 **Revisada:** 31-dic-2026, 02:48 (solo con documentación: `foros-hz470/.claude/hechos.md`, Red de foros y Z4 Servers). Primera versión.
 
@@ -19,7 +19,7 @@ Cómo está la web HOY. El historial vive en Drive y aquí solo se enlaza. Cada 
 - Lectura: `foros-hz470` (sin sudo ni docker, no llega a la base de datos). Estándar: `foros-hz470-web`, certificado `web-foros`, solo para listar bajas (31-dic). Root: `foros-hz470-root`, certificado corto `root-foros`.
 
 ## Copias
-- **No hay ninguna copia automática** (1-dic). Antes de tocar la base de datos, copia a mano.
+- Cómo y cada cuánto: [Z4 Servers → Webs](https://docs.google.com/spreadsheets/d/1HcJSjMk8ttA0_Su0g0HFMiUR6ueIJkV5aAyrGouEA7g/edit), columna «Backups». **Hoy no hay ninguna automática: antes de tocar la base de datos, copia a mano.**
 
 ## Qué no tocar
 - Producción: nada que cambie sin OK de Carlos. `config.php` y los compose llevan contraseñas: no mostrarlos.

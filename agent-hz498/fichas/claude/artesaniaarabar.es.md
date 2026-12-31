@@ -3,7 +3,7 @@
 nombres: artesaniaarabar.es, artesaniaarabar, artesania arabar, arabar
 ssh: artesaniaarabal-es-hz479
 -->
-Cómo está la web HOY. El historial vive en Drive y aquí solo se enlaza. Cada dato lleva la fecha en que se comprobó. Sin contraseñas ni tokens.
+Cómo está la web HOY. El historial vive en Drive y aquí solo se enlaza. Lo que ya dice Z4 Servers (copias, mantenimientos, licencias) no se repite aquí: se enlaza, y solo se añade lo que hace falta para tocarlo. Cada dato lleva la fecha en que se comprobó. Sin contraseñas ni tokens.
 
 **Revisada:** 27-dic-2026, 22:59 (por dentro en solo lectura y con `web-sg-todas`, durante la tarea `20261224-0157-caida-corner-salud`).
 
@@ -14,7 +14,7 @@ Cómo está la web HOY. El historial vive en Drive y aquí solo se enlaza. Cada 
 
 ## Documentos
 - Historial propio: **no encontrado en Drive** (buscado el 27-dic por título y texto). Lo de esta web está en el [Historial de SiteGround](https://docs.google.com/document/d/17m6if4ig2iqf9c7M8gk8w6tXaq5hDlu8BRfV4TiwcTI/edit) (caídas del 21, 24 y 26-dic; freno del 27-dic).
-- Copias en Drive: carpeta [artesaniaarabar.es](https://drive.google.com/drive/folders/1-cOzXeiOnrokio_AYyKNAPRb1JGaca2j) de «Backups webs»; la única, de Akeeba, del 2-ago-2023.
+- Copias en Drive: carpeta [artesaniaarabar.es](https://drive.google.com/drive/folders/1-cOzXeiOnrokio_AYyKNAPRb1JGaca2j) de «Backups webs». Cómo y cada cuánto: [Z4 Servers → Webs](https://docs.google.com/spreadsheets/d/1HcJSjMk8ttA0_Su0g0HFMiUR6ueIJkV5aAyrGouEA7g/edit), columna «Backups».
 
 ## Servidor y acceso
 - SiteGround Cloud 1 (`c121554`, IP de salida 34.175.236.67). Usuario del hosting `u30-kg5osrf4zasq`; web en `~/www/artesaniaarabar.es/public_html`, registros en `~/www/artesaniaarabar.es/logs/` (un `.gz` por día, que aparece de madrugada).

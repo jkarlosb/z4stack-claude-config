@@ -3,7 +3,7 @@
 nombres: internationalacademicprograms.es, internationalacademicprograms, IAP, agencia iap
 ssh: iap-hz512
 -->
-Cómo está la web HOY. El historial, los hardcodeos y los pasos de mantenimiento viven en Drive y aquí solo se enlazan. Cada dato lleva la fecha en que se comprobó. Sin contraseñas ni tokens.
+Cómo está la web HOY. El historial, los hardcodeos y los pasos de mantenimiento viven en Drive y aquí solo se enlazan. Lo que ya dice Z4 Servers (copias, mantenimientos, licencias) no se repite aquí: se enlaza, y solo se añade lo que hace falta para tocarlo. Cada dato lleva la fecha en que se comprobó. Sin contraseñas ni tokens.
 
 **Revisada:** 24-dic-2026, 17:05 (lectura en el servidor y desde fuera).
 
@@ -26,8 +26,8 @@ Cómo está la web HOY. El historial, los hardcodeos y los pasos de mantenimient
 - PHP: 12 procesos y 512 MB por petición (24-dic, 02:20).
 
 ## Copias
-- Base de datos: automática a Drive, «Backups webs» (primera, 23-dic a las 00:31).
-- Ficheros: el día 2 de cada mes; **la primera automática será el 2-ene-2027**. Hay una hecha a mano el 22-dic, leída entera.
+- Cómo y cada cuánto: [Z4 Servers → Webs](https://docs.google.com/spreadsheets/d/1HcJSjMk8ttA0_Su0g0HFMiUR6ueIJkV5aAyrGouEA7g/edit), columna «Backups».
+- Hay una de ficheros hecha a mano el 22-dic, leída entera.
 - Además, copia diaria del servidor en OVH, 7 días (Backup Premium).
 
 ## Cachés

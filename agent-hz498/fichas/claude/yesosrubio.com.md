@@ -3,7 +3,7 @@
 nombres: yesosrubio.com, yesosrubio, yesos rubio
 ssh: z4-yesosrubio-com-hz507
 -->
-Cómo está la web HOY. El historial vive en Drive y aquí solo se enlaza. Cada dato lleva la fecha en que se comprobó. Sin contraseñas ni tokens.
+Cómo está la web HOY. El historial vive en Drive y aquí solo se enlaza. Lo que ya dice Z4 Servers (copias, mantenimientos, licencias) no se repite aquí: se enlaza, y solo se añade lo que hace falta para tocarlo. Cada dato lleva la fecha en que se comprobó. Sin contraseñas ni tokens.
 
 **Revisada:** 27-dic-2026, 20:46 (documentación, desde fuera y por dentro en solo lectura).
 
@@ -24,7 +24,7 @@ Cómo está la web HOY. El historial vive en Drive y aquí solo se enlaza. Cada 
 - DNS en Cloudflare, cuenta `tech@` (Carlos, 29-dic); correo en Google (27-dic). `www` apunta directo a 34.175.84.82, sin Cloudflare.
 
 ## Copias
-- En Drive, la última es del 26-ene-2026. UpdraftPlus, en el propio hosting (17-dic).
+- Cómo y cada cuánto: [Z4 Servers → Webs](https://docs.google.com/spreadsheets/d/1HcJSjMk8ttA0_Su0g0HFMiUR6ueIJkV5aAyrGouEA7g/edit), columna «Backups».
 
 ## Qué no tocar
 - Producción: nada que cambie sin OK de Carlos.

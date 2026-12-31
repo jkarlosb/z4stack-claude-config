@@ -3,7 +3,7 @@
 nombres: equipate77.com, equipate77, equipate 77
 ssh: equipate77-hz487, equipate77-viejo-hz487
 -->
-Cómo está la web HOY. El historial vive en Drive y aquí solo se enlaza. Cada dato lleva la fecha en que se comprobó. Sin contraseñas ni tokens.
+Cómo está la web HOY. El historial vive en Drive y aquí solo se enlaza. Lo que ya dice Z4 Servers (copias, mantenimientos, licencias) no se repite aquí: se enlaza, y solo se añade lo que hace falta para tocarlo. Cada dato lleva la fecha en que se comprobó. Sin contraseñas ni tokens.
 
 **Revisada:** 31-dic-2026, 10:26 (prueba de Nuria y ManageWP); servidor y correo, 30-dic, 17:13; lo demás, 27-dic.
 
@@ -23,7 +23,7 @@ Cómo está la web HOY. El historial vive en Drive y aquí solo se enlaza. Cada 
 - Administradores (30-dic, 17:45): Aida, z4studios (tech@) y z4studios_dd (design@). Solid avisa a los tres.
 
 ## Copias
-- Última completa buena en Drive: 22-may-2026 (9,6 GB). Akeeba ya no sube copias y no se rehacen (Carlos, 19-dic).
+- Cómo y cada cuánto: [Z4 Servers → Webs](https://docs.google.com/spreadsheets/d/1HcJSjMk8ttA0_Su0g0HFMiUR6ueIJkV5aAyrGouEA7g/edit), columna «Backups».
 
 - **ManageWP entra cada noche hacia las 03:02** y durante un minuto crea y borra `cloner.php` y `mwp_db/` en la raíz: es normal, no un hackeo (visto en los registros del 24 al 29-dic y en vivo el 30-dic-2026). Es su copia diaria, confirmada en su panel (31-dic): dice 02:02, una hora menos que el servidor.
 

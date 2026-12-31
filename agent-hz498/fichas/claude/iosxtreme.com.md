@@ -3,7 +3,7 @@
 nombres: iosxtreme.com, iosxtreme, iOSXtreme
 ssh: z4-iosxtreme-com-hz472
 -->
-Cómo está la web HOY. El historial vive en Drive y aquí solo se enlaza. Cada dato lleva la fecha en que se comprobó. Sin contraseñas ni tokens.
+Cómo está la web HOY. El historial vive en Drive y aquí solo se enlaza. Lo que ya dice Z4 Servers (copias, mantenimientos, licencias) no se repite aquí: se enlaza, y solo se añade lo que hace falta para tocarlo. Cada dato lleva la fecha en que se comprobó. Sin contraseñas ni tokens.
 
 **Revisada:** 31-dic-2026, 15:13 (medido en el servidor). Primera versión, 15:01.
 
@@ -22,7 +22,7 @@ Cómo está la web HOY. El historial vive en Drive y aquí solo se enlaza. Cada 
 - Lectura: `z4-iosxtreme-com-hz472` (certificado hasta el 30-ene-2027). Root: `z4-iosxtreme-com-hz472-root`, certificado corto.
 
 ## Copias
-- **Ninguna** (31-dic): las subidas a Drive fallan porque la unidad a la que apuntan ya no existe.
+- Cómo y cada cuánto: [Z4 Servers → Webs](https://docs.google.com/spreadsheets/d/1HcJSjMk8ttA0_Su0g0HFMiUR6ueIJkV5aAyrGouEA7g/edit), columna «Backups». **Hoy no hay ninguna: antes de tocar nada, copia a mano.**
 
 ## Qué no tocar
 - Producción: nada que cambie sin OK de Carlos.

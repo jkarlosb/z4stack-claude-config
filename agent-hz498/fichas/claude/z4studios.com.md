@@ -3,7 +3,7 @@
 nombres: z4studios.com, z4studios, z4 studios web, la web de z4
 ssh: z4studios-com-hz455
 -->
-Cómo está la web HOY. El historial, los hardcodeos y los pasos de mantenimiento viven en Drive y aquí solo se enlazan. Cada dato lleva la fecha en que se comprobó. Sin contraseñas ni tokens.
+Cómo está la web HOY. El historial, los hardcodeos y los pasos de mantenimiento viven en Drive y aquí solo se enlazan. Lo que ya dice Z4 Servers (copias, mantenimientos, licencias) no se repite aquí: se enlaza, y solo se añade lo que hace falta para tocarlo. Cada dato lleva la fecha en que se comprobó. Sin contraseñas ni tokens.
 
 **Revisada:** 25-dic-2026, 05:35 (en el servidor y desde fuera).
 
@@ -27,9 +27,9 @@ Cómo está la web HOY. El historial, los hardcodeos y los pasos de mantenimient
 - PHP: 4 procesos (antes 2; 24-dic, 02:54).
 
 ## Copias
-- Base de datos: contenedor `backups`, cada 4 h, a Drive, «Backups webs/z4studios.com» (desde el 19-dic; visto el 24-dic).
-- Ficheros: **los domingos a las 06:00** (desde el 24-dic; antes, el día 2). Primera automática, 27-dic. Hay una del 24-dic a las 04:41, descifrada entera desde Drive (52.465 ficheros). Restaurarla en una web no se ha probado.
-- UpdraftPlus: solo a mano (24-dic). Solid Security ya no copia la base de datos (desactivado el 25-dic); las 18 copias que había, en Drive y borradas de la web (24-dic).
+- Cómo y cada cuánto: [Z4 Servers → Webs](https://docs.google.com/spreadsheets/d/1HcJSjMk8ttA0_Su0g0HFMiUR6ueIJkV5aAyrGouEA7g/edit), columna «Backups».
+- Hay una de ficheros del 24-dic a las 04:41, descifrada entera desde Drive (52.465 ficheros). Restaurarla en una web no se ha probado.
+- Solid Security ya no copia la base de datos (desactivado el 25-dic); las 18 copias que había, en Drive y borradas de la web (24-dic).
 - Solid Security avisa de los plugins con fallos a carlos@, nuria@ y tech@ (30-dic). tech@ es el administrador nuevo `z4studios_tech` (21), creado ese día para recibirlos.
 
 ## Cachés

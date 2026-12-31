@@ -3,7 +3,7 @@
 nombres: decoflormadrid.es, decoflormadrid, decoflor
 ssh: decoflormadrid-hz413
 -->
-Cómo está la web HOY. El historial vive en Drive y aquí solo se enlaza. Cada dato lleva la fecha en que se comprobó. Sin contraseñas ni tokens.
+Cómo está la web HOY. El historial vive en Drive y aquí solo se enlaza. Lo que ya dice Z4 Servers (copias, mantenimientos, licencias) no se repite aquí: se enlaza, y solo se añade lo que hace falta para tocarlo. Cada dato lleva la fecha en que se comprobó. Sin contraseñas ni tokens.
 
 **Revisada:** 30-dic-2026, 19:32 (por dentro, con `web-sg-todas`).
 
@@ -19,7 +19,7 @@ Cómo está la web HOY. El historial vive en Drive y aquí solo se enlaza. Cada 
 ## Antes de actualizar (el detalle, en su documento)
 - No entrar en el escritorio con el usuario del cliente «decoflor» (tiene 2FA).
 - Checkout Field Editor for WooCommerce se actualiza a mano (versión pro sin renovar).
-- UpdraftPlus es manual y guarda fuera de la web, en `~/z4-updraft-decoflormadrid.es`; la copia diaria a Drive la hace Akeeba.
+- Copias, cómo y cada cuánto: [Z4 Servers → Webs](https://docs.google.com/spreadsheets/d/1HcJSjMk8ttA0_Su0g0HFMiUR6ueIJkV5aAyrGouEA7g/edit), columna «Backups». UpdraftPlus guarda fuera de la web, en `~/z4-updraft-decoflormadrid.es`.
 
 ## Cambios de Z4 (30-dic-2026)
 - Tareas programadas funcionando desde las 19:17 (paradas desde el 7-abr-2025): se quitó `wp-content/object-cache.php` y las dos tareas de UpdraftPlus.

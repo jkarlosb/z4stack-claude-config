@@ -3,9 +3,9 @@
 nombres: cornersalud.com, corner salud, cornersalud
 ssh: pr-cornersalud-hz446
 -->
-Cómo está la web HOY. El historial vive en Drive y aquí solo se enlaza. Cada dato lleva la fecha en que se comprobó. Sin contraseñas ni tokens.
+Cómo está la web HOY. El historial vive en Drive y aquí solo se enlaza. Lo que ya dice Z4 Servers (copias, mantenimientos, licencias) no se repite aquí: se enlaza, y solo se añade lo que hace falta para tocarlo. Cada dato lleva la fecha en que se comprobó. Sin contraseñas ni tokens.
 
-**Revisada:** 30-dic-2026, 17:19 (por dentro y con Chromium); privacidad, 31-dic, 15:20. Primera versión: no recoge todo el historial.
+**Revisada:** 30-dic-2026, 17:19 (por dentro y con Chromium); privacidad, 31-dic, 17:48. Primera versión: no recoge todo el historial.
 
 ## Qué es
 - **Web VIP** (Lucas Aparicio, E-Contenidos Salud). Clínica de medicina hiperbárica: WordPress, Elementor, JNews y WooCommerce (reservas; pago por transferencia, tarjeta, Bizum y PayPal).
@@ -19,13 +19,17 @@ Cómo está la web HOY. El historial vive en Drive y aquí solo se enlaza. Cada 
 ## Cómo está
 - Essential Addons 6.8.15 desde el 30-dic (antes 6.6.2); copia en `~/z4-copias/20261230-essential-addons/`, borrar hacia el 30-ene-2027.
 - Retirados de la parte pública el 30-dic, sin borrar: `Search-Replace-DB` y `wp-config-backup.php` → `~/z4-copias/20261230-retirado-de-publico/`.
-- Política de privacidad (página 3467): **publicada el 31-dic-2026, 15:08** por decisión de Nuria («A) sí, publícala tal como estaba», tema [id: 1584]); estaba en borrador desde el 16-oct. Da 200 y se ve bien (Chromium). Deshacer: `wp post update 3467 --post_status=draft`. A la vista, por si el cliente quiere cambiarlo: el título dice «Políticia de privacidad» y la pestaña, «Z4 Política de Privacidad».
-  - **Por arreglar (visto el 31-dic, 16:16):** su dirección canónica (Yoast) apunta a `https://cornersalud.com/?page_id=3467`, que redirige a la buena; quedó así porque se publicó por WP-CLI sin cargar los plugins. Se arregla guardando la página con los plugins cargados (p. ej. al cambiar el título).
-  - Nuria, 31-dic, 16:13 y 16:16: no se avisa al cliente y pide quitar «Z4» del título (es el título de la página en WordPress). Pendiente de la firma de Carlos.
+- Política de privacidad (página 3467): **publicada el 31-dic-2026, 15:08** por decisión de Nuria («A) sí, publícala tal como estaba», tema [id: 1584]); estaba en borrador desde el 16-oct. Da 200 y se ve bien (Chromium). Deshacer: `wp post update 3467 --post_status=draft`. A la vista, por si el cliente quiere cambiarlo: el título que se lee en la página dice «Políticia de privacidad».
+  - **Pestaña sin «Z4» desde el 31-dic, 17:47** (lo pidió Nuria): «Política de Privacidad - Corner Salud». Con el mismo cambio quedó bien la dirección canónica, que apuntaba a `?page_id=3467`. Comprobado con `z4-web-revisa.py`. Copia: `~/z4-copias/20261231-titulo-privacidad/`. Deshacer: `wp post update 3467 --post_title='Z4 Política de Privacidad'`.
+  - El contenido se escribe por WP-CLI con los plugins cargados (sin `--skip-plugins`): si no, Yoast no se entera. Aquí funciona.
+  - Nuria, 31-dic, 16:13: no se avisa al cliente.
 - Por actualizar (graves sin 🔴): Advanced Ads, Elementor Pro, Go Live Update Urls, WooCommerce, WP Activity Log y WP Rocket.
 - Solid avisa a tech@ (30-dic). `wp-config.php` y `.htaccess` cambian de fecha varias veces al día con el mismo tamaño: lo hace Solid (deducido).
 - `wp-content/ajax-handler.php` es de Advanced Ads Tracking, no un intruso.
 - Medición: G-C44WRPKJCY y GTM-TXKQ3FT.
+
+## Copias
+- Cómo y cada cuánto: [Z4 Servers → Webs](https://docs.google.com/spreadsheets/d/1HcJSjMk8ttA0_Su0g0HFMiUR6ueIJkV5aAyrGouEA7g/edit), columna «Backups».
 
 ## Qué no tocar
 - Producción: nada que cambie sin OK de Carlos. El contenido es del cliente.

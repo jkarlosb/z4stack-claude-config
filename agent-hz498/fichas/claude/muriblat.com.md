@@ -3,7 +3,7 @@
 nombres: muriblat.com, muriblat.z4st.com, muriblat
 ssh: z4-muriblat-z4st-com-hz509, muriblat-nuevo-hz509
 -->
-Cómo está la web HOY. El historial vive en Drive y aquí solo se enlaza. Cada dato lleva la fecha en que se comprobó. Sin contraseñas ni tokens.
+Cómo está la web HOY. El historial vive en Drive y aquí solo se enlaza. Lo que ya dice Z4 Servers (copias, mantenimientos, licencias) no se repite aquí: se enlaza, y solo se añade lo que hace falta para tocarlo. Cada dato lleva la fecha en que se comprobó. Sin contraseñas ni tokens.
 
 **Revisada:** 27-dic-2026, 20:46 (documentación, desde fuera y por dentro en solo lectura).
 

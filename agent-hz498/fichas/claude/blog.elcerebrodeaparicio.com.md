@@ -3,7 +3,7 @@
 nombres: blog.elcerebrodeaparicio.com, blog el cerebro, blog del cerebro, blogcerebro
 ssh: pr-blogelcerebrodeaparicio-hz438
 -->
-Cómo está la web HOY. El historial vive en Drive y aquí solo se enlaza. Cada dato lleva la fecha en que se comprobó. Sin contraseñas ni tokens.
+Cómo está la web HOY. El historial vive en Drive y aquí solo se enlaza. Lo que ya dice Z4 Servers (copias, mantenimientos, licencias) no se repite aquí: se enlaza, y solo se añade lo que hace falta para tocarlo. Cada dato lleva la fecha en que se comprobó. Sin contraseñas ni tokens.
 
 **Revisada:** 31-dic-2026, 01:29 (solo con documentación: tarea `20261219-1258-caida-blog-el-cerebro-de-aparicio`, pendientes y Z4 Servers). Primera versión.
 
@@ -22,7 +22,7 @@ Cómo está la web HOY. El historial vive en Drive y aquí solo se enlaza. Cada 
 - Disco al 88 % (20-dic).
 
 ## Copias
-- Sin comprobar.
+- Cómo y cada cuánto: [Z4 Servers → Webs](https://docs.google.com/spreadsheets/d/1HcJSjMk8ttA0_Su0g0HFMiUR6ueIJkV5aAyrGouEA7g/edit), columna «Backups». Sin comprobar por dentro.
 
 ## Qué no tocar
 - Producción: nada que cambie sin OK de Carlos.

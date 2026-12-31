@@ -3,7 +3,7 @@
 nombres: diazaparicio.com, diazaparicio, diaz aparicio, díaz aparicio
 ssh: pr-diazaparicio-hz441
 -->
-Cómo está la web HOY. El historial vive en Drive y aquí solo se enlaza. Cada dato lleva la fecha en que se comprobó. Sin contraseñas ni tokens.
+Cómo está la web HOY. El historial vive en Drive y aquí solo se enlaza. Lo que ya dice Z4 Servers (copias, mantenimientos, licencias) no se repite aquí: se enlaza, y solo se añade lo que hace falta para tocarlo. Cada dato lleva la fecha en que se comprobó. Sin contraseñas ni tokens.
 
 **Revisada:** 31-dic-2026, 01:29 (solo con documentación: CLAUDE.md y pendientes de `~/work/pr-diazaparicio-hz441` y Z4 Servers). Primera versión.
 

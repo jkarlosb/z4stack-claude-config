@@ -3,7 +3,7 @@
 nombres: noroestesalud.com, noroestesalud, noroeste salud, dlasrozas.com, dlasrozas
 ssh: pr-dlasrozas-hz437
 -->
-Cómo está la web HOY. El historial vive en Drive y aquí solo se enlaza. Cada dato lleva la fecha en que se comprobó. Sin contraseñas ni tokens.
+Cómo está la web HOY. El historial vive en Drive y aquí solo se enlaza. Lo que ya dice Z4 Servers (copias, mantenimientos, licencias) no se repite aquí: se enlaza, y solo se añade lo que hace falta para tocarlo. Cada dato lleva la fecha en que se comprobó. Sin contraseñas ni tokens.
 
 **Revisada:** 30-dic-2026, 19:32 (por dentro, con `web-sg-todas`).
 
@@ -22,7 +22,7 @@ Cómo está la web HOY. El historial vive en Drive y aquí solo se enlaza. Cada 
 ## Antes de actualizar (el detalle, en el historial)
 - Cámara de la DGT en la portada, debajo de «¿Subes o bajas?»: cron de SiteGround cada 3 minutos y shortcode `dgtcam`.
 - JNews: la licencia es de un solo sitio; mirar quién la tiene antes de actualizar el tema.
-- Copias: Akeeba y ManageWP (diaria) a Drive.
+- Copias, cómo y cada cuánto: [Z4 Servers → Webs](https://docs.google.com/spreadsheets/d/1HcJSjMk8ttA0_Su0g0HFMiUR6ueIJkV5aAyrGouEA7g/edit), columna «Backups».
 
 ## Cambios de Z4 (30-dic-2026)
 - `z4studios-theme/functions.php:434`: comprueba que Advanced Ads tiene el método antes de usarlo; sin eso, el escritorio daba un error que cortaba la página. Probado el filtro, no entrando con un usuario: en el próximo mantenimiento, mirar si el JavaScript del escritorio ya funciona.

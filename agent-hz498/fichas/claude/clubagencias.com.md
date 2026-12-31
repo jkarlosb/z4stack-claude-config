@@ -3,7 +3,7 @@
 nombres: clubagencias.com, clubagencias, club agencias, xpramerican.com
 ssh: z4-clubagencias-com-hz510
 -->
-Cómo está la web HOY. El historial vive en Drive y aquí solo se enlaza. Cada dato lleva la fecha en que se comprobó. Sin contraseñas ni tokens.
+Cómo está la web HOY. El historial vive en Drive y aquí solo se enlaza. Lo que ya dice Z4 Servers (copias, mantenimientos, licencias) no se repite aquí: se enlaza, y solo se añade lo que hace falta para tocarlo. Cada dato lleva la fecha en que se comprobó. Sin contraseñas ni tokens.
 
 **Revisada:** 27-dic-2026, 20:46 (documentación, desde fuera y por dentro en solo lectura).
 
@@ -21,7 +21,7 @@ Cómo está la web HOY. El historial vive en Drive y aquí solo se enlaza. Cada 
 - **El cliente entra:** última sesión del usuario «Pedro», 22-dic-2026, 09:21.
 
 ## Copias
-- Copia manual de Nuria en Drive, 30-oct-2026. UpdraftPlus (6,74 GB), movidas fuera de la web el 16-dic.
+- Cómo y cada cuánto: [Z4 Servers → Webs](https://docs.google.com/spreadsheets/d/1HcJSjMk8ttA0_Su0g0HFMiUR6ueIJkV5aAyrGouEA7g/edit), columna «Backups».
 
 ## Qué no tocar
 - Producción: nada que cambie sin OK de Carlos.

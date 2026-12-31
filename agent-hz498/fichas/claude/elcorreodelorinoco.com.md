@@ -3,7 +3,7 @@
 nombres: elcorreodelorinoco.com, elcorreodelorinoco, correo del orinoco, orinoco
 ssh: pr-elcorreodelorinoco-hz442
 -->
-Cómo está la web HOY. El historial, los hardcodeos y los pasos de mantenimiento viven en Drive y aquí solo se enlazan. Sin contraseñas ni tokens.
+Cómo está la web HOY. El historial, los hardcodeos y los pasos de mantenimiento viven en Drive y aquí solo se enlazan. Lo que ya dice Z4 Servers (copias, mantenimientos, licencias) no se repite aquí: se enlaza, y solo se añade lo que hace falta para tocarlo. Sin contraseñas ni tokens.
 
 **Revisada:** 31-dic-2026, 15:20, por dentro. Lo que lleva «documentos» no está comprobado.
 

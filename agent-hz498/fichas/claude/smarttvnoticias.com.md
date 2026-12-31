@@ -3,7 +3,7 @@
 nombres: smarttvnoticias.com, smarttvnoticias, Smart TV Noticias
 ssh: z4-smarttvnoticias-com-hz473
 -->
-Cómo está la web HOY. El historial vive en Drive y aquí solo se enlaza. Cada dato lleva la fecha en que se comprobó. Sin contraseñas ni tokens.
+Cómo está la web HOY. El historial vive en Drive y aquí solo se enlaza. Lo que ya dice Z4 Servers (copias, mantenimientos, licencias) no se repite aquí: se enlaza, y solo se añade lo que hace falta para tocarlo. Cada dato lleva la fecha en que se comprobó. Sin contraseñas ni tokens.
 
 **Revisada:** 31-dic-2026, 15:13 (medido en el servidor). Primera versión, 15:01.
 
@@ -19,7 +19,7 @@ Cómo está la web HOY. El historial vive en Drive y aquí solo se enlaza. Cada 
 - Lectura: `z4-smarttvnoticias-com-hz473` (certificado hasta el 30-ene-2027). Root: `z4-smarttvnoticias-com-hz473-root`, certificado corto.
 
 ## Copias
-- z4stack a Drive: base de datos cada 4 h y ficheros el día 2 (última correcta, 31-dic, 12:31).
+- Cómo y cada cuánto: [Z4 Servers → Webs](https://docs.google.com/spreadsheets/d/1HcJSjMk8ttA0_Su0g0HFMiUR6ueIJkV5aAyrGouEA7g/edit), columna «Backups».
 
 ## Qué no tocar
 - Producción: nada que cambie sin OK de Carlos.

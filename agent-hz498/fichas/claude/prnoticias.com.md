@@ -3,7 +3,7 @@
 nombres: prnoticias.com, prnoticias, pr noticias, PR
 ssh: pr-prnoticias-hz492, staging-hz499
 -->
-Cómo está la web HOY. El historial, los hardcodeos y los pasos de mantenimiento viven en Drive y aquí solo se enlazan. Sin contraseñas ni tokens.
+Cómo está la web HOY. El historial, los hardcodeos y los pasos de mantenimiento viven en Drive y aquí solo se enlazan. Lo que ya dice Z4 Servers (copias, mantenimientos, licencias) no se repite aquí: se enlaza, y solo se añade lo que hace falta para tocarlo. Sin contraseñas ni tokens.
 
 **Revisada:** 24-dic-2026, 17:05, **solo con la documentación**: Claude no tiene acceso a este servidor. Todo lo de producción va SIN COMPROBAR; la fecha de cada dato es la del documento del que sale.
 
@@ -25,7 +25,7 @@ Cómo está la web HOY. El historial, los hardcodeos y los pasos de mantenimient
 - z4stack en `/z4/web`, rama `prnoticias.com`. nginx es el contenedor `server`; sus registros, `/z4/web/logs/web/nginx_access.log`.
 
 ## Copias
-- z4stack a Drive: base de datos cada 4 h; ficheros y z4stack, una vez al mes (ficha, 20-ago-2026). Además, una de ManageWP, por revisar.
+- Cómo y cada cuánto: [Z4 Servers → Webs](https://docs.google.com/spreadsheets/d/1HcJSjMk8ttA0_Su0g0HFMiUR6ueIJkV5aAyrGouEA7g/edit), columna «Backups».
 
 ## Cachés
 - WP Rocket con Rocket-Nginx y Cloudflare.

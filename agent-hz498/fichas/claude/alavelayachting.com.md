@@ -3,7 +3,7 @@
 nombres: alavelayachting.com, alavelayachting.es, alavelayachting.z4st.com, alavelayachting, alavela
 ssh: alavelayachting-com-hz508, z4-alavelayachting-z4st-com-hz505
 -->
-Cómo está la web HOY. El historial vive en Drive y aquí solo se enlaza. Cada dato lleva la fecha en que se comprobó. Sin contraseñas ni tokens.
+Cómo está la web HOY. El historial vive en Drive y aquí solo se enlaza. Lo que ya dice Z4 Servers (copias, mantenimientos, licencias) no se repite aquí: se enlaza, y solo se añade lo que hace falta para tocarlo. Cada dato lleva la fecha en que se comprobó. Sin contraseñas ni tokens.
 
 **Revisada:** 27-dic-2026, 20:46 (documentación, desde fuera y por dentro en solo lectura).
 
@@ -25,7 +25,7 @@ Cómo está la web HOY. El historial vive en Drive y aquí solo se enlaza. Cada 
 - **Kit Digital (Nuria, 28-dic):** subsanación de accesibilidad entregada el 21-dic; cobrada la fase I de Presencia Avanzada y de Gestión de Procesos; Sitio Web, en revisión; faltan las 3 justificaciones de la fase II (tope, 17-feb-2027). red.es revisa la .com.
 
 ## Copias
-- En Drive: 14-jul-2026 (staging) y 17-dic-2026 (la .com, antes de la accesibilidad).
+- Cómo y cada cuánto: [Z4 Servers → Webs](https://docs.google.com/spreadsheets/d/1HcJSjMk8ttA0_Su0g0HFMiUR6ueIJkV5aAyrGouEA7g/edit), columna «Backups».
 
 ## Qué no tocar
 - Producción: nada que cambie sin OK de Carlos. Los formularios no se prueban (Nuria, 18-dic). Accesibilidad: `wp-content/mu-plugins/z4-accesibilidad.php`.
