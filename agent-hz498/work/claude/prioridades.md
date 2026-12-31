@@ -266,9 +266,13 @@ Por qué juntos: el mismo trabajo (averiguar dónde se usa cada cosa, rotar o ce
   - Objetivo: limitarlo por IP sin cortar el git y poner un SSH actual. No se cierra sin plan. Va con el firewall (punto anterior).
   - Puntero: pendientes-firewall-de-ssh-con-lista-de-ips.md → «Firewall de SSH con lista de IPs».
 - **SSH: servidores antiguos y plan de llaves** (punto del 31-dic; puesto elegido por Claude: junto al firewall, que es su primera medida).
-  - Problema: hay servidores con Ubuntu sin parches (Dolibarr de PR entre ellos), z4studios-com-hz460 puede tener un fallo grave de SSH sin corregir, y NIST desaconseja desde el 30-dic el tipo de nuestras llaves y CA.
-  - Objetivo: decidir qué se cierra o se cambia de servidor, y tener plan de llaves antes de que acabe 2027.
+  - Problema: NIST desaconseja desde el 30-dic el tipo de nuestras llaves y CA, y hay tres servidores antiguos por los que no se pasan contraseñas ni copias.
+  - Objetivo: plan de llaves en el primer semestre de 2027 (aviso por Telegram el 1-mar) y probar que la copia de Dolibarr se restaura.
   - Puntero: pendientes-ssh-poscuantico.md → «SSH: aviso poscuántico, servidores antiguos y plan de llaves».
+- **hypervisor-001-hz447 y servidores que sobran** (Carlos, 31-dic; puesto elegido por Claude: junto a SSH, porque z4studios-com-hz460 tiene un fallo de SSH expuesto).
+  - Problema: pagamos unos 91 €/mes por un servidor con Proxmox sin soporte, varias máquinas sin uso encendidas y la web antigua de Z4 con un SSH vulnerable.
+  - Objetivo: apagar lo que no se usa, llevar lo que sí a su propio VPS y dar de baja el dedicado.
+  - Puntero: pendientes-hz447-y-servidores-que-sobran.md → «hypervisor-001-hz447 y servidores que sobran».
 - **Pendientes técnicos del relevo del 7-dic.**
   - Problema: quedan sin proponer mejoras de acceso: el `mask` de journald en `z4-auditd.sh`, los temporizadores fallidos de `z4-root-sesion`, docker como root y las claves de foros a resources (caducan el 31-dic) y a hz455.
   - Objetivo: proponérselas a Carlos y hacerlas.
