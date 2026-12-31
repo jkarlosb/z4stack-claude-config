@@ -1,6 +1,6 @@
 # Tarea: Copias en Drive - que ninguna web pueda leer ni borrar las de otras
 - Chat: «Copias en Drive - Que ninguna web pueda leer ni borrar las de otras · 02db01a3», https://claude.ai/code/session_01RiKWLmGnTBnY6FRUSa5qRQ, id local `02db01a3-ad93-5f92-8ea9-307fcdd4a6c7` (`claude --resume 02db01a3-ad93-5f92-8ea9-307fcdd4a6c7`).
-- Actualizado: 31-dic-2026, 15:16. Última lista: [4]. Última letra de bloque: L.
+- Actualizado: 31-dic-2026, 18:04. Última lista: [5]. Última letra de bloque: M.
 - Protocolo: no existe. Documento: [Backups](https://docs.google.com/document/d/1pxCY5h-yhZM8Sbgv2SA2cNXP7QdQSPup20KHnD6vC-g/edit#heading=h.9u7dxcq0bjyk), «Diseño para más adelante: unidad de entrada». Skill: `z4-copia-drive` (solo subidas a mano).
 - Pendientes: `pendientes-copias-de-las-webs-a-drive.md`; ligada a `pendientes-limpieza-y-rotacion-de-copias-en-drive-unidad.md`.
 
@@ -34,12 +34,12 @@ Que ninguna web ni su servidor pueda leer ni borrar copias de otras, ni borrar l
 Paso 1 IAM (quitar roles del proyecto). Paso 2 Drive (bajar a Colaborador, quitar daniel@) y cerrar permisos de las llaves. Paso 3 prueba con datos falsos: ¿suben z4stack y Akeeba con una llave de solo subir? Paso 4 piloto swaspain.com. Paso 5 resto, VIP al final, PR con Carlos delante. Paso 6 limpieza con su huella y anular la llave de 2022. Limpieza de Drive antes de marzo, aparte.
 
 ## Dónde estamos
-- **Paso 1: hecho por Carlos; falta cerrarlo.** En IAM solo queda carlos.b@ (su captura). Cierre: ver en Drive la tanda de las 16:30 de z4stack (5 carpetas reciben `db.dump-…` cada 4 h: 08:30, 12:30, 16:30; entre ellas z4studios.com, id `1KHYnDSEBkmgK5vF6l66E8jF7ekYr4ZMp`). Consulta: ficheros de la unidad `0AMoxp1D20YyiUk9PVA` creados después de las 15:25Z por `backups-automaticos@`. Indicio: a las 15:12 entró un `db.dump-20261231-151119.tgz` de esa cuenta. Si a las 16:45 no hay tanda: avisar a Carlos y devolver el rol (Otorgar acceso → la dirección → Básico → Propietario). No hay aviso programado (no puede despertar este chat): lo comprueba Claude cuando Carlos escriba después de las 16:40.
-- Al cerrar el Paso 1: documentarlo en Drive (Backups, sugerencia; enlace desde Documentación interna → Google Workspace → Historial).
-- **Paso 2, siguiente (sin empezar, pedir validación):** antes, leer en solo lectura `do-backup.sh` para confirmar que a z4stack le basta Colaborador (crear ficheros y carpetas; ni mover ni borrar). Orden: mantenimientos@ → backups-automaticos@ (justo después de una tanda) → backupsz4studios@ (12 webs a la vez, Corner Salud entre ellas: probar antes con una copia a mano en swaspain.com) → cerrar ficheros de llaves (firmas de root).
+- **Paso 1: CERRADO (31-dic, 17:57).** La tanda de las 16:30 entró con backups-automaticos@ sin rol en el proyecto: prnoticias.com, internationalacademicprograms.es, smarttvnoticias.com, z4studios.com y dolibarr.z4st.com, tamaños como los de las 12:30. No cubre descifrar ni restaurar, ni una subida a mano con mantenimientos@. La cuenta claudina-lector-docs@ (mismo proyecto) sigue leyendo Docs (probado a las 18:0x).
+- **Documentado en Drive (sugerencia, 18:0x):** [Backups → «Llaves de las copias: una llave por web que solo sube»](https://docs.google.com/document/d/1pxCY5h-yhZM8Sbgv2SA2cNXP7QdQSPup20KHnD6vC-g/edit#heading=h.6amtna9kdhgf), con plan, lo hecho, cómo deshacer e inventario. Texto en `~/work/agent-hz498/20261231-llaves-copias/entrada-backups-20261231.md`. **Sin hacer:** línea con enlace en Documentación interna - Proyecto Z4 → Google Workspace → Historial (documento de 53 MB, `1A-Np1akjACPA6vIFTJoDBzDkJKTp4F9HvIZf0EvIqy8`; se escribe con la cuenta de servicio): hacerla al cerrar el Paso 2, con los dos pasos. Recordar a Carlos actualizar el índice de Backups.
+- **Paso 2, propuesto en [5], espera validación.** Orden: (a) mantenimientos@ → Colaborador, lo hace Carlos en «Gestionar miembros»; (b) leer en solo lectura el guion de copias de z4stack para confirmar que solo crea ficheros y carpetas, y entonces backups-automaticos@ → Colaborador justo después de una tanda (08:30, 12:30, 16:30, 20:30); (c) backupsz4studios@ (12 webs a la vez, Corner Salud entre ellas): antes, copia de prueba a mano en swaspain.com; (d) cerrar los ficheros de las llaves (firmas de root: Orinoco, staging, iap-hz512). Antes de entrar por ssh: skill `z4-accesos-servidor`.
 
-## Espera a Carlos ([4])
-1 (K) escribir «comprueba» en este chat después de las 16:40, para cerrar el Paso 1. Las preguntas 4 a 9 de [2] siguen dentro de los pasos 2 a 4.
+## Espera a Carlos ([5])
+1 (M) validar el Paso 2 y bajar mantenimientos@ a Colaborador. Las preguntas 5 a 9 de [2] siguen dentro de los pasos 2 a 4.
 
 ## Aparcado
 - Encontrado de paso (metadatos, sin abrir): tres `service-account.json` de GA4/GSC en 644 en resources-hz458; `.env` en 664 en pr-blogelcerebrodeaparicio-hz438 y pr-diazaparicio-hz441.
