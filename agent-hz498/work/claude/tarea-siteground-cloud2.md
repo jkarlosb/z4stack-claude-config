@@ -46,6 +46,7 @@ Cloud 2 (`c1102582.sgvps.net`, 34.175.84.82) vacío y cancelado **antes del cobr
 - Pasos del corte, hechos: `plan-corte-equipate77.md`.
 
 ## Después del corte
+**Antes de cada corte, releer la skill `z4-migracion-web`** (31-dic: alias, hoja y ficha a la vez).
 muriblat (buzones: preguntar antes a Carlos), clubagencias (avisar antes a Pedro y Lucas; cambio a mano en Essential Addons), Yesos y cubicaje; cancelar el Cloud 2 con OK aparte.
 
 ## Espera a Carlos
