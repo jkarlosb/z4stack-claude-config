@@ -6,6 +6,8 @@ description: Convenciones de Z4 para leer o escribir en Google Docs (historiales
 # Google Docs en Z4: cómo se hace
 (Procedimientos de la sección N del CLAUDE.md global, movidos aquí tal cual el 15-dic-2026. Las reglas de qué se escribe y cómo se ve siguen en la sección N.)
 
+**Antes de escribir: [edicion-directa.md](edicion-directa.md)** dice en qué documentos se edita directamente (`--editar`). En los demás, sugerencia. Un OK nuevo de Carlos se apunta ahí (venía de `work/CLAUDE.md`; 31-dic-2026).
+
 ## Cómo documentar (Carlos, 15-dic-2026)
 - **Guía de Z4 para documentar:** [Documentación de Z4 (wiki, base de conocimiento...) - for dummies](https://docs.google.com/document/d/1a_327Gc58hJXsNu3qEAoDxymJBOjQuUF0yneXVpJ_0I/edit?tab=t.0#heading=h.6gfvm7hduwh). Léela si una duda de cómo documentar no está aquí ni en las secciones N y O del global.
 - **Enlaza lo que ya se hizo y se parece, y lo que ayudó a decidir.** En cada entrada, un enlace a los trabajos anteriores similares (otro cliente, otro servidor, un documento personal de Carlos) y a lo que se usó para tomar la decisión, con una línea de para qué sirve. Ejemplo: la VM con Chrome para el panel de SiteGround enlaza la VM de macOS de Sngular ([Servicio Web - Atlassian/Bar (Sngular)](https://docs.google.com/document/d/1-BuZZy1vgI_5YyX5BmiIko-iwnxuXpahqN_c1Zhjsok/edit?tab=t.0#heading=h.nh8w2d1o7xjj)) y [Máquinas virtuales for dummies](https://docs.google.com/document/d/14884ZnfNOiBgnrelX0n0hgpyNX9n6VpA07qZJBgJih4/edit?tab=t.0#heading=h.pbshx97e1nz3). Lo que lea durante la tarea y sirva para esto, apúntalo en el momento en los pendientes de la tarea (en `~/work`, su `pendientes-<nombre>.md`), para no perderlo al documentar.

@@ -1,6 +1,6 @@
 # Tarea: SSH poscuántico - Aviso de OpenSSH
 - Chat: «SSH poscuántico - Aviso de OpenSSH · a85452be», https://claude.ai/code/session_01RiKWLk8UN33eZs6wWqCyQd, `claude --resume a85452be-bb6e-5afb-bed8-c625bd975d64`
-- Actualizado: 2026-12-31 15:15. Último «Qué necesito de ti»: [6]; última letra de bloque: AB. Protocolo: no existe para esta revisión (accesos: Protocolo de alta, D; skill z4-accesos-servidor).
+- Actualizado: 31-dic, 18:06. Último «Qué necesito de ti»: [7]; última letra de bloque: AH. Protocolos: alta de servidores (D) y Respuesta ante hackeo.
 
 ## Objetivo
 Saber si el aviso poscuántico de OpenSSH (scp -3 con pr-elcorreodelorinoco-hz442, 31-dic) importa a Z4 y si trabajamos bien con SSH.
@@ -26,10 +26,14 @@ Saber si el aviso poscuántico de OpenSSH (scp -3 con pr-elcorreodelorinoco-hz44
 ## Respuestas de Carlos a la lista [5] (31-dic, ~14:59)
 1 OK, hecho a las 15:00 (hipervisor asegurado, VM 103 apagada); 2 copias sí, «cada mucho tiempo»; 3 altas hechas y firmadas, inventario hecho; 4 «¿Y si las ponemos estáticas? ¿eso cuesta dinero?»; 5 «a»: Zecretario en agent-hz511 y el VPS-2 nuevo para Corner Salud; 6 pide sacar los datos de servidores de work/CLAUDE.md a una skill o documento.
 
-## Siguiente paso
-Según su respuesta a la lista [6]. Certificados root de las dos webs: hasta las 15:39 del 31-dic; después, firma nueva.
-- Propuesta de work/CLAUDE.md sin aplicar: `~/work/agent-hz498/20261231-claude-md-servidores/`. Al aplicarla: Edit (no copiar encima), líneas 10 y 15 de `z4-accesos-servidor/SKILL.md`, puntero en `z4-google-docs/SKILL.md`, la mención «Edición directa» del global (sección N, con su diff) y aviso a los chats abiertos.
-- Sin avisar del reparto al chat «Gestor de tareas pendientes · 322057bf» (SendMessage: no alcanzable; send_message: rechazado por dispositivo de confianza). Está en los pendientes de Zecretario, Corner y agent-hz511.
+## Respuestas de Carlos a la lista [6] (31-dic, 17:47)
+1 OK, mirando antes otras sesiones, y quiere saber quién, cómo y qué enlaces: HECHO; 2 OK: enviado (mensaje 1653); 3 vía libre para las dos estáticas; 4 captura del VPS-2, el número lo saco yo: hz514; 5 OK, git semanal, pide opinión; 6 la copia de 2025 da igual; 7 OK, con descripción que haga abrir la skill siempre: aplicado.
 
-## Espera a Carlos (lista [6])
-1 (W) limpiar iosxtreme.com y bloquear a yago y macconian en las dos máquinas; 2 (W) aviso al equipo por Telegram; 3 (X) las dos webs a estáticas; 4 (Z) nombre e IP del VPS-2; 5 (AA) frecuencia de copias; 6 (AA) dónde está la copia de foros de 2025; 7 (AB) aplicar el diff de work/CLAUDE.md.
+## Hecho con work/CLAUDE.md
+De 13.325 a unos 6.400 caracteres; `servidores.md` y `edicion-directa.md` en sus skills; global, sección N. Antes: `~/work/agent-hz498/20261231-claude-md-servidores/*.antes`. Prueba en 5 sesiones nuevas: abre la skill al pedir entrar en un servidor o un alias; no la abrió al preguntar un dato con ssh prohibido.
+
+## Siguiente paso
+Lo de la lista [7]. Las estáticas siguen en `tarea-migracion-iosxtreme-smarttvnoticias.md`.
+
+## Espera a Carlos (lista [7])
+Token de Cloudflare para las dos webs; firmas para subir las copias y carpetas de Drive; hook de copias; hook que abra la skill de accesos.

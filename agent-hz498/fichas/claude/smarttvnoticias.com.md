@@ -9,7 +9,7 @@ Cómo está la web HOY. El historial vive en Drive y aquí solo se enlaza. Lo qu
 
 ## Qué es
 - Web propia de Z4, WordPress 6.1.1 con PHP 7.4 y z4stack; 109 entradas, la última de may-2017. No urgente. Importante para el SEO (Carlos, 31-dic). El 3-dic se decidió fusionarla con smarttvforos conservando los dominios; «poco probable» desde el 31-dic.
-- En marcha: sacarla de ese servidor (propuesto a Carlos el 31-dic: estática en Cloudflare Pages) → `~/work/.claude/tarea-migracion-iosxtreme-smarttvnoticias.md`.
+- En marcha: sacarla de ese servidor (estática en Cloudflare Pages, vía libre de Carlos del 31-dic) → `~/work/.claude/tarea-migracion-iosxtreme-smarttvnoticias.md`.
 
 ## Documentos
 - [Red de foros y blogs de tecnología](https://docs.google.com/document/d/1uo1ZHLdv-rKdJSwC4iSSr00uArIJipLSxftchEAuT1g/edit).
