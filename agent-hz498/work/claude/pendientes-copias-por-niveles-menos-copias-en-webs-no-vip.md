@@ -38,3 +38,14 @@
 - **Artesanía Arabar:** `claude-config/agent-hz498/scripts/z4-copia-tuberia.sh`, primero con `--prueba`. Hacen falta `web-sg-todas` y `root-staging`.
 - **Hallazgo:** `cron.config`, `cron.config.20261201` y `/z4/akeeba-cron-2/cron.config` de resources-hz458 tienen permisos 664: cualquier usuario de ese servidor lee las 31 claves de Akeeba. Propuesto a Carlos: 640, con `root-resources`; antes, mirar quién los lee.
 - **Dudas de la hoja:** beaglepharma.com no tiene DNS y sigue como cliente con hosting; CALCAO no sube copia a Drive desde el 13-jun-2025 (solo hosting: lo deciden Aida y Nuria).
+
+## 1-ene-2027, 21:05: niveles parados; se vende copia diaria (chat «Avisos Solid - Correos de software vulnerable y parches · 026a0a77», https://claude.ai/code/session_01RiKWLo3v6x4cg7QkfVS3j4, id local 026a0a77-26b1-5a9d-8b99-ac80333e6a2a)
+- **Carlos, ~20:55:** «Solo guardamos copias en Drive si el cliente paga mantenimiento, si no, no es nuestro problema… es importante que cada cliente reciba el servicio contratado que tiene. Un cliente de solo hosting tiene las copias que hace el hosting, pero no en la nube».
+- **Leído:** [Servicios paquetizados](https://docs.google.com/document/d/1ci7vNSWgW_EtLRAqR2VEdC3QyoLGSXDTd0GS_UdA2mQ/edit) (hosting y mantenimiento enteros): hosting, «Backups en el hosting (7 días)»; mantenimiento, «Copias de seguridad diarias en la nube». La web de Z4 promete más en los planes altos: Starter cada 24 h; Pro cada 6 h y probadas; Business cada 1 h y probadas. Sin comprobar: qué plan tiene cada cliente.
+- **En resources-hz458 (firma de 30 min):** quitadas las 11 webs ajenas (84 → 51 líneas), las demás a diario como antes; claves a 640; copia real de SWA Spain, bien (20:59). Documentado en su historial. Deshacer: `z4-akeeba-niveles.sh deshacer`.
+- **Artesanía Arabar: NO se copia a Drive** (sin mantenimiento, «Vender mantenimiento» en la hoja). `z4-copia-tuberia.sh` queda sin usar.
+- **Siguen en el horario sin mantenimiento:** Artesanía Arabar, xpramerican y Calcao; Beagle, en standby por impago. Propuesto quitar Artesanía Arabar y xpramerican (lista [25], necesita firma `root-resources`); Beagle y Calcao, cuando conteste Nuria.
+- **Propuesto en la [25], sin contestar:** descartar los niveles (retirar la norma de Backups y la columna AD de Webs, las dos escritas por este chat), regla en la skill `z4-copia-drive` y control automático.
+- **Orinoco:** tiene mantenimiento en la hoja y desde el 31-dic copia cada mes, por decisión de Carlos. Preguntado si se queda así.
+- **Beagle y Calcao:** preguntado a Nuria (tema 1655, ficha `20270101-2103-beagle-calcao-clientes`). Sus historiales: ella pasa las URL a Carlos, él da el OK y ella los comparte.
+- **AF Naturdevise:** la completa del 1-ene terminó bien, 03:03 (registro del lanzador). Cerrado.

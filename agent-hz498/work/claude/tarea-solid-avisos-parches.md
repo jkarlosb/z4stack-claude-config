@@ -1,7 +1,7 @@
 # Tarea: avisos de Solid Security - vigía, parches de lo grave y regla de mantenimientos
 
 Chat: «Avisos Solid - Correos de software vulnerable y parches · 026a0a77», https://claude.ai/code/session_01RiKWLo3v6x4cg7QkfVS3j4, `claude --resume 026a0a77-26b1-5a9d-8b99-ac80333e6a2a`. Abierto el 30-dic-2026, 03:10.
-Formato: leer `~/.claude/output-styles/z4-formato.md` al retomar o tras compactar. Última lista: [24]; la siguiente es [25]. Última letra de bloque: BT; el siguiente bloque es BU y las letras ya no vuelven a A en este chat (regla del 30-dic-2026).
+Formato: leer `~/.claude/output-styles/z4-formato.md` al retomar o tras compactar. Última lista: [25]; la siguiente es [26]. Última letra de bloque: BX; el siguiente bloque es BY y las letras ya no vuelven a A en este chat (regla del 30-dic-2026).
 Detalle anterior: `pendientes-avisos-de-solid-security-telegram-parches-con.md`. Carpeta de trabajo: `~/work/agent-hz498/20261230-0335-cornersalud-parche/` (salidas `.raw`, certificados, borradores de Drive).
 
 ## Objetivo
@@ -57,12 +57,12 @@ Hecho: remitente de Holaducha, alta y copias del Orinoco, tres cuentas bloqueada
 ## 31-dic, 17:44: respuestas a la [21] («vía libre reglas z4»)
 - 1 firma (título de Corner Salud): hecho. 2 «OK» a preparar la línea de WP-CLI: diff en la [22]. 3 «OK, hazlo sin enseñarme el texto»: línea en la cabecera de las 21 fichas. 4 «OK»: pasada de copias hecha, hoja al día y niveles propuestos. 5 «A»: 6d67a33 no se sube.
 
-## 31-dic, 18:07: «via libre reglas z4. Haz lo que puedas hacer tú. Lo que solo pueda hacer yo sí o sí, me lo dices al final y lo haré mañana» (OK a los cinco puntos de la [23], opción a)
-- Lanzador: `claude-config/resources-hz458/scripts/z4-akeeba-niveles.sh` (simula/aplica/deshacer), simulado en solo lectura con el fichero real: 84 → 45 líneas. Falta `root-resources`.
-- **Hecho sin firma:** guiones `z4-sg-quita-llave-fija.sh` y `z4-copia-tuberia.sh` (probados con servidores simulados), línea de WP-CLI en `z4-accesos-servidor/servidores.md`, norma en Backups (#heading=h.bhwga4yidlie, sugerencia) y columna AD «Nivel de copias». Detalle: `pendientes-copias-por-niveles-menos-copias-en-webs-no-vip.md`.
-- Firmas para el 1-ene: `web-sg-todas`, `root-resources`, `root-staging`. La `web-sg-todas` del 31-dic era para otra cosa: no usarla para esto.
+## 31-dic, 18:07, y 1-ene, 20:55: copias y llave fija (listas [23] y [24])
+- **Carlos, 1-ene:** copias en Drive solo si el cliente paga mantenimiento; cada cliente, el servicio contratado.
+- Hecho el 1-ene: 11 webs ajenas fuera del horario de Akeeba, claves a 640, llave fija quitada en SWA Spain. Niveles puestos y deshechos (error mío, `errores.md`). Artesanía Arabar no se copia. Línea de WP-CLI en `servidores.md`.
+- Nuria preguntada por Beagle y Calcao (tema 1655). Detalle: `pendientes-copias-por-niveles-menos-copias-en-webs-no-vip.md`.
 
 ## Siguiente paso
-1. Con las firmas del 1-ene ([24]): lanzador de Akeeba, llave fija de SWA Spain y copia de Artesanía Arabar (primero `--prueba`). Después, columna «Backups» y «Estado» de la norma. 2. El 1-ene, mirar la completa de AF Naturdevise (03:00); el 2-ene, que el Orinoco solo sube el volcado; el 4-ene, informe de Holaducha y vigías. 3. Nuria (1554). 4. Plan de PR. 5. Plugins de Corner Salud antes del 6-ene. 6. NoroesteSalud, una línea; Decoflor, wp-cron.php.
+1. Respuesta a la [25]: niveles, webs sin mantenimiento, regla en `z4-copia-drive`, firma para mirar SWA Spain y seguir con Corner Salud. 2. El 2-ene, que el Orinoco solo sube el volcado; el 4-ene, informe de Holaducha y vigías. 3. Nuria (1554). 4. Plan de PR. 5. Plugins de Corner Salud antes del 6-ene. 6. NoroesteSalud, una línea; Decoflor, wp-cron.php.
 
 Aviso del chat a85452be (31-dic): antes de escribir en un Doc, `~/.claude/skills/z4-google-docs/edicion-directa.md`; servidores, en `servidores.md`.
