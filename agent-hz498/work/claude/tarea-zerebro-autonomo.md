@@ -1,10 +1,10 @@
 # Tarea: Zerebro autónomo — gerente de pendientes y Zeguridad
 
-Chat: «Zerebro autónomo - gerente de pendientes y Zeguridad · a182c952», https://claude.ai/code/session_01RiKWLnA9sPDaZzJc9k1Led (`claude --resume a182c952-c491-5d98-bc2b-bc7f89757ac4`). Creado el 31-dic-2026, 18:07. Último «Qué necesito de ti»: **[2]**; última letra de bloque: **I**.
+Chat: «Zerebro autónomo - gerente de pendientes y Zeguridad · a182c952», https://claude.ai/code/session_01RiKWLnA9sPDaZzJc9k1Led (`claude --resume a182c952-c491-5d98-bc2b-bc7f89757ac4`). Creado el 31-dic-2026, 18:07. Último «Qué necesito de ti»: **[3]**; última letra de bloque: **J**.
 
 Formato: leer ~/.claude/output-styles/z4-formato.md al retomar o tras compactar.
 
-Protocolo de Drive y skill: **sin buscar aún en el Índice General ni en el Inventario de protocolos y skills** (es el Paso 1). En local no hay protocolo de «operación autónoma» ni de Zeguridad; solo `pendientes-zeguridad.md` (21-dic).
+Protocolo de Drive y skill: **no existe** (buscado el 1-ene-2027, 21:2x, por un subagente en el Índice General, el Inventario de protocolos y Agentes IA; propuesto crearlo, lista [3]). Lo que hay, con enlaces: `pendientes-zeguridad.md`, entrada del 1-ene. Documento donde se registra: [Agentes IA](https://docs.google.com/document/d/1ZICqQ_DnyNSl8lPTvXpEElSV5Y6vWB9pK7h9sBOA6z4/edit) (Índice → Chatbots con AI). **Sin escribir aún en Drive: la entrada de esta tarea, al cerrar el Paso 1.**
 
 ## Objetivo (Carlos, 31-dic-2026, ~18:05, literal)
 - Este chat: «que tú como Fable actúes en esta sesión como un gerente de Z4 que por cada pendiente vaya ejecutando un Opus 5.6 alto (o si tú lo decides puedes hacerlo con Fable alto para determinadas tareas y luego cambiar a Opus 5.6 alto). Solo quiero que me molestes para firmar llaves, o crear tokens para que puedas ejecutar las tareas. Todo despacio, pensando mucho antes de actuar, con sabiduría, filosofía Z4, revisando el trabajo doblemente por si se escapa algo, con vía libre reglas Z4. Con pies de plomo al principio, pero decidiendo tú, como si fueras yo.»
@@ -42,7 +42,7 @@ Protocolo de Drive y skill: **sin buscar aún en el Índice General ni en el Inv
 Paso 1 en marcha desde el 1-ene-2027, 21:18: dos subagentes Opus en segundo plano, solo lectura. (1) Inventario de pendientes en montones A-F (alto) → `~/work/agent-hz498/20270101-zerebro-autonomo/inventario.md`. (2) Búsqueda de protocolo en el Índice General, el Inventario de protocolos y Agentes IA (medio). Al terminar: revisar el inventario por muestreo (no darlo por bueno sin leer), poner el protocolo en la cabecera de este fichero y llevar a Carlos la propuesta de tareas y orden (él aprueba cada tarea y el orden) y la lista única de firmas y tokens.
 
 ## Lo que espera a Carlos
-Lista [2]: (1) Zeguridad temporal: a) revisor ya y usuario aparte como tarea de la lista (recomendada); b) solo revisor; c) solo script sin IA. Si no contesta: solo el revisor, nada instalado.
+Lista [3]: (1) Zeguridad temporal: a) revisor ya y usuario aparte como tarea de la lista (recomendada); b) solo revisor; c) solo script sin IA. Si no contesta: solo el revisor, nada instalado. (2) ¿OK? a crear el protocolo en Drive (Doc nuevo enlazado desde Agentes IA); si no contesta, los pasos van como entrada en Agentes IA.
 
 ## Documentación en Drive
 Nada todavía.
