@@ -17,7 +17,7 @@ Encargo, una línea por cosa:
   mensaje <foro> <post_id>        oculta solo ese mensaje
   no-tocar <foro> <post_id>       no cambia el nick dentro de ese texto (la palabra no se refiere a la persona)
 Solo si lo ha decidido Carlos (la clave puede ser de una baja ya hecha):
-  cargo <clave>                   le quita el cargo de moderador de sus subforos (sin esta línea, el programa se para)
+  cargo <clave>                   le quita cualquier cargo, menos fundador (sin esta línea, el programa se para)
   correo <clave>                  tapa su correo donde esté escrito
   enlaces <clave>                 cambia el nick también dentro de enlaces a otras webs (dejan de funcionar)
 Todo queda en /root/z4-bajas-foros/ (700, root).
@@ -314,7 +314,7 @@ class Tanda:
                 p.avatar = u[0][3] if u[0][4] == "1" else None
                 grupo = uno(self.foro, "SELECT COUNT(*) FROM phpbb_user_group g JOIN phpbb_groups x ON x.group_id=g.group_id "
                             f"WHERE g.user_id={p.uid} AND x.group_name IN ('ADMINISTRATORS','GLOBAL_MODERATORS')")
-                if grupo:
+                if grupo and "cargo" not in p.pide:
                     raise Fallo(f"{p.clave}: es administrador o moderador")
                 if uno(self.foro, "SELECT COUNT(*) FROM phpbb_config WHERE config_name='newest_user_id' "
                        f"AND config_value='{p.uid}'"):
