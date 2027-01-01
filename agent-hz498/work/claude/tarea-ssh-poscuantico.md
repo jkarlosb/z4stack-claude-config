@@ -1,6 +1,6 @@
 # Tarea: SSH poscuántico - Aviso de OpenSSH
 - Chat: «SSH poscuántico - Aviso de OpenSSH · a85452be», https://claude.ai/code/session_01RiKWLk8UN33eZs6wWqCyQd, `claude --resume a85452be-bb6e-5afb-bed8-c625bd975d64`
-- Actualizado: 31-dic, 18:13. Último «Qué necesito de ti»: [8]; última letra de bloque: AJ. Protocolos: alta de servidores (D) y Respuesta ante hackeo.
+- Actualizado: 1-ene-2027, 21:15. Último «Qué necesito de ti»: [9]; última letra de bloque: AN. Protocolos: alta de servidores (D) y Respuesta ante hackeo.
 
 ## Objetivo
 Saber si el aviso poscuántico de OpenSSH (scp -3 con pr-elcorreodelorinoco-hz442, 31-dic) importa a Z4 y si trabajamos bien con SSH.
@@ -32,15 +32,11 @@ Saber si el aviso poscuántico de OpenSSH (scp -3 con pr-elcorreodelorinoco-hz44
 ## Hecho con work/CLAUDE.md
 De 13.325 a unos 6.400 caracteres; `servidores.md` y `edicion-directa.md` en sus skills; global, sección N. Antes: `~/work/agent-hz498/20261231-claude-md-servidores/*.antes`. Prueba en 5 sesiones nuevas: abre la skill al pedir entrar en un servidor o un alias; no la abrió al preguntar un dato con ssh prohibido.
 
+## Respuestas de Carlos a la lista [8] (1-ene-2027, ~20:50)
+1 OK: hook `z4-hook-copias` hecho, probado y documentado en Agentes IA (sugerencia); falta instalarlo. 2 firmado: bucle parado, iosxtreme completa y limpia (21:10), documentado en Red de foros y blogs.
+
+## Espera a Carlos (lista [9])
+1 (AK) instalar `z4-hook-copias`. 2 (AL) formulario de contacto de iosxtreme.com. 3 (AM) token de Cloudflare para smarttvnoticias.com. 4 y 5 (AN) firmas de 60 min (iosxtreme, staging, resources, foros) y dos carpetas en «Backups webs», para subir las copias. 6 (AN) OK al hook que obligue a leer `servidores.md` en la primera orden de SSH de un chat.
+
 ## Siguiente paso
-Lo de la lista [7]. Las estáticas siguen en `tarea-migracion-iosxtreme-smarttvnoticias.md`.
-
-## Espera a Carlos (lista [8])
-1 (AC) control automático (hook) para no volver a decir que una web «no tiene copias» sin mirar Drive.
-
-2 (AJ) firma `root-iosxtreme` de 60 min para parar la generación en bucle y rehacer lo que falta.
-
-## Para la lista [9], en cuanto conteste (skill z4-error: ninguna otra pregunta hasta cerrar el error)
-- Token de Cloudflare para smarttvnoticias.com.
-- Firmas de 60 min: `root-iosxtreme` y `root-staging` (copia de iosxtreme) y, en la misma tanda, `root-resources` y `root-foros` (primera copia a mano); y crear en «Backups webs» las carpetas `resources-hz458` y `foros-hz470`.
-- Hook que, en la primera orden de SSH de un chat, obligue a leer `servidores.md`.
+Según conteste. Las estáticas, en `tarea-migracion-iosxtreme-smarttvnoticias.md`.
