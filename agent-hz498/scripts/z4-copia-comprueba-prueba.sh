@@ -31,6 +31,9 @@ D=$T/drive/web.com
 { echo 'CREATE TABLE `a` (x int);'; seq 1 60000; } | gzip > "$T/corto.sql.gz"
 tar czf - -C "$T" db.sql.gz | cifra 10000 cliente > "$D/db.dump-1.tgz"
 tar czf - -C "$T" corto.sql.gz | cifra 10000 cliente > "$D/db.dump-sinfinal.tgz"
+cifra 10000 cliente < "$T/db.sql.gz" > "$D/db.dump-2.sql.gz.enc"
+cifra 10000 cliente < "$T/corto.sql.gz" > "$D/db.dump-sinfinal.sql.gz.enc"
+head -c 60000 "$D/db.dump-2.sql.gz.enc" > "$D/db.dump-cortada.sql.gz.enc"
 echo x > "$T/httpdocs/wp-config.php"; head -c 300000 /dev/urandom > "$T/httpdocs/wp-content/foto.jpg"
 tar czf - -C "$T" httpdocs | cifra 10000 cliente > "$D/httpdocs-1.gz"
 tar czf - -C "$T" httpdocs | cifra 20000 z4 > "$D/z4stack-web-1.tgz"
@@ -43,6 +46,9 @@ caso() { # nombre, código esperado, texto esperado, fichero
 }
 echo 9000 > "$T/libres"; echo true > "$T/estado"
 for i in 1 2 3; do caso "base de datos, vez $i" 0 "tablas: 2; final del volcado: sí" db.dump-1.tgz; done
+caso "base de datos, formato nuevo" 0 "tablas: 2; final del volcado: sí" db.dump-2.sql.gz.enc
+caso "formato nuevo sin su final" 1 "final del volcado: NO" db.dump-sinfinal.sql.gz.enc
+caso "formato nuevo cortado" 1 "NO COMPROBADA" db.dump-cortada.sql.gz.enc
 caso "ficheros" 0 "entradas: 4; wp-config.php: sí" httpdocs-1.gz
 caso "configuración, con la otra clave" 0 "ENTERA" z4stack-web-1.tgz
 caso "volcado sin su final" 1 "final del volcado: NO" db.dump-sinfinal.tgz

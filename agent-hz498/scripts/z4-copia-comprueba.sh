@@ -24,6 +24,7 @@ remoto() {
   local ini vigia corte res rc
   libres() { df -Pm /var/lib/docker | awk 'NR==2{print $4}'; }
   case "${ruta##*/}" in
+    db.dump-*.sql.gz.enc) clave=Z4_BCK_ENCRYPT_CLIENT_PASSWORD iter=10000 modo=bd_directo ;;  # desde ene-2027, sin tar
     db.dump-*)     clave=Z4_BCK_ENCRYPT_CLIENT_PASSWORD iter=10000 modo=bd ;;
     httpdocs-*)    clave=Z4_BCK_ENCRYPT_CLIENT_PASSWORD iter=10000 modo=lista ;;
     z4stack-web-*|data-*|z4stack-db-*) clave=Z4_BCK_ENCRYPT_Z4_PASSWORD iter=20000 modo=lista ;;
@@ -53,8 +54,8 @@ remoto() {
       | docker exec -i -e "ITER=$iter" backups bash -c 'set -o pipefail
           export K="${'"$clave"':-}"; [ -n "$K" ] || { cat >/dev/null; exit 9; }
           nice -n19 openssl enc -d -aes-256-cbc -md sha512 -pbkdf2 -iter "$ITER" -pass env:K 2>/dev/null' \
-      | if [ "$modo" = bd ]; then
-          nice -n19 tar xzO 2>/dev/null | gzip -dc 2>/dev/null \
+      | if [ "$modo" != lista ]; then
+          if [ "$modo" = bd ]; then nice -n19 tar xzO 2>/dev/null; else cat; fi | nice -n19 gzip -dc 2>/dev/null \
             | awk '/^CREATE TABLE/{t++} /^-- Dump completed/{f=1} END{print "tablas: " t+0 "; final del volcado: " (f ? "sí" : "NO"); exit !(f && t)}'
         else
           nice -n19 tar tzf - 2>/dev/null \
