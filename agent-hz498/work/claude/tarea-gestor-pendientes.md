@@ -1,6 +1,6 @@
 # Tarea: gestor de tareas pendientes (lista y prioridades)
 
-Chat: «Gestor de tareas pendientes · 322057bf», https://claude.ai/code/session_01RiKWLnC1Ed5UCLhzgm7pni (`claude --resume 322057bf-4783-501e-9443-c3ebf2704706`). Creado el 22-dic-2026, 13:5x (hasta entonces este chat no tenía fichero de tarea). Último «Qué necesito de ti»: **[37]**; última letra de bloque: **V** (corridas todo el chat, 31-dic).
+Chat: «Gestor de tareas pendientes · 322057bf», https://claude.ai/code/session_01RiKWLnC1Ed5UCLhzgm7pni (`claude --resume 322057bf-4783-501e-9443-c3ebf2704706`). Creado el 22-dic-2026, 13:5x (hasta entonces este chat no tenía fichero de tarea). Último «Qué necesito de ti»: **[38]**; última letra de bloque: **W** (corridas todo el chat, 31-dic).
 
 Formato: leer ~/.claude/output-styles/z4-formato.md al retomar o tras compactar.
 
@@ -46,6 +46,7 @@ Llevar la lista de pendientes y su orden (`.claude/prioridades.md`), apuntar lo 
 ## A la espera (antes de decir cómo está, ejecutar la comprobación: otros chats lo cambian)
 - `backups` en `z4-logs` de z4studios-com-hz455 e iap-hz512, con el root de otra tarea: `ssh z4studios-com-hz455 'sudo -n z4-logs backups | tail -1'`.
 - Aviso del freno a los escáneres, 3-ene-2027, 10:05: `systemctl --user list-timers 'z4-aviso-freno*'`.
+- Instalación de `z4-hook-vigias` por Carlos (lista [38]; OK suyo del 1-ene-2027 a escribirlo): `cmp /usr/local/lib/z4-hook-vigias/z4-hook-vigias.py ~/claude-config/scripts/z4-hook-vigias.py`. Después, verlo saltar con `claude -p`, cerrar la línea de `errores.md` y poner «Instalado» en Agentes IA.
 
 ## Falta por ver
 - Nada. El « · id» en un chat nuevo de la app, visto por Carlos el 22-dic, 14:1x («Uso del grupo de urgencias · 59f4c3b8»): cerrado.
