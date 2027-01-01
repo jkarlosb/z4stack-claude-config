@@ -1,7 +1,7 @@
 # Tarea: avisos de Solid Security - vigía, parches de lo grave y regla de mantenimientos
 
 Chat: «Avisos Solid - Correos de software vulnerable y parches · 026a0a77», https://claude.ai/code/session_01RiKWLo3v6x4cg7QkfVS3j4, `claude --resume 026a0a77-26b1-5a9d-8b99-ac80333e6a2a`. Abierto el 30-dic-2026, 03:10.
-Formato: leer `~/.claude/output-styles/z4-formato.md` al retomar o tras compactar. Última lista: [26]; la siguiente es [27]. Última letra de bloque: CB; el siguiente bloque es CC y las letras ya no vuelven a A en este chat (regla del 30-dic-2026).
+Formato: leer `~/.claude/output-styles/z4-formato.md` al retomar o tras compactar. Última lista: [27]; la siguiente es [28]. Última letra de bloque: CB; el siguiente bloque es CC y las letras ya no vuelven a A en este chat (regla del 30-dic-2026).
 Detalle anterior: `pendientes-avisos-de-solid-security-telegram-parches-con.md`. Carpeta de trabajo: `~/work/agent-hz498/20261230-0335-cornersalud-parche/` (salidas `.raw`, certificados, borradores de Drive).
 
 ## Objetivo
@@ -63,6 +63,6 @@ Hecho: remitente de Holaducha, alta y copias del Orinoco, tres cuentas bloqueada
 - Nuria preguntada por Beagle y Calcao (tema 1655). Detalle: `pendientes-copias-por-niveles-menos-copias-en-webs-no-vip.md`.
 
 ## Siguiente paso
-1. Respuesta a la [26]: instalar `z4-hook-contratado`, topes del Orinoco y equipate77, firma `root-orinoco`. Con `root-resources`, quitar del horario lo que falla. Firma `web-sg-todas` para mirar SWA Spain. Detalle: pendientes de copias por niveles, 1-ene. 2. El 2-ene, que el Orinoco solo sube el volcado; el 4-ene, informe de Holaducha y vigías. 3. Nuria (1554). 4. Plan de PR. 5. Plugins de Corner Salud antes del 6-ene. 6. NoroesteSalud, una línea; Decoflor, wp-cron.php.
+1. Respuesta a la [27] (firmas hoy: orinoco, resources y sg-todas +18h; recrear `backups` conserva el guion nuevo): instalar `z4-hook-contratado`, topes del Orinoco y equipate77, firma `root-orinoco`. Con `root-resources`, quitar del horario lo que falla. Firma `web-sg-todas` para mirar SWA Spain. Detalle: pendientes de copias por niveles, 1-ene. 2. El 2-ene, que el Orinoco solo sube el volcado; el 4-ene, informe de Holaducha y vigías. 3. Nuria (1554). 4. Plan de PR. 5. Plugins de Corner Salud antes del 6-ene. 6. NoroesteSalud, una línea; Decoflor, wp-cron.php.
 
 Aviso del chat a85452be (31-dic): antes de escribir en un Doc, `~/.claude/skills/z4-google-docs/edicion-directa.md`; servidores, en `servidores.md`.
