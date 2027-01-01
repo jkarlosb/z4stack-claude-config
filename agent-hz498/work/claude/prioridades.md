@@ -187,7 +187,7 @@ Por qué juntos: el mismo patrón (skill ligada a un protocolo de Drive y acceso
 - **Zerebro autónomo: gerente de pendientes, y Zeguridad como condición** (Carlos, 31-dic-2026, 18:0x; puesto elegido por Claude: junto a Zeguridad; es la tarea de su chat).
   - Problema: Carlos es el embudo: cada paso espera su OK y se avanza despacio.
   - Objetivo: que Zerebro haga solo los pendientes que pueda (webs no VIP, mantenimiento, vulnerabilidades, documentación), molestándole solo para firmas y tokens, con Zeguridad vigilándolo desde un servidor propio y una copia que Zerebro no pueda tocar.
-  - Puntero: `.claude/tarea-zerebro-autonomo.md`.
+  - Puntero: pendientes-zerebro-autonomo.md → «Zerebro autónomo: gerente de pendientes, y Zeguridad como condición»; `.claude/tarea-zerebro-autonomo.md`.
 
 ## 10. Vigías y Zentralita
 Por qué juntos: los mismos scripts y una sola instalación con `z4-tg-instalar`.
