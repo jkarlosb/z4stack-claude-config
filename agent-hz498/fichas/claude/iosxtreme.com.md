@@ -5,14 +5,15 @@ ssh: z4-iosxtreme-com-hz472
 -->
 Cómo está la web HOY. El historial vive en Drive y aquí solo se enlaza. Lo que ya dice Z4 Servers (copias, mantenimientos, licencias) no se repite aquí: se enlaza, y solo se añade lo que hace falta para tocarlo. Cada dato lleva la fecha en que se comprobó. Sin contraseñas ni tokens.
 
-**Revisada:** 31-dic-2026, 15:13 (medido en el servidor). Primera versión, 15:01.
+**Revisada:** 1-ene-2027, 21:15 (medido en el servidor). Primera versión, 15:01.
 
 ## Ojo, lo primero
 - **Cuentas de autor comprometidas** (Jose, AngelVaro, Mario y Ruben) y un enlace de spam en la entrada 7046. Limpiada el 31-dic, 17:55: sin rol, sin enlace, y **panel y XML-RPC cerrados (403)**; para entrar al panel hay que reabrirlo (`/root/z4-copias/20261231-limpieza/DESHACER.txt`). Nada suyo entra en agent-hz498. [Historial](https://docs.google.com/document/d/1uo1ZHLdv-rKdJSwC4iSSr00uArIJipLSxftchEAuT1g/edit#heading=h.r08z3pwp6b76).
 
 ## Qué es
 - Web propia de Z4, WordPress 6.1.1 con PHP 7.4 y z4stack; 2.642 entradas, la última de sep-2019. No urgente. Importante para el SEO (Carlos, 31-dic). El 3-dic se decidió fusionarla con ipadforos conservando los dominios; «poco probable» desde el 31-dic.
-- En marcha: sacarla de ese servidor (estática en Cloudflare Pages, vía libre de Carlos del 31-dic) → `~/work/.claude/tarea-migracion-iosxtreme-smarttvnoticias.md`.
+- En marcha: sacarla de ese servidor (estática en Cloudflare Pages, vía libre de Carlos del 31-dic). **Copia estática lista (1-ene-2027), sin publicar**, en `/srv/z4-estatica/limpia-iosxtreme.com`; la web no usa nada de ahí ([historial](https://docs.google.com/document/d/1uo1ZHLdv-rKdJSwC4iSSr00uArIJipLSxftchEAuT1g/edit#heading=h.t03nammhdb02)) → `~/work/.claude/tarea-migracion-iosxtreme-smarttvnoticias.md`.
+- Formulario en /contacto: escribe a info@iosxtreme.com; el servidor de correo del dominio (51.255.95.127) no responde en el puerto 25 (1-ene-2027), así que casi seguro que no llega.
 
 ## Documentos
 - [Red de foros y blogs de tecnología](https://docs.google.com/document/d/1uo1ZHLdv-rKdJSwC4iSSr00uArIJipLSxftchEAuT1g/edit).
