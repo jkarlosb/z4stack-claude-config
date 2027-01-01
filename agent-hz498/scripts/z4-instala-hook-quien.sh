@@ -1,7 +1,7 @@
 #!/bin/bash
 # z4-instala-hook-quien.sh — instala en agent-hz498 el hook Stop z4-hook-quien (OK de Carlos, 31-dic-2026).
 # Si algún punto de «[n] Qué necesito de ti» no empieza por «Tú:», «¿OK?», «Decide:» o «Dime:», devuelve la
-# respuesta a Claude una vez. Regla en ~agent/.claude/output-styles/z4-formato.md, «Cierre».
+# respuesta a Claude una vez. Desde el 1-ene-2027, también si un punto nombra un documento sin su enlace. Regla en ~agent/.claude/output-styles/z4-formato.md, «Cierre».
 # Va en la política gestionada porque /etc/claude-code/managed-settings.json tiene allowManagedHooksOnly.
 # Uso, como root (regla «congelar antes de revisar», CLAUDE.md global, H): nunca desde ~agent, que puede cambiar Claude.
 #   1) Copia de los dos ficheros a una ruta de root:
@@ -32,10 +32,12 @@ principal() {
   local mala='{"last_assistant_message":"**[9] Qué necesito de ti**\n1. **(A)** Instalar el aviso."}'
   local buena='{"last_assistant_message":"**[9] Qué necesito de ti**\n1. **(A) Tú:** instala el aviso.\n2. **(B)** **¿OK?** a que lo cambie yo."}'
   local segunda='{"stop_hook_active":true,"last_assistant_message":"**[9] Qué necesito de ti**\n1. Instalar el aviso."}'
-  local m b s o
+  local enlace='{"last_assistant_message":"**[9] Qué necesito de ti**\n1. **(A) Tú:** actualiza el índice del documento."}'
+  local m b s o e
   m=$(prueba agent "$mala"); b=$(prueba agent "$buena"); s=$(prueba agent "$segunda"); o=$(prueba telegram_agent "$mala")
-  echo "Prueba: sin decir quién -> $m (debe ser 1); bien -> $b (debe ser 0); segunda vez -> $s (debe ser 0); en Zentralita -> $o (debe ser 0)"
-  [ "$m$b$s$o" = 1000 ] || { echo "La prueba no ha salido bien: NO se activa. Pásale esta salida a Claude." >&2; exit 1; }
+  e=$(prueba agent "$enlace")
+  echo "Prueba: sin decir quién -> $m (debe ser 1); bien -> $b (debe ser 0); segunda vez -> $s (debe ser 0); en Zentralita -> $o (debe ser 0); documento sin enlace -> $e (debe ser 1)"
+  [ "$m$b$s$o$e" = 10001 ] || { echo "La prueba no ha salido bien: NO se activa. Pásale esta salida a Claude." >&2; exit 1; }
 
   TMP=$(mktemp)
   trap 'rm -f "$TMP"' EXIT
