@@ -1,6 +1,6 @@
 # Tarea: Zerebro autónomo — gerente de pendientes y Zeguridad
 
-Chat: «Zerebro autónomo - gerente de pendientes y Zeguridad · a182c952», https://claude.ai/code/session_01RiKWLnA9sPDaZzJc9k1Led (`claude --resume a182c952-c491-5d98-bc2b-bc7f89757ac4`). Creado el 31-dic-2026, 18:07. Último «Qué necesito de ti»: **[1]**; última letra de bloque: **F**.
+Chat: «Zerebro autónomo - gerente de pendientes y Zeguridad · a182c952», https://claude.ai/code/session_01RiKWLnA9sPDaZzJc9k1Led (`claude --resume a182c952-c491-5d98-bc2b-bc7f89757ac4`). Creado el 31-dic-2026, 18:07. Último «Qué necesito de ti»: **[2]**; última letra de bloque: **I**.
 
 Formato: leer ~/.claude/output-styles/z4-formato.md al retomar o tras compactar.
 
@@ -20,6 +20,10 @@ Protocolo de Drive y skill: **sin buscar aún en el Índice General ni en el Inv
 ## Aprobado por Carlos
 - 31-dic, ~18:05: subagentes en la última versión de Opus con esfuerzo alto por cada pendiente, y Fable alto si lo decido yo (cita arriba). La herramienta solo admite «opus», no una versión: «Opus 5.6» sin comprobar.
 
+- **1-ene-2027, ~21:15, respuestas a [1], literal: «1. a / 2. OK / 3. OK».** (1) Los seis límites se quedan (estructural, irreversible, correos, hz492 con él, instrucciones, VIP fuera) y van en una lista diaria. (2) Vía libre reglas Z4: pendientes no VIP, no estructurales y no «Nunca», en agent-hz498 y servidores no VIP con acceso, más preparar Zeguridad. (3) Paso 1 (protocolo e inventario, solo lectura).
+- **Mismo mensaje, reglas nuevas de este chat, literal:** «Antes de realizar cada tarea me tienes que preguntar y tb el orden»; «Una vez acabada o si hay dudas estructurales o urgentes/importantes, me escribes y me lo cuentas muy muy claro». Cómo lo leo (dicho en el bloque G): él aprueba qué tarea y en qué orden; dentro de una tarea aprobada trabajo sin preguntar hasta acabar, salvo los seis límites.
+- **Mismo mensaje, idea por valorar:** «hasta que exista Zeguridad como agente en un servidor independiente, sería bueno que simularas a un Zecretario, aunque seas tú, con otra sesión… O si quieres crear un Zeguridad como hicimos con Zentralita, de forma temporal». Leído «Zecretario» como «Zeguridad» (dicho en el bloque H).
+
 ## Hecho
 - 31-dic, 18:07: leídos `estado.md`, `prioridades.md`, `pendientes-zeguridad.md`, `pendientes-copia-de-agent-hz498.md` y `tarea-gestor-pendientes.md`. Fichero de tarea, línea en el estado, añadido en `pendientes-zeguridad.md` y punto en `prioridades.md`.
 
@@ -35,10 +39,10 @@ Protocolo de Drive y skill: **sin buscar aún en el Índice General ni en el Inv
 - agent-hz511 ya tiene dueño (Zecretario, Carlos, 31-dic, 15:13): Zeguridad necesita un servidor nuevo.
 
 ## Siguiente paso exacto
-Esperar la respuesta de Carlos a [1]. Con su sí: Paso 1, buscar protocolo en el Índice General e inventario de pendientes en cuatro montones (lo hago solo / necesita firma o token / estructural, VIP o Nunca / espera a un tercero), y pedirle todas las firmas y tokens de una vez.
+Paso 1 en marcha desde el 1-ene-2027, 21:18: dos subagentes Opus en segundo plano, solo lectura. (1) Inventario de pendientes en montones A-F (alto) → `~/work/agent-hz498/20270101-zerebro-autonomo/inventario.md`. (2) Búsqueda de protocolo en el Índice General, el Inventario de protocolos y Agentes IA (medio). Al terminar: revisar el inventario por muestreo (no darlo por bueno sin leer), poner el protocolo en la cabecera de este fichero y llevar a Carlos la propuesta de tareas y orden (él aprueba cada tarea y el orden) y la lista única de firmas y tokens.
 
 ## Lo que espera a Carlos
-Lista [1]: (1) qué límites siguen en pie; (2) objetivo y alcance de la vía libre; (3) OK al plan de arranque.
+Lista [2]: (1) Zeguridad temporal: a) revisor ya y usuario aparte como tarea de la lista (recomendada); b) solo revisor; c) solo script sin IA. Si no contesta: solo el revisor, nada instalado.
 
 ## Documentación en Drive
 Nada todavía.
