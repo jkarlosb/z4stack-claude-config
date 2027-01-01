@@ -54,5 +54,5 @@ n1: sí, quitarle el cargo y darle de baja; **al protocolo: cualquier cargo se q
 - Protocolo al día (cualquier cargo se quita; correos y enlaces se quedan; Google, nada). Red de foros: entrada del 1-ene con Resumen y «Resuelto» en la del 31-dic (sugerencias). Aviso de Telegram del 12-ene a las 09:42 (`mover-documentos-20270112`).
 - `names.txt` de foroipod: lista genérica de 241.393 nombres; no es nada suyo.
 
-## Siguiente paso exacto
-Espera a Carlos (lista [8]): 1) quitar el nick antiguo de n1 (línea 4) de `ipadforos.com/httpdocs/modules/liveblog-users`, que se descarga desde fuera, y lanzar `cifra` para la 3.ª tanda. Órdenes en el chat, bloque AD. 4 usuarios tienen su perfil antiguo como «última página vista» (`user_lastpage`, 2012-2013; no se ve desde fuera): se deja. Al contestar: «Resuelto» en la entrada del 1-ene de Red de foros, y cerrar la tarea y el pendiente 26. Última letra de bloque: AE; última lista: [8].
+## CERRADA el 1-ene-2027, 21:4x
+Carlos quitó la línea de `liveblog-users` a las 21:37 (comprobado desde dentro del servidor: 48 bytes, sin el nick) y dice que lanzó `cifra` (no comprobado: mi firma root había caducado). 4 usuarios conservan el perfil antiguo de n1 como «última página vista» (`user_lastpage`, 2012-2013; no se ve desde fuera): se deja. Red de foros: «Resuelto» en la entrada del 1-ene. Última letra de bloque: AF; última lista: [8].
