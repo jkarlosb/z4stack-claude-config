@@ -1,6 +1,6 @@
 # Tarea: Zerebro autónomo — gerente de pendientes y Zeguridad
 
-Chat: «Zerebro autónomo - gerente de pendientes y Zeguridad · a182c952», https://claude.ai/code/session_01RiKWLnA9sPDaZzJc9k1Led (`claude --resume a182c952-c491-5d98-bc2b-bc7f89757ac4`). Creado el 31-dic-2026, 18:07; actualizado el 1-ene-2027, 22:55. Último «Qué necesito de ti»: **[5]**; última letra de bloque: **T**.
+Chat: «Zerebro autónomo - gerente de pendientes y Zeguridad · a182c952», https://claude.ai/code/session_01RiKWLnA9sPDaZzJc9k1Led (`claude --resume a182c952-c491-5d98-bc2b-bc7f89757ac4`). Creado el 31-dic-2026, 18:07; actualizado el 1-ene-2027, 22:58. Último «Qué necesito de ti»: **[5]**; última letra de bloque: **T**.
 
 Formato: leer ~/.claude/output-styles/z4-formato.md al retomar o tras compactar.
 
@@ -29,10 +29,10 @@ Protocolo de Drive: [Protocolo - Zerebro autónomo: gerente de pendientes y revi
 Un Opus alto la ejecuta (las largas o en servidores, en su chat con su fichero de tarea; las cortas, subagente de este chat, con `model` y esfuerzo escritos); otro Opus, sin mi conclusión, la revisa; se documenta en Drive; escribo a Carlos con lo hecho y lo decidido. De una en una. No pisar chats vivos (montón E). Antes de entrar en un servidor, skill `z4-accesos-servidor`.
 
 ## Siguiente paso exacto
-Contestar al mensaje de Carlos del 1-ene, ~22:35 (ver «Aprobado»): crítica razonada a su escalera, preguntas iniciales, ficha de contexto de cada tarea de la tanda 1 y de las de firma (`~/work/agent-hz498/20270101-zerebro-autonomo/tanda1-fichas.md`), y la documentación de Drive aprobada (protocolo, H1 en Agentes IA, enlace en el Índice General, doble enlace). Ninguna tarea se empieza hasta que diga cuáles sí. Al dar el estado de cualquier punto, leer antes su bloque entero.
+Esperar las respuestas de Carlos a la lista [5] (contestado su mensaje de las 22:35 el 1-ene, 22:58). Con su sí a cada tarea: ejecutor Opus alto con herramientas acotadas, revisor aparte, documentar y contarle. Ninguna tarea se empieza antes. Fichas: `~/work/agent-hz498/20270101-zerebro-autonomo/tanda1-fichas.md`. Al dar el estado de cualquier punto, leer antes su bloque entero.
 
 ## Lo que espera a Carlos
-Decir qué tareas de la tanda 1 sí y cuáles no (tras leer las fichas) y, entonces, la sentada de firmas. OK con diff a dos cambios de instrucciones: patrón de documentación en la skill `z4-google-docs` y regla «consigliere crítico» en el global. Tarea suya, no volver a pedírsela: la lista [48] del chat «SiteGround Cloud 1 y 2 · b7894b34» («Mañana o esta noche lo intento hacer»; TTL de muriblat antes del 3-ene, 10:00).
+Lista [5] (1-ene, 22:58; bloques O-T): (1, O) OK a los criterios de paso de la escalera; (2, O) sesión semanal de decisiones estructurales; (3-8, P) qué manda al ordenar, horario de cambios en no VIP, interrupciones, plan y 80 %, webs donde no actúo, Aida y Nuria; (9, Q) qué tareas de la tanda 1 sí y su orden (77 tiene tope el 5-ene, 10:23); (10, Q) quitar él la contraseña de la celda D254; (11, R) firmas: la 13 sola o esperar a la sentada única; (12, S) insertar el índice en el protocolo; (13, S) OK al patrón en la wiki y la skill `z4-google-docs`; (14, T) OK a la regla «consigliere crítico» en el global. Tarea suya, no volver a pedírsela: la lista [48] del chat «SiteGround Cloud 1 y 2 · b7894b34» (TTL de muriblat antes del 3-ene, 10:00). Mío, sin depender de él: fila del protocolo en la hoja «Inventario de protocolos y skills».
 
 ## Documentación en Drive
 Protocolo, H1 en Agentes IA, viñeta en el Índice General y registro ([entrada del 1-ene](https://docs.google.com/document/d/1ZICqQ_DnyNSl8lPTvXpEElSV5Y6vWB9pK7h9sBOA6z4/edit?tab=t.0#heading=h.oxao3j9zqmx9)), enlazados entre sí (1-ene, 22:51; comprobado). Lo de Agentes IA y el Índice, como sugerencia. Al cerrar cada tarea: entrada nueva en el Historial general que enlace al H1, y el paso que falte, al protocolo. Textos en `~/work/agent-hz498/20270101-zerebro-autonomo/`.
