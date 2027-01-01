@@ -1,6 +1,6 @@
 # Tarea: Copias en Drive - que ninguna web pueda leer ni borrar las de otras
 - Chat: «Copias en Drive - Que ninguna web pueda leer ni borrar las de otras · 02db01a3», https://claude.ai/code/session_01RiKWLmGnTBnY6FRUSa5qRQ, id local `02db01a3-ad93-5f92-8ea9-307fcdd4a6c7` (`claude --resume 02db01a3-ad93-5f92-8ea9-307fcdd4a6c7`).
-- Actualizado: 31-dic-2026, 18:11. Última lista: [6]. Última letra de bloque: O.
+- Actualizado: 1-ene-2027, 21:11. Última lista: [7]. Última letra de bloque: R.
 - Protocolo: no existe. Documento: [Backups](https://docs.google.com/document/d/1pxCY5h-yhZM8Sbgv2SA2cNXP7QdQSPup20KHnD6vC-g/edit#heading=h.9u7dxcq0bjyk), «Diseño para más adelante: unidad de entrada». Skill: `z4-copia-drive` (solo subidas a mano).
 - Pendientes: `pendientes-copias-de-las-webs-a-drive.md`; ligada a `pendientes-limpieza-y-rotacion-de-copias-en-drive-unidad.md`.
 
@@ -38,16 +38,17 @@ Paso 1 IAM (quitar roles del proyecto). Paso 2 Drive (bajar a Colaborador, quita
 - **Documentado en Drive (sugerencia, 18:0x):** [Backups → «Llaves de las copias: una llave por web que solo sube»](https://docs.google.com/document/d/1pxCY5h-yhZM8Sbgv2SA2cNXP7QdQSPup20KHnD6vC-g/edit#heading=h.6amtna9kdhgf), con plan, lo hecho, cómo deshacer e inventario. Texto en `~/work/agent-hz498/20261231-llaves-copias/entrada-backups-20261231.md`. **Sin hacer:** línea con enlace en Documentación interna - Proyecto Z4 → Google Workspace → Historial (documento de 53 MB, `1A-Np1akjACPA6vIFTJoDBzDkJKTp4F9HvIZf0EvIqy8`; se escribe con la cuenta de servicio): hacerla al cerrar el Paso 2, con los dos pasos. Recordar a Carlos actualizar el índice de Backups.
 - **Paso 2: validado por Carlos (31-dic, 18:06: «1. Hecho»).** Partes:
   - (a) HECHA y comprobada (18:06): `mantenimientos@` es Colaborador (`writer`) en «Backups webs». Sin probar con una subida a mano.
-  - (b) PARADA por un hallazgo (31-dic, 18:11; leído con `agent`, sin root): `do-backup.sh` (huella `032e9389…`, igual en staging-hz499, z4studios-com-hz455 y pr-elcorreodelorinoco-hz442; en iap-hz512 `agent` no lo lee) **sí borra en Drive**. Con subida a Drive, el destino es el montaje (`BACKUPS_PATH_DESTINY="/remote/backups/mount/$Z4_DOMAIN"`, l. 35): escribe allí el volcado **sin cifrar** (`gzip > $DUMP_PATH_GZ`, l. 146), después el cifrado, y borra el primero (`rm $DUMP_PATH_GZ`, l. 156). En la papelera de Drive hay un `db.dump-…​.gz` por tanda en prnoticias.com (790 MB; el más antiguo, del 1-dic 20:30: 30 días), IAP (200 MB), z4studios.com (42 MB) y Dolibarr (1,8 MB); 6 tandas al día (también 00:30 y 04:30). Smart TV, sin mirar. Estimado: 150-180 GB en la papelera.
-    - Consecuencias: (1) **no bajar `backups-automaticos@` a Colaborador todavía**: el `rm` fallaría y el volcado sin cifrar se quedaría a la vista en la carpeta (sin probar; tabla de roles de Google). (2) Los volcados sin cifrar de 4 VIP están 30 días al alcance de todo miembro de la unidad y de todo servidor con la llave de 2022 (listar, comprobado como lectora; descargar, sin probar y no se prueba). (3) Con llave de solo subir (camino a) el guion tampoco valdría tal cual.
-    - Documentado (sugerencia): [Backups → añadido del 31-dic](https://docs.google.com/document/d/1pxCY5h-yhZM8Sbgv2SA2cNXP7QdQSPup20KHnD6vC-g/edit#heading=h.h8gek5bqxk6g).
-    - Propuesta a Carlos ([6], pregunta 1): arreglar el guion para que el volcado sin cifrar se quede en el disco del servidor y a Drive solo suba el cifrado; probarlo fuera de producción (agent-hz498, skill `z4-probar-scripts`), enseñarle el diff y luego web a web (PR con él delante). Después, Colaborador. Papelera actual ([6], pregunta 2): recomendado no tocarla; se vacía sola a los 30 días del arreglo.
+  - (b) **Guion nuevo preparado y probado, sin instalar (1-ene-2027, 21:11).** Hallazgo del 31-dic: `do-backup.sh` (huella `032e9389…` en staging-hz499, z4studios-com-hz455 y pr-elcorreodelorinoco-hz442; iap-hz512 sin leer) deja el volcado sin cifrar 30 días en la papelera de Drive (PR, IAP, z4studios.com, Dolibarr) y escribe `tmp.sql` sin comprimir en el disco del servidor.
+    - **Regla de Carlos (1-ene): una copia nunca ocupa disco del servidor, solo de Drive.** Escrita en la skill `z4-copia-drive` y en [Backups](https://docs.google.com/document/d/1pxCY5h-yhZM8Sbgv2SA2cNXP7QdQSPup20KHnD6vC-g/edit#heading=h.uq0t7wzgq8o) (sugerencia). Papelera: a) dejarla (Carlos, 1-ene).
+    - Ficheros en `~/work/agent-hz498/20261231-llaves-copias/guion/`: `do-backup.antes.sh`, `do-backup.sh` (nuevo), `prueba-do-backup.sh` (nuevo 13/13; viejo falla 6). Nombre nuevo de la copia: `db.dump-FECHA.sql.gz.enc`; `z4-copia-comprueba.sh` ya lee los dos.
+    - Al instalar en cada web: antes, todas las tablas en InnoDB (`--single-transaction`) y copia del guion viejo; después, una copia real a Drive, `z4-copia-comprueba.sh` y mirar disco y tiempo. Piloto propuesto: El Correo del Orinoco. Al cerrar, entrada en el historial de z4stack y nota en su «Cómo restaurar backup».
+    - **No bajar `backups-automaticos@` a Colaborador** hasta que las webs lleven el guion nuevo.
   - (c) `backupsz4studios@` (12 webs, Corner Salud entre ellas): antes, copia de prueba a mano en swaspain.com.
   - (d) cerrar los ficheros de las llaves (firmas de root: Orinoco, staging, iap-hz512).
   - Al cerrar el Paso 2: documentarlo en Backups (añadido a la entrada del 31-dic si es el mismo día; si no, entrada nueva) y la línea en Documentación interna → Google Workspace.
 
-## Espera a Carlos ([6])
-1 (bloque O): ¿OK a preparar y probar el arreglo del guion fuera de producción y enseñarle el diff? 2 (bloque O): papelera con volcados sin cifrar: a) dejarla (recomendado), b) la vacía él. 3: volver a Opus (`/model claude-opus-5-6`).
+## Espera a Carlos ([7])
+1 (P): OK al control del enlace (borrador `z4-hook-quien.propuesta.py`) y a su frase en z4-formato.md. 2 (Q): firma `root-orinoco` para instalar y probar el guion en El Correo del Orinoco. 3 (R): cambio de la frase del global, O («En el servidor, como mucho una o varias copias de BD que ocupen poco»). 4 (Q): aceptar sugerencias de Backups.
 - Aviso del chat a85452be (31-dic): servidores, en `~/.claude/skills/z4-accesos-servidor/servidores.md`; edición directa, en `~/.claude/skills/z4-google-docs/edicion-directa.md`.
 
 ## Aparcado
