@@ -188,6 +188,7 @@ Por qué juntos: el mismo patrón (skill ligada a un protocolo de Drive y acceso
   - Problema: Carlos es el embudo: cada paso espera su OK y se avanza despacio.
   - Objetivo: que Zerebro haga solo los pendientes que pueda (webs no VIP, mantenimiento, vulnerabilidades, documentación), molestándole solo para firmas y tokens, con Zeguridad vigilándolo desde un servidor propio y una copia que Zerebro no pueda tocar.
   - Puntero: pendientes-zerebro-autonomo.md → «Zerebro autónomo: gerente de pendientes, y Zeguridad como condición»; `.claude/tarea-zerebro-autonomo.md`.
+  - Subtarea nueva (Carlos, 1-ene-2027, «3. a»): Zeguridad temporal como usuario aparte en agent-hz498, empezando por un script de root que copie los chats donde `agent` no pueda tocarlos. Puntero: pendientes-zeguridad.md, línea del 1-ene-2027, 22:51. [Protocolo en Drive](https://docs.google.com/document/d/1K7CBZT_-ire50CqTMLM7tvEtByaSpBAkN3sPNnhQDG0/edit).
 
 ## 10. Vigías y Zentralita
 Por qué juntos: los mismos scripts y una sola instalación con `z4-tg-instalar`.
