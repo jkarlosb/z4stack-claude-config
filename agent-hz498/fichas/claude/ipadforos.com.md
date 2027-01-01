@@ -9,7 +9,7 @@ Cómo está la web HOY. El historial vive en Drive y aquí solo se enlaza. Lo qu
 
 ## Qué es
 - Foro propio de Z4, fundado por Carlos el 28-ene-2010. phpBB 3.0.12 con cambios propios («COOKCODE»), 421k mensajes (3-dic). Prioridad 300 en Z4 Servers, sin mantenimiento. Los foros no son prioridad (Carlos, 29-dic).
-- El 31-dic se dieron de baja 10 cuentas que lo pidieron (en foroipod.com, otras 2). Protocolo: [Dar de baja a un usuario de un foro](https://docs.google.com/document/d/18UcDcflPppckK3L-5r90rzs3UEt-udr9o9lhGxhscKE/edit).
+- El 31-dic y el 1-ene se dieron de baja 11 cuentas que lo pidieron (en foroipod.com, otras 2). Protocolo: [Dar de baja a un usuario de un foro](https://docs.google.com/document/d/18UcDcflPppckK3L-5r90rzs3UEt-udr9o9lhGxhscKE/edit).
 - Registro cerrado y spam ocultado el 3-dic. Migrarlo a WordPress + wpForo es poco probable: no es rentable (Carlos, 31-dic).
 
 ## Documentos

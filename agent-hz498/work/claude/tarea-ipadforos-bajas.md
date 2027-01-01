@@ -46,5 +46,13 @@ OK a la lista u1 a u9 (escribir y probar el programa; instalarlo y ejecutarlo pi
 - Skill `z4-baja-usuario-foro` instalada y en la lista de skills. Drive: protocolo y Red de foros (sugerencia) al día.
 - n3: «da igual, no hagas más». Skill: OK, siempre con enlace al protocolo. Índice: hecho por Carlos.
 
+## Contestado a la lista [7] (1-ene-2027, 20:5x)
+n1: sí, quitarle el cargo y darle de baja; **al protocolo: cualquier cargo se quita**. Correo de u1: **no se toca** («eso es su problema; si quiere, que lo pida»). Enlaces de u3: **se quedan**. «Estamos haciendo sobreingeniería, solo lo mínimo.» Carlos hizo `cifra` el 1-ene a las 20:48 con 2 tandas (`cifrada-20270101-204849.tar.gz.gpg`). Mover los documentos: recordárselo por Telegram el 12-ene. Firma `root-foros` del 1-ene, +40m.
+
+## Hecho el 1-ene-2027
+- 20:54-20:59: baja de n1 con `cargo` y su hilo t226604 (`trabajo-20270101-205432`; copia entera `completa-ipadforos-20270101-205359`). `comprueba` a las 21:14, con las 13: limpio salvo lo ya decidido y lo de abajo.
+- Protocolo al día (cualquier cargo se quita; correos y enlaces se quedan; Google, nada). Red de foros: entrada del 1-ene con Resumen y «Resuelto» en la del 31-dic (sugerencias). Aviso de Telegram del 12-ene a las 09:42 (`mover-documentos-20270112`).
+- `names.txt` de foroipod: lista genérica de 241.393 nombres; no es nada suyo.
+
 ## Siguiente paso exacto
-Última letra de bloque: AC; última lista: [6]. Respuestas de Carlos (lista [6]) sobre n1, el correo de u1 y los enlaces de u3; una firma root para instalar el cambio. Después: `cifra` (la lanza Carlos, antes del 7-ene-2027), retirada en Google (paso 7 del protocolo). Drive: protocolo, Red de foros, Z4 Servers, inventario.
+Espera a Carlos (lista [8]): 1) quitar el nick antiguo de n1 (línea 4) de `ipadforos.com/httpdocs/modules/liveblog-users`, que se descarga desde fuera, y lanzar `cifra` para la 3.ª tanda. Órdenes en el chat, bloque AD. 4 usuarios tienen su perfil antiguo como «última página vista» (`user_lastpage`, 2012-2013; no se ve desde fuera): se deja. Al contestar: «Resuelto» en la entrada del 1-ene de Red de foros, y cerrar la tarea y el pendiente 26. Última letra de bloque: AE; última lista: [8].
