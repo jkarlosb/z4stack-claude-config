@@ -5,6 +5,9 @@
 #
 #   bash -s -- simula              solo lectura (vale con agent): qué quedaría, sin claves
 #   sudo bash -s -- aplica         copia, cambia el fichero, reconstruye la imagen y recrea el contenedor
+#   … simula|aplica solo-quita     solo quita las webs que no son de Z4 (84 -> 51) y deja las demás a diario.
+#      Es lo que está puesto desde el 1-ene-2027: el mantenimiento se vende con «copias diarias en la nube»
+#      (Servicios paquetizados). No aplicar los niveles sin que Carlos decida sobre eso.
 #   sudo bash -s -- deshacer       vuelve a la última copia hecha por este script y a su imagen
 #
 # Perfiles de Akeeba (comprobado en 8 webs el 31-dic-2026): 1 completa, 2 cambios, 3 base de datos.
@@ -15,10 +18,11 @@ F=$DIR/cron/cron.config
 CONT=cron-akeeba_2
 ESPERA_ANTES=${ESPERA_ANTES:-84}
 ESPERA_DESPUES=${ESPERA_DESPUES:-45}
+SOLO=0
 
 # Transforma stdin -> stdout. Una línea activa: 5 campos de hora, root, bash, …, URL, perfil, clave, >> log
 transforma() {
-  awk '
+  awk -v solo="$SOLO" '
     BEGIN {
       split("next.z4studios.com latamadrid.com tuviajeacostarica.com elpatiodemarisol.com casaherrera.es lslolos.com noblesyasociados.es simocaravaning.es mariamorenozapatos.es desguacescaceres.eu enlloyaviation.com", q, " ")
       for (i in q) quita[q[i]] = 1
@@ -38,6 +42,7 @@ transforma() {
       }
       if (web=="" || perfil=="") { print "ERROR: línea " NR " sin web o sin perfil" > "/dev/stderr"; mal=1; exit }
       if (web in quita) next
+      if (solo==1) { print; next }
       m=$1; h=$2; d=$3; mes=$4; s=$5
       if (web in dos && perfil=="2") s=dos[web]
       if (web in tres) { if (perfil=="2") next; if (perfil=="3") s=tres[web] }
@@ -77,6 +82,7 @@ compose() { if docker compose version >/dev/null 2>&1; then docker compose "$@";
 
 principal() {
   local orden=${1:-} T marca img
+  case "${2:-}" in "") ;; solo-quita) SOLO=1; ESPERA_DESPUES=51 ;; *) echo "ERROR: opción no válida: $2" >&2; return 2 ;; esac
   umask 077
   T=$(mktemp -d); TMPZ4=$T; trap 'rm -rf "${TMPZ4:-}"' EXIT
   case "$orden" in
@@ -92,8 +98,10 @@ principal() {
       comprueba "$F" "$T/nuevo"
       marca=$(date +%Y%m%d-%H%M%S)
       cp -p --no-clobber "$F" "$F.z4-$marca"; cmp "$F" "$F.z4-$marca"
-      img=$(docker inspect -f '{{.Image}}' "$CONT")
-      docker tag "$img" "z4-akeeba-cron-antes:$marca"
+      # Lo que corre no es la imagen: el 1-dic-2026 se cambiaron ficheros dentro del contenedor. Se guarda el contenedor.
+      cmp <(docker exec "$CONT" cat /etc/cron.d/docker | grep -vE '^[[:space:]]*(#|$)') <(grep -vE '^[[:space:]]*(#|$)' "$F") || { echo "ERROR: el contenedor no corre el mismo horario que el fichero: mirar antes de seguir" >&2; return 1; }
+      cmp <(docker exec "$CONT" cat /backup.sh) "$DIR/cron/backup.sh" || { echo "ERROR: backup.sh distinto en el contenedor" >&2; return 1; }
+      docker commit "$CONT" "z4-akeeba-cron-antes:$marca" >/dev/null
       cat "$T/nuevo" > "$F"            # conserva dueño y permisos
       cd "$DIR"
       if ! compose build cron-akeeba > "$T/build.log" 2>&1; then
@@ -112,7 +120,7 @@ principal() {
       cd "$DIR"; img=$(docker inspect -f '{{.Config.Image}}' "$CONT")
       docker tag "z4-akeeba-cron-antes:$marca" "$img"
       compose up -d --no-build --force-recreate cron-akeeba
-      docker exec "$CONT" cat /etc/cron.d/docker | cmp - "$F" && echo "DESHECHO: vuelve a la copia $marca" ;;
+      cmp <(docker exec "$CONT" cat /etc/cron.d/docker | grep -vE '^[[:space:]]*(#|$)') <(grep -vE '^[[:space:]]*(#|$)' "$F") && echo "DESHECHO: vuelve a la copia $marca" ;;
     *) echo "uso: simula | aplica | deshacer" >&2; return 2 ;;
   esac
 }
