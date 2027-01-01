@@ -1,6 +1,6 @@
 ---
 name: z4-copia-drive
-description: Subir a Google Drive una copia de una web de Z4 (antes de un cambio, de una migración o de una baja), comprobar que una copia de Drive está entera o decidir en qué carpeta va - unidad «Backups webs», permisos, firma, script z4-copia-drive.sh y comprobación de md5. Úsala antes de subir una copia a Drive, antes de leer o comprobar una que ya está allí y antes de preguntar a Carlos dónde se guarda.
+description: Subir a Google Drive una copia de una web de Z4 (antes de un cambio, de una migración o de una baja), comprobar que una copia de Drive está entera o decidir en qué carpeta va - unidad «Backups webs», permisos, firma, script z4-copia-drive.sh y comprobación de md5. Úsala antes de subir una copia a Drive, antes de proponer o cambiar cada cuánto copia una web o cuántas copias se guardan, antes de leer o comprobar una que ya está allí y antes de preguntar a Carlos dónde se guarda.
 ---
 
 # Subir una copia a Drive
@@ -10,6 +10,13 @@ description: Subir a Google Drive una copia de una web de Z4 (antes de un cambio
 
 **Una copia nunca ocupa disco del servidor, solo de Drive** (Carlos, 1-ene-2027: «Así si una web ocupa el 90% del disco, se puede hacer un backup sin petar el disco»). Se genera en tubería directa a Drive: ni el volcado, ni un temporal, ni el fichero final pasan por el disco, tampoco un momento, y a Drive solo llega cifrada o con sus permisos, nunca un intermedio sin cifrar. Vale para el guion de z4stack (`do-backup.sh`), nuestros scripts y las copias a mano. Un guion de copias no está probado hasta que funciona desde una carpeta donde no puede escribir. Si una herramienta solo sabe generarla en el servidor (Akeeba, UpdraftPlus), se lo digo a Carlos antes. (31-dic-2026: propuse dejar el volcado en el disco del servidor; el guion ya escribía ahí un `tmp.sql` sin comprimir y no lo vi.)
 
+0. **¿Qué tiene contratado ese cliente? No lo doy por sabido.** Antes de copiar, o de proponer o cambiar cada cuánto copia una web:
+   - Z4 Servers → Webs, columna «Mant. Web», dice si paga mantenimiento, no cuál. Solo hosting: las copias del hosting, no en Drive.
+   - Qué incluye su mantenimiento: su documento «Servicios contratados». Si no lo deja claro, **pregunto a Carlos, Nuria o Aida y espero la respuesta**. Las tarifas de hoy («Servicios paquetizados», la web de Z4) no son las de los clientes de hace años.
+   - En la propuesta, una línea «Contratado: <qué> (<quién lo ha dicho o dónde consta>)».
+   - Toda copia programada lleva su rotación y un tope en GB, apuntados en la columna «Backups» de la hoja.
+   - No afecta a la copia suelta de una baja, una migración o antes de un cambio nuestro.
+   (Carlos, 1-ene-2027: «Cada cliente tiene un mantenimiento que tú no sabes, y DEBES preguntarnos a mí o al equipo y asegurarte, para saberlo». Le propuse copias sin mirar lo contratado y después di por buenas las tarifas de la web.)
 1. **Carpeta, la busco yo.** Unidad [Backups webs](https://drive.google.com/drive/folders/0AMoxp1D20YyiUk9PVA), carpeta con el dominio; en Drive, `search_files` con un trozo del nombre, porque puede llevar erratas (la de Alavela es `alavelayatching.com`). Bajas: «Clientes dados de baja». **Si no existe,** se lo digo a Carlos con el enlace de la unidad y él la crea.
 2. **Permiso, lo miro yo:** `get_file_permissions` de la carpeta; `mantenimientos@backups-automaticos-38732.iam.gserviceaccount.com` tiene que ser `writer` o `fileOrganizer`. Si falta, se lo pido a Carlos.
 3. **Subcarpeta:** `AAAAMMDD-HHMM-<motivo>`, con la hora de la copia (`20261217-1909-antes-de-accesibilidad`). Si hay que guardarla para siempre, en `_hitos/` de esa web, y lo decide Carlos (regla de retención aprobada: pendientes → «Limpieza y rotación de copias en Drive»).
