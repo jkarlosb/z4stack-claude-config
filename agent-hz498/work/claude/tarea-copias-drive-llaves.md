@@ -1,6 +1,6 @@
 # Tarea: Copias en Drive - que ninguna web pueda leer ni borrar las de otras
 - Chat: «Copias en Drive - Que ninguna web pueda leer ni borrar las de otras · 02db01a3», https://claude.ai/code/session_01RiKWLmGnTBnY6FRUSa5qRQ, id local `02db01a3-ad93-5f92-8ea9-307fcdd4a6c7` (`claude --resume 02db01a3-ad93-5f92-8ea9-307fcdd4a6c7`).
-- Actualizado: 2-ene-2027, 21:0x. Última lista: [10]. Última letra de bloque: AB.
+- Actualizado: 2-ene-2027, 21:0x. Última lista: [11]. Última letra de bloque: AC.
 - Protocolo: no existe. Documento: [Backups](https://docs.google.com/document/d/1pxCY5h-yhZM8Sbgv2SA2cNXP7QdQSPup20KHnD6vC-g/edit#heading=h.9u7dxcq0bjyk), «Diseño para más adelante: unidad de entrada». Skill: `z4-copia-drive` (solo subidas a mano).
 - Pendientes: `pendientes-copias-de-las-webs-a-drive.md`; ligada a `pendientes-limpieza-y-rotacion-de-copias-en-drive-unidad.md`.
 
@@ -49,7 +49,7 @@ Paso 1 IAM (quitar roles del proyecto). Paso 2 Drive (bajar a Colaborador) y cer
 - **Restauración probada en staging-hz499 (2-ene, 16:55-17:09):** 7,3 GB, 117 tablas idénticas, 14,5 min. Guion NO instalado allí (motivo en pendientes, 2-ene). No cubre: subir una base grande a Drive ni restaurar un fichero bajado de Drive. [Detalle](https://docs.google.com/document/d/1zjYVqCUAz22FmiwzTeQGCyF6rxnRgGojYRnCgbSCmUs/edit#heading=h.vplkh3wva1f).
 - **z4studios-com-hz455, HECHO (2-ene, 20:56; «1. OK» a [9]):** InnoDB 136 tablas; copia real 36 s, ENTERA, sin disco ni `.gz` nuevo en la papelera. Commit local 50ce3b9 (`master`), push de Carlos. Deshacer: `/root/z4-copias-20270102-guion/`. `backups` añadido a `z4-logs`. Falta ver la automática del 3-ene, 00:30.
 - **Protocolo creado («2. Ok»):** [Backups → Protocolo](https://docs.google.com/document/d/1pxCY5h-yhZM8Sbgv2SA2cNXP7QdQSPup20KHnD6vC-g/edit#heading=h.ds547vshbx0a). Se llega desde el Índice General.
-- **Duda de Carlos (2-ene): ¿tiene la clave y se abren las copias?** La clave del servidor abre las viejas y las nuevas (probado). Que esté en su Excel (de cliente y de Tecnología), sin comprobar: lo mira él con la orden del protocolo ([10]). No seguir con Dolibarr, IAP ni PR sin saberlo.
+- **Duda de Carlos (2-ene): ¿tiene la clave y se abren las copias?** La clave del servidor abre las viejas y las nuevas (probado). Que esté en su Excel (de cliente y de Tecnología), sin comprobar: lo mira él con la orden del protocolo ([11]). No seguir con Dolibarr, IAP ni PR sin saberlo.
 - Siguiente: Dolibarr, iap-hz512 y PR (con él delante). Smart TV se salta (pasa a estática).
 
 ## Aparcado
