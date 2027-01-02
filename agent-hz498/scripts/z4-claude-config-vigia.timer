@@ -1,0 +1,12 @@
+# Lanza el vigía de claude-config una vez al día a las 09:17 de Madrid.
+# Persistent: si el servidor estaba apagado, mira al arrancar (el script cuenta días de calendario, no horas exactas).
+[Unit]
+Description=Z4: vigía de claude-config, cada día 09:17 (Madrid)
+
+[Timer]
+OnCalendar=*-*-* 09:17:00 Europe/Madrid
+AccuracySec=1min
+Persistent=true
+
+[Install]
+WantedBy=timers.target

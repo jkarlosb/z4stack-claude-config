@@ -1,0 +1,472 @@
+#!/usr/bin/python3 -I
+# z4-claude-config-vigia — ¿hay algo en ~/claude-config (respaldo de Claude en GitHub) que lleve más de 24 h sin subir?
+# Una pasada al día; si aparece algo nuevo, avisa en el General del grupo del equipo de Telegram, sin mencionar a nadie.
+#
+# Por qué (tarea B del 1-ene-2027, diseño A): del 18 al 29-dic-2026 el repo estuvo separado de GitHub (119 commits
+# locales rehechos, 780 por traer) y nada avisó. El único aviso era texto en la salida de sync.sh, y solo si alguien subía.
+#
+# Qué mira:
+#   (a) commits locales que no están en GitHub por contenido: «git cherry @{u} HEAD» con «+»;
+#   (b) rama separada: «git rev-list --left-right --count HEAD...@{u}» distinto de «0 0», tras un fetch;
+#   (c) ficheros del repo sin seguimiento, modificados o preparados («git status --porcelain -z -uall», sin lo ignorado);
+#   (d) trozos sin subir de lo que respalda sync.sh (los de «sync.sh --trozos»), con la función trozos() de
+#       scripts/z4_trozos.py, que solo lee (no llama a al_dia() ni a nada que suba), y los avisos que esa función da
+#       («ha cambiado en otro servidor», «falta X», «carpeta vacía»): son cambios sin subir que no salen como trozos;
+#   (e) cambios guardados en el stash (el autostash de sync.sh que no se pudo reaplicar) y un rebase o merge a medias.
+# Antigüedad (revisión del 2-ene-2027, G1): el estado guarda cuándo se vio cada cosa por primera vez, como el mínimo de
+#   esa fecha y la propia de la cosa (commit, stash, fecha del fichero…): visto[clave] = min(visto, ts, ahora). Una cosa
+#   cuenta cuando ahora - visto > 24 h y se olvida solo cuando desaparece. Así un fichero que se edita cada día no
+#   esconde un trozo viejo. Los trozos van por su hash; los avisos de trozos(), lo «por traer» y lo que no se ha podido
+#   mirar no tienen fecha propia: cuentan desde que se ven (salen entre 24 y 48 h después).
+# Solo lectura sobre el repo: lo único que cambia es «git fetch --no-auto-maintenance» (refs remotas, sin FETCH_HEAD ni
+#   gc). Todo git va con --no-optional-locks y no toma el cerrojo de sync.sh.
+# Cuándo avisa (decisión del 2-ene-2027): cuando aparece algo nuevo de más de 24 h que no estaba en el último aviso, y un
+#   recordatorio con la lista actual cada 3 días (de calendario) mientras quede algo. Si encoge o se vacía, calla. Si falla
+#   z4_trozos o hay un rebase a medias, sigue con lo demás y dice qué no ha podido mirar (salida 1). Si no puede mirar
+#   nada (falla el fetch o git) durante 48 h, avisa de eso una vez al día. El mensaje: recuentos, las 10 cosas más
+#   antiguas y la orden para verlo entero; solo rutas, asuntos de commit y fechas, nunca contenido de ficheros.
+#
+# Uso: z4-claude-config-vigia [--simula]   (--simula: dice qué enviaría y el detalle completo; no envía ni guarda nada)
+#   Solo para pruebas: --repo <ruta> --estado <carpeta> --ahora «AAAA-MM-DD HH:MM» (--repo o --ahora sin --simula
+#   exigen --estado, para no tocar el estado de verdad). Guion de pruebas: z4-claude-config-vigia-prueba.py.
+# Salida: 0 mirado todo (con o sin aviso); 1 algo no se ha podido mirar o enviar, o error inesperado (siempre con una
+#   línea en stderr, que va al journal); 2 uso incorrecto; 3 ya hay otra ejecución en marcha.
+# Estado: ~/.local/state/z4-claude-config-vigia/estado.json (se escribe entero y de golpe). Registro:
+#   journalctl --user -u z4-claude-config-vigia
+# Envío: sudo -n -u tg_puerta /usr/local/bin/z4-telegram-enviar <FICHA> <fichero en /srv/z4-bandeja>, como los vigías;
+#   la ficha (grupo del equipo, sin thread_id = General) se crea sola en el primer envío, como en z4-login-vigia.
+# Depende de la función trozos() de scripts/z4_trozos.py (devuelve lista de (hash, ruta, quita, pone), datos con la
+#   ruta local en la posición 5, y avisos): si cambia, el vigía lo dice como «no he podido mirar los trozos».
+# Instalar: install -m 755 z4-claude-config-vigia ~/.local/bin/ ; install -m 644 z4-claude-config-vigia.{service,timer}
+#   ~/.config/systemd/user/ ; systemctl --user daemon-reload && systemctl --user enable --now z4-claude-config-vigia.timer
+# Parar: systemctl --user disable --now z4-claude-config-vigia.timer
+# Quitar: pararlo; rm ~/.local/bin/z4-claude-config-vigia ~/.config/systemd/user/z4-claude-config-vigia.{service,timer} ;
+#   systemctl --user daemon-reload ; rm -r ~/.local/state/z4-claude-config-vigia (la ficha de /srv/z4-bandeja se puede dejar).
+import datetime as D, fcntl, importlib.util, json, os, subprocess, sys, time, traceback
+
+NOMBRE = 'z4-claude-config-vigia'
+CASA = os.path.expanduser('~')
+REPO = f'{CASA}/claude-config'
+ESTADO = f'{CASA}/.local/state/z4-claude-config-vigia'
+BANDEJA = '/srv/z4-bandeja'
+FICHA = '20270102-1815-claude-config-vigia'
+EQUIPO = '-1005910514077'      # grupo del equipo; sin thread_id = General (el mismo chat_id que la ficha de z4-cerebro-aviso)
+EDAD = 24 * 3600               # solo cuenta lo que lleve más de esto
+FALLO = 47 * 3600              # «48 h sin poder mirar»: 47 para que la tercera pasada diaria fallida avise aunque el
+                               # temporizador se adelante unos segundos (como FALLO_H en z4-login-vigia)
+RECORDAR_DIAS = 3
+MAX_LISTA = 10
+ORDEN_VER = 'z4-claude-config-vigia --simula'
+A_MEDIAS = (('rebase-merge', 'rebase a medias'), ('rebase-apply', 'rebase a medias'), ('MERGE_HEAD', 'merge a medias'))
+
+
+class Fallo(Exception):
+    pass
+
+
+def git(repo, *args, timeout=120):
+    try:
+        p = subprocess.run(['git', '--no-optional-locks', '-C', repo, *args], capture_output=True,
+                           stdin=subprocess.DEVNULL, timeout=timeout)
+    except subprocess.TimeoutExpired:
+        raise Fallo(f'git {args[0]}: no ha terminado en {timeout} s')
+    if p.returncode:
+        err = p.stderr.decode(errors='replace').strip().splitlines()
+        raise Fallo(f'git {args[0]}: {err[-1] if err else f"salida {p.returncode}"}')
+    return p.stdout.decode('utf-8', 'surrogateescape')
+
+
+def fetch(repo, remoto):
+    for i in range(3):
+        try:
+            # --no-auto-maintenance: sin él, fetch lanza «maintenance run --auto» y el gc (revisión, M1).
+            git(repo, 'fetch', '--quiet', '--no-write-fetch-head', '--no-auto-maintenance', remoto)
+            return
+        except Fallo:
+            if i == 2:
+                raise
+            time.sleep(2)
+
+
+def fecha_fichero(ruta):
+    """Fecha de modificación; si el fichero ya no existe (borrado), la de la carpeta más cercana que sí."""
+    ruta = os.path.abspath(ruta)
+    while True:
+        try:
+            return os.lstat(ruta).st_mtime
+        except FileNotFoundError:
+            padre = os.path.dirname(ruta)
+            if padre == ruta:
+                raise
+            ruta = padre
+
+
+def corto(texto):
+    return texto.replace(CASA + '/', '~/')
+
+
+def legible(s, n):
+    s = s.encode('utf-8', 'surrogateescape').decode('utf-8', 'replace')
+    return s if len(s) <= n else s[:n - 1] + '…'
+
+
+def carga_trozos(repo):
+    ruta = os.path.join(repo, 'scripts', 'z4_trozos.py')
+    sys.dont_write_bytecode = True           # sin __pycache__ en el repo
+    if not os.path.isfile(ruta):
+        raise Fallo(f'no encuentro {ruta}')
+    spec = importlib.util.spec_from_file_location('z4_trozos_del_vigia', ruta)
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return m
+
+
+def cosa(clave, tipo, ts, texto, **mas):
+    return dict(clave=clave, tipo=tipo, ts=ts, texto=texto, **mas)
+
+
+def mira(repo, ahora):
+    """Lista de cosas encontradas (de cualquier antigüedad). Fallo si no se puede mirar nada (fetch o git)."""
+    cosas = []
+    # (e) rebase o merge a medias: antes de @{u}, que con un rebase parado falla (HEAD suelto)
+    for nombre, que in A_MEDIAS:
+        p = git(repo, 'rev-parse', '--git-path', nombre).strip()
+        p = p if os.path.isabs(p) else os.path.join(repo, p)
+        if os.path.lexists(p):
+            cosas.append(cosa(f'a-medias:{nombre}', 'a-medias', fecha_fichero(p), f'{que} ({nombre})'))
+    # (e) stash
+    for linea in git(repo, 'stash', 'list', '--format=%H%x00%ct%x00%gd%x00%s').splitlines():
+        h, ct, gd, asunto = linea.split('\0', 3)
+        cosas.append(cosa(f'stash:{h}', 'stash', int(ct), f'stash «{legible(asunto, 80)}» ({gd})'))
+    # (c) ficheros del repo (-z: rutas con espacios o tildes, sin comillas)
+    partes = git(repo, 'status', '--porcelain', '-z', '-uall').split('\0')
+    i = 0
+    while i < len(partes):
+        e = partes[i]
+        i += 1
+        if len(e) < 4:
+            continue
+        xy, ruta = e[:2], e[3:]
+        if xy[0] in 'RC' or xy[1] in 'RC':
+            i += 1                           # tras un renombrado o copia viene la ruta de origen (revisión, B1)
+        if xy == '!!':
+            continue
+        clase = 'sin seguimiento' if xy == '??' else 'modificado' if xy[1] != ' ' else 'preparado'
+        cosas.append(cosa(f'fichero:{ruta}', 'fichero', fecha_fichero(os.path.join(repo, ruta)),
+                          f'{legible(ruta, 100)} ({clase}, en el repo)', clase=clase))
+    # Lo que necesita la rama de GitHub
+    try:
+        rama = git(repo, 'rev-parse', '--abbrev-ref', '--symbolic-full-name', '@{u}').strip()
+    except Fallo as x:
+        if any(c['tipo'] == 'a-medias' for c in cosas):
+            cosas.append(cosa('sin-mirar:rama', 'sin-mirar', ahora,
+                              'commits, rama y trozos: mientras haya algo a medias no hay rama de seguimiento', error=str(x)))
+            return cosas
+        raise
+    if '/' not in rama:
+        raise Fallo(f'rama de seguimiento rara: {rama}')
+    fetch(repo, rama.split('/', 1)[0])
+    rev = git(repo, 'rev-parse', '@{u}').strip()
+    # (a) commits locales sin equivalente en GitHub
+    nuevos = {x[2:].strip() for x in git(repo, 'cherry', rev, 'HEAD').splitlines() if x.startswith('+')}
+    for linea in git(repo, 'log', '--no-merges', '--format=%H%x00%ct%x00%s', f'{rev}..HEAD').splitlines():
+        h, ct, asunto = linea.split('\0', 2)
+        if h in nuevos:
+            cosas.append(cosa(f'commit:{h}', 'commit', int(ct), f'commit «{legible(asunto, 80)}» ({h[:7]})'))
+    # (b) rama separada. Su fecha: la del commit propio más viejo; lo «por traer» no tiene fecha fiable (un commit
+    # viejo subido hoy desde otro sitio llega con su fecha antigua), así que cuenta desde que se ve (revisión, B2).
+    propios, portraer = (int(x) for x in git(repo, 'rev-list', '--left-right', '--count', f'HEAD...{rev}').split())
+    if propios or portraer:
+        mios = [int(x) for x in git(repo, 'log', '--format=%ct', f'{rev}..HEAD').split()]
+        cosas.append(cosa('rama', 'rama', min(mios) if mios else ahora,
+                          f'rama separada de GitHub ({propios} propios, {portraer} por traer)',
+                          propios=propios, portraer=portraer))
+    # (d) trozos sin subir y avisos de trozos(). Si falla, se sigue con lo demás (decisión del 2-ene-2027).
+    try:
+        lista, datos, avisos = carga_trozos(repo).trozos(rev)
+        for h, ruta_repo, _q, _p in lista:
+            local = str(datos[ruta_repo][5])
+            cosas.append(cosa(f'trozo:{h}', 'trozo', fecha_fichero(local), '', local=local))
+        for a in avisos:
+            cosas.append(cosa(f'aviso:{a}', 'aviso', ahora, f'sync.sh avisa: {legible(corto(a), 160)}'))
+    except (Exception, SystemExit) as x:     # z4_trozos.fin() sale con SystemExit y ya ha escrito el motivo en stderr
+        error = f'salida {x.code}' if isinstance(x, SystemExit) else (str(x) if isinstance(x, Fallo) else f'{type(x).__name__}: {x}')
+        cosas.append(cosa('sin-mirar:trozos', 'sin-mirar', ahora, f'los trozos de sync.sh (z4_trozos.py: {legible(corto(error), 120)})',
+                          error=error))
+    return cosas
+
+
+def edad(s):
+    h = int(s // 3600)
+    return f'{h} h' if h < 48 else f'{h // 24} días'
+
+
+def dia(ts):
+    return D.date.fromtimestamp(ts)
+
+
+def fmt(ts):
+    return D.datetime.fromtimestamp(ts).strftime('%d/%m %H:%M')
+
+
+def plural(n, uno, varios):
+    return f'{n} {uno if n == 1 else varios}'
+
+
+def para_lista(viejas):
+    """Cosas a enseñar una a una (los trozos, agrupados por fichero), de la más antigua a la más nueva."""
+    lista, por_fichero = [], {}
+    for c in viejas:
+        if c['tipo'] == 'trozo':
+            por_fichero.setdefault(c['local'], []).append(c)
+        elif c['tipo'] not in ('rama', 'sin-mirar'):
+            lista.append((c['visto'], c['texto']))
+    for local, cs in por_fichero.items():
+        lista.append((min(c['visto'] for c in cs),
+                      f'{legible(corto(local), 100)} ({plural(len(cs), "trozo", "trozos")} sin subir)'))
+    return sorted(lista)
+
+
+def texto_aviso(viejas, sin_mirar, ahora, recordatorio_de=None):
+    tipos = {c['tipo'] for c in viejas}
+    sin_subir = tipos & {'commit', 'fichero', 'trozo', 'aviso', 'stash'} or any(c['tipo'] == 'rama' and c['propios'] for c in viejas)
+    if sin_subir:
+        cab = 'claude-config (el respaldo de Claude en GitHub) tiene cosas sin subir desde hace más de 24 h.'
+    elif tipos == {'rama'}:
+        cab = 'claude-config (el respaldo de Claude en GitHub) lleva más de 24 h sin traer lo último de GitHub.'
+    else:
+        cab = 'claude-config (el respaldo de Claude en GitHub) tiene algo que mirar desde hace más de 24 h.'
+    if recordatorio_de:
+        cab = f'Recordatorio (último aviso el {fmt(recordatorio_de)}): {cab}'
+    res = []
+    n = sum(c['tipo'] == 'commit' for c in viejas)
+    if n:
+        res.append(f'• {plural(n, "commit local que no está", "commits locales que no están")} en GitHub')
+    for c in viejas:
+        if c['tipo'] == 'rama':
+            res.append(f'• Rama separada de GitHub: {plural(c["propios"], "commit propio", "commits propios")} y '
+                       f'{c["portraer"]} por traer')
+    for c in viejas:
+        if c['tipo'] == 'a-medias':
+            res.append(f'• Hay un {c["texto"]} en el repo')
+    n = sum(c['tipo'] == 'stash' for c in viejas)
+    if n:
+        res.append(f'• {plural(n, "cambio guardado", "cambios guardados")} en el stash')
+    clases = [c['clase'] for c in viejas if c['tipo'] == 'fichero']
+    if clases:
+        cuenta = [f'{clases.count(k)} {k}' + ('s' if clases.count(k) > 1 and k != 'sin seguimiento' else '')
+                  for k in ('sin seguimiento', 'modificado', 'preparado') if clases.count(k)]
+        res.append(f'• Ficheros del repo sin commit: {", ".join(cuenta)}')
+    tr = [c for c in viejas if c['tipo'] == 'trozo']
+    if tr:
+        res.append(f'• {plural(len(tr), "trozo", "trozos")} sin subir en '
+                   f'{plural(len({c["local"] for c in tr}), "fichero", "ficheros")} del servidor')
+    n = sum(c['tipo'] == 'aviso' for c in viejas)
+    if n:
+        res.append(f'• {plural(n, "aviso", "avisos")} de sync.sh sobre lo que respalda (cambios que no salen como trozos)')
+    lista = para_lista(viejas)
+    cuerpo = [cab, '', *res]
+    if lista:
+        cuerpo += ['', 'Lo más antiguo:' if len(lista) > 1 else 'Cuál:']
+        cuerpo += [f'• {t}: {edad(ahora - v)}' for v, t in lista[:MAX_LISTA]]
+        if len(lista) > MAX_LISTA:
+            cuerpo.append(f'• … y {len(lista) - MAX_LISTA} más')
+    if sin_mirar:
+        cuerpo += ['', 'No he podido mirar:'] + [f'• {c["texto"]}' for c in sin_mirar]
+    cuerpo += ['', f'Para verlo entero, en agent-hz498: {ORDEN_VER}',
+               'No abro tarea: si queréis que Claudina lo mire, decídselo a Zentralita aquí.']
+    return '\n'.join(cuerpo)[:3900]
+
+
+def texto_fallo(desde, ahora, error):
+    return (f'No puedo mirar claude-config (el respaldo de Claude en GitHub) desde hace {edad(ahora - desde)} '
+            f'(desde el {fmt(desde)}), así que no sé si hay cosas sin subir.\n'
+            f'Último error: {legible(error, 200)}\n'
+            f'Registro, en agent-hz498: journalctl --user -u {NOMBRE}')
+
+
+def envia(texto):
+    ficha = f'{BANDEJA}/{FICHA}.md'
+    f = f'{BANDEJA}/{FICHA}-aviso-{D.datetime.now():%Y%m%d-%H%M%S-%f}.md'
+    if not os.path.exists(ficha):
+        with open(ficha, 'w', encoding='utf-8') as g:
+            g.write(f'---\nchat_id: {EQUIPO}\npide: vigía de claude-config (automático, {NOMBRE})\n---\n\n'
+                    f'## Qué pide\nFicha fija para los avisos de {NOMBRE}. No es una tarea: no la abras ni la cierres.\n')
+        os.chmod(ficha, 0o664)
+    with open(f, 'w', encoding='utf-8') as g:
+        g.write(texto + '\n')
+    os.chmod(f, 0o664)
+    r = subprocess.run(['sudo', '-n', '-u', 'tg_puerta', '/usr/local/bin/z4-telegram-enviar', FICHA, f],
+                       capture_output=True, text=True, timeout=90)
+    if r.returncode:
+        print(f'{NOMBRE}: ERROR: Telegram (salida {r.returncode}): {" ".join(r.stderr.split())[:300]}', file=sys.stderr)
+    return r.returncode == 0
+
+
+def lee_estado(carpeta):
+    ruta = os.path.join(carpeta, 'estado.json')
+    try:
+        with open(ruta, encoding='utf-8') as f:
+            e = json.load(f)
+        if not isinstance(e, dict) or not isinstance(e.get('avisado', []), list) or not isinstance(e.get('visto', {}), dict):
+            raise ValueError('no es un objeto con «avisado» y «visto»')
+        for k in ('avisado_en', 'ultimo_envio', 'fallo_desde', 'fallo_avisado'):
+            if e.get(k) is not None and not isinstance(e[k], (int, float)):
+                raise ValueError(f'«{k}» no es una fecha')
+        if not all(isinstance(v, (int, float)) for v in e.get('visto', {}).values()):
+            raise ValueError('«visto» tiene algo que no es una fecha')
+        return e
+    except FileNotFoundError:
+        return {}
+    except (ValueError, OSError) as x:
+        print(f'{NOMBRE}: estado ilegible ({legible(str(x), 120)}); empiezo de cero', file=sys.stderr)
+        return {}
+
+
+def guarda_estado(carpeta, e):
+    ruta = os.path.join(carpeta, 'estado.json')
+    tmp = f'{ruta}.{os.getpid()}.tmp'
+    try:
+        with open(tmp, 'w', encoding='utf-8') as f:
+            # ensure_ascii (por defecto): un nombre que no es UTF-8 (surrogates) se guarda como \udcXX y vuelve igual
+            # al leerlo; con ensure_ascii=False, json.dump fallaba y el aviso se repetía cada día (revisión, M2).
+            json.dump(e, f, indent=1, sort_keys=True)
+            f.flush()
+            os.fsync(f.fileno())
+        os.replace(tmp, ruta)
+    except BaseException:
+        try:
+            os.unlink(tmp)
+        except FileNotFoundError:
+            pass
+        raise
+
+
+def opciones(argv):
+    o = dict(simula=False, repo=None, estado=None, ahora=None)
+    i = 0
+    while i < len(argv):
+        a = argv[i]
+        if a == '--simula':
+            o['simula'] = True
+        elif a in ('--repo', '--estado', '--ahora') and i + 1 < len(argv):
+            o[a[2:]] = argv[i + 1]
+            i += 1
+        else:
+            return None
+        i += 1
+    if (o['repo'] or o['ahora']) and not o['simula'] and not o['estado']:
+        return None
+    return o
+
+
+def principal(argv):
+    o = opciones(argv)
+    if o is None:
+        print('Uso: z4-claude-config-vigia [--simula]   (pruebas: --repo R --estado DIR --ahora "AAAA-MM-DD HH:MM")',
+              file=sys.stderr)
+        return 2
+    simula, repo, carpeta = o['simula'], o['repo'] or REPO, o['estado'] or ESTADO
+    try:
+        ahora = D.datetime.fromisoformat(o['ahora']).timestamp() if o['ahora'] else time.time()
+    except ValueError:
+        print(f'{NOMBRE}: --ahora no válido: {o["ahora"]}', file=sys.stderr)
+        return 2
+    os.environ['GIT_OPTIONAL_LOCKS'] = '0'   # también para el git que lanza z4_trozos.py
+    os.environ['GIT_TERMINAL_PROMPT'] = '0'
+    if not simula:
+        os.makedirs(carpeta, exist_ok=True)
+        cerrojo = open(os.path.join(carpeta, 'cerrojo'), 'w')
+        try:
+            fcntl.flock(cerrojo, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            print(f'{NOMBRE}: ya hay otra ejecución en marcha; no hago nada', file=sys.stderr)
+            return 3
+    estado = lee_estado(carpeta)
+
+    try:
+        cosas = mira(repo, ahora)
+    except Exception as x:
+        error = str(x) if isinstance(x, Fallo) else f'{type(x).__name__}: {x}'
+        print(f'{NOMBRE}: no he podido mirar: {legible(error, 300)}', file=sys.stderr)
+        if not isinstance(x, Fallo):
+            traceback.print_exc()
+        nuevo = dict(estado, fallo_desde=estado.get('fallo_desde') or ahora, ultimo_error=legible(error, 300))
+        desde, avisado = nuevo['fallo_desde'], nuevo.get('fallo_avisado')
+        if ahora - desde >= FALLO and (avisado is None or dia(avisado) != dia(ahora)):
+            texto = texto_fallo(desde, ahora, error)
+            if simula:
+                print(f'== Enviaría este aviso de fallo:\n{texto}')
+            elif envia(texto):
+                nuevo['fallo_avisado'] = ahora
+                print(f'{NOMBRE}: aviso de fallo enviado (sin poder mirar desde el {fmt(desde)})')
+        elif simula:
+            print(f'== No avisaría del fallo (sin poder mirar desde el {fmt(desde)}; avisa a las 48 h, una vez al día)')
+        if not simula:
+            guarda_estado(carpeta, nuevo)
+        return 1
+
+    # Antigüedad: primera vez vista, con la fecha propia de la cosa si es anterior; se olvida lo que ya no aparece.
+    antes = estado.get('visto', {})
+    visto = {}
+    for c in cosas:
+        visto[c['clave']] = min(antes.get(c['clave'], ahora), c['ts'], ahora, visto.get(c['clave'], ahora))
+    for c in cosas:
+        c['visto'] = visto[c['clave']]
+    viejas = [c for c in cosas if ahora - c['visto'] > EDAD]
+    sin_mirar = [c for c in cosas if c['tipo'] == 'sin-mirar']
+    for c in sin_mirar:
+        print(f'{NOMBRE}: no he podido mirar {legible(c["texto"], 200)}: {legible(c.get("error", ""), 200)}', file=sys.stderr)
+    claves_viejas = {c['clave'] for c in viejas}
+    avisado_antes = set(estado.get('avisado', []))
+    avisado = avisado_antes & set(visto)     # se olvida solo lo que ha desaparecido
+    nuevas = claves_viejas - avisado_antes
+
+    nuevo = {k: v for k, v in estado.items() if k not in ('fallo_desde', 'fallo_avisado', 'ultimo_error')}
+    nuevo.update(ultimo_ok=ahora, visto=visto, avisado=sorted(avisado))
+    if not viejas:
+        nuevo.update(avisado=[], avisado_en=None, ultimo_envio=None)
+    tipo = None
+    if nuevas:
+        tipo = 'aviso'
+    elif viejas and (estado.get('ultimo_envio') is None or (dia(ahora) - dia(estado['ultimo_envio'])).days >= RECORDAR_DIAS):
+        tipo = 'recordatorio'
+    resumen = (f'{plural(len(viejas), "cosa", "cosas")} de más de 24 h ({len(nuevas)} nuevas) y '
+               f'{len(cosas) - len(viejas)} más recientes, que aún no cuentan')
+
+    ok = not sin_mirar
+    if tipo:
+        texto = texto_aviso(viejas, sin_mirar, ahora, estado.get('avisado_en') if tipo == 'recordatorio' else None)
+        if simula:
+            print(f'{NOMBRE}: {resumen}. Hoy enviaría un {tipo}:\n--- mensaje ---\n{texto}\n---')
+        elif envia(texto):
+            nuevo['ultimo_envio'] = ahora
+            if tipo == 'aviso':
+                nuevo.update(avisado=sorted(avisado | claves_viejas), avisado_en=ahora)
+            print(f'{NOMBRE}: {resumen}; {tipo} enviado')
+        else:
+            ok = False
+    else:
+        motivo = ('nada que avisar' if not viejas else
+                  f'nada nuevo desde el aviso del {fmt(estado["avisado_en"])}; recordatorio cada {RECORDAR_DIAS} días'
+                  if estado.get('avisado_en') else 'nada nuevo')
+        print(f'{NOMBRE}: {resumen}; {"no enviaría" if simula else "no envío"} nada ({motivo})')
+    if simula and cosas:
+        print(f'--- detalle completo ({len(cosas)} cosas; «>24h» = cuentan), de lo más antiguo a lo más nuevo ---')
+        for c in sorted(cosas, key=lambda c: c['visto']):
+            texto = c['texto'] or f'{legible(corto(c["local"]), 100)} (trozo sin subir)'
+            print(f'{fmt(c["visto"])}  {edad(ahora - c["visto"]):>8}  {">24h" if c in viejas else "    "}  {texto}')
+    if not simula:
+        guarda_estado(carpeta, nuevo)
+    return 0 if ok else 1
+
+
+if __name__ == '__main__':
+    try:
+        sys.exit(principal(sys.argv[1:]))
+    except SystemExit:
+        raise
+    except BaseException as x:
+        print(f'{NOMBRE}: ERROR inesperado: {type(x).__name__}: {x}', file=sys.stderr)
+        traceback.print_exc()
+        sys.exit(1)

@@ -1,0 +1,11 @@
+# Una pasada del vigía de claude-config. Ver la cabecera de z4-claude-config-vigia.
+[Unit]
+Description=Z4: ¿hay algo en claude-config sin subir a GitHub desde hace más de 24 h? (una pasada)
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/bin/z4-claude-config-vigia
+# Topes: que el vigía nunca pueda agotar la memoria del servidor (2-ene-2027: un proceso de un agente agotó los 3,8 GB y
+# el kernel tiró Remote Control y todos los chats). El fetch, con 3 intentos de hasta 120 s, cabe de sobra en 10 min.
+MemoryMax=300M
+TimeoutStartSec=10min
