@@ -8,6 +8,8 @@
 #   … simula|aplica solo-quita     solo quita las webs que no son de Z4 (84 -> 51) y deja las demás a diario.
 #      Es lo que está puesto desde el 1-ene-2027: el mantenimiento se vende con «copias diarias en la nube»
 #      (Servicios paquetizados). No aplicar los niveles sin que Carlos decida sobre eso.
+#   … simula|aplica solo-fallan    quita solo las 5 webs cuya copia falla siempre (51 -> 36; Carlos, 2-ene-2027).
+#      Beagle y Calcao, a la espera de Nuria: si tienen la copia contratada, se arregla y se vuelven a poner.
 #   sudo bash -s -- deshacer       vuelve a la última copia hecha por este script y a su imagen
 #
 # Perfiles de Akeeba (comprobado en 8 webs el 31-dic-2026): 1 completa, 2 cambios, 3 base de datos.
@@ -25,6 +27,7 @@ transforma() {
   awk -v solo="$SOLO" '
     BEGIN {
       split("next.z4studios.com latamadrid.com tuviajeacostarica.com elpatiodemarisol.com casaherrera.es lslolos.com noblesyasociados.es simocaravaning.es mariamorenozapatos.es desguacescaceres.eu enlloyaviation.com", q, " ")
+      if (solo==2) split("artesaniaarabar.es xpramerican.com equipate77.com beaglepharma.com calcaolowcost.es", q, " ")
       for (i in q) quita[q[i]] = 1
       # nivel dos: día de la semana de los cambios de ficheros
       dos["doncopion.es"]=1; dos["reformadohogar.com"]=2; dos["holaducha.es"]=3; dos["decoflormadrid.es"]=4; dos["somoslievre.com"]=5
@@ -42,7 +45,7 @@ transforma() {
       }
       if (web=="" || perfil=="") { print "ERROR: línea " NR " sin web o sin perfil" > "/dev/stderr"; mal=1; exit }
       if (web in quita) next
-      if (solo==1) { print; next }
+      if (solo>=1) { print; next }
       m=$1; h=$2; d=$3; mes=$4; s=$5
       if (web in dos && perfil=="2") s=dos[web]
       if (web in tres) { if (perfil=="2") next; if (perfil=="3") s=tres[web] }
@@ -82,7 +85,7 @@ compose() { if docker compose version >/dev/null 2>&1; then docker compose "$@";
 
 principal() {
   local orden=${1:-} T marca img
-  case "${2:-}" in "") ;; solo-quita) SOLO=1; ESPERA_DESPUES=51 ;; *) echo "ERROR: opción no válida: $2" >&2; return 2 ;; esac
+  case "${2:-}" in "") ;; solo-quita) SOLO=1; ESPERA_DESPUES=51 ;; solo-fallan) SOLO=2; ESPERA_ANTES=51; ESPERA_DESPUES=36 ;; *) echo "ERROR: opción no válida: $2" >&2; return 2 ;; esac
   umask 077
   T=$(mktemp -d); TMPZ4=$T; trap 'rm -rf "${TMPZ4:-}"' EXIT
   case "$orden" in
