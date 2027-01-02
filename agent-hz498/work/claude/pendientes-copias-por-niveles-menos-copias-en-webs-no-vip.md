@@ -59,7 +59,7 @@
 - **Carlos no recordaba haber dicho «sin copias» de equipate77:** 19-dic, chat d6654a16: «Está abandonada. Así que hacer backups no tiene sentido. Mejor tener uno antiguo que sabemos que está 100% bien…». Manda lo del 1-ene.
 - **Quitar del horario de Akeeba,** con `root-resources`: Artesanía Arabar, xpramerican y las líneas de equipate77 (fallan siempre); Beagle y Calcao, tras la respuesta de Nuria.
 
-## 2-ene-2027, 16:51-17:05: respuesta de Carlos a la [27], hecho (chat «Avisos Solid - Correos de software vulnerable y parches · 026a0a77», https://claude.ai/code/session_01RiKWLo3v6x4cg7QkfVS3j4, id local 026a0a77-26b1-5a9d-8b99-ac80333e6a2a)
+## 2-ene-2027, 16:51-17:03: respuesta de Carlos a la [27], hecho (chat «Avisos Solid - Correos de software vulnerable y parches · 026a0a77», https://claude.ai/code/session_01RiKWLo3v6x4cg7QkfVS3j4, id local 026a0a77-26b1-5a9d-8b99-ac80333e6a2a)
 - **Control `z4-hook-contratado`:** instalado por Carlos. Skill `z4-copia-drive`, punto 0: OK.
 - **El Correo del Orinoco y equipate77:** topes aprobados, con una condición: «siempre hay que dejar alguna copia que no se borre nunca, de cuando la web iba bien». Cuáles son, cuántas y el tope, en Z4 Servers → Webs, columna «Backups» (un solo sitio; no se vuelve a preguntar).
 - **Orinoco, aplicado (16:54):** base de datos cada 2 meses; próxima automática, 2-mar. La de hoy (04:40) terminó bien según su registro. Sin probar a restaurar. Detalle y deshacer: HZ442, 2-ene.

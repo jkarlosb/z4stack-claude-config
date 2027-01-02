@@ -57,7 +57,7 @@ Hecho: remitente de Holaducha, alta y copias del Orinoco, tres cuentas bloqueada
 - Hecho el 1-ene: 11 webs ajenas fuera del horario de Akeeba, claves a 640, llave fija quitada en SWA Spain. Niveles puestos y deshechos (error mío, `errores.md`). Artesanía Arabar no se copia. Línea de WP-CLI en `servidores.md`.
 - Nuria preguntada por Beagle y Calcao (tema 1655). Detalle: `pendientes-copias-por-niveles-menos-copias-en-webs-no-vip.md`.
 
-## 2-ene-2027, 16:51-17:10: respuestas a la [27], hechas
+## 2-ene-2027, 16:51-17:03: respuestas a la [27], hechas
 - Control `z4-hook-contratado` instalado. Orinoco, base de datos cada 2 meses. 5 webs que fallaban, fuera de Akeeba (quedan 36 líneas). Llave fija quitada en 16 webs de SiteGround: sus alias solo entran con la firma (`z4-sg-puerta.sh`). Nuria preguntada por las copias de las 12 webs (tema 1655). Detalle: pendientes de copias por niveles y de acceso a todos los servidores, 2-ene.
 - **Carlos:** «siempre hay que dejar alguna copia que no se borre nunca, de cuando la web iba bien». Topes e intocables, en Z4 Servers → Webs, «Backups».
 - Lista [28], esperan OK: línea de SiteGround en `servidores.md`; seguir con las 23 que tienen llave fija; probar a restaurar las intocables antes de borrar las viejas.
