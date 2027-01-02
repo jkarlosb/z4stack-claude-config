@@ -1,6 +1,6 @@
 # Tarea: Zerebro autónomo — gerente de pendientes y Zeguridad
 
-Chat: «Zerebro autónomo - gerente de pendientes y Zeguridad · a182c952», https://claude.ai/code/session_01RiKWLnA9sPDaZzJc9k1Led (`claude --resume a182c952-c491-5d98-bc2b-bc7f89757ac4`). Creado el 31-dic-2026, 18:07; actualizado el 2-ene-2027, 20:39. Último «Qué necesito de ti»: **[12]**; última letra de bloque: **AS**.
+Chat: «Zerebro autónomo - gerente de pendientes y Zeguridad · a182c952», https://claude.ai/code/session_01RiKWLnA9sPDaZzJc9k1Led (`claude --resume a182c952-c491-5d98-bc2b-bc7f89757ac4`). Creado el 31-dic-2026, 18:07; actualizado el 2-ene-2027, 20:48. Último «Qué necesito de ti»: **[12]**; última letra de bloque: **AT**.
 
 Formato: leer ~/.claude/output-styles/z4-formato.md al retomar o tras compactar. Desde el 2-ene-2027 la lista final va siempre como «Resume preguntas» (dos frases por punto, entendible sola) y la pregunta se escribe una sola vez, en la lista; el bloque acaba en «→ Punto N».
 
