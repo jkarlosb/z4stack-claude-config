@@ -1,7 +1,7 @@
 # Tarea: avisos de Solid Security - vigía, parches de lo grave y regla de mantenimientos
 
 Chat: «Avisos Solid - Correos de software vulnerable y parches · 026a0a77», https://claude.ai/code/session_01RiKWLo3v6x4cg7QkfVS3j4, `claude --resume 026a0a77-26b1-5a9d-8b99-ac80333e6a2a`. Abierto el 30-dic-2026, 03:10.
-Formato: leer `~/.claude/output-styles/z4-formato.md` al retomar o tras compactar. Última lista: [27]; la siguiente es [28]. Última letra de bloque: CB; el siguiente bloque es CC y las letras ya no vuelven a A en este chat (regla del 30-dic-2026).
+Formato: leer `~/.claude/output-styles/z4-formato.md` al retomar o tras compactar. Última lista: [28]; la siguiente es [29]. Última letra de bloque: CF; el siguiente bloque es CG y las letras ya no vuelven a A en este chat (regla del 30-dic-2026).
 Detalle anterior: `pendientes-avisos-de-solid-security-telegram-parches-con.md`. Carpeta de trabajo: `~/work/agent-hz498/20261230-0335-cornersalud-parche/` (salidas `.raw`, certificados, borradores de Drive).
 
 ## Objetivo
@@ -36,13 +36,8 @@ Detalle anterior: `pendientes-avisos-de-solid-security-telegram-parches-con.md`.
 - 3 «Esa web no se usa»: Prof. Farmacéuticos, a la lista de estáticas (`prioridades.md`, 13); el formulario no se arregla.
 - 4 «Quita a alejandro@, berta@, salvatore@, alain@, jmb@, daniel@… El resto déjalas o si dudas pregunta»: 16 cuentas en 9 webs, sin rol, contraseña aleatoria y sin sesiones. Detalle y deshacer: [Historial de SiteGround, 30 dic](https://docs.google.com/document/d/17m6if4ig2iqf9c7M8gk8w6tXaq5hDlu8BRfV4TiwcTI/edit).
 
-## 30-dic, 18:06-19:35: listas [10] y [11] («1. ni idea / vía libre reglas z4»)
-- **Hecho (19:11-19:23):** NoroesteSalud y staging2.cornersalud.com en 6.9.12 y tareas de NoroesteSalud y Decoflor en marcha: ver sus fichas. **No borrar la copia de Decoflor sin guardar antes su registro.**
-- **Vigía `z4-wp-version-vigia`** (lunes 09:26). Su primer aviso (19:28) fue falso en Holaducha y El Correo del Orinoco (caché): tienen 6.9.12 y 6.7.12. Corregido a las 20:41 (script, General y Drive). Sin parche solo ISSA (6.7.3, sin mantenimiento).
-- **Lista [12] (20:3x): 1 y 2 firmas, 3 «a», 4 «OK».** Maka, sin rol en z4studios.com (20:36). Fila en `z4-avisos`. Holaducha no necesitaba actualizarse.
-- **Lista [13] (21:33): «1. OK, a» y «2. a».** Holaducha **hecha** (21:35-21:37): tareas en marcha, alain@ (7) y alejandro@ (6) sin rol, `wp-config-backup.php` fuera de lo público. Detalle y deshacer: su ficha. Entrada en Drive subida el 31-dic.
-- **El Correo del Orinoco:** alta hecha por Carlos el 31-dic, 00:32; lectura probada.
-- Mantenimiento: en marcha la opción (a), prueba de tres meses; hay que medir las horas; las frecuencias las fija Carlos después. Síntesis: `informe-mantenimiento.md`.
+## 30-dic, 18:06-21:37: listas [10]-[13], hechas
+Detalle en las fichas de NoroesteSalud, Decoflor (**no borrar su copia sin guardar antes su registro**), Holaducha y Orinoco. Vigía `z4-wp-version-vigia`, lunes 09:26. Mantenimiento: opción (a), prueba de tres meses midiendo horas; síntesis en `informe-mantenimiento.md`.
 
 ## Listas [14] y [15] (31-dic, 00:33-02:11)
 Hecho: remitente de Holaducha, alta y copias del Orinoco, tres cuentas bloqueadas. **Error mío:** llené el disco; web caída 01:41-01:58. Detalle: ficha y HZ442.
@@ -62,8 +57,13 @@ Hecho: remitente de Holaducha, alta y copias del Orinoco, tres cuentas bloqueada
 - Hecho el 1-ene: 11 webs ajenas fuera del horario de Akeeba, claves a 640, llave fija quitada en SWA Spain. Niveles puestos y deshechos (error mío, `errores.md`). Artesanía Arabar no se copia. Línea de WP-CLI en `servidores.md`.
 - Nuria preguntada por Beagle y Calcao (tema 1655). Detalle: `pendientes-copias-por-niveles-menos-copias-en-webs-no-vip.md`.
 
+## 2-ene-2027, 16:51-17:10: respuestas a la [27], hechas
+- Control `z4-hook-contratado` instalado. Orinoco, base de datos cada 2 meses. 5 webs que fallaban, fuera de Akeeba (quedan 36 líneas). Llave fija quitada en 16 webs de SiteGround: sus alias solo entran con la firma (`z4-sg-puerta.sh`). Nuria preguntada por las copias de las 12 webs (tema 1655). Detalle: pendientes de copias por niveles y de acceso a todos los servidores, 2-ene.
+- **Carlos:** «siempre hay que dejar alguna copia que no se borre nunca, de cuando la web iba bien». Topes e intocables, en Z4 Servers → Webs, «Backups».
+- Lista [28], esperan OK: línea de SiteGround en `servidores.md`; seguir con las 23 que tienen llave fija; probar a restaurar las intocables antes de borrar las viejas.
+
 ## Siguiente paso
-1. Respuesta a la [27] (firmas hoy: orinoco, resources y sg-todas +18h; recrear `backups` conserva el guion nuevo): instalar `z4-hook-contratado`, topes del Orinoco y equipate77, firma `root-orinoco`. Con `root-resources`, quitar del horario lo que falla. Firma `web-sg-todas` para mirar SWA Spain. Detalle: pendientes de copias por niveles, 1-ene. 2. El 2-ene, que el Orinoco solo sube el volcado; el 4-ene, informe de Holaducha y vigías. 3. Nuria (1554). 4. Plan de PR. 5. Plugins de Corner Salud antes del 6-ene. 6. NoroesteSalud, una línea; Decoflor, wp-cron.php.
+1. 3-ene: primera noche de Akeeba con 36 líneas (firma `root-resources`). 4-ene: informe de Holaducha, vigía de versiones (09:26) y resumen de Solid (~09:43). 2. Nuria (1554 y 1655). 3. Plan de PR. 4. Plugins de Corner Salud antes del 6-ene. 5. Documentar en Agentes IA `z4-hook-contratado` y `z4-sg-puerta.sh`. 6. NoroesteSalud, una línea en EC parte 1; Decoflor, wp-cron.php.
 
 Aviso del chat a85452be (31-dic): antes de escribir en un Doc, `~/.claude/skills/z4-google-docs/edicion-directa.md`; servidores, en `servidores.md`.
 Aviso del chat a182c952 (2-ene): reglas nuevas aprobadas por Carlos: «Consigliere crítico» (global, A) y, para una idea o proceso nuevo, las cuatro piezas enlazadas (skill `z4-google-docs`).

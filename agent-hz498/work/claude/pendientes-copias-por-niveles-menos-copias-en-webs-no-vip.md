@@ -58,3 +58,11 @@
 - **4 OK, menos equipate77:** «una al mes, pero con rotación lógica… con un tope». Propuesto: se guardan las 2 últimas y la buena del 22-may-2026, ~29 GB; tope, 30 GB. En Drive hay hoy 652 GB. Su Akeeba contesta «Access denied» (503) y hace la copia dentro del hosting, contra la regla «una copia nunca ocupa disco del servidor» (Carlos, 1-ene). Propuesto: montarla con el sistema de llaves (`tarea-copias-drive-llaves.md`); mientras, la diaria de ManageWP.
 - **Carlos no recordaba haber dicho «sin copias» de equipate77:** 19-dic, chat d6654a16: «Está abandonada. Así que hacer backups no tiene sentido. Mejor tener uno antiguo que sabemos que está 100% bien…». Manda lo del 1-ene.
 - **Quitar del horario de Akeeba,** con `root-resources`: Artesanía Arabar, xpramerican y las líneas de equipate77 (fallan siempre); Beagle y Calcao, tras la respuesta de Nuria.
+
+## 2-ene-2027, 16:51-17:05: respuesta de Carlos a la [27], hecho (chat «Avisos Solid - Correos de software vulnerable y parches · 026a0a77», https://claude.ai/code/session_01RiKWLo3v6x4cg7QkfVS3j4, id local 026a0a77-26b1-5a9d-8b99-ac80333e6a2a)
+- **Control `z4-hook-contratado`:** instalado por Carlos. Skill `z4-copia-drive`, punto 0: OK.
+- **El Correo del Orinoco y equipate77:** topes aprobados, con una condición: «siempre hay que dejar alguna copia que no se borre nunca, de cuando la web iba bien». Cuáles son, cuántas y el tope, en Z4 Servers → Webs, columna «Backups» (un solo sitio; no se vuelve a preguntar).
+- **Orinoco, aplicado (16:54):** base de datos cada 2 meses; próxima automática, 2-mar. La de hoy (04:40) terminó bien según su registro. Sin probar a restaurar. Detalle y deshacer: HZ442, 2-ene.
+- **Horario de Akeeba (resources-hz458, 16:54):** fuera Artesanía Arabar, xpramerican, equipate77, Beagle y Calcao, sin esperar a Nuria (Carlos). Quedan 36 líneas, 12 webs. Deshacer: `z4-akeeba-niveles.sh deshacer`, marca `20270102-165429`. **Mirar el 3-ene la primera noche.**
+- **Falta:** montar la copia mensual de equipate77 con una llave por web (chat 02db01a3); mientras, solo la diaria de ManageWP.
+- **Nuria (tema 1655, mensaje del 2-ene, 16:58):** además de Beagle y Calcao, qué copias incluye el mantenimiento de las 12 webs y dónde consta. Al contestar: a la hoja y a «Servicios contratados». Si Beagle o Calcao la tienen contratada, se arregla y se vuelven a poner.
