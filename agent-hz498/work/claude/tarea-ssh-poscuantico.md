@@ -1,6 +1,6 @@
 # Tarea: SSH poscuántico - Aviso de OpenSSH
 - Chat: «SSH poscuántico - Aviso de OpenSSH · a85452be», https://claude.ai/code/session_01RiKWLk8UN33eZs6wWqCyQd, `claude --resume a85452be-bb6e-5afb-bed8-c625bd975d64`
-- Actualizado: 2-ene-2027, 20:5x. Último «Qué necesito de ti»: [12]; última letra de bloque: BA. Protocolos: alta de servidores (D) y Respuesta ante hackeo.
+- Actualizado: 2-ene-2027, 21:0x. Último «Qué necesito de ti»: [13]; última letra de bloque: BD. Protocolos: alta de servidores (D) y Respuesta ante hackeo.
 
 ## Objetivo
 Saber si el aviso poscuántico de OpenSSH (scp -3 con pr-elcorreodelorinoco-hz442, 31-dic) importa a Z4 y si trabajamos bien con SSH.
@@ -55,8 +55,11 @@ Lista [10] (1-ene): los mismos seis y 7 (AO) OK a que «Qué necesito de ti» sa
 ## Respuestas de Carlos a la lista [11] (2-ene-2027, ~20:45)
 1 smarttvnoticias.com está en tech.team@; token anterior eliminado, pide otro enlace. 2 `ficheros.tgz.enc`: no puede borrarlo; «bórralo tú o dejalo, no es importante ni urgente». 3 clave guardada; pregunta por el título, por qué van cifradas y si z4stack cifra con una por web. 4 controles instalados (20:41, iguales al repo). 5 «Si funiona el enlace ok»: da 200, cerrado sin envío de prueba. 6, 7 y 8 OK: correos fuera (en el guion), skill `z4-copia-drive` y `z4_fechas.py`, hechos.
 
-## Espera a Carlos (lista [12])
-1 (AV) crear en tech.team@ el token de smarttvnoticias.com y guardarlo. 2 (AY) quitar de la estática de iosxtreme.com el botón de correo de Javier (javier@iosxtreme.com), que sale en la caja de autor de 2.404 páginas; los correos escritos dentro de unos 8 artículos, se dejan.
+## Respuestas de Carlos a la lista [12] (2-ene-2027, ~20:55)
+1 token creado y guardado. 2 OK a quitar el botón de correo de Javier (en el guion, probado).
+
+## Espera a Carlos (lista [13])
+1 (BB) cuándo pasar smarttvnoticias.com a la versión nueva. 2 (BB) firma root-smarttvnoticias de 30 min para repasar las direcciones de los registros antes.
 
 ## Siguiente paso
 Según conteste. Las estáticas, en `tarea-migracion-iosxtreme-smarttvnoticias.md`.
