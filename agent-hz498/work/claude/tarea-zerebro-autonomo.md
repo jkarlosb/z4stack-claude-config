@@ -2,7 +2,7 @@
 
 Chat: «Zerebro autónomo - gerente de pendientes y Zeguridad · a182c952», https://claude.ai/code/session_01RiKWLnA9sPDaZzJc9k1Led (`claude --resume a182c952-c491-5d98-bc2b-bc7f89757ac4`). Creado el 31-dic-2026, 18:07; actualizado el 2-ene-2027, 16:46. Último «Qué necesito de ti»: **[8]**; última letra de bloque: **AB**.
 
-Formato: leer ~/.claude/output-styles/z4-formato.md al retomar o tras compactar.
+Formato: leer ~/.claude/output-styles/z4-formato.md al retomar o tras compactar. Desde el 2-ene-2027 la lista final va siempre como «Resume preguntas» (dos frases por punto, entendible sola) y la pregunta se escribe una sola vez, en la lista; el bloque acaba en «→ Punto N».
 
 Protocolo de Drive: [Protocolo - Zerebro autónomo: gerente de pendientes y revisión](https://docs.google.com/document/d/1K7CBZT_-ire50CqTMLM7tvEtByaSpBAkN3sPNnhQDG0/edit) (creado el 1-ene-2027, 22:51; leerlo entero al retomar; en él se edita directamente lo escrito por este chat; no validado por Carlos). Skill: no hay. Idea y enlaces: [H1 en Agentes IA](https://docs.google.com/document/d/1ZICqQ_DnyNSl8lPTvXpEElSV5Y6vWB9pK7h9sBOA6z4/edit?tab=t.0#heading=h.f61xmgdqjm2). Historial y detalle de cada paso: `.claude/pendientes-zerebro-autonomo.md`.
 
