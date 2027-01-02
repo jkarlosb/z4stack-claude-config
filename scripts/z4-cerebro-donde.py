@@ -28,6 +28,12 @@ Qué enseña: en las capas de texto (instrucciones y estado), fichero:línea y e
 En hooks y scripts, solo el fichero, cuántas líneas lo nombran y cuáles: nunca el contenido, porque un
 script puede llevar una clave (global, sección I). Solo lee; no cambia nada ni habla con ningún servicio.
 
+Aviso fijo (2-ene-2027, OK de Carlos; medida del error «statusLine propuesta sin mirar la política»): si
+la política gestionada de /etc/claude-code lleva allowManagedHooksOnly, los hooks, la statusLine y el
+fileSuggestion de ~/.claude/settings.json no se ejecutan, y el resumen lo dice en una línea, con las claves
+del usuario que están ahora sin efecto. Fuente: https://code.claude.com/docs/en/hooks («Claude Code also
+narrows your statusLine and fileSuggestion settings to managed settings»).
+
 Límites: busca palabras, no ideas (prueba con varios sinónimos); no mira Drive, ni los transcripts, ni lo
 instalado en otros servidores; un hook cuyo script no se puede leer sale en «No he podido leer».
 """
@@ -112,6 +118,35 @@ def hooks_instalados(sin_leer):
     return salida
 
 
+def solo_politica(sin_leer):
+    """Si la política gestionada lleva allowManagedHooksOnly: (fichero que lo activa, claves de
+    ~/.claude/settings.json que quedan sin efecto). Si no, None."""
+    activa = None
+    for a in [os.path.join(ETC, "managed-settings.json")] + sorted(
+            glob.glob(os.path.join(ETC, "managed-settings.d", "*.json"))):
+        if not os.path.isfile(a):
+            continue
+        try:
+            with open(a, encoding="utf-8") as h:
+                datos = json.load(h)
+        except (OSError, ValueError) as e:
+            sin_leer.append("%s (%s)" % (a, e))
+            continue
+        if isinstance(datos, dict) and datos.get("allowManagedHooksOnly") is True:
+            activa = a
+    if not activa:
+        return None
+    sin_efecto = []
+    try:
+        with open(os.path.join(CASA, ".claude/settings.json"), encoding="utf-8") as h:
+            usuario = json.load(h)
+        sin_efecto = [k for k in ("hooks", "statusLine", "fileSuggestion")
+                      if isinstance(usuario, dict) and usuario.get(k)]
+    except (OSError, ValueError):
+        pass  # sin ajustes de usuario (o rotos: ya lo dice la capa de hooks): el aviso sale igual
+    return activa, sin_efecto
+
+
 def corto(f):
     return f.replace(CASA + os.sep, "~/")
 
@@ -190,6 +225,11 @@ def buscar(temas, maximo, solo):
         if capa in resumen:
             print("  %-11s %3d %s, %4d líneas" % (capa, resumen[capa][0],
                                                  "hooks" if capa == "hooks" else "ficheros", resumen[capa][1]))
+    politica = solo_politica(sin_leer)
+    if politica:
+        print("  AVISO: %s lleva allowManagedHooksOnly: los hooks, la statusLine y el fileSuggestion de "
+              "~/.claude/settings.json NO se ejecutan; solo valen los de %s. Sin efecto ahora en el del usuario: %s."
+              % (os.path.basename(politica[0]), ETC, ", ".join(politica[1]) or "nada"))
     print(detalle.getvalue(), end="")
     if sin_leer:
         print("\n== NO HE PODIDO LEER (el mapa no los cubre)")
@@ -253,6 +293,8 @@ def autoprueba():
             fallos.append("no avisa del fichero de ajustes roto")
         if "3 hooks instalados en total; 1 tocan el tema" not in texto:
             fallos.append("recuento de hooks instalados")
+        if "allowManagedHooksOnly" in texto:
+            fallos.append("avisa de allowManagedHooksOnly sin que la política lo lleve")
         with contextlib.redirect_stdout(io.StringIO()):
             solo, _ = buscar(["DOCUMENTACION"], 5, {"global"})
         if solo != {"global": (1, 1)}:
@@ -269,10 +311,35 @@ def autoprueba():
         s = s.getvalue()
         if not -1 < s.find("== RESUMEN") < s.find("== ESTADO") < s.find("«Mucho» (6)") < s.find("«Poco» (1)") < s.find("== GLOBAL"):
             fallos.append("el resumen y los bloques del estado no salen los primeros")
+    for donde, usuario, espera in (  # la política solo-gestionada avisa, esté en el fichero o en un .d
+            ("managed-settings.json", {"statusLine": {"type": "command", "command": "x"}, "hooks": {}},
+             "Sin efecto ahora en el del usuario: statusLine."),
+            ("managed-settings.d/a.json", {"hooks": {"Stop": [{"hooks": []}]}, "fileSuggestion": {"command": "x"}},
+             "Sin efecto ahora en el del usuario: hooks, fileSuggestion."),
+            ("managed-settings.json", None, "Sin efecto ahora en el del usuario: nada.")):
+        with tempfile.TemporaryDirectory() as t:
+            CASA, ETC = os.path.join(t, "casa"), os.path.join(t, "etc")
+            os.makedirs(os.path.join(CASA, ".claude"))
+            os.makedirs(os.path.join(ETC, "managed-settings.d"))
+            with open(os.path.join(ETC, donde), "w", encoding="utf-8") as h:
+                json.dump({"allowManagedHooksOnly": True}, h)
+            with open(os.path.join(ETC, "managed-settings.d", "otro.json"), "w", encoding="utf-8") as h:
+                json.dump({"allowManagedHooksOnly": "no", "permissions": {}}, h)
+            if usuario is not None:
+                with open(os.path.join(CASA, ".claude/settings.json"), "w", encoding="utf-8") as h:
+                    json.dump(usuario, h)
+            s = io.StringIO()
+            with contextlib.redirect_stdout(s):
+                buscar(["tema"], 5, {"global"})
+            s = s.getvalue()
+            if "AVISO: %s lleva allowManagedHooksOnly" % os.path.basename(donde) not in s or espera not in s:
+                fallos.append("aviso de la política solo-gestionada (%s, %s)" % (donde, espera))
+            if not s.find("== RESUMEN") < s.find("AVISO:") < s.find("== GLOBAL"):
+                fallos.append("el aviso de la política no sale dentro del resumen")
     if fallos:
         print("AUTOPRUEBA: FALLA\n  " + "\n  ".join(fallos))
         return 1
-    print("AUTOPRUEBA: bien (8 capas, tildes y mayúsculas, --max, --capa, sin contenido de scripts, avisos de lo no leído)")
+    print("AUTOPRUEBA: bien (8 capas, tildes y mayúsculas, --max, --capa, sin contenido de scripts, avisos de lo no leído, aviso de la política solo-gestionada)")
     return 0
 
 
