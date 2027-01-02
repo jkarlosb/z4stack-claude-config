@@ -49,9 +49,9 @@ Que cada chat lea y escriba solo su tarea. Encargo de Carlos (29-dic): «A ahora
 - **Paso 5 (20:06):** avisados por SendMessage los 5 chats abiertos y Zentralita. Documentado en [Agentes IA](https://docs.google.com/document/d/1ZICqQ_DnyNSl8lPTvXpEElSV5Y6vWB9pK7h9sBOA6z4/edit?tab=t.0#heading=h.bxu1vdbcgaaf) (sugerencia, 20:10).
 - **29-dic, 20:14 (OK de Carlos, qn2 punto 3):** `z4-cerebro-aviso` mide los 40 KB por fichero (e405ea1; batería 46/46 dos veces; instalado, copia `.antes-20261229-2014`). Resto de instrucciones que nombraban `pendientes.md` (global N, O, P; `work/CLAUDE.md` Respaldo; `z4-relevo` 3, 19, 35, 36; `z4-google-docs` 11, 27, 31; `z4-webs-prioridad` 30): aplicadas con OK de Carlos (qn3) y subidas (0db9f74). Solo queda el paso 6: aviso por Telegram el 5-ene-2027 a las 10:15 en el General (`z4-aviso-programado`, `medir-pendientes-20270105`; OK de Carlos, qn4).
 
-## Reglas nuevas que tocan esta tarea
-- 30-dic-2026, 15:20 (aviso del chat «Mapa Z4 con Claude»): global D «Ahorrarle tiempo a Carlos, no al revés». En el paso 6, lo que falte lo hago yo o propongo el medio con su coste.
-- 2-ene-2027, 16:44 (aviso del chat «Zerebro autónomo · a182c952»): global A «Consigliere crítico» (antes de ejecutar una idea de Carlos, decirle lo débil, con dato, y qué haría yo; sin inventar pegas) y `z4-google-docs` «cuatro piezas» (H1 del tema, protocolo, historial e Índice, enlazados en los dos sentidos). Paso 6: recomendar con lo débil del reparto, si lo hay.
+## Reglas nuevas que tocan esta tarea (avisadas por otros chats)
+- Global: D «Ahorrarle tiempo a Carlos» (30-dic); A «Consigliere crítico», con «critico la lectura más fuerte» (1 y 2-ene); ★ «Plan, rodaje y mejora, en bucle» (2-ene). `z4-google-docs`: «cuatro piezas» e índice de docs nuevos en lote (2-ene).
+- Paso 6 = la revisión del rodaje: lo esperado y lo que se mira, arriba; recomendar con lo débil si lo hay; lo que falte lo hago yo o propongo el medio. Subagentes o guiones pesados, con `ulimit -v 1200000` (recomendación de otro chat, 2-ene).
 
 ## Vuelta atrás
 `z4-pendientes-partir.py unir`: rehace `pendientes.md` con lo que se haya escrito después, en el orden de una lista que guarda `partir`, y devuelve los punteros antiguos a `prioridades.md`. No `git revert`: perdería lo escrito desde el reparto.
