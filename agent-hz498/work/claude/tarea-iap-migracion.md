@@ -1,7 +1,7 @@
 # Tarea: IAP migración - de Dinahosting a iap-hz512
 
 Chat: «IAP migración - A.4/A.5 y camino al corte» · https://claude.ai/code/session_01RiKWLj9FD2AaQyWfEdUCg6 · `claude --resume 89990c12-1a1a-4ded-abb9-d52fc586d98d`. Creado: 21-dic. Último «Qué necesito de ti» usado: [36]; última letra de bloque: B.
-Formato: leer ~/.claude/output-styles/z4-formato.md al retomar o tras compactar (2-ene: lista final como «Resume preguntas», bloque acaba en «→ Punto N»); reglas: global, A «Consigliere crítico» y D; z4-google-docs, cuatro piezas
+Formato: leer ~/.claude/output-styles/z4-formato.md tras compactar (bloque acaba en «→ Punto N»). Reglas 2-ene: global, ★ «Plan, rodaje», A «Consigliere» y D; z4-google-docs, 4 piezas e índice en lote. Subagentes, con `ulimit -v 1200000`
 
 ## Objetivo y alcance
 - Llevar www.internationalacademicprograms.es (IAP, VIP n.º 2) de Dinahosting a iap-hz512 con z4stack, sin perder leads. Este chat sigue hasta que esté migrada.
