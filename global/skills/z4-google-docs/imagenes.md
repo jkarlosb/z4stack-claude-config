@@ -1,5 +1,6 @@
 # Imágenes en Google Docs: capturas, diagramas y fórmulas
 (Sección N del CLAUDE.md global, movida aquí tal cual el 15-dic-2026.)
+Versión para otras IA: wiki, [«Cómo insertar una imagen en un documento»](https://docs.google.com/document/d/1a_327Gc58hJXsNu3qEAoDxymJBOjQuUF0yneXVpJ_0I/edit?tab=t.0#heading=h.q5t2a68e4m3f). Si cambia un paso aquí, se cambia también allí. (OK de Carlos, 2-ene-2027)
 
 - **Capturas que llegan por el chat en .webp** (Claude Code las guarda así; Docs no inserta WebP): en agent-hz498 no hay ImageMagick, ffmpeg ni PIL. Se meten en un SVG y se pasan por rsvg-convert: `printf '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="W" height="H"><image width="W" height="H" xlink:href="data:image/webp;base64,%s"/></svg>' "$(base64 -w0 x.webp)" > x.svg && rsvg-convert -o x.png x.svg` (W y H, los de la captura: `file x.webp`). Se mira el PNG antes de subirlo. (24-dic-2026, caída de Corner Salud.)
 - Capturas: se empieza en el paso 3 (el PNG ya existe). Diagramas y fórmulas: no los pierdas al pasar contenido a Google Docs; conviértelos en imagen:
