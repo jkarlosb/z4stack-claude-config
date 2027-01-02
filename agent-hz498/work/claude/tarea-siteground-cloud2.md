@@ -1,6 +1,6 @@
 # Tarea: pasar las webs del Cloud 2 de SiteGround al Cloud 1 y cancelar el 2
 Chat: «SiteGround Cloud 1 y 2 - Consolidar en un solo servidor · b7894b34» — https://claude.ai/code/session_01RiKWLo3Bhc24RzhDEugexb — id local `b7894b34-f45c-54e1-8360-a54d11b91ebf`. Creado el 27-dic-2026. Detalle: `pendientes-siteground-cloud-2-al-1.md`; cobros en `hechos.md`.
-Formato: leer `~/.claude/output-styles/z4-formato.md` al retomar o tras compactar.
+Formato: leer `~/.claude/output-styles/z4-formato.md` al retomar o tras compactar. Reglas del 1-ene: «Consigliere crítico» (global, A) y «cuatro piezas» (docs).
 
 ## Objetivo
 Cloud 2 (`c1102582.sgvps.net`, 34.175.84.82) vacío y cancelado **antes del cobro del 23-ene-2027**. Se queda el Cloud 1 (`c121554.sgvps.net`, 34.175.236.67): 148 €/mes sin IVA (179,08 con IVA); ahorro 112 €/mes sin IVA.
@@ -18,10 +18,10 @@ Cloud 2 (`c1102582.sgvps.net`, 34.175.84.82) vacío y cancelado **antes del cobr
 - 27-dic, ~21:1x (a la lista [6]): (1) sobre preguntar a SiteGround, literal: «Has buscado en nuestra docu? creo que eso ya está documentado y Maka ya hizo un protocolo para migrar o mover sitios de SG, no? como lo suele hacer Maka? lo ideal es hacerlo como lo hace él» → **no preguntar a SiteGround hasta buscarlo; hacerlo como Maka**. (2) capturas de los dos Clouds pasadas; «dejalo documentado en el historial nuevo de SG». (3) plan: «OK, pero ten en cuenta que clubagencias es sagrada, ya que es de PR, y Pedro y Lucas están entrando de vez en cuando. […] si se cae 1h no es un problema porque no está activa aún, pero debe hacerse bien».
 - **Capturas (27-dic; `~/work/agent-hz498/20261227-cloud2/capturas/` 4, 5 y 6.webp):** Cloud 2 (4 CPU, 8 GB, 120 GB; expira 28-ene-2027), último mes: CPU casi 0, pico 0,3 núcleos; RAM real 0,7-2,5 GB; CPU por web, en su captura (casi todo, equipate77). Cloud 1 (4 CPU, 9 GB, 190 GB; expira 9-ene-2027): RAM real 1,4-6,6; CPU al día subiendo; doncopion 69.952, cornersalud 52.533; 47,08 GB libres. artesaniaarabar.es, 9,9 GB de 9,77 de su cuota (en rojo). SiteGround «Migrar sitios web»: plugin gratis, o a mano por su equipo a 30 € + IVA por sitio, sin dominio ni correo.
 - **27-dic, 21:3x (a la lista [7]):** (1) aviso automático «preguntar a un proveedor»: «OK» (prepararlo y enseñarle el código antes de instalar). (2) «OK, pero añade una skill con ste tipo de migracion deneo de la skill que tengas de migracion generica. Y revisa si este protocolo es el más adecuado. Porque para Maka que es humano quiza es el mejor, pero debes pensar si para ti es igual de eficiente o si crees que puedes mejorarlo. Lo que veas.»
-- Alavela: resuelto el 27 y 28-dic (detalle en pendientes).
+- Alavela: resuelto (en pendientes).
 
 ## Hecho
-- 27-dic, 20:29: preguntas a Nuria y Aida, tema 1454 (`/srv/z4-bandeja/20261227-2029-siteground-alavela-yesos.md`).
+- 27-dic, 20:29: preguntas a Nuria y Aida, tema 1454.
 - 27-dic, 20:30: visto qué sirve el Cloud 2 para sus 12 sitios (petición directa a 34.175.84.82): equipate77, clubagencias («Web en mantenimiento»), muriblat y yesosrubio.com, la web real; yesosrubio.myz4.com y alavelayachting.z4st.com, mantenimiento; alavelayachting.es, WordPress vacío («My WordPress», creado el 20-abr-2026, 11:53); nuriad23 «Plugins», 24 Dolibarr, 25 en construcción, 26 vhost por defecto, 28 sin título.
 
 - 27-dic, 20:41-20:46: **inventario por dentro, solo lectura**. Salidas en `~/work/agent-hz498/20261227-cloud2/`; resumen en las 6 fichas de `~/work/fichas/.claude/`.
