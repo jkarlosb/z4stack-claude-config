@@ -60,10 +60,10 @@ Hecho: remitente de Holaducha, alta y copias del Orinoco, tres cuentas bloqueada
 ## 2-ene-2027, 16:51-17:03: respuestas a la [27], hechas
 - Control `z4-hook-contratado` instalado. Orinoco, base de datos cada 2 meses. 5 webs que fallaban, fuera de Akeeba (quedan 36 líneas). Llave fija quitada en 16 webs de SiteGround: sus alias solo entran con la firma (`z4-sg-puerta.sh`). Nuria preguntada por las copias de las 12 webs (tema 1655). Detalle: pendientes de copias por niveles y de acceso a todos los servidores, 2-ene.
 - **Carlos:** «siempre hay que dejar alguna copia que no se borre nunca, de cuando la web iba bien». Topes e intocables, en Z4 Servers → Webs, «Backups».
-- Lista [28], esperan OK: línea de SiteGround en `servidores.md`; seguir con las 23 que tienen llave fija; probar a restaurar las intocables antes de borrar las viejas.
+- Lista [28], esperan OK: línea de SiteGround en `servidores.md`; seguir con las 23 que tienen llave fija; probar a restaurar las intocables antes de borrar las viejas; plugins de Corner Salud, el lunes 4.
 
 ## Siguiente paso
-1. 3-ene: primera noche de Akeeba con 36 líneas (firma `root-resources`). 4-ene: informe de Holaducha, vigía de versiones (09:26) y resumen de Solid (~09:43). 2. Nuria (1554 y 1655). 3. Plan de PR. 4. Plugins de Corner Salud antes del 6-ene. 5. Documentar en Agentes IA `z4-hook-contratado` y `z4-sg-puerta.sh`. 6. NoroesteSalud, una línea en EC parte 1; Decoflor, wp-cron.php.
+1. 3-ene: primera noche de Akeeba con 36 líneas (se lee sin root: `/z4/akeeba-cron-2/log/cron.log`). 4-ene: informe de Holaducha, vigía de versiones (09:26) y resumen de Solid (~09:43). 2. Nuria (1554 y 1655). 3. Plan de PR. 4. Plugins de Corner Salud antes del 6-ene. 5. Documentar en Agentes IA `z4-hook-contratado` y `z4-sg-puerta.sh`. 6. NoroesteSalud, una línea en EC parte 1; Decoflor, wp-cron.php.
 
 Aviso del chat a85452be (31-dic): antes de escribir en un Doc, `~/.claude/skills/z4-google-docs/edicion-directa.md`; servidores, en `servidores.md`.
 Aviso del chat a182c952 (2-ene): reglas nuevas aprobadas por Carlos: «Consigliere crítico» (global, A) y, para una idea o proceso nuevo, las cuatro piezas enlazadas (skill `z4-google-docs`).
