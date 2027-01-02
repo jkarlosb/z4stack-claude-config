@@ -1,7 +1,7 @@
 # Tarea: avisos de Solid Security - vigía, parches de lo grave y regla de mantenimientos
 
 Chat: «Avisos Solid - Correos de software vulnerable y parches · 026a0a77», https://claude.ai/code/session_01RiKWLo3v6x4cg7QkfVS3j4, `claude --resume 026a0a77-26b1-5a9d-8b99-ac80333e6a2a`. Abierto el 30-dic-2026, 03:10.
-Formato: leer `~/.claude/output-styles/z4-formato.md` al retomar o tras compactar. Última lista: [30]; la siguiente es [31]. Última letra de bloque: CM; el siguiente bloque es CN (no vuelven a A).
+Formato: leer `~/.claude/output-styles/z4-formato.md` al retomar o tras compactar. Última lista: [31]; la siguiente es [32]. Última letra de bloque: CQ; el siguiente bloque es CR (no vuelven a A).
 Detalle anterior: `pendientes-avisos-de-solid-security-telegram-parches-con.md`. Carpeta de trabajo: `~/work/agent-hz498/20261230-0335-cornersalud-parche/` (salidas `.raw`, certificados, borradores de Drive).
 
 ## Objetivo
@@ -60,14 +60,14 @@ Hecho: remitente de Holaducha, alta y copias del Orinoco, tres cuentas bloqueada
 - **Carlos:** «siempre hay que dejar alguna copia que no se borre nunca, de cuando la web iba bien». Topes e intocables, en Z4 Servers → Webs, «Backups».
 
 ## 2-ene-2027, 20:50: respuestas a la [28]
-- 1: sin prueba de restaurar. Carlos elige qué copias hechas a mano se dejan (`agent-hz498/20261216-drive-backups/manuales-20270102.md`); **antes de borrar, enseñarle qué y en qué carpetas**. Espera en la [30].
+- 1: sin prueba de restaurar. Carlos elige qué copias hechas a mano se dejan (`agent-hz498/20261216-drive-backups/manuales-20270102.md`); **antes de borrar, enseñarle qué y en qué carpetas**. **Desde el 2-ene, 21:10, las copias van en otro chat: `tarea-limpieza-copias-drive.md`; aquí no se sigue** (lo de Nuria, tema 1655, se pasa allí).
 - 2 OK: llave fija fuera en SomosLievre y Muriblat nuevo (van 18); quedan 3 a propósito. En otros 18 alias nunca hubo llave (error mío, `errores.md`): ya no conectan.
 - 3 OK: línea de SiteGround en `servidores.md`, escrita.
-- **4 a): Corner Salud, los seis plugins, el lunes 4-ene por la mañana, con firma suya ese día** (`web-cornersalud`).
+- **4 a): Corner Salud, los seis plugins, el lunes 4-ene por la mañana, con firma suya ese día** (`web-cornersalud`). Aviso por Telegram programado: 4-ene, 09:08 (`z4-aviso-programado`). No volver a ponerlo en la lista.
 
 ## Siguiente paso
-1. 3-ene: primera noche de Akeeba con 36 líneas (se lee sin root: `/z4/akeeba-cron-2/log/cron.log`). 4-ene: informe de Holaducha, vigía de versiones (09:26) y resumen de Solid (~09:43). 2. Nuria (1554 y 1655). 3. Plan de PR. 4. **Lunes 4-ene, mañana: plugins de Corner Salud** (Advanced Ads, Elementor Pro, Go Live Update Urls, WooCommerce, WP Activity Log, WP Rocket): skill `z4-mantenimiento-web`, copia antes, reserva y formulario después; en la ficha. 5. Documentar en Agentes IA `z4-hook-contratado` y `z4-sg-puerta.sh`. 6. NoroesteSalud, una línea en EC parte 1; Decoflor, wp-cron.php.
+1. 4-ene: informe de Holaducha, vigía de versiones (09:26) y resumen de Solid (~09:43). 2. Nuria (1554 y 1655). 3. Plan de PR. 4. **Lunes 4-ene, mañana: plugins de Corner Salud** (Advanced Ads, Elementor Pro, Go Live Update Urls, WooCommerce, WP Activity Log, WP Rocket): skill `z4-mantenimiento-web`, copia antes, reserva y formulario después; en la ficha. 5. Documentar en Agentes IA `z4-hook-contratado` y `z4-sg-puerta.sh`. 6. NoroesteSalud, una línea en EC parte 1; Decoflor, wp-cron.php.
 
 Aviso del chat a85452be (31-dic): antes de escribir en un Doc, `~/.claude/skills/z4-google-docs/edicion-directa.md`; servidores, en `servidores.md`.
 Aviso del chat a182c952 (2-ene): reglas nuevas aprobadas por Carlos: «Consigliere crítico» (global, A) y, para una idea o proceso nuevo, las cuatro piezas enlazadas (skill `z4-google-docs`).
-Aviso del chat a85452be (2-ene): la lista final va siempre como «Resume preguntas» (dos frases por punto, entendible sola); la pregunta, solo en la lista, y el bloque acaba en «→ Punto N». Manda el fichero `z4-formato.md` en disco: el que se carga al abrir el chat puede ser el antiguo.
+Aviso del chat a85452be (2-ene): lista final como «Resume preguntas»; la pregunta, solo ahí. Manda `z4-formato.md` en disco.

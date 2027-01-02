@@ -1,6 +1,6 @@
 ---
 name: z4-copia-drive
-description: Subir a Google Drive una copia de una web de Z4 (antes de un cambio, de una migración o de una baja), comprobar que una copia de Drive está entera o decidir en qué carpeta va - unidad «Backups webs», permisos, firma, script z4-copia-drive.sh y comprobación de md5. Úsala antes de subir una copia a Drive, antes de proponer o cambiar cada cuánto copia una web o cuántas copias se guardan, antes de leer o comprobar una que ya está allí y antes de preguntar a Carlos dónde se guarda.
+description: Subir a Google Drive una copia de una web de Z4 (antes de un cambio, de una migración o de una baja), comprobar que una copia de Drive está entera o decidir en qué carpeta va - unidad «Backups webs», permisos, firma, script z4-copia-drive.sh y comprobación de md5. Úsala antes de subir una copia a Drive, antes de proponer o cambiar cada cuánto copia una web o cuántas copias se guardan, antes de leer o comprobar una que ya está allí, antes de borrar copias o de decir cuáles sobran y antes de preguntar a Carlos dónde se guarda.
 ---
 
 # Subir una copia a Drive
@@ -27,6 +27,12 @@ description: Subir a Google Drive una copia de una web de Z4 (antes de un cambio
 6. **Apuntarlo** en el historial del cliente, con el enlace a la subcarpeta. Lleva datos personales: no se comparte.
 
 **No vale para una web hackeada o sospechosa:** su copia no entra en agent-hz498 ni en staging (global, sección H).
+
+**Antes de borrar una copia, montar una rotación o decir cuáles sobran: [Copias que nunca se borran](https://docs.google.com/document/d/1pxCY5h-yhZM8Sbgv2SA2cNXP7QdQSPup20KHnD6vC-g/edit#heading=h.a3kf9sqt66hl)**, entero. Lo mínimo:
+- **Nunca se borran:** la original (la primera de cuando cogimos la web, la más importante), las hechas a mano después de crear la web, de un restyling grande o de una funcionalidad importante, la de antes de una migración y al menos una de cuando la web iba bien.
+- **Antes de borrar cualquiera se pregunta a Carlos**, porque no tiene vuelta atrás: qué se borra, qué se queda y en qué carpeta, con las 10 primeras y las hechas a mano a la vista. Si una parece hecha a mano, cuenta como tal.
+- Las de cada web, en Z4 Servers → Webs, «Backups», línea «NO BORRAR NUNCA».
+(Carlos, 2-ene-2027: «Es la original… ya te dije que nunca deben borrarse». Le propuse dejar fuera la del Orinoco de 2020, que ya era intocable en la hoja.)
 
 **Antes de dar la copia por buena:** los md5 iguales dicen que se subió entera, no que se pueda restaurar. Si no se ha probado a restaurarla, se dice.
 
