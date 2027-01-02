@@ -1,6 +1,6 @@
 # Tarea: Copias en Drive - que ninguna web pueda leer ni borrar las de otras
 - Chat: «Copias en Drive - Que ninguna web pueda leer ni borrar las de otras · 02db01a3», https://claude.ai/code/session_01RiKWLmGnTBnY6FRUSa5qRQ, id local `02db01a3-ad93-5f92-8ea9-307fcdd4a6c7` (`claude --resume 02db01a3-ad93-5f92-8ea9-307fcdd4a6c7`).
-- Actualizado: 1-ene-2027, 21:57. Última lista: [8]. Última letra de bloque: U.
+- Actualizado: 2-ene-2027, 17:15. Última lista: [9]. Última letra de bloque: Y.
 - Protocolo: no existe. Documento: [Backups](https://docs.google.com/document/d/1pxCY5h-yhZM8Sbgv2SA2cNXP7QdQSPup20KHnD6vC-g/edit#heading=h.9u7dxcq0bjyk), «Diseño para más adelante: unidad de entrada». Skill: `z4-copia-drive` (solo subidas a mano).
 - Pendientes: `pendientes-copias-de-las-webs-a-drive.md`; ligada a `pendientes-limpieza-y-rotacion-de-copias-en-drive-unidad.md`.
 
@@ -16,11 +16,11 @@ Que ninguna web ni su servidor pueda leer ni borrar copias de otras, ni borrar l
 - B2 tal como se explicó: «NO lo veo, además no me lo explicas de una forma fácil de entender».
 
 ## Aprobado por Carlos
-- 31-dic, 14:2x: «1. Hecho, pero driveadmin como gestor de contenidos». Comprobado a las 14:35 en la unidad: `backups@` fuera; `driveadmin@`, Gestor de contenido; **`daniel@` sigue, como Colaborador (`writer`)**; único Administrador, `carlos@`.
+- 31-dic: en la unidad, `backups@` fuera; `driveadmin@`, Gestor de contenido; `daniel@`, Colaborador; único Administrador, `carlos@` (comprobado).
 - 31-dic, 15:13, respuestas a [3]: (1) «OK» a la regla del global (escrita, sección E). (2) daniel@: «Lo bajé a propósito, porque es una persona que podría volver cuando se necesite» (apuntado en hechos.md; no volver a proponer quitarla). (3) «Hecho, te paso captura. ok, opción a»: **plan de 6 pasos validado, camino a** (sus 4 reglas enteras en un almacén de ficheros).
 
 ## Hecho (solo lectura)
-- 31-dic, 02:26: entregados los 5 puntos (bloques A-E). Salidas del inventario (solo metadatos): `~/work/agent-hz498/20261231-llaves-copias/`.
+- Inventario (solo metadatos): `~/work/agent-hz498/20261231-llaves-copias/`.
 - Lo principal: `backups-automaticos@`, `mantenimientos@` y `backupsz4studios@gmail.com` son Gestor de contenido de toda la unidad. Misma llave de 2022 en todos los z4stack mirados; legible por cualquier usuario en pr-elcorreodelorinoco-hz442 (tres juegos) y staging-hz499.
 - Auditoría del 31-dic, 14:3x (Fable):
   - Drive no tiene rol de «solo subir»: Colaborador no manda a la papelera, pero edita lo ya subido (Drive guarda la versión anterior 30 días o 100 versiones).
@@ -32,8 +32,8 @@ Que ninguna web ni su servidor pueda leer ni borrar copias de otras, ni borrar l
 Paso 1 IAM (quitar roles del proyecto). Paso 2 Drive (bajar a Colaborador, quitar daniel@) y cerrar permisos de las llaves. Paso 3 prueba con datos falsos: ¿suben z4stack y Akeeba con una llave de solo subir? Paso 4 piloto swaspain.com. Paso 5 resto, VIP al final, PR con Carlos delante. Paso 6 limpieza con su huella y anular la llave de 2022. Limpieza de Drive antes de marzo, aparte.
 
 ## Dónde estamos
-- **Paso 1: CERRADO (31-dic, 17:57).** La tanda de las 16:30 entró con backups-automaticos@ sin rol en el proyecto: prnoticias.com, internationalacademicprograms.es, smarttvnoticias.com, z4studios.com y dolibarr.z4st.com, tamaños como los de las 12:30. No cubre descifrar ni restaurar, ni una subida a mano con mantenimientos@. La cuenta claudina-lector-docs@ (mismo proyecto) sigue leyendo Docs (probado a las 18:0x).
-- **Documentado en Drive (sugerencia, 18:0x):** [Backups → «Llaves de las copias: una llave por web que solo sube»](https://docs.google.com/document/d/1pxCY5h-yhZM8Sbgv2SA2cNXP7QdQSPup20KHnD6vC-g/edit#heading=h.6amtna9kdhgf), con plan, lo hecho, cómo deshacer e inventario. Texto en `~/work/agent-hz498/20261231-llaves-copias/entrada-backups-20261231.md`. **Sin hacer:** línea con enlace en Documentación interna - Proyecto Z4 → Google Workspace → Historial (documento de 53 MB, `1A-Np1akjACPA6vIFTJoDBzDkJKTp4F9HvIZf0EvIqy8`; se escribe con la cuenta de servicio): hacerla al cerrar el Paso 2, con los dos pasos. Recordar a Carlos actualizar el índice de Backups.
+- **Paso 1: CERRADO (31-dic, 17:57).** La tanda de las 16:30 entró con backups-automaticos@ sin rol en el proyecto (las 5 webs). Sin probar: una subida a mano con mantenimientos@.
+- **Documentado en Drive (sugerencia, 18:0x):** [Backups → «Llaves de las copias: una llave por web que solo sube»](https://docs.google.com/document/d/1pxCY5h-yhZM8Sbgv2SA2cNXP7QdQSPup20KHnD6vC-g/edit#heading=h.6amtna9kdhgf), con plan, lo hecho, cómo deshacer e inventario. **Sin hacer:** línea con enlace en Documentación interna - Proyecto Z4 → Google Workspace → Historial (documento de 53 MB, `1A-Np1akjACPA6vIFTJoDBzDkJKTp4F9HvIZf0EvIqy8`; se escribe con la cuenta de servicio): hacerla al cerrar el Paso 2, con los dos pasos. Recordar a Carlos actualizar el índice de Backups.
 - **Paso 2: validado por Carlos (31-dic, 18:06: «1. Hecho»).** Partes:
   - (a) HECHA y comprobada (18:06): `mantenimientos@` es Colaborador (`writer`) en «Backups webs». Sin probar con una subida a mano.
   - (b) **Guion nuevo preparado y probado, sin instalar (1-ene-2027, 21:11).** Hallazgo del 31-dic: `do-backup.sh` (huella `032e9389…` en staging-hz499, z4studios-com-hz455 y pr-elcorreodelorinoco-hz442; iap-hz512 sin leer) deja el volcado sin cifrar 30 días en la papelera de Drive (PR, IAP, z4studios.com, Dolibarr) y escribe `tmp.sql` sin comprimir en el disco del servidor.
@@ -41,15 +41,15 @@ Paso 1 IAM (quitar roles del proyecto). Paso 2 Drive (bajar a Colaborador, quita
     - Ficheros en `~/work/agent-hz498/20261231-llaves-copias/guion/`: `do-backup.antes.sh`, `do-backup.sh` (nuevo), `prueba-do-backup.sh` (nuevo 13/13; viejo falla 6). Nombre nuevo de la copia: `db.dump-FECHA.sql.gz.enc`; `z4-copia-comprueba.sh` ya lee los dos.
     - Al instalar en cada web: antes, todas las tablas en InnoDB (`--single-transaction`) y copia del guion viejo; después, una copia real a Drive, `z4-copia-comprueba.sh` y mirar disco y tiempo. Cada web, su línea en la entrada de z4stack.
     - **No bajar `backups-automaticos@` a Colaborador** hasta que las webs lleven el guion nuevo.
-    - **PILOTO HECHO en pr-elcorreodelorinoco-hz442 (1-ene, 21:52):** guion nuevo instalado y con commit local (push de Carlos). Copia real 21:51: 31 s, 5 MB de disco, sin `tmp.sql`, ningún `.gz` nuevo en la papelera; `z4-copia-comprueba.sh`: ENTERA, 66 tablas. Sin probar a restaurar. Deshacer: `cat /root/z4-copias-20270101-guion/do-backup.sh > /z4/web/config/backups-gdrive/scripts/do-backup.sh`. Documentado: [historial de z4stack](https://docs.google.com/document/d/1zjYVqCUAz22FmiwzTeQGCyF6rxnRgGojYRnCgbSCmUs/edit#heading=h.mkf12f663u0p), nota en «Restaurar dump de base de datos», HZ442, Backups y ficha. **No subir (push) 69cdf0c ni 6d67a33 todavía: la rama es `master`, la común de z4stack; primero, la prueba de restaurar.** Copia automática del 2-ene, 04:40: en Drive, 30 MB, papelera limpia (sin descifrar). **Siguiente propuesto ([8]): staging-hz499, con prueba de restaurar.**
+    - **PILOTO HECHO en pr-elcorreodelorinoco-hz442 (1-ene, 21:52):** guion nuevo instalado y con commit local. Copia real 21:51: 31 s, 5 MB de disco, sin `tmp.sql`, ningún `.gz` nuevo en la papelera; `z4-copia-comprueba.sh`: ENTERA, 66 tablas. Deshacer: `cat /root/z4-copias-20270101-guion/do-backup.sh > /z4/web/config/backups-gdrive/scripts/do-backup.sh`. Documentado: [historial de z4stack](https://docs.google.com/document/d/1zjYVqCUAz22FmiwzTeQGCyF6rxnRgGojYRnCgbSCmUs/edit#heading=h.mkf12f663u0p), nota en «Restaurar dump de base de datos», HZ442, Backups y ficha. **No proponer el push desde Orinoco:** 69cdf0c va encima de 6d67a33, que se queda en local (Carlos, 31-dic, chat de avisos Solid); el guion nuevo llegará a `master` desde z4studios-com-hz455. Copia automática del 2-ene, 04:40: en Drive, 30 MB, papelera limpia (sin descifrar).
   - (c) `backupsz4studios@` (12 webs, Corner Salud entre ellas): antes, copia de prueba a mano en swaspain.com.
   - (d) cerrar los ficheros de las llaves (firmas de root: Orinoco, staging, iap-hz512).
   - Al cerrar el Paso 2: documentarlo en Backups (añadido a la entrada del 31-dic si es el mismo día; si no, entrada nueva) y la línea en Documentación interna → Google Workspace.
 
-## Respuestas de Carlos a [7] (1-ene): hechas
-Falta que instale el hook `z4-hook-quien` (probado, en claude-config). Acepta él las sugerencias (no volver a pedirlo). El global NO se cambia.
+## Ahora (2-ene, 17:15)
+- Respuestas a [8]: hook instalado y probado; firma `root-staging` (caduca 18:53). **RESTAURACIÓN PROBADA en staging-hz499 (16:55-17:09):** `z4wordpress`, 7,3 GB, 117 tablas InnoDB, 21,8 M de filas, idénticas (CHECKSUM TABLE y filas); 14,5 min; 582 MB cifrada. Base temporal borrada, `db` parado como estaba. Guion NO instalado allí (motivo en pendientes, 2-ene). No cubre: subir a Drive una base grande ni restaurar un fichero bajado de Drive. Documentado: [z4stack](https://docs.google.com/document/d/1zjYVqCUAz22FmiwzTeQGCyF6rxnRgGojYRnCgbSCmUs/edit#heading=h.vplkh3wva1f), nota de restaurar y Backups.
+- **Propuesto en [9], espera a Carlos:** z4studios-com-hz455 la siguiente (propia; 42 MB por tanda, cada 4 h a las xx:30), con firma root; después Dolibarr, iap-hz512 y PR (con él delante). Smart TV se salta (pasa a estática). Y crear el protocolo de este proceso.
 - Reglas nuevas (aviso del chat a182c952, leídas el 2-ene): global A, «Consigliere crítico» (decir lo débil de un plan de Carlos antes de ejecutarlo); skill `z4-google-docs`, «cuatro piezas» enlazadas: aquí faltan protocolo e Índice.
-- Aviso del chat a85452be (31-dic): servidores, en `~/.claude/skills/z4-accesos-servidor/servidores.md`; edición directa, en `~/.claude/skills/z4-google-docs/edicion-directa.md`.
 
 ## Aparcado
 - Para el paso 4 (ficha de smarttvnoticias.com, 31-dic): Claude ya tiene lectura en z4-smarttvnoticias-com-hz473, pero esa web está en camino de salir de su servidor (propuesta: estática). No sirve como piloto de z4stack; elegir otra web no VIP con z4stack. De las cinco que suben cada 4 h, son VIP PR, IAP, Dolibarr y z4studios.com.
