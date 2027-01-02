@@ -7,12 +7,18 @@
 # Clave: ~/.config/z4/copias-servidores.pass (600). Sin ella no se abre ninguna copia: Carlos guarda otra.
 # Abrir: openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -pass file:<clave> -in <nombre>.enc -out <nombre>
 # Salida 0 y «IGUAL» = subida entera (md5 del cifrado, aquí y en Drive). Otra cosa = NO vale, aunque haya fichero en Drive.
+# Datos con fecha de borrado: nunca en una copia que dura más que ellos. Si la orden copia /root con tar, los tiene que excluir.
+# (2-ene-2027: la primera copia de foros-hz470 se llevó las copias previas a 13 bajas de usuarios, que duran 7 días.)
+CON_CADUCIDAD=(/root/z4-bajas-foros)
 set -euo pipefail
 principal() {
   [ $# -eq 5 ] || { echo "uso: $0 <alias-root> <id carpeta> <subcarpeta> <nombre> <fichero con la orden>" >&2; return 2; }
   local SRV=$1 CARPETA=$2 SUB=$3 NOMBRE=$4 ORDEN=$5 CLAVE=${CLAVE:-$HOME/.config/z4/copias-servidores.pass} T st d t0=$SECONDS
   [[ "$SRV" =~ ^[a-z0-9-]+-root$ && "$CARPETA" =~ ^[A-Za-z0-9_-]{15,}$ && "$SUB" =~ ^[0-9]{8}-[0-9]{4}-[a-z0-9-]+$ && "$NOMBRE" =~ ^[A-Za-z0-9][A-Za-z0-9._-]*$ ]] || { echo "ERROR: datos no válidos" >&2; return 2; }
   [ -s "$ORDEN" ] && [ "$(stat -c %a "$CLAVE")" = 600 ] && [ "$(stat -c %s "$CLAVE")" -ge 32 ] || { echo "ERROR: falta la orden o la clave" >&2; return 2; }
+  if grep -qE '(^|[^a-z-])tar ' "$ORDEN" && grep -qE '[[:space:]]/root([[:space:]/]|$)' "$ORDEN"; then
+    for d in "${CON_CADUCIDAD[@]}"; do grep -qF -- "--exclude=$d " "$ORDEN" || { echo "ERROR: la orden copia /root y no excluye $d (datos con fecha de borrado)" >&2; return 2; }; done
+  fi
   if rcl "lsf z4maint:$SUB" </dev/null 2>/dev/null | grep -qxF "$NOMBRE.enc"; then echo "ERROR: $NOMBRE.enc ya existe; no se pisa" >&2; return 1; fi
   T=$(mktemp -d); trap 'rm -rf "$T"' RETURN
   mkfifo "$T/a" "$T/b"
