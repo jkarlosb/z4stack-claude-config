@@ -44,7 +44,7 @@ Cloud 2 (`c1102582.sgvps.net`, 34.175.84.82) vacío y cancelado **antes del cobr
 
 ## Después del corte
 **Antes de cada corte, releer la skill `z4-migracion-web`** (31-dic: alias, hoja y ficha a la vez).
-**SSH desde el 2-ene-2027: muriblat (la del Cloud 2), equipate77 (la del Cloud 1), Yesos y cubicaje, solo con la firma de Carlos.** No forzar ahí la llave fija `z4-siteground`: puede bloquear nuestra IP. muriblat-nuevo y equipate77-viejo siguen con ella.
+**SSH desde el 2-ene-2027: muriblat (las dos), equipate77 (la del Cloud 1), Yesos y cubicaje, solo con la firma de Carlos.** No forzar ahí la llave fija `z4-siteground`: puede bloquear nuestra IP. Solo equipate77-viejo la conserva.
 muriblat (buzones: preguntar antes a Carlos), clubagencias (avisar antes a Pedro y Lucas; cambio a mano en Essential Addons), Yesos y cubicaje; cancelar el Cloud 2 con OK aparte.
 
 ## Espera a Carlos
