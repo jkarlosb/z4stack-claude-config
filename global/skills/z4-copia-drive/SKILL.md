@@ -22,6 +22,8 @@ description: Subir a Google Drive una copia de una web de Z4 (antes de un cambio
 3. **Subcarpeta:** `AAAAMMDD-HHMM-<motivo>`, con la hora de la copia (`20261217-1909-antes-de-accesibilidad`). Si hay que guardarla para siempre, en `_hitos/` de esa web, y lo decide Carlos (regla de retención aprobada: pendientes → «Limpieza y rotación de copias en Drive»).
 4. **Firma:** `z4-firma root-staging +30m ~/.ssh/z4-ca-mac/llaves/z4-staging-hz499.pub "subir a Drive la copia de <web>"`. Recordar a Carlos que abra la tapa del portátil. En una sesión `tg-*`, el certificado va en la carpeta de la tarea.
 5. **Subir:** `~/claude-config/agent-hz498/scripts/z4-copia-drive.sh <id carpeta> <subcarpeta> <certificado> <ficheros…>`, con la copia y sus huellas (`SHA256SUMS`). No pisa nada, compara los md5 y borra lo de staging. Solo está hecha si termina en «IGUAL».
+   Un servidor entero, o algo con llaves o contraseñas: `z4-copia-cifrada.sh` (cifra y sube en tubería; uso en su cabecera).
+   ¿Qué copias hay ya de una web o un servidor?: `~/claude-config/scripts/z4-copias-de.sh <nombre>`, que mira también los nombres antiguos.
 6. **Apuntarlo** en el historial del cliente, con el enlace a la subcarpeta. Lleva datos personales: no se comparte.
 
 **No vale para una web hackeada o sospechosa:** su copia no entra en agent-hz498 ni en staging (global, sección H).
