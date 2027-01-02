@@ -28,7 +28,7 @@ Que ninguna web ni su servidor pueda leer ni borrar copias de otras, ni borrar l
   - Google Cloud Storage, `objectCreator`: «Does not give permission to view, delete, or overwrite objects». Precio (región por defecto, sin confirmar la europea): Standard ≈0,020 $/GiB/mes, Nearline ≈0,010 (mínimo 30 días); salida 0,12 $/GiB. B2: 6,95 $/TB/mes, región de Ámsterdam.
 
 ## Plan validado (Carlos, 31-dic, 15:13; camino a)
-Paso 1 IAM (quitar roles del proyecto). Paso 2 Drive (bajar a Colaborador, quitar daniel@) y cerrar permisos de las llaves. Paso 3 prueba con datos falsos: ¿suben z4stack y Akeeba con una llave de solo subir? Paso 4 piloto swaspain.com. Paso 5 resto, VIP al final, PR con Carlos delante. Paso 6 limpieza con su huella y anular la llave de 2022. Limpieza de Drive antes de marzo, aparte.
+Paso 1 IAM (quitar roles del proyecto). Paso 2 Drive (bajar a Colaborador) y cerrar permisos de las llaves. Paso 3 prueba con datos falsos: ¿suben z4stack y Akeeba con una llave de solo subir? Paso 4 piloto swaspain.com. Paso 5 resto, VIP al final, PR con Carlos delante. Paso 6 limpieza con su huella y anular la llave de 2022; **antes, [Copias que nunca se borran](https://docs.google.com/document/d/1pxCY5h-yhZM8Sbgv2SA2cNXP7QdQSPup20KHnD6vC-g/edit#heading=h.a3kf9sqt66hl)** (Carlos, 2-ene, vía chat 026a0a77; antes de borrar una, se le pregunta). Orinoco y equipate77: `tarea-limpieza-copias-drive.md`. Limpieza de Drive aparte, antes de marzo.
 
 ## Dónde estamos
 - **Paso 1: CERRADO (31-dic, 17:57).** La tanda de las 16:30 entró con backups-automaticos@ sin rol en el proyecto (las 5 webs).
@@ -46,12 +46,11 @@ Paso 1 IAM (quitar roles del proyecto). Paso 2 Drive (bajar a Colaborador, quita
   - Al cerrar el Paso 2: documentarlo en Backups (añadido a la entrada del 31-dic si es el mismo día; si no, entrada nueva) y la línea en Documentación interna → Google Workspace.
 
 ## Ahora (2-ene, 21:0x)
-- **Restauración probada en staging-hz499 (2-ene, 16:55-17:09):** 7,3 GB, 117 tablas idénticas, 14,5 min. Guion NO instalado allí (motivo en pendientes, 2-ene). No cubre: subir una base grande a Drive ni restaurar un fichero bajado de Drive. Detalle: [z4stack](https://docs.google.com/document/d/1zjYVqCUAz22FmiwzTeQGCyF6rxnRgGojYRnCgbSCmUs/edit#heading=h.vplkh3wva1f).
+- **Restauración probada en staging-hz499 (2-ene, 16:55-17:09):** 7,3 GB, 117 tablas idénticas, 14,5 min. Guion NO instalado allí (motivo en pendientes, 2-ene). No cubre: subir una base grande a Drive ni restaurar un fichero bajado de Drive. [Detalle](https://docs.google.com/document/d/1zjYVqCUAz22FmiwzTeQGCyF6rxnRgGojYRnCgbSCmUs/edit#heading=h.vplkh3wva1f).
 - **z4studios-com-hz455, HECHO (2-ene, 20:56; «1. OK» a [9]):** InnoDB 136 tablas; copia real 36 s, ENTERA, sin disco ni `.gz` nuevo en la papelera. Commit local 50ce3b9 (`master`), push de Carlos. Deshacer: `/root/z4-copias-20270102-guion/`. `backups` añadido a `z4-logs`. Falta ver la automática del 3-ene, 00:30.
 - **Protocolo creado («2. Ok»):** [Backups → Protocolo](https://docs.google.com/document/d/1pxCY5h-yhZM8Sbgv2SA2cNXP7QdQSPup20KHnD6vC-g/edit#heading=h.ds547vshbx0a). Se llega desde el Índice General.
 - **Duda de Carlos (2-ene): ¿tiene la clave y se abren las copias?** La clave del servidor abre las viejas y las nuevas (probado). Que esté en su Excel (de cliente y de Tecnología), sin comprobar: lo mira él con la orden del protocolo ([10]). No seguir con Dolibarr, IAP ni PR sin saberlo.
 - Siguiente: Dolibarr, iap-hz512 y PR (con él delante). Smart TV se salta (pasa a estática).
-- Reglas nuevas (aviso del chat a182c952, leídas el 2-ene): global A, «Consigliere crítico» (decir lo débil de un plan de Carlos antes de ejecutarlo); skill `z4-google-docs`, «cuatro piezas» enlazadas: aquí faltan protocolo e Índice.
 
 ## Aparcado
 - Para el paso 4 (ficha de smarttvnoticias.com, 31-dic): Claude ya tiene lectura en z4-smarttvnoticias-com-hz473, pero esa web está en camino de salir de su servidor (propuesta: estática). No sirve como piloto de z4stack; elegir otra web no VIP con z4stack. De las cinco que suben cada 4 h, son VIP PR, IAP, Dolibarr y z4studios.com.
