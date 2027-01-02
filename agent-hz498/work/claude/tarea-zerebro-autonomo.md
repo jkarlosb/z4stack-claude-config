@@ -1,6 +1,6 @@
 # Tarea: Zerebro autónomo — gerente de pendientes y Zeguridad
 
-Chat: «Zerebro autónomo - gerente de pendientes y Zeguridad · a182c952», https://claude.ai/code/session_01RiKWLnA9sPDaZzJc9k1Led (`claude --resume a182c952-c491-5d98-bc2b-bc7f89757ac4`). Creado el 31-dic-2026, 18:07; actualizado el 2-ene-2027, 21:02. Último «Qué necesito de ti»: **[13]**; última letra de bloque: **AZ**.
+Chat: «Zerebro autónomo - gerente de pendientes y Zeguridad · a182c952», https://claude.ai/code/session_01RiKWLnA9sPDaZzJc9k1Led (`claude --resume a182c952-c491-5d98-bc2b-bc7f89757ac4`). Creado el 31-dic-2026, 18:07; actualizado el 2-ene-2027, 21:16. Último «Qué necesito de ti»: **[14]**; última letra de bloque: **BC**.
 
 Formato: leer ~/.claude/output-styles/z4-formato.md al retomar o tras compactar. Desde el 2-ene-2027 la lista final va siempre como «Resume preguntas» (dos frases por punto, entendible sola) y la pregunta se escribe una sola vez, en la lista; el bloque acaba en «→ Punto N».
 
@@ -36,7 +36,7 @@ Tanda 1 aprobada entera (2-ene, ~16:35), de una en una y con informe tras cada u
 No pedirle: la lista [48] del chat «SiteGround Cloud 1 y 2 · b7894b34»; índices de documentos (en lote). Celda con contraseña: hoja «[DEPRECATED] Config SSH Webs» `1O6Z-E2Nve2NV46OkxAJCd_KggIQzSVJ_OpbEDRfAWoc`, pestaña «Config SSH», columna D, filas 250-260; puedo leerla y borrarla yo (tarea e, sin prisa; el modo auto bloqueó la lectura).
 
 ## Documentación en Drive
-**Hoja [Vigías y hooks](https://docs.google.com/spreadsheets/d/1XXgFZ5ADNUnrlfrDKjFOLkci0UqGncOWIPRj38Tyn_U/edit) (OK de Carlos, 2-ene):** creada vacía (21:02); un Opus escribe `z4-vigias-lista.py`; falta rellenarla, H1 en Agentes IA, Índice y paso en la skill `z4-avisos` (con OK). Detalle en pendientes. Protocolo, H1 en Agentes IA, viñeta en el Índice General y registro ([entrada del 1-ene](https://docs.google.com/document/d/1ZICqQ_DnyNSl8lPTvXpEElSV5Y6vWB9pK7h9sBOA6z4/edit?tab=t.0#heading=h.oxao3j9zqmx9)), enlazados entre sí (1-ene, 22:51; comprobado). Lo de Agentes IA y el Índice, como sugerencia. Al cerrar cada tarea: entrada nueva en el Historial general que enlace al H1, y el paso que falte, al protocolo. Textos en `~/work/agent-hz498/20270101-zerebro-autonomo/`.
+**Hoja [Vigías y hooks](https://docs.google.com/spreadsheets/d/1XXgFZ5ADNUnrlfrDKjFOLkci0UqGncOWIPRj38Tyn_U/edit) (OK de Carlos, 2-ene):** rellena desde el servidor (scripts `z4-vigias-*`, dc93e3f) y enlazada (H1 en Agentes IA e Índice). Espera OK (lista [14]): paso en la skill `z4-avisos`, papelera de la hoja temporal y ampliar `z4-hook-vigias`. Protocolo, H1 en Agentes IA, viñeta en el Índice General y registro ([entrada del 1-ene](https://docs.google.com/document/d/1ZICqQ_DnyNSl8lPTvXpEElSV5Y6vWB9pK7h9sBOA6z4/edit?tab=t.0#heading=h.oxao3j9zqmx9)), enlazados entre sí (1-ene, 22:51; comprobado). Lo de Agentes IA y el Índice, como sugerencia. Al cerrar cada tarea: entrada nueva en el Historial general que enlace al H1, y el paso que falte, al protocolo. Textos en `~/work/agent-hz498/20270101-zerebro-autonomo/`.
 
 ## Aparcado
 - El motor para trabajar sin un chat abierto (servicio con cola y freno de cuota): después de Zeguridad.
