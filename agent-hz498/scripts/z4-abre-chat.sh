@@ -13,6 +13,10 @@ if [ -z "$titulo" ] || [ ! -s "$fich" ]; then echo 'Uso: z4-abre-chat.sh "<títu
 shift 2
 case " $* " in *" --model"*) ;; *) set -- "$@" --model opus ;; esac
 case " $* " in *" --effort"*) ;; *) set -- "$@" --effort high ;; esac
+# tmux abre la ventana con el PATH de quien llama; el de un chat de la app no lleva ~/.local/bin y «claude» no se
+# encontraba: la ventana se cerraba sin decir nada (2-ene-2027).
+export PATH="$HOME/.local/bin:/usr/local/bin:/usr/bin:/bin"
+command -v claude >/dev/null || { echo "No encuentro claude en $PATH" >&2; exit 1; }
 id=$(cat /proc/sys/kernel/random/uuid); corto=${id:0:8}
 nombre="$titulo · $corto"
 orden=$(printf '%q ' claude --session-id "$id" --name "$nombre" --remote-control "$nombre" "$@" "$(cat "$fich")")
