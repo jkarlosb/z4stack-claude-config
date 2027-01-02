@@ -42,11 +42,10 @@ Cloud 2 (`c1102582.sgvps.net`, 34.175.84.82) vacío y cancelado **antes del cobr
 - **Alias SSH desde el 31-dic, 15:22: `equipate77-hz487` = web EN USO (Cloud 1); la vieja, `equipate77-viejo-hz487`.** En lo escrito antes, `equipate77-hz487` era la vieja.
 **Carlos, 30-dic (a la lista [29]), literal:** «1. hoy, ya mismo. Pide a nuria el paso 1. el resto yo, menos el paso 5, que lo hace Nuria. 2. A 3. Ok [certificado]. 4. Ok, pero estas diferencias ponlas claramente en el registro. EN el registro siempre hayq ue poner qué protocolo usas y si hay diferencias o cosas concretas de la web, ponerlo. Además si crees que esas diferencias pueden mejorar el protocolo lo añades como sugerencia, o puedes ponerlo como una nota para tenerlo en cuenta en otra pasada, si no es una mejora como tal, sino algo que puede suceder».
 - Plan, vuelta atrás y diferencias: `plan-corte-equipate77.md`. Protocolo: Camino 1 (`1Bo5gOtsx87HFUmUby-6q_NipNL1-WpW4rGPE-AXEZa8`).
-- Correo: crear no-reply@ e info@ en el sitio nuevo, reenvíos de info@ y pedidos@ a info@z4studios.com, sin mover mensajes; SMTP del plugin a `c121554.sgvps.net` (la clave la pone Carlos).
-- Pasos del corte, hechos: `plan-corte-equipate77.md`.
 
 ## Después del corte
 **Antes de cada corte, releer la skill `z4-migracion-web`** (31-dic: alias, hoja y ficha a la vez).
+**SSH desde el 2-ene-2027: muriblat (la del Cloud 2), equipate77 (la del Cloud 1), Yesos y cubicaje, solo con la firma de Carlos.** No forzar ahí la llave fija `z4-siteground`: puede bloquear nuestra IP. muriblat-nuevo y equipate77-viejo siguen con ella.
 muriblat (buzones: preguntar antes a Carlos), clubagencias (avisar antes a Pedro y Lucas; cambio a mano en Essential Addons), Yesos y cubicaje; cancelar el Cloud 2 con OK aparte.
 
 ## Espera a Carlos
