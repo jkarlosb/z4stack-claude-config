@@ -2,7 +2,7 @@
 
 Chat: «Gestor de tareas pendientes · 322057bf», https://claude.ai/code/session_01RiKWLnC1Ed5UCLhzgm7pni (`claude --resume 322057bf-4783-501e-9443-c3ebf2704706`). Creado el 22-dic-2026, 13:5x (hasta entonces este chat no tenía fichero de tarea). Último «Qué necesito de ti»: **[38]** (contestada entera); última letra de bloque: **X** (corridas todo el chat, 31-dic).
 
-Formato: leer ~/.claude/output-styles/z4-formato.md al retomar o tras compactar.
+Formato: leer ~/.claude/output-styles/z4-formato.md al retomar o tras compactar. Desde el 2-ene-2027: la pregunta va una sola vez, en la lista final, escrita como «Resume preguntas» (dos frases, se entiende sola, con enlace); el bloque acaba en «→ Punto N».
 
 ## Objetivo
 Llevar la lista de pendientes y su orden (`.claude/prioridades.md`), apuntar lo que Carlos pide y abrir cada tarea en su propio chat. Aquí no se hacen las tareas de la lista.
