@@ -1,7 +1,7 @@
 # Tarea: IAP migración - de Dinahosting a iap-hz512
 
 Chat: «IAP migración - A.4/A.5 y camino al corte» · https://claude.ai/code/session_01RiKWLj9FD2AaQyWfEdUCg6 · `claude --resume 89990c12-1a1a-4ded-abb9-d52fc586d98d`. Creado: 21-dic. Último «Qué necesito de ti» usado: [36]; última letra de bloque: B.
-Formato: leer ~/.claude/output-styles/z4-formato.md al retomar o tras compactar; reglas: global, A «Consigliere crítico» y D; z4-google-docs, cuatro piezas
+Formato: leer ~/.claude/output-styles/z4-formato.md al retomar o tras compactar (2-ene: lista final como «Resume preguntas», bloque acaba en «→ Punto N»); reglas: global, A «Consigliere crítico» y D; z4-google-docs, cuatro piezas
 
 ## Objetivo y alcance
 - Llevar www.internationalacademicprograms.es (IAP, VIP n.º 2) de Dinahosting a iap-hz512 con z4stack, sin perder leads. Este chat sigue hasta que esté migrada.
@@ -66,7 +66,7 @@ Protocolo (22-dic): uno solo, z4stack → «[Proto] deployment» → Opción 1; 
 ## 22-dic, 15:56: respuestas de Carlos a [8]
 - **NO** a cambiar la clave de `servidor@z4studios.es` (salió en el chat: no reproducirla) y **NO** a mirar si nginx vuelve en los demás z4stack: no volver a preguntarlo.
 - Hecho: credencial de avisos en iap-hz512 (prueba enviada a tech@, aceptada por el servidor de correo); skill `z4-migracion-web` creada y probada en una sesión nueva; puerto 22512 en Z4 Servers y en los CLAUDE.md. Las sugerencias de UpdraftPlus, aceptadas por Carlos.
-- Mantener los datos al día (puertos, celdas de Z4 Servers) no se pregunta: «debemos tener tood bien actualizado».
+- Mantener los datos al día no se pregunta.
 
 ## Tareas de Carlos (ya dichas; no volver a pedirlas)
 Push de la rama de IAP.
