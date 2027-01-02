@@ -1,6 +1,6 @@
 # Tarea: sacar iosxtreme.com y smarttvnoticias.com de hypervisor-001-hz447
 - Chat: aún sin chat propio. Origen: «SSH poscuántico - Aviso de OpenSSH», https://claude.ai/code/session_01RiKWLk8UN33eZs6wWqCyQd, id local `a85452be-bb6e-5afb-bed8-c625bd975d64`.
-- Actualizado: 1-ene-2027, 21:15. Protocolo: [migración de webs](https://docs.google.com/document/d/1Bo5gOtsx87HFUmUby-6q_NipNL1-WpW4rGPE-AXEZa8/edit), camino 2, si van a VPS; para estática no hay protocolo (precedente: plan de `pr-diazaparicio-hz441/.claude/pendientes.md`). Skill `z4-migracion-web`.
+- Actualizado: 2-ene-2027, 17:45. Protocolo: [migración de webs](https://docs.google.com/document/d/1Bo5gOtsx87HFUmUby-6q_NipNL1-WpW4rGPE-AXEZa8/edit), camino 2, si van a VPS; para estática no hay protocolo (precedente: plan de `pr-diazaparicio-hz441/.claude/pendientes.md`). Skill `z4-migracion-web`.
 
 ## Objetivo
 Sacar las dos webs del dedicado, para poder darlo de baja.
@@ -32,14 +32,14 @@ Enlace quitado, `wp-login.php` y `xmlrpc.php` en 403 (plantilla y snippet `secur
 - **smarttvnoticias.com: lista para publicar en pruebas (31-dic, 18:13).** `limpia.py` quita lo que solo funciona con WordPress (enlace «Acceder», feeds de comentarios y de cada entrada, etiquetas de la cabecera), manda el buscador a Google limitado al dominio y escribe `_headers` y `_redirects`; añadidos `/feed/`, los 5 mapas del sitio y `robots.txt`. Las 212 direcciones de los mapas están; `compara.py` en 4 páginas (portada, entrada, categoría y 404): captura idéntica y mismo texto, menos «Acceder». Sin comprobar hasta publicarla: `_redirects`, `_headers` y Disqus. Copia limpia en el scratchpad de este chat (`stv2/`); se rehace en un minuto desde `/srv/z4-estatica/`.
 - **iosxtreme.com: completa y limpia, lista para publicar en pruebas (1-ene-2027, 21:10).** En `/srv/z4-estatica/limpia-iosxtreme.com`; la hace `/root/z4-herramientas/limpia-iosxtreme.py /z4/web/httpdocs/wp-content/uploads` (original en `20261231-estaticas/`). **18.736 ficheros** (tope gratis, 20.000), 1,9 GB, el mayor de 10,9 MiB; las 3.930 direcciones de los mapas están. Fuera 2.545 miniaturas de hasta 150 px; recuperadas 432 imágenes con acentos; 146 fotos que `wget` guardó como página, ahora redirección (en smarttvnoticias no pasa). La copia sin limpiar, en `/srv/z4-estatica/iosxtreme.com`.
   - Capturas: se comparan una vez publicada (nada suyo entra en agent-hz498).
-  - Formulario de /contacto: escribe a info@iosxtreme.com y su servidor de correo (51.255.95.127) no responde: hoy casi seguro que no llega. Propuesto a Carlos: quitarlo y poner un enlace al contacto de Z4 Studios.
-- Copia completa menos `uploads`, en `/root/z4-copias/20261231-copia-completa/` de cada máquina (con SHA256SUMS). **Falta subirla a Drive en tubería, con `uploads`:** firmas root de las dos y de staging-hz499.
+  - Formulario de /contacto: escribe a info@iosxtreme.com y su servidor de correo (51.255.95.127) no responde: hoy casi seguro que no llega. Quitado en la copia estática y enlazado al contacto de Z4 Studios (Carlos, 2-ene: «OK, a»); la anterior, en `limpia-iosxtreme.com.antes-20270102`. Quedan tres correos @iosxtreme.com en la página: preguntado en la lista [11].
+- Copia completa menos `uploads`, en `/root/z4-copias/20261231-copia-completa/` de cada máquina (con SHA256SUMS). **iosxtreme: completa, con `uploads`, en Drive desde el 2-ene, comprobada.**
 - El monitor de Site24x7 de iosxtreme mira `/2012/02/10/appcity-2012/`: tiene que existir en la estática.
 
 ## Siguiente paso
-1. Token de Cloudflare solo para smarttvnoticias.com (el de iosxtreme, después: pueden estar en cuentas distintas). Enlace con zone read, dns edit, page edit y cache purge; se guarda en `~/.config/z4/cloudflare-smarttvnoticias`. Publicar en `pages.dev`, comparar y proponer hora de corte.
-2. Copia de iosxtreme a Drive, con `uploads`, en tubería: firmas `root-iosxtreme` y `root-staging`. smarttvnoticias ya sube sola (base de datos cada 4 h, ficheros el día 2).
-3. iosxtreme: con la respuesta sobre el formulario, aplicarla y publicar. Cómo sale sin pasar por agent-hz498: `wrangler` en su propia máquina, con un token de horas, pasado por la conexión y sin escribirlo en su disco.
+1. Token de Cloudflare: guardado el 2-ene (`~/.config/z4/cloudflare-smarttvnoticias`, cuenta de tech@, caduca el 9-ene), pero abre 72 webs: **no usarlo** hasta que Carlos lo limite a smarttvnoticias.com e iosxtreme.com (misma cuenta) y a la IP 54.38.78.60; volver a comprobarlo solo leyendo. Publicar en `pages.dev`, comparar y proponer hora de corte.
+2. Copia de iosxtreme a Drive: hecha (2-ene). smarttvnoticias ya sube sola (base de datos cada 4 h, ficheros el día 2).
+3. iosxtreme: probar con Carlos el formulario de z4studios.com y publicar. Cómo sale sin pasar por agent-hz498: `wrangler` en su propia máquina, con un token de horas, pasado por la conexión y sin escribirlo en su disco.
 
 ## Reglas nuevas (2-ene-2027, aviso del chat «Zerebro autónomo · a182c952»)
 - Global, sección A, «Consigliere crítico»: ante una idea, plan o decisión de Carlos, antes de ejecutarla, decirle lo débil con dato o argumento y qué haría yo; sin inventar críticas; decide él.

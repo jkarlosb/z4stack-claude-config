@@ -20,7 +20,7 @@ Cómo está la web HOY. El historial vive en Drive y aquí solo se enlaza. Lo qu
 - Lectura: `foros-hz470` (sin sudo ni docker, no llega a la base de datos). Estándar: `foros-hz470-web`, certificado `web-foros`, solo para bajas de usuarios (31-dic; skill `z4-baja-usuario-foro`). Root: `foros-hz470-root`, certificado corto `root-foros`.
 
 ## Copias
-- Cómo y cada cuánto: [Z4 Servers → Webs](https://docs.google.com/spreadsheets/d/1HcJSjMk8ttA0_Su0g0HFMiUR6ueIJkV5aAyrGouEA7g/edit), columna «Backups». **Hoy no hay ninguna automática: antes de tocar la base de datos, copia a mano.**
+- Cómo y cada cuánto: [Z4 Servers → Webs](https://docs.google.com/spreadsheets/d/1HcJSjMk8ttA0_Su0g0HFMiUR6ueIJkV5aAyrGouEA7g/edit), columna «Backups». **No hay ninguna automática: antes de tocar la base de datos, copia a mano.** Completa y cifrada del 2-ene-2027 en [Drive](https://drive.google.com/drive/folders/1dY3rVqCNTZh4LGHSc-arksD9ak1P-TOW) (los 8 foros); una al año.
 
 ## Qué no tocar
 - Producción: nada que cambie sin OK de Carlos. `config.php` y los compose llevan contraseñas: no mostrarlos.

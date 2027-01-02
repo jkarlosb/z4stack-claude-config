@@ -1,6 +1,6 @@
 # Tarea: SSH poscuántico - Aviso de OpenSSH
 - Chat: «SSH poscuántico - Aviso de OpenSSH · a85452be», https://claude.ai/code/session_01RiKWLk8UN33eZs6wWqCyQd, `claude --resume a85452be-bb6e-5afb-bed8-c625bd975d64`
-- Actualizado: 1-ene-2027, 21:15. Último «Qué necesito de ti»: [10]; última letra de bloque: AO. Protocolos: alta de servidores (D) y Respuesta ante hackeo.
+- Actualizado: 2-ene-2027, 17:45. Último «Qué necesito de ti»: [11]; última letra de bloque: AU. Protocolos: alta de servidores (D) y Respuesta ante hackeo.
 
 ## Objetivo
 Saber si el aviso poscuántico de OpenSSH (scp -3 con pr-elcorreodelorinoco-hz442, 31-dic) importa a Z4 y si trabajamos bien con SSH.
@@ -39,6 +39,18 @@ De 13.325 a unos 6.400 caracteres; `servidores.md` y `edicion-directa.md` en sus
 1 (AK) instalar `z4-hook-copias`. 2 (AL) formulario de contacto de iosxtreme.com. 3 (AM) token de Cloudflare para smarttvnoticias.com. 4 y 5 (AN) firmas de 60 min (iosxtreme, staging, resources, foros) y dos carpetas en «Backups webs», para subir las copias. 6 (AN) OK al hook que obligue a leer `servidores.md` en la primera orden de SSH de un chat.
 
 Lista [10] (1-ene): los mismos seis y 7 (AO) OK a que «Qué necesito de ti» salga siempre como «resume preguntas» (cambia «Cierre» en z4-formato.md y en su documento de Drive; idea de Carlos).
+
+## Respuestas de Carlos a la lista [10] (2-ene-2027, ~16:47)
+1 hook `z4-hook-copias` instalado (16:42); 2 «OK, a» (quitar el formulario de iosxtreme y enlazar al contacto de z4studios.com; antes, envío de prueba con él); 3 token de Cloudflare en tech@; 4 carpetas de Drive creadas; 5 cuatro firmas (caducaron a las 17:46); 6 OK al control de `servidores.md`; 7 OK al formato.
+
+## Hecho el 2-ene
+- Copias cifradas en Drive, bajadas y abiertas: iosxtreme.com, resources-hz458 y foros-hz470 (guion `z4-copia-cifrada.sh`; órdenes en `~/work/agent-hz498/20270102-copias-ordenes/`). Documentadas en Red de foros, Servidor resources, Agentes IA y Z4 Servers.
+- Dos errores míos en `errores.md`: las copias antiguas de 2022 que dije que no existían, y las copias de las bajas dentro de la primera de foros.
+- Controles ampliados `z4-hook-copias` y `z4-hook-fichas`, probados y sin instalar. Formato nuevo, aplicado y avisado a los chats.
+- El token de Cloudflare abre 72 webs: no se usa hasta que Carlos lo limite.
+
+## Espera a Carlos (lista [11])
+1 (AR) limitar el token de Cloudflare. 2 (AP) borrar de Drive `ficheros.tgz.enc` de foros. 3 (AQ) guardar la clave de las copias en su gestor. 4 (AS) instalar los dos controles. 5 (AT) día para probar el formulario de z4studios.com. 6 (AT) quitar los tres correos de la página de contacto de iosxtreme. 7 (AU) dos líneas en la skill z4-copia-drive. 8 (AU) arreglo del aviso de fechas (`z4_fechas.py`; diff en el chat).
 
 ## Siguiente paso
 Según conteste. Las estáticas, en `tarea-migracion-iosxtreme-smarttvnoticias.md`.
