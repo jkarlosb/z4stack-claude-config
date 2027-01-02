@@ -36,3 +36,4 @@ Los que se quitaron están en git: `git log --all -- '*<nombre>*'`.
 3. Avisa solo si hay algo nuevo, y también si lleva horas sin poder mirar.
 4. Skill `z4-probar-scripts` antes de darlo por bueno, y un mensaje de prueba real.
 5. En estado.md, qué vigila y cuándo se para.
+6. Al montar, cambiar o parar uno (también un hook): regenerar la hoja [Vigías y hooks](https://docs.google.com/spreadsheets/d/1XXgFZ5ADNUnrlfrDKjFOLkci0UqGncOWIPRj38Tyn_U/edit) con `z4-vigias-lista.py --json` y `z4-vigias-hoja.py` (los pasos, en la cabecera del segundo) y apuntar en `z4-vigias-notas.tsv` dónde avisa y dónde está documentado. La hoja temporal de cada carga va a la papelera al terminar (OK de Carlos, 2-ene-2027).
