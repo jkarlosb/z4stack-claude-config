@@ -84,3 +84,11 @@ Sesión: «Zerebro autónomo - gerente de pendientes y Zeguridad · a182c952», 
 - Revisor independiente (Opus alto, solo lectura, con tope de memoria) lanzado a las 20:48; informe en `tarea-a-instalador-revision.md`.
 - Sin comprobar: la instalación real como root; que Claude Code aplique una `statusLine` puesta en `managed-settings.d`; que los chats de la app (Remote Control) la ejecuten: si no, el dato solo lo refrescan los chats de terminal y Zentralita (ella, en su home).
 - Siguiente: con el veredicto del revisor, corregir, commit y subida, y orden única para Carlos (`sudo -v` aparte; copia congelada en `/usr/local/sbin/z4/`; huellas). Lista [12], punto 1 (fila del vigía en la skill `z4-avisos`): sin contestar.
+
+### 2-ene-2027, 20:54 — Carlos: OK a la fila de la skill y lista de vigías en la documentación de Z4
+- Sesión: «Zerebro autónomo - gerente de pendientes y Zeguridad · a182c952», https://claude.ai/code/session_01RiKWLnA9sPDaZzJc9k1Led (`claude --resume a182c952-c491-5d98-bc2b-bc7f89757ac4`).
+- Carlos, literal (lista [12]): «1. OK. Claro y además debes actualizar la lista de vigias, si la hay y si no crearla, en la docu de Z4» y, a continuación, «o quizá es mejor un sheet, piensalo».
+- Hecho: fila de `z4-claude-config-vigia` en la tabla de la skill `z4-avisos`, subida.
+- Buscado (Drive, `search_files` por `z4-site24x7-vigia`, `z4-soporte-vigia` y títulos con «vigías»): no hay lista. Solo menciones en Agentes IA, en el historial de agent-hz498 y en la imagen `croquis-agentes-vigias-20261219.png` (nombra 5). La hoja Inventario de protocolos y skills tiene tres pestañas (Léeme, Índice, Apartados), ninguna de vigías.
+- Medido en systemd a las 20:54: 12 temporizadores `z4-*` fijos, 11 habilitados y activos y 1 parado (`z4-vigila-vps-ovh`, deshabilitado); más 15 avisos con fecha (`z4-aviso-*`) y el borrado del 5-ene.
+- Propuesto a Carlos (lista [13], espera su OK por ser documento nuevo): hoja propia «Vigías y avisos automáticos - Z4 STUDIOS», rellenada desde systemd con un script (`z4-vigias-lista`), enlazada desde un H1 nuevo en Agentes IA y desde el Índice General.
