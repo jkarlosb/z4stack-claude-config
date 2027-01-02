@@ -16,7 +16,7 @@ Cómo está la web HOY. El historial vive en Drive y aquí solo se enlaza. Lo qu
 
 ## Servidor y acceso
 - SiteGround Cloud 2 (`c1102582.sgvps.net`, 34.175.84.82). Pasa al Cloud 1 antes del 23-ene-2027: `~/work/.claude/tarea-siteground-cloud2.md`.
-- **Sitio nuevo en el Cloud 1, copia protegida sin el dominio (30-dic, 19:10):** `nuriad30.sg-host.com` (`c121554.sgvps.net`, 34.175.236.67), usuario `u49-nwtyorgxguwu`, alias `muriblat-nuevo-hz509`, PHP 8.2.37. Aún no es la web real.
+- **Sitio nuevo en el Cloud 1, copia protegida sin el dominio (30-dic, 19:10):** `nuriad30.sg-host.com` (`c121554.sgvps.net`, 34.175.236.67), usuario `u49-nwtyorgxguwu`, alias `muriblat-nuevo-hz509` (desde el 2-ene-2027, solo con la firma vigente), PHP 8.2.37. Aún no es la web real.
 - Entrada: principal `web-sg-todas` de la CA, llave `z4-siteground-ca`.
 - Dominio en OVH; **DNS y correo en SiteGround**: buzones info@ y no-reply@ (23-dic-2026). Al mover la web hay que mover también los dos.
 

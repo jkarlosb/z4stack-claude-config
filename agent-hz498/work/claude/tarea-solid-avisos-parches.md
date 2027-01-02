@@ -1,7 +1,7 @@
 # Tarea: avisos de Solid Security - vigía, parches de lo grave y regla de mantenimientos
 
 Chat: «Avisos Solid - Correos de software vulnerable y parches · 026a0a77», https://claude.ai/code/session_01RiKWLo3v6x4cg7QkfVS3j4, `claude --resume 026a0a77-26b1-5a9d-8b99-ac80333e6a2a`. Abierto el 30-dic-2026, 03:10.
-Formato: leer `~/.claude/output-styles/z4-formato.md` al retomar o tras compactar. Última lista: [28]; la siguiente es [29]. Última letra de bloque: CF; el siguiente bloque es CG y las letras ya no vuelven a A en este chat (regla del 30-dic-2026).
+Formato: leer `~/.claude/output-styles/z4-formato.md` al retomar o tras compactar. Última lista: [29]; la siguiente es [30]. Última letra de bloque: CL; el siguiente bloque es CM (no vuelven a A).
 Detalle anterior: `pendientes-avisos-de-solid-security-telegram-parches-con.md`. Carpeta de trabajo: `~/work/agent-hz498/20261230-0335-cornersalud-parche/` (salidas `.raw`, certificados, borradores de Drive).
 
 ## Objetivo
@@ -26,7 +26,6 @@ Detalle anterior: `pendientes-avisos-de-solid-security-telegram-parches-con.md`.
 
 ## 30-dic, desde las 17:10: «Toma las decisiones tú con vía libre reglas z4» (lista [8]) y dos firmas
 - **Solid a tech@:** hecho en todas las de SiteGround y z4studios.com (Decoflor, 17:16; las seis sin usuario tech@, con la lista [9]).
-- **profesionalesfarmaceuticos.com:** el tema `xmax` (`library/ajax.php`) envía con el correo del visitante como remitente e IONOS lo rechaza: 90 desde mayo (13 en diciembre), el último el 29-dic. Posibles mensajes perdidos. Sin tocar.
 - **Corner Salud:** `Search-Replace-DB` y `wp-config-backup.php` movidos a `~/z4-copias/20261230-retirado-de-publico/`; `wp-config.php` limpio. Ficha creada.
 - `z4-web-intrusion-mira.sh` hecho y probado; líneas en las skills `z4-mantenimiento-web` y `z4-incidente`; sugerencias en los dos protocolos. Documentos de Agentes IA: los cuatro títulos valen; cada uno se crea con su primera entrada, enlazado desde Agentes IA.
 
@@ -46,8 +45,7 @@ Hecho: remitente de Holaducha, alta y copias del Orinoco, tres cuentas bloqueada
 - Control `z4-hook-docker-log` instalado (02:36) y skill `z4-copia-drive` cambiada (OK). `z4-copia-comprueba.sh`, estrenado: bien.
 - **Corner Salud:** política de privacidad publicada a las 15:08 por decisión de Nuria (11:03); documentado en su historial con captura; Nuria avisada (tema 1584, mensajes 1646 y 1647). **Nuria, 31-dic 16:13 y 16:16:** no se avisa al cliente y pide que quite yo «Z4» del título de la página 3467. **Error mío (errores.md):** publicada con `--skip-plugins`, la canónica de Yoast quedó en `?page_id=3467`. **Las dos cosas, arregladas el 31-dic, 17:47**, comprobadas, documentadas y Nuria avisada (mensaje 1652).
 - **Orinoco (firma `root-orinoco`, 15:01-16:02; puntos 3-6 con «OK y vía libre reglas z4»):** copias al mínimo aplicadas (15:10) y comprobadas; restos de 2025 borrados (apartados registros y configuración en `/root/z4-restos-web.20251223`); rotación con logrotate del servidor; `do-backup.sh` sin claves (commit local 6d67a33: **se queda en local**, Carlos, lista [21]); `acl` no se instala. Disco 48 %. Documentado en HZ442 (sugerencia), Z4 Servers (Webs U18 y Servers U74) y ficha.
-- **Carlos, 31-dic ~15:05:** 7 «Ok, a, pero la docu debe ser modular… Tener la misma info en z4 servers y en ficha es un potencial problema, así que dale solución. En un sitio está la info, en otro el enlace»; 8 (vigía de copias) «Déjalo por ahora»; 9 el correo de prueba de Holaducha «Sí, llegó».
-- **Error mío apuntado (errores.md):** el horario de copias del Orinoco estaba en la hoja y en la ficha. Arreglado: la hoja manda (Webs, columna «Backups») y la ficha enlaza. Las 21 fichas, hechas (17:56).
+- **Carlos, 31-dic:** la documentación, modular (un sitio el dato, en otro el enlace); vigía de copias, «Déjalo por ahora».
 
 ## 31-dic, 17:44: respuestas a la [21] («vía libre reglas z4»)
 - 1 firma (título de Corner Salud): hecho. 2 «OK» a preparar la línea de WP-CLI: diff en la [22]. 3 «OK, hazlo sin enseñarme el texto»: línea en la cabecera de las 21 fichas. 4 «OK»: pasada de copias hecha, hoja al día y niveles propuestos. 5 «A»: 6d67a33 no se sube.
@@ -60,10 +58,15 @@ Hecho: remitente de Holaducha, alta y copias del Orinoco, tres cuentas bloqueada
 ## 2-ene-2027, 16:51-17:03: respuestas a la [27], hechas
 - Control `z4-hook-contratado` instalado. Orinoco, base de datos cada 2 meses. 5 webs que fallaban, fuera de Akeeba (quedan 36 líneas). Llave fija quitada en 16 webs de SiteGround: sus alias solo entran con la firma (`z4-sg-puerta.sh`). Nuria preguntada por las copias de las 12 webs (tema 1655). Detalle: pendientes de copias por niveles y de acceso a todos los servidores, 2-ene.
 - **Carlos:** «siempre hay que dejar alguna copia que no se borre nunca, de cuando la web iba bien». Topes e intocables, en Z4 Servers → Webs, «Backups».
-- Lista [28], esperan OK: línea de SiteGround en `servidores.md`; seguir con las 23 que tienen llave fija; probar a restaurar las intocables antes de borrar las viejas; plugins de Corner Salud, el lunes 4.
+
+## 2-ene-2027, 20:50: respuestas a la [28]
+- 1: sin prueba de restaurar. Carlos elige qué copias hechas a mano se dejan (`agent-hz498/20261216-drive-backups/manuales-20270102.md`); **antes de borrar, enseñarle qué y en qué carpetas**. Espera en la [29].
+- 2 OK: llave fija fuera en SomosLievre y Muriblat nuevo (van 18); quedan 3 a propósito. En otros 18 alias nunca hubo llave (error mío, `errores.md`): ya no conectan.
+- 3 OK: línea de SiteGround en `servidores.md`, escrita.
+- **4 a): Corner Salud, los seis plugins, el lunes 4-ene por la mañana, con firma suya ese día** (`web-cornersalud`).
 
 ## Siguiente paso
-1. 3-ene: primera noche de Akeeba con 36 líneas (se lee sin root: `/z4/akeeba-cron-2/log/cron.log`). 4-ene: informe de Holaducha, vigía de versiones (09:26) y resumen de Solid (~09:43). 2. Nuria (1554 y 1655). 3. Plan de PR. 4. Plugins de Corner Salud antes del 6-ene. 5. Documentar en Agentes IA `z4-hook-contratado` y `z4-sg-puerta.sh`. 6. NoroesteSalud, una línea en EC parte 1; Decoflor, wp-cron.php.
+1. 3-ene: primera noche de Akeeba con 36 líneas (se lee sin root: `/z4/akeeba-cron-2/log/cron.log`). 4-ene: informe de Holaducha, vigía de versiones (09:26) y resumen de Solid (~09:43). 2. Nuria (1554 y 1655). 3. Plan de PR. 4. **Lunes 4-ene, mañana: plugins de Corner Salud** (Advanced Ads, Elementor Pro, Go Live Update Urls, WooCommerce, WP Activity Log, WP Rocket): skill `z4-mantenimiento-web`, copia antes, reserva y formulario después; en la ficha. 5. Documentar en Agentes IA `z4-hook-contratado` y `z4-sg-puerta.sh`. 6. NoroesteSalud, una línea en EC parte 1; Decoflor, wp-cron.php.
 
 Aviso del chat a85452be (31-dic): antes de escribir en un Doc, `~/.claude/skills/z4-google-docs/edicion-directa.md`; servidores, en `servidores.md`.
 Aviso del chat a182c952 (2-ene): reglas nuevas aprobadas por Carlos: «Consigliere crítico» (global, A) y, para una idea o proceso nuevo, las cuatro piezas enlazadas (skill `z4-google-docs`).

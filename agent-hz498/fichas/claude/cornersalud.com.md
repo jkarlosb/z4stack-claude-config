@@ -23,7 +23,7 @@ Cómo está la web HOY. El historial vive en Drive y aquí solo se enlaza. Lo qu
   - **Pestaña sin «Z4» desde el 31-dic, 17:47** (lo pidió Nuria): «Política de Privacidad - Corner Salud». Con el mismo cambio quedó bien la dirección canónica, que apuntaba a `?page_id=3467`. Comprobado con `z4-web-revisa.py`. Copia: `~/z4-copias/20261231-titulo-privacidad/`. Deshacer: `wp post update 3467 --post_title='Z4 Política de Privacidad'`.
   - El contenido se escribe por WP-CLI con los plugins cargados (sin `--skip-plugins`): si no, Yoast no se entera. Aquí funciona.
   - Nuria, 31-dic, 16:13: no se avisa al cliente.
-- Por actualizar (graves sin 🔴): Advanced Ads, Elementor Pro, Go Live Update Urls, WooCommerce, WP Activity Log y WP Rocket.
+- Por actualizar (graves sin 🔴): Advanced Ads, Elementor Pro, Go Live Update Urls, WooCommerce, WP Activity Log y WP Rocket. **Fecha: lunes 4-ene-2027 por la mañana, con firma de Carlos ese día (Carlos, 2-ene).**
 - Solid avisa a tech@ (30-dic). `wp-config.php` y `.htaccess` cambian de fecha varias veces al día con el mismo tamaño: lo hace Solid (deducido).
 - `wp-content/ajax-handler.php` es de Advanced Ads Tracking, no un intruso.
 - Medición: G-C44WRPKJCY y GTM-TXKQ3FT.
