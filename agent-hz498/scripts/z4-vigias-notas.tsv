@@ -1,0 +1,35 @@
+# z4-vigias-notas.tsv — lo que z4-vigias-lista.py no puede sacar con seguridad del código: «Dónde avisa y a quién» y
+# «Documentado en», por vigía. Tres columnas separadas por TABULADOR: nombre, dónde avisa y a quién, documentado en.
+# Las líneas que empiezan por # son comentarios: cada fila lleva encima de dónde sale cada dato. Lo que no está escrito
+# en ningún sitio va «por rellenar» (no se deduce). Creado el 2-ene-2027 (chat «Zerebro autónomo · a182c952»).
+# Fuentes: cabecera del script instalado (~/.local/bin/<vigía>), skill z4-avisos (~/.claude/skills/z4-avisos/SKILL.md),
+# skill z4-webs-prioridad y ~/work/.claude/estado.md (número de línea del 2-ene-2027).
+# «Agentes IA → Historial general»: la skill z4-avisos (línea 6) dice que los avisos y vigías se documentan ahí; la entrada
+# concreta de cada vigía no se ha comprobado.
+#
+# z4-cerebro-aviso — avisa: cabecera (líneas 1-2) y estado.md línea 44. Doc: skill z4-avisos (línea 6 y tabla).
+z4-cerebro-aviso	Telegram: General del grupo del equipo, sin abrir tarea; solo si algo pide revisión	Agentes IA → Historial general: https://docs.google.com/document/d/1ZICqQ_DnyNSl8lPTvXpEElSV5Y6vWB9pK7h9sBOA6z4/edit (según skill z4-avisos; entrada sin comprobar)
+# z4-claude-config-vigia — avisa: cabecera (línea 2) y estado.md línea 48. Doc: skill z4-avisos.
+z4-claude-config-vigia	Telegram: General del grupo del equipo, sin mencionar a nadie	Agentes IA → Historial general: https://docs.google.com/document/d/1ZICqQ_DnyNSl8lPTvXpEElSV5Y6vWB9pK7h9sBOA6z4/edit (según skill z4-avisos; entrada sin comprobar)
+# z4-claude-version-vigia — avisa: cabecera (líneas 1-2). Doc: skill z4-avisos.
+z4-claude-version-vigia	A Carlos, abriendo un chat nuevo en la app de Claude	Agentes IA → Historial general: https://docs.google.com/document/d/1ZICqQ_DnyNSl8lPTvXpEElSV5Y6vWB9pK7h9sBOA6z4/edit (según skill z4-avisos; entrada sin comprobar)
+# z4-correo-espera@ (plantilla; vale para cada instancia) — avisa: cabecera («ficha (de /srv/z4-bandeja: decide el grupo)»). Doc: skill z4-avisos.
+z4-correo-espera@	Telegram: el grupo lo decide la ficha de /srv/z4-bandeja de cada espera	Agentes IA → Historial general: https://docs.google.com/document/d/1ZICqQ_DnyNSl8lPTvXpEElSV5Y6vWB9pK7h9sBOA6z4/edit (según skill z4-avisos; entrada sin comprobar)
+# z4-login-vigia — avisa: cabecera («en el General del grupo del equipo con mención a Carlos») y estado.md línea 35. Doc: estado.md línea 35 («Detalle: Agentes IA, entrada del 27-dic») y skill z4-avisos.
+z4-login-vigia	Telegram: General del grupo del equipo, con mención a Carlos	Agentes IA, entrada del 27-dic-2026: https://docs.google.com/document/d/1ZICqQ_DnyNSl8lPTvXpEElSV5Y6vWB9pK7h9sBOA6z4/edit
+# z4-menu-vigia — avisa: cabecera (línea «Envío: … General del grupo del equipo»); no dice a quién menciona. Doc: skill z4-avisos.
+z4-menu-vigia	Telegram: General del grupo del equipo	Agentes IA → Historial general: https://docs.google.com/document/d/1ZICqQ_DnyNSl8lPTvXpEElSV5Y6vWB9pK7h9sBOA6z4/edit (según skill z4-avisos; entrada sin comprobar)
+# z4-ovh-vigia — avisa: cabecera (punto 5 y párrafo siguiente). Doc: skill z4-avisos.
+z4-ovh-vigia	Telegram: urgente, en «URGENCIAS - Z4 STUDIOS» con mención a los tres; aviso, en el General del grupo del equipo sin menciones; si no puede clasificar o leer la página de OVH, en el General	Agentes IA → Historial general: https://docs.google.com/document/d/1ZICqQ_DnyNSl8lPTvXpEElSV5Y6vWB9pK7h9sBOA6z4/edit (según skill z4-avisos; entrada sin comprobar)
+# z4-site24x7-vigia — avisa: skill z4-webs-prioridad (líneas 12-15: VIP en URGENCIAS con mención a los tres; SOLO_VIP=1, el resto en el General sin menciones ni tarea), cabecera (tarea tg-* y latido) y estado.md línea 26. Doc: tabla de la skill z4-avisos (remite a z4-webs-prioridad).
+z4-site24x7-vigia	Telegram: webs VIP, en «URGENCIAS - Z4 STUDIOS» con mención a los tres y tarea tg-* de diagnóstico; el resto (de momento, SOLO_VIP=1), en el General del grupo del equipo sin menciones ni tarea. Si el vigía se para, Site24x7 avisa por correo (latido)	Skill z4-webs-prioridad (~/.claude/skills/z4-webs-prioridad/SKILL.md); Agentes IA → Historial general: https://docs.google.com/document/d/1ZICqQ_DnyNSl8lPTvXpEElSV5Y6vWB9pK7h9sBOA6z4/edit (según skill z4-avisos; entrada sin comprobar)
+# z4-solid-vigia — avisa: cabecera («Qué avisa (todo al General del grupo del equipo; nunca a URGENCIAS…)», puntos 1 y 2) y estado.md línea 39. Doc: skill z4-avisos y estado.md línea 39 (fichero de tarea).
+z4-solid-vigia	Telegram: General del grupo del equipo, nunca URGENCIAS: resumen los lunes a las 09:00 y aviso suelto solo si sale un fallo grave nuevo en una web VIP, con mención a quien diga MENCION en su vigia.conf	Agentes IA → Historial general: https://docs.google.com/document/d/1ZICqQ_DnyNSl8lPTvXpEElSV5Y6vWB9pK7h9sBOA6z4/edit (según skill z4-avisos; entrada sin comprobar); fichero de tarea ~/work/.claude/tarea-solid-avisos-parches.md
+# z4-soporte-vigia — avisa: cabecera (líneas 1-2 y punto 4) y estado.md línea 34. Doc: skill z4-avisos.
+z4-soporte-vigia	Telegram: correo urgente, en «URGENCIAS - Z4 STUDIOS» con mención a los tres y respuesta sugerida (no enviada), y tarea tg-* en el grupo del equipo; si contesta a un correo de Carlos, mención solo a Carlos; petición sin respuesta en 30 min de horario laboral, en el grupo del equipo. Latido en Site24x7	Agentes IA → Historial general: https://docs.google.com/document/d/1ZICqQ_DnyNSl8lPTvXpEElSV5Y6vWB9pK7h9sBOA6z4/edit (según skill z4-avisos; entrada sin comprobar)
+# z4-tareas-pausa — no sale en la skill z4-avisos ni en estado.md, y la cabecera de z4-tarea no dice que avise: por rellenar.
+z4-tareas-pausa	por rellenar	por rellenar
+# z4-vigila-vps-ovh — avisa: cabecera («General del grupo del equipo con mención a Carlos y, desde el 29-dic-2026, a Nuria») y estado.md línea 36. Doc: estado.md línea 36 («Documento: Alerta de VPS de OVH en Europa») y skill z4-avisos.
+z4-vigila-vps-ovh	Telegram: General del grupo del equipo, con mención a Carlos y a Nuria	Alerta de VPS de OVH en Europa: https://docs.google.com/document/d/1OfExTcYMyir7e6FZyCInEyI9QP6pz8ST8gDXZhaeVSs/edit
+# z4-wp-version-vigia — avisa: estado.md línea 38 («avisa en el General solo si alguna está en una versión insegura»). Doc: skill z4-avisos y estado.md línea 38 (mismo fichero de tarea que el de Solid).
+z4-wp-version-vigia	Telegram: General del grupo del equipo, solo si alguna web está en una versión insegura	Agentes IA → Historial general: https://docs.google.com/document/d/1ZICqQ_DnyNSl8lPTvXpEElSV5Y6vWB9pK7h9sBOA6z4/edit (según skill z4-avisos; entrada sin comprobar); fichero de tarea ~/work/.claude/tarea-solid-avisos-parches.md
