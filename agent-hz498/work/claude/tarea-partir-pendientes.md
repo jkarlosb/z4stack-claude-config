@@ -1,7 +1,7 @@
 # Tarea: partir `pendientes.md` en un fichero por tarea y un índice corto
 
 Chat: «Partir pendientes.md - un fichero por tarea · c78a6551», https://claude.ai/code/session_01RiKWLjGAvo3SHXTq1X7xhS, `claude --resume c78a6551-ca92-4668-adc7-21d91b8fc47a` (abierto el 29-dic-2026, 18:14). Plan preparado en «Gestor de tareas pendientes», https://claude.ai/code/session_01RiKWLnC1Ed5UCLhzgm7pni.
-Formato: leer ~/.claude/output-styles/z4-formato.md al retomar o tras compactar. Última lista: [4]; última letra de bloque: D (la siguiente, E; letras corridas desde el 30-dic).
+Formato: leer ~/.claude/output-styles/z4-formato.md al retomar o tras compactar (2-ene: lista final como «Resume preguntas»; bloque acaba en «→ Punto N»). Última lista: [4]; última letra: D.
 
 ## Objetivo
 Que cada chat lea y escriba solo su tarea. Encargo de Carlos (29-dic): «A ahora». **OK de Carlos el 29-dic ([21]): «1. ok, via libre reglas z4».** Nada movido todavía.
