@@ -1,7 +1,7 @@
 # Tarea: avisos de Solid Security - vigía, parches de lo grave y regla de mantenimientos
 
 Chat: «Avisos Solid - Correos de software vulnerable y parches · 026a0a77», https://claude.ai/code/session_01RiKWLo3v6x4cg7QkfVS3j4, `claude --resume 026a0a77-26b1-5a9d-8b99-ac80333e6a2a`. Abierto el 30-dic-2026, 03:10.
-Formato: leer `~/.claude/output-styles/z4-formato.md` al retomar o tras compactar. Última lista: [29]; la siguiente es [30]. Última letra de bloque: CL; el siguiente bloque es CM (no vuelven a A).
+Formato: leer `~/.claude/output-styles/z4-formato.md` al retomar o tras compactar. Última lista: [30]; la siguiente es [31]. Última letra de bloque: CM; el siguiente bloque es CN (no vuelven a A).
 Detalle anterior: `pendientes-avisos-de-solid-security-telegram-parches-con.md`. Carpeta de trabajo: `~/work/agent-hz498/20261230-0335-cornersalud-parche/` (salidas `.raw`, certificados, borradores de Drive).
 
 ## Objetivo
@@ -60,7 +60,7 @@ Hecho: remitente de Holaducha, alta y copias del Orinoco, tres cuentas bloqueada
 - **Carlos:** «siempre hay que dejar alguna copia que no se borre nunca, de cuando la web iba bien». Topes e intocables, en Z4 Servers → Webs, «Backups».
 
 ## 2-ene-2027, 20:50: respuestas a la [28]
-- 1: sin prueba de restaurar. Carlos elige qué copias hechas a mano se dejan (`agent-hz498/20261216-drive-backups/manuales-20270102.md`); **antes de borrar, enseñarle qué y en qué carpetas**. Espera en la [29].
+- 1: sin prueba de restaurar. Carlos elige qué copias hechas a mano se dejan (`agent-hz498/20261216-drive-backups/manuales-20270102.md`); **antes de borrar, enseñarle qué y en qué carpetas**. Espera en la [30].
 - 2 OK: llave fija fuera en SomosLievre y Muriblat nuevo (van 18); quedan 3 a propósito. En otros 18 alias nunca hubo llave (error mío, `errores.md`): ya no conectan.
 - 3 OK: línea de SiteGround en `servidores.md`, escrita.
 - **4 a): Corner Salud, los seis plugins, el lunes 4-ene por la mañana, con firma suya ese día** (`web-cornersalud`).
