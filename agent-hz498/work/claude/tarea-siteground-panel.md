@@ -2,6 +2,7 @@
 Chat: «SiteGround panel - acceso de z4agente@ (ticket 5191488) · f39f9f5b» — https://claude.ai/code/session_01RiKWLmvpgLZuWoGRLy7snY — id local `f39f9f5b-7e1c-5e18-ba79-ec09e82d80f5`. Creado el 29-dic-2026, tras compactar (la tarea empezó el 22-dic). Detalle: `pendientes-navegador-para-claude.md` (antes en `pendientes.md`, partido el 29-dic) → entrada «22-dic-2026, 14:42 — Panel de SiteGround con `z4agente@`».
 Formato: leer `~/.claude/output-styles/z4-formato.md` al retomar o tras compactar.
 Regla nueva (global, D, 30-dic-2026): «Ahorrarle tiempo a Carlos, no al revés»: antes de pedirle algo, buscar cómo hacerlo yo; si falta un medio, proponer el medio con su coste. Aquí: a Carlos, solo el código 2FA y la decisión de cerrar el ticket.
+Reglas nuevas (1 y 2-ene-2027): «Consigliere crítico» (global, A: antes de ejecutar una idea o decisión de Carlos, decirle lo débil y qué haría yo) y «Plan, rodaje y mejora, en bucle» (Filosofía). Al documentar en Drive, skill `z4-google-docs`: cuatro piezas enlazadas en los dos sentidos (H1 del tema, protocolo, registro, Índice General).
 
 ## Objetivo
 Saber si Claude (agent-hz498, 54.38.78.60) puede entrar en el Área de Cliente de SiteGround (https://login.siteground.com/) como colaborador `z4agente@gmail.com`, con 2FA en el móvil de Carlos. Si SiteGround no da una exención, cerrar el ticket y seguir el panel a mano (Carlos o Nuria).
