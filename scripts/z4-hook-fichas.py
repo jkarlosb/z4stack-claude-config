@@ -17,6 +17,10 @@ Un solo script para cuatro momentos (hook_event_name):
   PreToolUse (Bash)     si la orden entra por SSH en una web y su ficha no ha llegado a este chat (o a este subagente),
                         rechaza la orden UNA vez y da la ficha. En una caída no rechaza: la da junto al resultado.
                         Si el servidor no tiene ficha, lo dice una vez.
+                        Antes que la ficha, la primera vez de cada chat (o subagente) y tras compactar, rechaza la
+                        orden UNA vez y da servidores.md, la tabla de servidores y niveles de acceso, si no se ha
+                        leído ya con Read (OK de Carlos, 2-ene-2027: salió del CLAUDE.md de work el 31-dic).
+                        En una caída, no.
   Stop                  si la respuesta nombra una web y su ficha no ha llegado a este chat, la devuelve UNA vez con la
                         ficha (Carlos, 30-dic-2026: le pregunté qué era yesosrubio.myz4.com y estaba en su ficha).
                         Si se ha entrado con -web, -root o -admin (o se han subido ficheros) y la ficha no ha cambiado
@@ -43,6 +47,7 @@ import time
 CASA = os.environ.get("Z4_FICHAS_CASA") or os.path.expanduser("~")  # solo las pruebas la cambian
 FICHAS = os.path.join(CASA, "work/fichas/.claude")
 ESTADO = os.path.join(CASA, ".cache/z4-fichas")
+SERVIDORES = os.path.join(CASA, ".claude/skills/z4-accesos-servidor/servidores.md")
 # Dominios de Z4, solo para decir «aún no tiene ficha»: las dos listas juntas, porque ninguna está completa.
 LISTAS = [os.path.join(CASA, "claude-config/agent-hz498", x) for x in
           ("telegram/centralita/webs-z4.txt", "scripts/copias-webs.tsv")]
@@ -209,8 +214,28 @@ def al_hablar(e, est, fs):
     return None
 
 
+def tabla_servidores():
+    """El texto del rechazo con servidores.md; None si el fichero no está (entonces no se rechaza nada)."""
+    try:
+        with open(SERVIDORES, encoding="utf-8", errors="replace") as f:
+            t = f.read(MAX_FICHA).strip()
+    except OSError:
+        return None
+    inicio = ("[z4-servidores] Orden NO ejecutada (solo esta vez): es la primera entrada por SSH de este chat, o la primera "
+              "tras compactar. Comprueba el alias y que entras con el nivel más bajo que baste, y repite la orden. ")
+    if not t:
+        return None
+    if len(inicio) + len(t) + 100 > TOPE:
+        return inicio + "Lee antes entero, con Read, " + SERVIDORES + "."
+    return inicio + "Esto es " + SERVIDORES + ":\n\n" + t
+
+
 def al_entrar(e, est, fs):
     herramienta = e.get("tool_name") or ""
+    if herramienta == "Read":
+        if str((e.get("tool_input") or {}).get("file_path") or "").endswith("z4-accesos-servidor/servidores.md"):
+            est.dadas(e.get("agent_id") or "")["@servidores"] = time.time()
+        return None
     if herramienta.endswith("Google_Docs__update_doc"):
         est.d["doc"] = time.time()
         return None
@@ -230,6 +255,12 @@ def al_entrar(e, est, fs):
             if clave not in faltan and clave not in sin:
                 (faltan if w else sin).append(clave)
     caida = est.d.get("caida") or "caida" in os.environ.get("Z4_TAREA", "").lower()
+    if entra and not caida and "@servidores" not in dadas:
+        tabla = tabla_servidores()
+        if tabla:
+            dadas["@servidores"] = ahora
+            return {"hookSpecificOutput": {"hookEventName": "PreToolUse", "permissionDecision": "deny",
+                                           "permissionDecisionReason": tabla}}
     rechaza = bool(faltan or sin) and not caida
     if not rechaza:  # una orden rechazada no llega a tocar nada
         for a, cambia in entra:

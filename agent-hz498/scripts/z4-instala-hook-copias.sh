@@ -39,10 +39,12 @@ principal() {
   local mala="{$dice,\"transcript_path\":\"$TMP/vacio.jsonl\"}"
   local buena="{$dice,\"transcript_path\":\"$TMP/buscado.jsonl\"}"
   local segunda="{$dice,\"transcript_path\":\"$TMP/vacio.jsonl\",\"stop_hook_active\":true}"
-  local m b s o
+  local serv="{\"last_assistant_message\":\"No hay copias de ejemplo-hz999\",\"transcript_path\":\"$TMP/buscado.jsonl\"}"
+  local m b s o v
+  v=$(prueba agent "$serv")
   m=$(prueba agent "$mala"); b=$(prueba agent "$buena"); s=$(prueba agent "$segunda"); o=$(prueba telegram_agent "$mala")
-  echo "Prueba: sin haber buscado -> $m (debe ser 1); buscado -> $b (debe ser 0); segunda vez -> $s (debe ser 0); en Zentralita -> $o (debe ser 0)"
-  [ "$m$b$s$o" = 1000 ] || { echo "La prueba no ha salido bien: NO se activa. Pásale esta salida a Claude." >&2; exit 1; }
+  echo "Prueba: sin haber buscado -> $m (debe ser 1); buscado -> $b (debe ser 0); segunda vez -> $s (debe ser 0); en Zentralita -> $o (debe ser 0); servidor buscado solo por su nombre -> $v (debe ser 1)"
+  [ "$m$b$s$o$v" = 10001 ] || { echo "La prueba no ha salido bien: NO se activa. Pásale esta salida a Claude." >&2; exit 1; }
 
   cat > "$TMP/politica.json" <<FIN
 {

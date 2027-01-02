@@ -7,8 +7,10 @@ el inventario. Mismo patrón («dato sin comprobar contado como seguro») el 27,
 
 Si una línea de la respuesta dice que algo no tiene copias, mira qué webs (dominios) y servidores (nombre-hzNNN) nombra
 esa línea o, si no nombra ninguno, las webs de su párrafo o tabla. Cada uno tiene que salir en una búsqueda hecha en
-este chat: search_files del conector de Drive, o una línea de una orden con inv.tsv (inventario de Drive), «rclone ls…»
-o z4-copia-drive. Si falta alguno, devuelve la respuesta UNA vez, diciendo cuáles. Si no se nombra a nadie, calla.
+este chat: search_files del conector de Drive, o una línea de una orden con inv.tsv (inventario de Drive), «rclone ls…»,
+z4-copia-drive o z4-copias-de. Un servidor, solo con z4-copias-de.sh <servidor>: sus copias están con nombres antiguos
+(2-ene-2027: dije que resources-hz458 y foros-hz470 no tenían, buscados por su nombre de hoy; estaban en «hz401» y
+«matriculas»). Si falta alguno, devuelve la respuesta UNA vez, diciendo cuáles. Si no se nombra a nadie, calla.
 - `stop_hook_active`: deja terminar siempre; no puede entrar en bucle.
 - Solo para el usuario `agent` (Zerebro): Zentralita comparte la política de /etc/claude-code.
 - Si algo falla, deja terminar sin decir nada.
@@ -34,9 +36,9 @@ NIEGA = re.compile(
 # «sin copiar», «sin copia a mano», «no hay copias nuevas»… hablan de otra cosa
 AJENO = re.compile(r"\bsin (?:hacer |una? )?" + COPIA + r" (?:previa|antes|a mano)|copias? (?:nuevas?|locales?|en GitHub|de los chats|autom[aá]ticas?)\b", re.I)
 DOMINIO = re.compile(r"(?<![\w@./-])(?:www\.)?([a-z0-9][a-z0-9-]{2,})\.(?:com|es|net|org|eu|info|cat)\b", re.I)
-SERVIDOR = re.compile(r"(?<![\w@./-])([a-z0-9][a-z0-9-]{2,})-hz\d{3}\b", re.I)
+SERVIDOR = re.compile(r"(?<![\w@./-])([a-z0-9][a-z0-9-]{2,}-hz\d{3})\b", re.I)
 # Consultas de verdad: «rclone» a secas también sale al leer un registro, y eso no es mirar en Drive
-BUSCA = re.compile(r"inv\.tsv|\brclone\b.{0,60}?\b(?:ls|lsf|lsl|lsd|lsjson|size|tree|md5sum|check)\b|z4-copia-drive")
+BUSCA = re.compile(r"inv\.tsv|\brclone\b.{0,60}?\b(?:ls|lsf|lsl|lsd|lsjson|size|tree|md5sum|check)\b|z4-copia-drive|z4-copias-de")
 
 
 def limpia(t):
@@ -56,7 +58,7 @@ def sospechosos(t):
         for x in parrafo.split("\n"):
             if NIEGA.search(x) and not AJENO.search(x):
                 r += DOMINIO.findall(x) + SERVIDOR.findall(x) or DOMINIO.findall(parrafo)
-    return [d for d in dict.fromkeys(d.lower() for d in r) if d != "agent"]
+    return [d for d in dict.fromkeys(d.lower() for d in r) if not d.startswith("agent-hz")]
 
 
 def busqueda(linea):
@@ -79,12 +81,18 @@ def busqueda(linea):
             r.append(json.dumps(e, ensure_ascii=False).lower())
         elif b.get("name") == "Bash":  # el nombre y la consulta, en la misma línea de la orden
             r += [x.lower() for x in str(e.get("command")).split("\n") if BUSCA.search(x)]
-    return " ".join(r)
+    return "\n".join(r)
+
+
+def mirado(d, texto):
+    """Una web, con un trozo de su nombre (en Drive hay carpetas con erratas); un servidor, solo con z4-copias-de.sh."""
+    if re.search(r"-hz\d{3}$", d):
+        return re.search(r"z4-copias-de[^|;&\n]*" + re.escape(d), texto) is not None
+    return d[:7] in texto
 
 
 def sin_mirar(dominios, texto):
-    """Los que no salen en ninguna búsqueda. Vale un trozo: en Drive hay carpetas con erratas."""
-    return [d for d in dominios if d[:7] not in texto]
+    return [d for d in dominios if not mirado(d, texto)]
 
 
 def revisa(d):
@@ -94,12 +102,13 @@ def revisa(d):
     if not ds:
         return None
     with open(d["transcript_path"], encoding="utf-8", errors="replace") as f:
-        faltan = sin_mirar(ds, " ".join(filter(None, map(busqueda, f))))
+        faltan = sin_mirar(ds, "\n".join(filter(None, map(busqueda, f))))
     if not faltan:
         return None
     return ("z4-hook-copias: dices que no hay copias y en este chat no has buscado en Drive ni en el inventario: "
-            + ", ".join(faltan) + ". Míralo ahora: `search_files` con un trozo del nombre en «Backups webs» y "
-            "`grep <nombre> ~/work/agent-hz498/20261216-drive-backups/inv.tsv`. Que fallen las subidas no quiere decir "
+            + ", ".join(faltan) + ". Míralo ahora: `~/claude-config/scripts/z4-copias-de.sh " + " ".join(faltan) + "` (saca también "
+            "lo que dicen nuestros ficheros y todas las carpetas: puede estar con un nombre antiguo) y `search_files` en "
+            "«Backups webs» para lo de después del inventario. Que fallen las subidas no quiere decir "
             "que no haya copias de antes. Si las hay, corrígelo lo primero (skill z4-error); si no, o si hablabas de "
             "otra cosa, termina con una línea que lo diga, sin repetir la respuesta.")
 

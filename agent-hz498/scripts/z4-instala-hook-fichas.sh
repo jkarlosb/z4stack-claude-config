@@ -29,7 +29,7 @@ cat > "$TMP" <<EOF
 {
   "hooks": {
     "UserPromptSubmit": [{"hooks": [$ORDEN]}],
-    "PreToolUse": [{"matcher": "Bash|mcp__claude_ai_Google_Docs__update_doc", "hooks": [$ORDEN]}],
+    "PreToolUse": [{"matcher": "Bash|Read|mcp__claude_ai_Google_Docs__update_doc", "hooks": [$ORDEN]}],
     "Stop": [{"hooks": [$ORDEN]}],
     "SessionStart": [{"matcher": "compact", "hooks": [$ORDEN]}]
   }
@@ -42,7 +42,8 @@ install -m 644 -o root -g root "$TMP" "$POLITICA"
 SES="prueba-instalador-$$"
 prueba() { printf '%s' "$1" | runuser -u agent -- env HOME=/home/agent /usr/bin/python3 -I -B "$DEST/z4-hook-fichas.py" | grep -c "$2" || true; }
 ENTRA='{"session_id":"'$SES'","hook_event_name":"PreToolUse","tool_name":"Bash","tool_input":{"command":"ssh iap-hz512 id"}}'
-echo "Prueba: entrar sin ficha leída -> $(prueba "$ENTRA" '"deny"') (debe ser 1)"
+echo "Prueba: primera entrada por SSH -> $(prueba "$ENTRA" 'z4-servidores') (debe ser 1)"
+echo "        entrar sin ficha leída -> $(prueba "$ENTRA" '"deny"') (debe ser 1)"
 sleep 3
 echo "        repetir la orden       -> $(prueba "$ENTRA" '"deny"') (debe ser 0)"
 echo "        hablar de otra web     -> $(prueba '{"session_id":"'$SES'","hook_event_name":"UserPromptSubmit","prompt":"mira z4studios.com"}' 'z4-ficha') (debe ser 1)"
