@@ -1,6 +1,6 @@
 # Tarea: Copias en Drive - que ninguna web pueda leer ni borrar las de otras
 - Chat: «Copias en Drive - Que ninguna web pueda leer ni borrar las de otras · 02db01a3», https://claude.ai/code/session_01RiKWLmGnTBnY6FRUSa5qRQ, id local `02db01a3-ad93-5f92-8ea9-307fcdd4a6c7` (`claude --resume 02db01a3-ad93-5f92-8ea9-307fcdd4a6c7`).
-- Actualizado: 2-ene-2027, 17:15. Última lista: [9]. Última letra de bloque: Y.
+- Actualizado: 2-ene-2027, 21:0x. Última lista: [10]. Última letra de bloque: AB.
 - Protocolo: no existe. Documento: [Backups](https://docs.google.com/document/d/1pxCY5h-yhZM8Sbgv2SA2cNXP7QdQSPup20KHnD6vC-g/edit#heading=h.9u7dxcq0bjyk), «Diseño para más adelante: unidad de entrada». Skill: `z4-copia-drive` (solo subidas a mano).
 - Pendientes: `pendientes-copias-de-las-webs-a-drive.md`; ligada a `pendientes-limpieza-y-rotacion-de-copias-en-drive-unidad.md`.
 
@@ -26,29 +26,31 @@ Que ninguna web ni su servidor pueda leer ni borrar copias de otras, ni borrar l
   - Drive no tiene rol de «solo subir»: Colaborador no manda a la papelera, pero edita lo ya subido (Drive guarda la versión anterior 30 días o 100 versiones).
   - Akeeba: en Drive solo OAuth de una cuenta de persona; en Google Cloud Storage sí admite cuenta de servicio, pero su documentación pide «Storage Object Admin»; en B2, llave «Read and Write». Que suba con una llave de solo crear: sin probar.
   - Google Cloud Storage, `objectCreator`: «Does not give permission to view, delete, or overwrite objects». Precio (región por defecto, sin confirmar la europea): Standard ≈0,020 $/GiB/mes, Nearline ≈0,010 (mínimo 30 días); salida 0,12 $/GiB. B2: 6,95 $/TB/mes, región de Ámsterdam.
-- Error apuntado en `errores.md` (31-dic): diseño de Carlos tratado como una opción más. Regla escrita en el global (E) con su OK.
 
 ## Plan validado (Carlos, 31-dic, 15:13; camino a)
 Paso 1 IAM (quitar roles del proyecto). Paso 2 Drive (bajar a Colaborador, quitar daniel@) y cerrar permisos de las llaves. Paso 3 prueba con datos falsos: ¿suben z4stack y Akeeba con una llave de solo subir? Paso 4 piloto swaspain.com. Paso 5 resto, VIP al final, PR con Carlos delante. Paso 6 limpieza con su huella y anular la llave de 2022. Limpieza de Drive antes de marzo, aparte.
 
 ## Dónde estamos
-- **Paso 1: CERRADO (31-dic, 17:57).** La tanda de las 16:30 entró con backups-automaticos@ sin rol en el proyecto (las 5 webs). Sin probar: una subida a mano con mantenimientos@.
-- **Documentado en Drive (sugerencia, 18:0x):** [Backups → «Llaves de las copias: una llave por web que solo sube»](https://docs.google.com/document/d/1pxCY5h-yhZM8Sbgv2SA2cNXP7QdQSPup20KHnD6vC-g/edit#heading=h.6amtna9kdhgf), con plan, lo hecho, cómo deshacer e inventario. **Sin hacer:** línea con enlace en Documentación interna - Proyecto Z4 → Google Workspace → Historial (documento de 53 MB, `1A-Np1akjACPA6vIFTJoDBzDkJKTp4F9HvIZf0EvIqy8`; se escribe con la cuenta de servicio): hacerla al cerrar el Paso 2, con los dos pasos. Recordar a Carlos actualizar el índice de Backups.
+- **Paso 1: CERRADO (31-dic, 17:57).** La tanda de las 16:30 entró con backups-automaticos@ sin rol en el proyecto (las 5 webs).
+- **Documentado en Drive (sugerencia, 18:0x):** [Backups → «Llaves de las copias: una llave por web que solo sube»](https://docs.google.com/document/d/1pxCY5h-yhZM8Sbgv2SA2cNXP7QdQSPup20KHnD6vC-g/edit#heading=h.6amtna9kdhgf), con plan, lo hecho, cómo deshacer e inventario. **Sin hacer:** línea con enlace en Documentación interna - Proyecto Z4 → Google Workspace → Historial (documento de 53 MB, `1A-Np1akjACPA6vIFTJoDBzDkJKTp4F9HvIZf0EvIqy8`; se escribe con la cuenta de servicio): hacerla al cerrar el Paso 2, con los dos pasos.
 - **Paso 2: validado por Carlos (31-dic, 18:06: «1. Hecho»).** Partes:
   - (a) HECHA y comprobada (18:06): `mantenimientos@` es Colaborador (`writer`) en «Backups webs». Sin probar con una subida a mano.
   - (b) **Guion nuevo preparado y probado, sin instalar (1-ene-2027, 21:11).** Hallazgo del 31-dic: `do-backup.sh` (huella `032e9389…` en staging-hz499, z4studios-com-hz455 y pr-elcorreodelorinoco-hz442; iap-hz512 sin leer) deja el volcado sin cifrar 30 días en la papelera de Drive (PR, IAP, z4studios.com, Dolibarr) y escribe `tmp.sql` sin comprimir en el disco del servidor.
     - **Regla de Carlos (1-ene):** las copias grandes y las automáticas no ocupan disco del servidor, solo de Drive; «el resto con sentido común». En la skill `z4-copia-drive` y en [Backups](https://docs.google.com/document/d/1pxCY5h-yhZM8Sbgv2SA2cNXP7QdQSPup20KHnD6vC-g/edit#heading=h.uq0t7wzgq8o). Papelera: a) dejarla (Carlos, 1-ene).
     - Ficheros en `~/work/agent-hz498/20261231-llaves-copias/guion/`: `do-backup.antes.sh`, `do-backup.sh` (nuevo), `prueba-do-backup.sh` (nuevo 13/13; viejo falla 6). Nombre nuevo de la copia: `db.dump-FECHA.sql.gz.enc`; `z4-copia-comprueba.sh` ya lee los dos.
-    - Al instalar en cada web: antes, todas las tablas en InnoDB (`--single-transaction`) y copia del guion viejo; después, una copia real a Drive, `z4-copia-comprueba.sh` y mirar disco y tiempo. Cada web, su línea en la entrada de z4stack.
+    - Al instalar en cada web: el protocolo de Backups (abajo).
     - **No bajar `backups-automaticos@` a Colaborador** hasta que las webs lleven el guion nuevo.
     - **PILOTO HECHO en pr-elcorreodelorinoco-hz442 (1-ene, 21:52):** guion nuevo instalado y con commit local. Copia real 21:51: 31 s, 5 MB de disco, sin `tmp.sql`, ningún `.gz` nuevo en la papelera; `z4-copia-comprueba.sh`: ENTERA, 66 tablas. Deshacer: `cat /root/z4-copias-20270101-guion/do-backup.sh > /z4/web/config/backups-gdrive/scripts/do-backup.sh`. Documentado: [historial de z4stack](https://docs.google.com/document/d/1zjYVqCUAz22FmiwzTeQGCyF6rxnRgGojYRnCgbSCmUs/edit#heading=h.mkf12f663u0p), nota en «Restaurar dump de base de datos», HZ442, Backups y ficha. **No proponer el push desde Orinoco:** 69cdf0c va encima de 6d67a33, que se queda en local (Carlos, 31-dic, chat de avisos Solid); el guion nuevo llegará a `master` desde z4studios-com-hz455. Copia automática del 2-ene, 04:40: en Drive, 30 MB, papelera limpia (sin descifrar).
   - (c) `backupsz4studios@` (12 webs, Corner Salud entre ellas): antes, copia de prueba a mano en swaspain.com.
   - (d) cerrar los ficheros de las llaves (firmas de root: Orinoco, staging, iap-hz512).
   - Al cerrar el Paso 2: documentarlo en Backups (añadido a la entrada del 31-dic si es el mismo día; si no, entrada nueva) y la línea en Documentación interna → Google Workspace.
 
-## Ahora (2-ene, 17:15)
-- Respuestas a [8]: hook instalado y probado; firma `root-staging` (caduca 18:53). **RESTAURACIÓN PROBADA en staging-hz499 (16:55-17:09):** `z4wordpress`, 7,3 GB, 117 tablas InnoDB, 21,8 M de filas, idénticas (CHECKSUM TABLE y filas); 14,5 min; 582 MB cifrada. Base temporal borrada, `db` parado como estaba. Guion NO instalado allí (motivo en pendientes, 2-ene). No cubre: subir a Drive una base grande ni restaurar un fichero bajado de Drive. Documentado: [z4stack](https://docs.google.com/document/d/1zjYVqCUAz22FmiwzTeQGCyF6rxnRgGojYRnCgbSCmUs/edit#heading=h.vplkh3wva1f), nota de restaurar y Backups.
-- **Propuesto en [9], espera a Carlos:** z4studios-com-hz455 la siguiente (propia; 42 MB por tanda, cada 4 h a las xx:30), con firma root; después Dolibarr, iap-hz512 y PR (con él delante). Smart TV se salta (pasa a estática). Y crear el protocolo de este proceso.
+## Ahora (2-ene, 21:0x)
+- **Restauración probada en staging-hz499 (2-ene, 16:55-17:09):** 7,3 GB, 117 tablas idénticas, 14,5 min. Guion NO instalado allí (motivo en pendientes, 2-ene). No cubre: subir una base grande a Drive ni restaurar un fichero bajado de Drive. Detalle: [z4stack](https://docs.google.com/document/d/1zjYVqCUAz22FmiwzTeQGCyF6rxnRgGojYRnCgbSCmUs/edit#heading=h.vplkh3wva1f).
+- **z4studios-com-hz455, HECHO (2-ene, 20:56; «1. OK» a [9]):** InnoDB 136 tablas; copia real 36 s, ENTERA, sin disco ni `.gz` nuevo en la papelera. Commit local 50ce3b9 (`master`), push de Carlos. Deshacer: `/root/z4-copias-20270102-guion/`. `backups` añadido a `z4-logs`. Falta ver la automática del 3-ene, 00:30.
+- **Protocolo creado («2. Ok»):** [Backups → Protocolo](https://docs.google.com/document/d/1pxCY5h-yhZM8Sbgv2SA2cNXP7QdQSPup20KHnD6vC-g/edit#heading=h.ds547vshbx0a). Se llega desde el Índice General.
+- **Duda de Carlos (2-ene): ¿tiene la clave y se abren las copias?** La clave del servidor abre las viejas y las nuevas (probado). Que esté en su Excel (de cliente y de Tecnología), sin comprobar: lo mira él con la orden del protocolo ([10]). No seguir con Dolibarr, IAP ni PR sin saberlo.
+- Siguiente: Dolibarr, iap-hz512 y PR (con él delante). Smart TV se salta (pasa a estática).
 - Reglas nuevas (aviso del chat a182c952, leídas el 2-ene): global A, «Consigliere crítico» (decir lo débil de un plan de Carlos antes de ejecutarlo); skill `z4-google-docs`, «cuatro piezas» enlazadas: aquí faltan protocolo e Índice.
 
 ## Aparcado

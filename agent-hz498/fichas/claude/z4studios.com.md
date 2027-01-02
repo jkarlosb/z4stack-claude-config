@@ -22,12 +22,13 @@ Cómo está la web HOY. El historial, los hardcodeos y los pasos de mantenimient
 - Disco: 40 de 78 GB, 52 % (24-dic, 17:39). Aviso por correo a tech@ por encima del 80 %, cada 15 min (`/etc/cron.d/z4-alertas`, 24-dic).
 - auditd escribe solo en `/var/log/audit`; el journal ya no guarda copia (24-dic).
 - Alias: `z4studios-com-hz455` (lectura), `-web` (contenido de WordPress), `-root` (firma corta).
-- **Lectura de registros para `agent`: instalada el 31-dic-2026** (`/z4/web/logs` y `sudo -n z4-logs server|web|db|certs|cron`; probada). No hace falta root para leer registros.
+- **Lectura de registros para `agent`: instalada el 31-dic-2026** (`/z4/web/logs` y `sudo -n z4-logs server|web|db|certs|cron|backups`; probada; `backups`, desde el 2-ene-2027). No hace falta root para leer registros.
 - z4stack en `/z4/web`: `web`, `db`, `server`, `certs`, `cron` y `backups`. **Otra rama que la de PR**: no copiar cambios sin comparar.
 - PHP: 4 procesos (antes 2; 24-dic, 02:54).
 
 ## Copias
 - Cómo y cada cuánto: [Z4 Servers → Webs](https://docs.google.com/spreadsheets/d/1HcJSjMk8ttA0_Su0g0HFMiUR6ueIJkV5aAyrGouEA7g/edit), columna «Backups».
+- Base de datos, desde el 2-ene-2027 con el guion nuevo: va cifrada en tubería directa a Drive y se llama `db.dump-FECHA.sql.gz.enc` (una copia real comprobada: 136 tablas, todas InnoDB). Deshacer: `/root/z4-copias-20270102-guion/`. Cómo se hace: [protocolo en Backups](https://docs.google.com/document/d/1pxCY5h-yhZM8Sbgv2SA2cNXP7QdQSPup20KHnD6vC-g/edit#heading=h.ds547vshbx0a). **Sin comprobar:** que las dos claves de cifrado estén también fuera del servidor (Excel; lo mira Carlos).
 - Hay una de ficheros del 24-dic a las 04:41, descifrada entera desde Drive (52.465 ficheros). Restaurarla en una web no se ha probado.
 - Solid Security ya no copia la base de datos (desactivado el 25-dic); las 18 copias que había, en Drive y borradas de la web (24-dic).
 - Solid Security avisa de los plugins con fallos a carlos@, nuria@ y tech@ (30-dic). tech@ es el administrador nuevo `z4studios_tech` (21), creado ese día para recibirlos.
@@ -56,9 +57,10 @@ Cómo está la web HOY. El historial, los hardcodeos y los pasos de mantenimient
 - `wp db export` necesita `--skip-ssl-verify-server-cert`.
 
 ## Últimos cambios
+- 2-ene-2027, 20:56: guion nuevo de copias de la base de datos (commit local 50ce3b9, push de Carlos) y registros de `backups` legibles sin root; la web no se toca → [Sysadmin](https://docs.google.com/document/d/1Vqnx6rYYz3pYUHXPTNcvDStk4iK35OlV-d-QlMhRgbg/edit#heading=h.6qc3bssq05pq)
 - 30-dic, 20:36: cuenta «Maka» (usuario 13, daniel@) sin rol y sin sesiones; no se borra → [historial](https://docs.google.com/document/d/1_qWvjwbbAtdW3PzLUEmNSz7Z9YyG-mxzaHgrqzzg5Wo/edit#heading=h.jhf43wd0e8jh)
 - 29-dic, 13:22: quitada de root la llave antigua de Maka (root no entra por SSH) y borrados dos temporales de Claude; la web no se toca → [Sysadmin](https://docs.google.com/document/d/1Vqnx6rYYz3pYUHXPTNcvDStk4iK35OlV-d-QlMhRgbg/edit?tab=t.0#heading=h.3hjt7w2qhq9r)
-- 31-dic, 02:30: lectura de registros para `agent`; la web no se toca → Sysadmin, entrada del 31 dic. `backups` no está en `z4-logs`: puesto y quitado a las 02:29; medido a las 02:43 que no hay motivo para excluirlo (su registro de Docker está vacío); Carlos, 31-dic, 15:1x: `backups` se lee en todas las webs de z4stack; falta ponerlo aquí, con el root de otra tarea.
+- 31-dic, 02:30: lectura de registros para `agent`; la web no se toca → Sysadmin, entrada del 31 dic. `backups` no está en `z4-logs`: puesto y quitado a las 02:29; medido a las 02:43 que no hay motivo para excluirlo (su registro de Docker está vacío); Carlos, 31-dic, 15:1x: `backups` se lee en todas las webs de z4stack. Puesto aquí el 2-ene-2027.
 - 28-dic, 16:43-16:52: muy lenta por un escáner (195.178.110.155, 1.971 peticiones de 16:43 a 16:48, ninguna con éxito) y solo 4 procesos de PHP. Confirmado en los registros el 31-dic; no fue cosa nuestra. Freno por decidir → Sysadmin, entrada del 31 dic.
 - 25-dic: desactivada la copia de la base de datos de Solid Security → [historial](https://docs.google.com/document/d/1_qWvjwbbAtdW3PzLUEmNSz7Z9YyG-mxzaHgrqzzg5Wo/edit#heading=h.jhf43wd0e8jh)
 - 24-dic, 17:28-17:45: disco al 52 %, copia de ficheros semanal y alerta de disco → [Sysadmin](https://docs.google.com/document/d/1Vqnx6rYYz3pYUHXPTNcvDStk4iK35OlV-d-QlMhRgbg/edit#heading=h.y1arxvx31lxz)
