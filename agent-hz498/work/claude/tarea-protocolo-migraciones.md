@@ -1,7 +1,7 @@
 # Tarea: un protocolo de migraciones que se entienda y se siga
 Chat: «Protocolo de migraciones - Diseño», https://claude.ai/code/session_01RiKWLo3kBZa3b7zaSXGwBA, `claude --resume 954dead2-015d-4883-a456-3f3241df2cd1`. Tarea creada el 29-dic desde «SiteGround Cloud 1 y 2 - Consolidar en un solo servidor · b7894b34» (https://claude.ai/code/session_01RiKWLo3Bhc24RzhDEugexb, `claude --resume b7894b34-f45c-54e1-8360-a54d11b91ebf`).
-Anterior: [Migraciones web](https://docs.google.com/document/d/1nTrFYUfn0PGmAVBxnqNR_J7pSmQ5MigSsD1-cvWYsRk/edit). Skill: `z4-migracion-web`. Última lista: [4], contestada; última letra: V.
-Formato: leer `~/.claude/output-styles/z4-formato.md` tras compactar; la lista final, como «Resume preguntas», y el bloque acaba en «→ Punto N». Global: D «Ahorrarle tiempo a Carlos», A «Consigliere crítico». Docs: «cuatro piezas» (z4-google-docs).
+Anterior: [Migraciones web](https://docs.google.com/document/d/1nTrFYUfn0PGmAVBxnqNR_J7pSmQ5MigSsD1-cvWYsRk/edit). Skill: `z4-migracion-web`. Última lista: [4], contestada; última letra: W.
+Formato: leer `~/.claude/output-styles/z4-formato.md` tras compactar; la lista final, como «Resume preguntas», y el bloque acaba en «→ Punto N». Global: ★ «Plan, rodaje y mejora», D «Ahorrarle tiempo a Carlos», A «Consigliere crítico». Docs (z4-google-docs): «cuatro piezas»; índices, en lote.
 
 ## Objetivo
 Que quien migre una web (Claude, Aida, Nuria, Maka) encuentre desde el Índice General UN protocolo, sepa qué camino es el suyo y lo siga de principio a fin sin elegir entre notas de distintas épocas.
@@ -24,7 +24,7 @@ Que quien migre una web (Claude, Aida, Nuria, Maka) encuentre desde el Índice G
 - **30-dic-2026, 03:00-03:13, fase 1 (diseño), sin escribir en Drive ni tocar webs.** Leído, todo viendo las sugerencias (`suggestionsViewMode` = `SUGGESTIONS_INLINE`): Migraciones web (entero), Protocolo de alta (entero), iap-hz512 (entero), y los apartados de migración de z4stack, MySQL, EMAILS, Siteground, Servidores & Cloud, historial de IAP, Ciclo de vida web, WEB & WORDPRESS y Servicios paquetizados; enteros y con el permiso sin comprobar, «Migrar de IONOS a SiteGround» y el de Maka de DigitalOcean a SiteGround. Sin leer: 21 documentos que enlaza Migraciones web (lista en la respuesta [1]); los de z4stack se leen antes de escribir el camino 2.
 - **Propuesta entregada a Carlos (lista [1]) y guardada en `~/work/agent-hz498/20261229-protocolo-migraciones/propuesta-fase1.md`:** estructura «a» con tres condiciones, índice, camino 1 (SiteGround a SiteGround) entero y cotejo de los problemas de IAP y equipate77.
 
-## Aprobado por Carlos (respuesta a la lista [1], 30-dic, 03:32; el chat ya está en Opus)
+## Aprobado por Carlos (respuesta a la lista [1], 30-dic, 03:32)
 - 1a. Buzones entre SiteGround (Thunderbird con pocos y pequeños; imapsync con muchos o grandes), literal: «OK en general, pero cuando llegue el caso de E77 y muriblat, preguntame antes, porque es posible que no haga falta hacer migracion». Entendido como la migración de los BUZONES (la pregunta era esa); confirmarlo con él al llegar a cada una. **Va como puerta en el protocolo y en F6.**
 - 1b. «a»: certificado de origen de Cloudflare instalado antes en el sitio nuevo. 1c. «ok»: `wp db export` en SiteGround, `mysqldump` en z4stack, siempre utf8mb4 y comparando sumas.
 - 2. «Ok a con esas condiciones» (estructura a, tres condiciones). 3. «OK» al título «Protocolo de migración de webs».
@@ -47,7 +47,7 @@ Que quien migre una web (Claude, Aida, Nuria, Maka) encuentre desde el Índice G
 
 ## Fase 3, hecho (30-dic, 13:48-14:00)
 - 57 enlaces internos arreglados (iban a marcadores inexistentes) y comprobados. Revisor nuevo: `~/claude-config/scripts/z4-gdocs-revisa.py`. Para llevar cambios de `protocolo.md` al Doc: `sincroniza.py` (misma carpeta).
-- Camino 1 repasado con la ayuda oficial de SiteGround: segundo subdominio para la vuelta atrás (no se puede volver al dominio temporal), hasta 1 h para reutilizar un dominio, volcado antes del 4.3, buzones después del 4.4, correo que envía la web, cachés, monitor e intrusión. Todo entre «[[ No validado Z4:» y «]]»: lo valida Carlos cuando quiera.
+- Camino 1 repasado con la ayuda oficial de SiteGround: segundo subdominio para la vuelta atrás (no se puede volver al dominio temporal), hasta 1 h para reutilizar un dominio, volcado antes del 4.3, buzones después del 4.4, correo que envía la web, cachés, monitor e intrusión. Todo entre «[[ No validado Z4:» y «]]».
 - Entrada en Agentes IA. Inventario al día. Wiki: título e índice, en dos sitios (sugerencia).
 
 ## Respuesta de Carlos a la lista [3] (30-dic, ~14:43)
