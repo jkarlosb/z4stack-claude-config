@@ -1,6 +1,6 @@
 # Tarea: SSH poscuántico - Aviso de OpenSSH
 - Chat: «SSH poscuántico - Aviso de OpenSSH · a85452be», https://claude.ai/code/session_01RiKWLk8UN33eZs6wWqCyQd, `claude --resume a85452be-bb6e-5afb-bed8-c625bd975d64`
-- Actualizado: 1-ene-2027, 21:15. Último «Qué necesito de ti»: [9]; última letra de bloque: AN. Protocolos: alta de servidores (D) y Respuesta ante hackeo.
+- Actualizado: 1-ene-2027, 21:15. Último «Qué necesito de ti»: [10]; última letra de bloque: AO. Protocolos: alta de servidores (D) y Respuesta ante hackeo.
 
 ## Objetivo
 Saber si el aviso poscuántico de OpenSSH (scp -3 con pr-elcorreodelorinoco-hz442, 31-dic) importa a Z4 y si trabajamos bien con SSH.
@@ -38,5 +38,11 @@ De 13.325 a unos 6.400 caracteres; `servidores.md` y `edicion-directa.md` en sus
 ## Espera a Carlos (lista [9])
 1 (AK) instalar `z4-hook-copias`. 2 (AL) formulario de contacto de iosxtreme.com. 3 (AM) token de Cloudflare para smarttvnoticias.com. 4 y 5 (AN) firmas de 60 min (iosxtreme, staging, resources, foros) y dos carpetas en «Backups webs», para subir las copias. 6 (AN) OK al hook que obligue a leer `servidores.md` en la primera orden de SSH de un chat.
 
+Lista [10] (1-ene): los mismos seis y 7 (AO) OK a que «Qué necesito de ti» salga siempre como «resume preguntas» (cambia «Cierre» en z4-formato.md y en su documento de Drive; idea de Carlos).
+
 ## Siguiente paso
 Según conteste. Las estáticas, en `tarea-migracion-iosxtreme-smarttvnoticias.md`.
+
+## Reglas nuevas (2-ene-2027, aviso del chat «Zerebro autónomo · a182c952»)
+- Global, sección A, «Consigliere crítico»: ante una idea, plan o decisión de Carlos, antes de ejecutarla, decirle lo débil con dato o argumento y qué haría yo; sin inventar críticas; decide él.
+- Skill `z4-google-docs`, «Cómo documentar»: una idea o proceso nuevo son cuatro piezas enlazadas en los dos sentidos (H1 en el documento del tema, protocolo, historial e Índice General). Aplica al protocolo de «web a estática» cuando se escriba.

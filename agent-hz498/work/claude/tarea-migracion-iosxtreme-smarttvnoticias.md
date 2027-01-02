@@ -40,3 +40,7 @@ Enlace quitado, `wp-login.php` y `xmlrpc.php` en 403 (plantilla y snippet `secur
 1. Token de Cloudflare solo para smarttvnoticias.com (el de iosxtreme, después: pueden estar en cuentas distintas). Enlace con zone read, dns edit, page edit y cache purge; se guarda en `~/.config/z4/cloudflare-smarttvnoticias`. Publicar en `pages.dev`, comparar y proponer hora de corte.
 2. Copia de iosxtreme a Drive, con `uploads`, en tubería: firmas `root-iosxtreme` y `root-staging`. smarttvnoticias ya sube sola (base de datos cada 4 h, ficheros el día 2).
 3. iosxtreme: con la respuesta sobre el formulario, aplicarla y publicar. Cómo sale sin pasar por agent-hz498: `wrangler` en su propia máquina, con un token de horas, pasado por la conexión y sin escribirlo en su disco.
+
+## Reglas nuevas (2-ene-2027, aviso del chat «Zerebro autónomo · a182c952»)
+- Global, sección A, «Consigliere crítico»: ante una idea, plan o decisión de Carlos, antes de ejecutarla, decirle lo débil con dato o argumento y qué haría yo; sin inventar críticas; decide él.
+- Skill `z4-google-docs`, «Cómo documentar»: una idea o proceso nuevo son cuatro piezas enlazadas en los dos sentidos (H1 en el documento del tema, protocolo, historial e Índice General). Aplica al protocolo de «web a estática» cuando se escriba.
