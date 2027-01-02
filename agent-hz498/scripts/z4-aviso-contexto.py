@@ -21,11 +21,16 @@ compactar: no se dice nada (el 19-dic-2026 dijo 427k con el chat recién compact
      lo diga en la última línea. Cruzar = antes del último turno estaba por
      debajo y ahora no; así avisa una vez por escalón sin guardar estado.
      Zentralita (telegram_agent) no lo lleva (Carlos, 20-dic-2026: «No»).
+  4. Un chat, una tarea (2-ene-2027, segunda vez en `errores.md`, «tareas mezcladas
+     en un chat»): en cada mensaje recuerda de qué tarea es el chat, según su
+     `~/work/.claude/tarea-*.md`, y si dos ficheros de tarea llevan este chat como
+     propio, manda abrir el de la otra. Propio = el primer id local de su línea
+     «Chat» es el de este chat (citarlo como origen detrás de otro id no cuenta).
 
 No guarda estado. Silencioso en las tareas de Telegram (Z4_TAREA).
 Nunca falla la petición: ante cualquier error, sale con 0 sin decir nada.
 """
-import glob, json, os, pwd, sys
+import glob, json, os, pwd, re, sys
 from datetime import datetime, timezone
 
 UMBRAL = int(os.environ.get("Z4_AVISO_UMBRAL", 200_000))  # tokens; la variable, solo para pruebas
@@ -34,6 +39,8 @@ PAUSA = 3600       # s; tras 1 h parado la caché caduca y el contexto se recarg
 GRANDE = 150_000   # a partir de aquí, retomar tras PAUSA merece aviso
 BUFER = 33_000     # Claude Code compacta al llegar a la ventana menos este búfer
 VENTANA = 400_000  # si no se encuentra la del chat
+UUID = re.compile(r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}")
+CABECERA = 2_000   # caracteres de un tarea-*.md donde se busca la línea «Chat», como en z4-tarea-fichero
 
 # USD por millón de tokens. Copia de ~/claude-config/scripts/z4-coste-claude.py (Fable: skill claude-api,
 # 19-dic-2026): este hook lo ejecuta una copia de root y no puede importar código que Claude puede cambiar.
@@ -144,6 +151,40 @@ def coste(ruta):
     return total, antes
 
 
+def tareas(sid):
+    """[(fichero, título)] de los tarea-*.md de ~/work/.claude que llevan este chat como propio."""
+    res = []
+    for f in sorted(glob.glob(os.path.expanduser("~/work/.claude/tarea-*.md"))):
+        try:
+            if os.path.islink(f) or os.lstat(f).st_uid != os.getuid():
+                continue
+            with open(f, encoding="utf-8", errors="replace") as h:
+                lineas = h.read(CABECERA).splitlines()
+        except OSError:
+            continue
+        chat = next((x for x in lineas if re.match(r"[-*\s]*Chat\b", x)), "")
+        m = UUID.search(chat)
+        if m and m.group() == sid:
+            titulo = next((x.lstrip("# ").strip() for x in lineas if x.startswith("# ")), "")
+            res.append((os.path.basename(f), titulo[:120]))
+    return res
+
+
+def una_tarea(sid):
+    """Lo que se le dice a Claude sobre la tarea de este chat; vacío si el chat no tiene fichero de tarea."""
+    t = tareas(sid) if UUID.fullmatch(sid) else []
+    if not t:
+        return ""
+    if len(t) == 1:
+        return (f"[z4-aviso-contexto] Este chat es de una sola tarea: «{t[0][1]}» ({t[0][0]}). Si lo que pide Carlos "
+                f"ahora es otra, no la hagas aquí: créale su fichero, ábrele su chat con z4-abre-chat.sh y dale el "
+                f"enlace (skill z4-relevo).")
+    return (f"[z4-aviso-contexto] TAREAS MEZCLADAS: {len(t)} ficheros de tarea llevan este chat como propio: "
+            + "; ".join(f"{f} («{x}»)" for f, x in t)
+            + ". Antes de seguir con ninguna, deja aquí solo una: pon al día el fichero de la otra, ábrele su chat con "
+              "z4-abre-chat.sh, escribe el id nuevo en su línea «Chat» y dale el enlace a Carlos (skill z4-relevo).")
+
+
 def main():
     if os.environ.get("Z4_TAREA"):
         return
@@ -151,6 +192,12 @@ def main():
     ruta = e.get("transcript_path", "")
     if not ruta or not os.path.isfile(ruta):
         return
+    try:
+        aviso = una_tarea(os.path.splitext(os.path.basename(ruta))[0])
+        if aviso:
+            print(aviso)
+    except Exception:
+        pass
     try:
         if pwd.getpwuid(os.getuid()).pw_name == "telegram_agent":
             raise LookupError("Zentralita: sin aviso de coste")
