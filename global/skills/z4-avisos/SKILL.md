@@ -26,6 +26,7 @@ Lo que corre hoy: `systemctl --user list-timers --all`. Código y cómo pararlo:
 | Caducidad del inicio de sesión de Claude (Zerebro y Zentralita) | `z4-login-vigia` |
 | Plugins con fallos de seguridad (correos de Solid Security) | `z4-solid-vigia` |
 | WordPress en versiones sin parche | `z4-wp-version-vigia` |
+| Respaldo `claude-config` con algo sin subir a GitHub más de 24 h | `z4-claude-config-vigia` |
 
 Los que se quitaron están en git: `git log --all -- '*<nombre>*'`.
 
