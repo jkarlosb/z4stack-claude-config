@@ -1,6 +1,6 @@
 # Tarea: SSH poscuántico - Aviso de OpenSSH
 - Chat: «SSH poscuántico - Aviso de OpenSSH · a85452be», https://claude.ai/code/session_01RiKWLk8UN33eZs6wWqCyQd, `claude --resume a85452be-bb6e-5afb-bed8-c625bd975d64`
-- Actualizado: 2-ene-2027, 21:0x. Último «Qué necesito de ti»: [13]; última letra de bloque: BD. Protocolos: alta de servidores (D) y Respuesta ante hackeo.
+- Actualizado: 2-ene-2027, 21:1x. Último «Qué necesito de ti»: [14]; última letra de bloque: BG. Protocolos: alta de servidores (D) y Respuesta ante hackeo.
 
 ## Objetivo
 Saber si el aviso poscuántico de OpenSSH (scp -3 con pr-elcorreodelorinoco-hz442, 31-dic) importa a Z4 y si trabajamos bien con SSH.
@@ -58,11 +58,14 @@ Lista [10] (1-ene): los mismos seis y 7 (AO) OK a que «Qué necesito de ti» sa
 ## Respuestas de Carlos a la lista [12] (2-ene-2027, ~20:55)
 1 token creado y guardado. 2 OK a quitar el botón de correo de Javier (en el guion, probado).
 
-## Espera a Carlos (lista [13])
-1 (BB) cuándo pasar smarttvnoticias.com a la versión nueva. 2 (BB) firma root-smarttvnoticias de 30 min para repasar las direcciones de los registros antes.
+## Respuestas de Carlos a la lista [13] (2-ene-2027, ~21:09)
+1 firma root de smarttvnoticias, usada (solo leer; caduca a las 21:38); no dijo cuándo es el corte: lo pregunta el chat nuevo. Señaló que este chat mezclaba dos tareas: las dos webs, en su chat «smarttvnoticias e iosxtreme - Pasar a estáticas · 0512566c» (https://claude.ai/code/session_01RiKWLkB4P8VovXKELtPWrr). **Aquí ya no se tocan.**
+
+## Espera a Carlos (lista [14])
+1 (BF) instalar el control de una tarea por chat (`z4-aviso-contexto`, con `z4-instala-hooks-chat.sh`, carpeta `hooks-chat-20270102`).
 
 ## Siguiente paso
-Según conteste. Las estáticas, en `tarea-migracion-iosxtreme-smarttvnoticias.md`.
+Comprobar el control en el primer mensaje tras instalarlo y cerrar su línea de `errores.md`. Con eso, esta tarea está terminada; lo que queda (copias automáticas de resources y foros, VM apagadas de HZ447, certificados) está en `pendientes-hz447-y-servidores-que-sobran.md` y va en chats propios.
 
 ## Reglas nuevas (2-ene-2027, aviso del chat «Zerebro autónomo · a182c952»)
 - Global, sección A, «Consigliere crítico»: ante una idea, plan o decisión de Carlos, antes de ejecutarla, decirle lo débil con dato o argumento y qué haría yo; sin inventar críticas; decide él.
