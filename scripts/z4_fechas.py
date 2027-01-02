@@ -6,7 +6,8 @@ Uso como orden: lee de stdin y escribe las líneas que llevan una fecha posterio
 (plazos, caducidades). Lo usan sync.sh y z4-gdocs-entrada.py.
 
 Formatos: 16-dic, 16-dic-2026, 16 dic 2026, 16/12/2026 y 2026-12-16. Sin año se toma el
-año actual (en diciembre, «5-ene» sin año no avisa: se prefiere callar a avisar de más).
+año actual (en diciembre, «5-ene» sin año no avisa: se prefiere callar a avisar de más) y, si
+así queda a más de 180 días, es del año pasado y tampoco avisa (en enero, «31-dic»; 2-ene-2027).
 
 Con --horas avisa también de una hora futura (21:46, o 22:0x, que cuenta como 22:00) que va detrás
 de la fecha de hoy en la misma línea: cada hora se toma con la fecha más cercana que la precede.
@@ -72,7 +73,7 @@ def futuras(texto, dia=None):
     res = []
     for n, linea in enumerate(texto.splitlines(), start=1):
         for literal, f in fechas(linea, dia.year):
-            if f > dia:
+            if f > dia and not (re.search(r"\d{4}", literal) is None and (f - dia).days > 180):
                 res.append((n, literal, linea))
     return res
 
