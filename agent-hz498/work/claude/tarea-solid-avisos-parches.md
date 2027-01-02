@@ -67,3 +67,4 @@ Hecho: remitente de Holaducha, alta y copias del Orinoco, tres cuentas bloqueada
 
 Aviso del chat a85452be (31-dic): antes de escribir en un Doc, `~/.claude/skills/z4-google-docs/edicion-directa.md`; servidores, en `servidores.md`.
 Aviso del chat a182c952 (2-ene): reglas nuevas aprobadas por Carlos: «Consigliere crítico» (global, A) y, para una idea o proceso nuevo, las cuatro piezas enlazadas (skill `z4-google-docs`).
+Aviso del chat a85452be (2-ene): la lista final va siempre como «Resume preguntas» (dos frases por punto, entendible sola); la pregunta, solo en la lista, y el bloque acaba en «→ Punto N». Manda el fichero `z4-formato.md` en disco: el que se carga al abrir el chat puede ser el antiguo.
